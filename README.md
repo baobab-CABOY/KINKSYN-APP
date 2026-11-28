@@ -22,13 +22,15 @@ See [`CLAUDE.md`](CLAUDE.md) for the file map, [`docs/ARCHITECTURE.md`](docs/ARC
 scoring, [`docs/BACKLOG.md`](docs/BACKLOG.md) for known issues, [`CHANGELOG.md`](CHANGELOG.md) for history.
 The original single-file prototype is in `archive/` for reference only (not loaded).
 
-## Beta: Snapshot, Deep Map & Neural Node Map (0.3.0-beta)
+## Beta: Snapshot, Deep Map, Checklist & data views (0.4.0-beta)
 
 Open the app and choose **New · Beta** on the landing page (18+ confirmation required).
 - **Snapshot** — about 5 minutes, every question optional; produces a map even from a few answers.
 - **Deep Map** — 9 optional modules in any order; answer only the concepts you want, with several states at once.
-- **Neural Node Map** — 11 areas and 36 concepts. Your own answers decorate the nodes; unanswered stays neutral grey.
-  Graph or list view, search, filters, keyboard and touch support.
+- **Checklist** — the traditional yes / maybe / no list of 122 specific acts with giving/receiving and experience
+  columns, risk warnings, and an optional private hard-limit column.
+- **Views** — six ways to see your answers: 2D graph, rotating **3D brain**, **wheel**, grid, list and a printable
+  reference glossary. Unanswered stays neutral grey; nothing is scored.
 - **Your data** — where it is stored, encryption status, JSON export and delete.
 
 What it is not: no score, type, diagnosis, compatibility rating, sharing or matching. Answers are not consent.
@@ -36,7 +38,8 @@ Storage: local to the browser; encrypted only if you set a vault passphrase (oth
 The optional private boundaries notebook is kept separate and never appears on the map, in share links, Dyad or the PNG.
 
 Content lives in [`js/data/questionnaire-beta-v1.json`](js/data/questionnaire-beta-v1.json) (readable copy:
-[`docs/questionnaires/beta-v1.md`](docs/questionnaires/beta-v1.md)); specs in [`docs/beta/`](docs/beta/).
+[`docs/questionnaires/beta-v1.md`](docs/questionnaires/beta-v1.md)) and the provisional checklist in
+[`js/data/checklist-beta-v1.json`](js/data/checklist-beta-v1.json) ([readable](docs/questionnaires/checklist-beta-v1.md)); specs in [`docs/beta/`](docs/beta/).
 This is a provisional self-reflection beta, not a validated test.
 
-Tests: `node --test tests/*.test.mjs`, `python3 tests/smoke.py`, `python3 tests/beta_smoke.py`.
+Tests: `node --test tests/*.test.mjs`, `python3 tests/smoke.py`, `python3 tests/beta_smoke.py`, `python3 tests/beta_views_smoke.py`.

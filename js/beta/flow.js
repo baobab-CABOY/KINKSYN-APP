@@ -57,10 +57,21 @@ export const betaFlowMethods = {
   renderBeta() {
     if (this.view !== 'beta') return;
     const y = window.scrollY;
+    // Keep keyboard focus (e.g. a search box) across the re-render.
+    const active = document.activeElement;
+    const focusId = active && active.id ? active.id : null;
+    const caret = focusId && typeof active.selectionStart === 'number' ? active.selectionStart : null;
     const root = document.getElementById('appRoot');
     if (root) root.innerHTML = this.renderBetaView();
     this.afterBetaRender();
     window.scrollTo(0, y);
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el) {
+        el.focus({ preventScroll: true });
+        if (caret !== null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch (_) { /* ignore */ }
+      }
+    }
   },
 
   betaSave() {

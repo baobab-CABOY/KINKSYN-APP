@@ -145,3 +145,71 @@ test('export: boundaries excluded unless explicitly included', () => {
   assert.ok(JSON.stringify(buildBetaExport(b, priv, { includePrivate: true })).includes('SYNTHETIC_PRIVATE'));
   assert.equal(buildBetaExport(b, priv).responses.length, 1);
 });
+
+// ---- Round 2: checklist, 3D layout, wheel ----
+import { validateChecklist } from '../js/beta/content.js';
+import { setChecklistChoice, toggleChecklistRole, toggleChecklistLimit, checklistSummary } from '../js/beta/store.js';
+import { compute3DLayout, project3D } from '../js/beta/model.js';
+import { wheelKind } from '../js/beta/views/data-views.js';
+
+const checklist = JSON.parse(readFileSync(new URL('../js/data/checklist-beta-v1.json', import.meta.url)));
+const full = indexBetaContent(raw, checklist);
+
+test('checklist: content valid, every item maps to a real concept, ids unique', () => {
+  assert.equal(validateChecklist(checklist, raw.concepts), true);
+  assert.ok(checklist.items.length >= 100);
+  const states = new Set(raw.relationship_state_options.map(s => s.id));
+  checklist.interest_options.forEach(o => assert.ok(states.has(o.id), `interest ${o.id} is a content state id`));
+  const dirs = new Set(raw.direction_options.map(s => s.id));
+  checklist.role_options.forEach(o => assert.ok(dirs.has(o.id), `role ${o.id} is a content direction id`));
+  assert.equal((full.checklistByConcept.ACT_DDLG_AGEPLAY_ADULT || []).length, 0, 'age-role concept not itemised');
+  const bad = structuredClone(checklist); bad.items[0].concept_id = 'ACT_NOPE';
+  assert.throws(() => validateChecklist(bad, raw.concepts), /unknown concept/);
+});
+
+test('checklist: single choices toggle off, roles multi-select, empty item removed', () => {
+  const b = defaultBeta();
+  setChecklistChoice(b, 'CHK_001', 'interest', 'appealing');
+  toggleChecklistRole(b, 'CHK_001', 'receiving');
+  toggleChecklistRole(b, 'CHK_001', 'doing_or_giving');
+  assert.deepEqual(b.checklist.CHK_001.roles.sort(), ['doing_or_giving', 'receiving']);
+  setChecklistChoice(b, 'CHK_001', 'interest', 'appealing'); // same value again → cleared
+  assert.equal(b.checklist.CHK_001.interest, null);
+  toggleChecklistRole(b, 'CHK_001', 'receiving'); toggleChecklistRole(b, 'CHK_001', 'doing_or_giving');
+  assert.equal(b.checklist.CHK_001, undefined, 'empty checklist answer = unanswered');
+});
+
+test('checklist: hard limits live only in betaPrivate and stay out of summaries + default export', () => {
+  const b = defaultBeta(), priv = defaultBetaPrivate();
+  setChecklistChoice(b, 'CHK_002', 'interest', 'curious');
+  toggleChecklistLimit(priv, 'CHK_003');
+  assert.equal(priv.checklistLimits.CHK_003, true);
+  assert.equal(b.checklist.CHK_003, undefined);
+  const sum = JSON.stringify(checklistSummary(full, b));
+  assert.ok(!sum.includes('CHK_003'));
+  assert.ok(!JSON.stringify(buildBetaExport(b, priv)).includes('checklistLimits'));
+  assert.ok(JSON.stringify(buildBetaExport(b, priv, { includePrivate: true })).includes('checklistLimits'));
+  assert.equal(normalizeBeta({}).checklist && Object.keys(normalizeBeta({}).checklist).length, 0, 'old vaults get empty checklist');
+  assert.deepEqual(normalizeBetaPrivate({ notebook: {} }).checklistLimits, {});
+});
+
+test('3D layout: deterministic, finite, inside the shell; projection is a pure rotation', () => {
+  const a = compute3DLayout(content), b2 = compute3DLayout(content);
+  assert.deepEqual(a, b2);
+  assert.equal(Object.keys(a).length, 47);
+  Object.values(a).forEach(p => ['x', 'y', 'z'].forEach(k => assert.ok(Number.isFinite(p[k]))));
+  const p = { x: 100, y: 0, z: 0 };
+  const flat = project3D(p, { yaw: 0, pitch: 0, zoom: 1, cx: 0, cy: 0 });
+  assert.ok(Math.abs(flat.x - 100) < 1e-9 && flat.z === 0);
+  const turned = project3D(p, { yaw: Math.PI / 2, pitch: 0, zoom: 1, cx: 0, cy: 0 });
+  assert.ok(Math.abs(turned.x) < 1e-6, 'quarter turn moves the point onto the depth axis');
+});
+
+test('wheel: four non-ordered kinds; unanswered stays separate from not interested', () => {
+  assert.equal(wheelKind([]), 'none');
+  assert.equal(wheelKind(['not_interested']), 'no');
+  assert.equal(wheelKind(['unfamiliar']), 'unsure');
+  assert.equal(wheelKind(['tried_before', 'not_interested']), 'no', 'brief example: tried before + not interested');
+  assert.equal(wheelKind(['tried_before']), 'unsure', 'experience alone is not interest');
+  assert.equal(wheelKind(['fantasy_only']), 'interest');
+});

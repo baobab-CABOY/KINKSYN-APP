@@ -151,3 +151,30 @@ states combine and no state relies on colour alone. Edges are uniform (`belongs_
 if the content ever adds `related_ids`). Filters (areas, states, unanswered, collapse, search) only change what is
 drawn. The map starts filtered to the areas picked in Snapshot SNAP_04 ("Show all areas" resets). A list view
 carries the same information grouped by area.
+
+## Beta round 2 (0.4.0-beta): checklist + data views
+
+### Traditional checklist
+Content: `js/data/checklist-beta-v1.json` (provisional, 122 items, each tied to one concept id; risk
+`standard | elevated | high`). Interest options reuse content **state ids** and role options reuse **direction ids**,
+so checklist answers speak the same vocabulary as the concept model. Storage:
+```js
+beta.checklist        = { CHK_023: { interest: 'appealing'|null, roles: ['receiving'], experience: 'tried'|null, updated_at } }
+betaPrivate.checklistLimits = { CHK_028: true }   // private hard-limit column, isolated like other boundaries
+```
+Single choices clear when tapped again; an item with nothing left is deleted (= unanswered). Checklist answers never
+rewrite concept answers (no inference); they appear in the concept detail panel, the wheel's outer ring and the grid.
+Old vaults normalise to empty `checklist` / `checklistLimits`.
+
+### Views page (`betaRoute = 'map'`, `betaMap.mode`)
+| Mode | Renderer | Notes |
+|---|---|---|
+| `graph` | `map-view.js` + `map-controller.js` | 2D SVG, pan/zoom/pinch |
+| `brain` | `data-views.js renderBeta3D` + `brain3d.js` | `compute3DLayout`: areas on a brain-like ellipsoid (fibonacci points, axes 1.25/0.92/1.05), concepts inside toward their areas, fixed relaxation. `project3D`: yaw→pitch rotation + perspective. Per frame only transforms/opacity change; DOM re-ordered only when depth order changes. Loop stops when its SVG is removed. Respects `prefers-reduced-motion` (no auto-spin). |
+| `wheel` | `renderBetaWheel` | Sunburst: areas (inner) → concepts under primary area (middle) → checklist items (outer, toggle). Four non-ordered kinds (`wheelKind`): interest / not interested / other (unsure, unfamiliar, tried-only, private) / not answered. `tried_before` alone is experience, not interest. |
+| `grid` | `renderBetaGrid` | Concepts × 12 states (dots), directions, checklist counts. Sticky first column. |
+| `list` | `renderBetaMapList` | Accessible alternative with the same information. |
+| `reference` | `renderBetaReference` | Glossary of areas → concepts → checklist items with risk marks; search; print CSS. |
+
+All views read `this.beta` and content only. Search and filters are view state; `renderBeta()` now restores focus and
+caret of the active element after re-rendering.

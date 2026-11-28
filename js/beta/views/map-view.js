@@ -8,6 +8,8 @@ import { fitView, zoomAt, applyView } from '../map-controller.js';
 
 const labelFrom = (list, id) => list.find(o => o.id === id)?.label || id;
 
+export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
+
 export const betaMapView = {
   betaMapModel() {
     this.betaLayout = this.betaLayout || computeLayout(this.betaContent);
@@ -35,7 +37,7 @@ export const betaMapView = {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-teal-300">Neural Node Map · beta</div>
-          <h2 class="text-lg sm:text-xl font-semibold text-white">Your interests, in your own answers</h2>
+          <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, six ways to look at them</h2>
           <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines only show which area a concept belongs to. Grey = not answered.</p>
         </div>
         ${!answered ? `<div class="text-xs text-amber-200/90">Nothing answered yet — ${`<button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button>`}</div>` : ''}
@@ -45,14 +47,7 @@ export const betaMapView = {
       ${m.domains ? `<div class="text-[11px] text-teal-200/90">Showing ${m.domains.length} selected area${m.domains.length > 1 ? 's' : ''}. <button type="button" class="underline" onclick="app.betaMapToggleFilter('domain','__all')">Show all areas</button></div>` : ''}
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-3 items-start">
         <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden min-w-0">
-          ${m.mode === 'list'
-            ? `<div id="betaMapList" class="p-3 sm:p-4 max-h-[70vh] overflow-y-auto">${this.renderBetaMapList()}</div>`
-            : `<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
-                 class="block w-full h-[min(60vh,115vw)] min-h-[320px] lg:h-[70vh] touch-none select-none bg-[#09090e]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
-               <div class="absolute bottom-2 right-2 flex gap-1">
-                 ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
-                   class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
-               </div></div>`}
+          ${this.renderBetaMapMain()}
         </div>
         <aside id="betaMapDetail" class="space-y-3 min-w-0">
           ${this.renderBetaMapDetail()}
@@ -64,16 +59,31 @@ export const betaMapView = {
       </div>`;
   },
 
+  renderBetaMapMain() {
+    const mode = this.betaMap.mode;
+    if (mode === 'list') return `<div id="betaMapList" class="p-3 sm:p-4 max-h-[70vh] overflow-y-auto">${this.renderBetaMapList()}</div>`;
+    if (mode === 'brain') return this.renderBeta3D();
+    if (mode === 'wheel') return this.renderBetaWheel();
+    if (mode === 'grid') return this.renderBetaGrid();
+    if (mode === 'reference') return this.renderBetaReference();
+    return `<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
+        class="block w-full h-[min(60vh,115vw)] min-h-[320px] lg:h-[70vh] touch-none select-none bg-[#09090e]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
+      <div class="absolute bottom-2 right-2 flex gap-1">
+        ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
+          class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
+      </div></div>`;
+  },
+
   renderBetaMapToolbar() {
     const m = this.betaMap;
     const activeFilters = (m.states ? m.states.length : 0) + (m.showUnanswered ? 0 : 1) + m.collapsed.length;
     return `<div class="flex flex-wrap items-center gap-2">
-      <div class="flex rounded-xl border border-white/10 overflow-hidden" role="group" aria-label="View">
-        ${['graph', 'list'].map(v => `<button type="button" onclick="app.betaMapSetMode('${v}')" aria-pressed="${m.mode === v}"
-          class="min-h-[40px] px-3 text-xs font-mono ${m.mode === v ? 'bg-purple-500/25 text-white' : 'bg-black/40 text-zinc-400'}">${v === 'graph' ? 'Graph' : 'List'}</button>`).join('')}
+      <div class="flex rounded-xl border border-white/10 overflow-x-auto max-w-full" role="group" aria-label="View">
+        ${BETA_VIEW_MODES.map(([v, label]) => `<button type="button" onclick="app.betaMapSetMode('${v}')" aria-pressed="${m.mode === v}"
+          class="shrink-0 min-h-[40px] px-3 text-xs font-mono ${m.mode === v ? 'bg-purple-500/25 text-white' : 'bg-black/40 text-zinc-400'}">${label}</button>`).join('')}
       </div>
       <label class="flex-1 min-w-[160px]"><span class="sr-only">Search concepts</span>
-        <input id="betaMapSearch" type="search" value="${esc(m.search)}" oninput="app.betaMapSearch(this)" placeholder="Search concepts…"
+        <input id="betaMapSearch" type="search" value="${esc(m.search)}" oninput="app.betaMapSearch(this)" placeholder="Search…"
           class="w-full min-h-[40px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400" /></label>
       <span id="betaMatchCount" class="text-[11px] font-mono text-zinc-500" aria-live="polite"></span>
       <button type="button" onclick="app.betaMapToggleFilters()" aria-expanded="${m.filtersOpen}" class="min-h-[40px] px-3 rounded-xl border border-white/10 bg-black/40 text-xs font-mono text-zinc-200">
@@ -177,8 +187,28 @@ export const betaMapView = {
         ${row('Experience', n.experience !== 'not_answered' ? labelFrom(EXPERIENCE_OPTIONS, n.experience) : '')}
         ${row('How it was', n.enjoyment ? labelFrom(ENJOYMENT_OPTIONS, n.enjoyment) : '')}
         ${row('Conditions', n.conditions.map(x => labelFrom(CONDITION_OPTIONS, x)).join(', '))}
-        ${row('Your note', note || '')}`}
+        ${row('Your note', note || '')}
+        ${this.renderBetaChecklistSummary(id)}`}
       <div class="flex flex-wrap gap-2">${button(this.betaMap.editing ? 'Done' : n.answer_status === 'answered' ? 'Edit answer' : 'Answer this', `app.betaMapEdit(${!this.betaMap.editing})`, this.betaMap.editing ? 'primary' : 'ghost')}</div>
+    </div>`;
+  },
+
+  // Non-private checklist answers for a concept (private hard-limit column is never read here).
+  renderBetaChecklistSummary(cid) {
+    const c = this.betaContent;
+    const items = c.checklistByConcept?.[cid] || [];
+    if (!items.length) return '';
+    const cl = c.checklist;
+    const lab = (list, id) => list.find(o => o.id === id)?.label || id;
+    const answered = items.filter(it => this.beta.checklist[it.id]);
+    return `<div class="pt-2 border-t border-white/[0.08] space-y-1.5">
+      <div class="flex items-center justify-between"><span class="text-[11px] text-zinc-400">Checklist items (${answered.length}/${items.length} answered)</span>
+        <button type="button" onclick="app.betaOpenChecklist('${cid}')" class="text-[11px] font-mono text-purple-300 underline">Open in checklist</button></div>
+      <ul class="space-y-1">${items.map(it => {
+        const a = this.beta.checklist[it.id];
+        const bits = a ? [a.interest && lab(cl.interest_options, a.interest), a.roles?.length && a.roles.map(r => lab(cl.role_options, r)).join('/'), a.experience && lab(cl.experience_options, a.experience)].filter(Boolean).join(' · ') : '';
+        return `<li class="flex justify-between gap-2 text-[11px]"><span class="text-zinc-300">${esc(it.label)}</span><span class="${a ? 'text-purple-200' : 'text-zinc-600'} text-right shrink-0">${esc(bits || '—')}</span></li>`;
+      }).join('')}</ul>
     </div>`;
   },
 

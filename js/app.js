@@ -8,6 +8,8 @@ import { betaShellView } from './beta/views/shell-view.js';
 import { betaQuestionView } from './beta/views/question-view.js';
 import { betaConceptEditorView } from './beta/views/concept-editor.js';
 import { betaMapView } from './beta/views/map-view.js';
+import { betaDataViews } from './beta/views/data-views.js';
+import { betaChecklistView } from './beta/views/checklist-view.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -49,8 +51,9 @@ export const app = {
   betaDeepModule: null,
   betaOpenConcept: null, // concept expanded in Deep Map B
   betaNotebookOpen: false, // session-only reveal of the private notebook
-  betaMap: { selected: null, mode: 'graph', domains: null, states: null, showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null },
+  betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: true, domains: null, states: null, showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null },
   betaConfirmDelete: false,
+  betaChecklistUi: null,
 };
 
 Object.assign(
@@ -71,5 +74,7 @@ Object.assign(
   betaShellView,
   betaQuestionView,
   betaConceptEditorView,
-  betaMapView
+  betaMapView,
+  betaDataViews,
+  betaChecklistView
 );

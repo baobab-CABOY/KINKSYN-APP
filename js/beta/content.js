@@ -2,6 +2,7 @@
 // The JSON is the source of truth; this module never edits it.
 
 export const BETA_CONTENT_URL = 'js/data/questionnaire-beta-v1.json';
+export const CHECKLIST_URL = 'js/data/checklist-beta-v1.json';
 
 let cache = null;
 
@@ -40,10 +41,33 @@ export function validateBetaContent(c) {
   return true;
 }
 
+// Checklist content: unique ids, valid concept ids, known risk levels.
+export function validateChecklist(list, concepts) {
+  const errors = [];
+  const conceptIds = new Set(concepts.map(k => k.id));
+  const seen = new Set();
+  for (const key of ['interest_options', 'role_options', 'experience_options', 'items']) if (!list?.[key]?.length) errors.push(`checklist missing ${key}`);
+  (list?.items || []).forEach(it => {
+    if (seen.has(it.id)) errors.push(`duplicate checklist id ${it.id}`);
+    seen.add(it.id);
+    if (!conceptIds.has(it.concept_id)) errors.push(`${it.id} references unknown concept ${it.concept_id}`);
+    if (!(it.risk in (list.risk_levels || {}))) errors.push(`${it.id} has unknown risk ${it.risk}`);
+  });
+  if (errors.length) throw new Error(`Checklist invalid: ${errors.join('; ')}`);
+  return true;
+}
+
 // Adds lookup maps. Returns a new object; the original stays untouched.
-export function indexBetaContent(c) {
+export function indexBetaContent(c, checklist = null) {
+  const items = checklist?.items || [];
   return {
     ...c,
+    checklist,
+    checklistById: Object.fromEntries(items.map(it => [it.id, it])),
+    checklistByConcept: c.concepts.reduce((acc, k) => {
+      acc[k.id] = items.filter(it => it.concept_id === k.id);
+      return acc;
+    }, {}),
     domainById: Object.fromEntries(c.domains.map(d => [d.id, d])),
     conceptById: Object.fromEntries(c.concepts.map(k => [k.id, k])),
     stateById: Object.fromEntries(c.relationship_state_options.map(s => [s.id, s])),
@@ -62,7 +86,11 @@ export async function loadBetaContent() {
   if (!res.ok) throw new Error(`Could not load beta content (${res.status})`);
   const raw = await res.json();
   validateBetaContent(raw);
-  cache = indexBetaContent(raw);
+  const res2 = await fetch(CHECKLIST_URL, { cache: 'no-cache' });
+  if (!res2.ok) throw new Error(`Could not load checklist (${res2.status})`);
+  const checklist = await res2.json();
+  validateChecklist(checklist, raw.concepts);
+  cache = indexBetaContent(raw, checklist);
   return cache;
 }
 

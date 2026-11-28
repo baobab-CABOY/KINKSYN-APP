@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0-beta — 2026-11-28
+### Added
+- **Traditional checklist** (beta → "Checklist"): 122 specific acts grouped by area and concept, with the classic
+  columns — interest (Yes / Maybe / Fantasy only / No / Don't know / Prefer not to say), role (Giving / Receiving /
+  Watching / Being watched) and experience (Never / Tried / Regularly). Higher-risk practices carry ▲ / ▲▲ warnings.
+  Optional **private hard-limit column** (hidden by default; stored with private boundaries). Search, area filter,
+  "unanswered only". Readable copy: `docs/questionnaires/checklist-beta-v1.md`.
+- **Views page** with six ways to look at your data: 2D graph, **3D brain** (drag/arrow keys to rotate, wheel/pinch
+  zoom, auto-spin, depth shading), **Wheel** (areas → concepts → checklist ring), **Grid** (concepts × answers),
+  List, and **Reference** (printable glossary of every area, concept and checklist item).
+- Concept detail panel shows that concept's checklist answers, with a link into the checklist.
+- Tests: 5 new unit tests, `tests/beta_views_smoke.py` (44 browser checks); CI runs it.
+
+### Changed
+- Beta nav: "Node map" → "Views"; new "Checklist" tab and home tile.
+- Re-renders keep keyboard focus and caret (search boxes no longer lose focus).
+- "Your data", export and delete now cover checklist answers and checklist hard limits.
+
 ## 0.3.0-beta — 2026-11-27 (implementation)
 Beta is reachable from the landing page ("New · Beta"). The classic quiz, 18-node graph, journal, PNG, share links
 and Dyad are unchanged.

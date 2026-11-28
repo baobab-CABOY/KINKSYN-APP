@@ -73,7 +73,7 @@ export const betaActionMethods = {
   },
 
   betaMapSetMode(mode) {
-    this.betaMap.mode = mode === 'list' ? 'list' : 'graph';
+    this.betaMap.mode = ['graph', 'brain', 'wheel', 'grid', 'list', 'reference'].includes(mode) ? mode : 'graph';
     this.renderBeta();
   },
 
@@ -112,7 +112,8 @@ export const betaActionMethods = {
 
   betaMapSearch(el) {
     this.betaMap.search = el.value;
-    this.betaRefreshMapParts(); // keep focus in the search box
+    if (['graph', 'list'].includes(this.betaMap.mode)) this.betaRefreshMapParts(); // cheap partial refresh
+    else this.renderBeta(); // other views re-render; renderBeta restores focus to the search box
   },
 
   // ---- Export + delete ----------------------------------------------------

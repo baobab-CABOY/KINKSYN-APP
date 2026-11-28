@@ -134,3 +134,66 @@ export function computeLayout(content) {
   all.forEach(id => { out[id] = { x: Math.round(pos[id].x * 10) / 10, y: Math.round(pos[id].y * 10) / 10 }; });
   return out;
 }
+
+// 3D "brain" layout: areas on a brain-like ellipsoid shell, concepts inside between their areas.
+// Deterministic. A visual metaphor only — no anatomical meaning (spec: not a biological model).
+export const BRAIN_AXES = { x: 1.25, y: 0.92, z: 1.05 };
+
+export function compute3DLayout(content, radius = 320) {
+  const pos = {};
+  const n = content.domains.length;
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  content.domains.forEach((d, i) => {
+    const y = 1 - ((i + 0.5) / n) * 2; // fibonacci sphere
+    const r = Math.sqrt(1 - y * y);
+    const t = i * golden;
+    pos[d.id] = { x: Math.cos(t) * r, y, z: Math.sin(t) * r, fixed: true };
+  });
+  content.concepts.forEach((k, i) => {
+    const v = k.domain_ids.reduce((a, id) => ({ x: a.x + pos[id].x, y: a.y + pos[id].y, z: a.z + pos[id].z }), { x: 0, y: 0, z: 0 });
+    const len = Math.hypot(v.x, v.y, v.z) || 1;
+    const depth = k.domain_ids.length > 1 ? 0.7 : 0.82;
+    const j = i * 2.399963;
+    pos[k.id] = { x: (v.x / len) * depth + Math.cos(j) * 0.06, y: (v.y / len) * depth + Math.sin(j) * 0.06, z: (v.z / len) * depth + Math.cos(j * 1.7) * 0.06 };
+  });
+  const ids = content.concepts.map(k => k.id);
+  const all = [...content.domains.map(d => d.id), ...ids];
+  for (let it = 0; it < 160; it++) {
+    for (let a = 0; a < all.length; a++) {
+      for (let b = a + 1; b < all.length; b++) {
+        const p = pos[all[a]], q = pos[all[b]];
+        if (p.fixed && q.fixed) continue;
+        const dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z;
+        const dist = Math.hypot(dx, dy, dz) || 0.001;
+        const min = 0.31;
+        if (dist < min) {
+          const push = ((min - dist) / dist) * 0.5;
+          if (!p.fixed) { p.x -= dx * push; p.y -= dy * push; p.z -= dz * push; }
+          if (!q.fixed) { q.x += dx * push; q.y += dy * push; q.z += dz * push; }
+        }
+      }
+    }
+    ids.forEach(id => { // keep concepts inside the shell
+      const p = pos[id]; const len = Math.hypot(p.x, p.y, p.z);
+      if (len > 0.9) { p.x *= 0.9 / len; p.y *= 0.9 / len; p.z *= 0.9 / len; }
+    });
+  }
+  const out = {};
+  all.forEach(id => {
+    const p = pos[id];
+    out[id] = { x: +(p.x * radius * BRAIN_AXES.x).toFixed(1), y: +(p.y * radius * BRAIN_AXES.y).toFixed(1), z: +(p.z * radius * BRAIN_AXES.z).toFixed(1) };
+  });
+  return out;
+}
+
+// Rotate (yaw around Y, then pitch around X) and perspective-project one point. Pure.
+export function project3D(p, { yaw, pitch, zoom, cx, cy, distance = 1100 }) {
+  const cy1 = Math.cos(yaw), sy1 = Math.sin(yaw);
+  const x1 = p.x * cy1 + p.z * sy1;
+  const z1 = -p.x * sy1 + p.z * cy1;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const y2 = p.y * cp - z1 * sp;
+  const z2 = p.y * sp + z1 * cp;
+  const f = distance / (distance + z2);
+  return { x: cx + x1 * f * zoom, y: cy + y2 * f * zoom, z: z2, scale: f * zoom };
+}

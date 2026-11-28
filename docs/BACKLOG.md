@@ -38,7 +38,19 @@ Done: Snapshot, modular Deep Map (skip/resume/edit, reuses Snapshot), versioned 
 encrypted), 11-domain / 36-concept SVG map with multi-state cues, list alternative, search, filters, collapse,
 private notebook isolation, export/delete, beta tests (unit + browser).
 
+Done in 0.4.0-beta: traditional checklist (122 provisional items, private hard-limit column), 3D brain view,
+wheel, grid and reference views.
+
 Still open:
+- [ ] [content] **Checklist items are a provisional draft** (`js/data/checklist-beta-v1.json`): wording, coverage,
+  risk levels and grouping need owner + community review. Age-role concept intentionally has no items.
+- [ ] [content] "Reference documents with the wheels": no such source documents were in the repo/Project; the Wheel and
+  Reference views are an interpretation. Add the intended documents and align the views to them.
+- [ ] [ux] 3D view: dense centre at small sizes; consider "focus area" mode, label collision handling, and a
+  reduced-detail mode for low-end phones. Usability-test whether people understand it is not anatomy.
+- [ ] [ux] Wheel labels are tiny on phones (tap still works); consider tap-to-zoom on a sector.
+- [ ] [ux] Checklist: per-item notes, "copy my yes/maybe list", printable checklist; partner comparison only after a
+  separate consent/privacy design (not in beta).
 - [ ] [content] **Provisional field options** in `js/beta/field-options.js` (time context, experience, enjoyment,
   conditions, boundary statuses) were not defined in the content JSON — owner review needed; consider moving into the JSON.
 - [ ] [content] All 36 concept descriptions are "Neutral beta label. Expand with reviewed definition before production."

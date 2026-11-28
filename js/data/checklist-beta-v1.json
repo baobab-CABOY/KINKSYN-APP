@@ -1,0 +1,805 @@
+{
+  "schema_version": "1.0.0",
+  "release_status": "beta_proposal",
+  "language": "en",
+  "title": "KINKSYN Checklist (traditional)",
+  "disclaimer": "Adults 18+. A traditional yes / maybe / no checklist for private self-reflection. Not a consent form, not a promise, not a score. Every item is optional.",
+  "provenance": "Provisional list drafted for the beta; owner and community review needed before production. Items for the adult age-role concept are intentionally not itemised.",
+  "interest_options": [
+    {
+      "id": "appealing",
+      "label": "Yes"
+    },
+    {
+      "id": "curious",
+      "label": "Maybe / curious"
+    },
+    {
+      "id": "fantasy_only",
+      "label": "Fantasy only"
+    },
+    {
+      "id": "not_interested",
+      "label": "No"
+    },
+    {
+      "id": "unfamiliar",
+      "label": "Don't know what it is"
+    },
+    {
+      "id": "prefer_not_to_answer",
+      "label": "Prefer not to say"
+    }
+  ],
+  "role_options": [
+    {
+      "id": "doing_or_giving",
+      "label": "Giving"
+    },
+    {
+      "id": "receiving",
+      "label": "Receiving"
+    },
+    {
+      "id": "observing",
+      "label": "Watching"
+    },
+    {
+      "id": "being_observed",
+      "label": "Being watched"
+    }
+  ],
+  "experience_options": [
+    {
+      "id": "never",
+      "label": "Never"
+    },
+    {
+      "id": "tried",
+      "label": "Tried"
+    },
+    {
+      "id": "regularly",
+      "label": "Regularly"
+    }
+  ],
+  "risk_levels": {
+    "standard": "",
+    "elevated": "Needs specific knowledge and negotiation to do with care.",
+    "high": "Higher physical or psychological risk. Learn from experienced educators before trying; some risks cannot be fully removed."
+  },
+  "items": [
+    {
+      "id": "CHK_001",
+      "label": "Giving or receiving orders during a scene",
+      "concept_id": "ACT_POWER_EXCHANGE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_002",
+      "label": "Asking permission (to touch, to move, to finish)",
+      "concept_id": "ACT_POWER_EXCHANGE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_003",
+      "label": "Handing over decisions for an agreed time",
+      "concept_id": "ACT_POWER_EXCHANGE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_004",
+      "label": "Praise as part of a dynamic",
+      "concept_id": "ACT_POWER_EXCHANGE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_005",
+      "label": "Verbal humiliation or degradation (negotiated)",
+      "concept_id": "ACT_POWER_EXCHANGE",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_006",
+      "label": "Leading a scene from start to finish",
+      "concept_id": "ACT_DOMINANCE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_007",
+      "label": "Giving verbal commands",
+      "concept_id": "ACT_DOMINANCE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_008",
+      "label": "Setting rules for a scene",
+      "concept_id": "ACT_DOMINANCE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_009",
+      "label": "Following instructions",
+      "concept_id": "ACT_SUBMISSION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_010",
+      "label": "Kneeling or positions of deference",
+      "concept_id": "ACT_SUBMISSION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_011",
+      "label": "Negotiated \"ownership\" role",
+      "concept_id": "ACT_SUBMISSION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_012",
+      "label": "Domestic service as part of a dynamic",
+      "concept_id": "ACT_SERVICE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_013",
+      "label": "Massage as an act of service",
+      "concept_id": "ACT_SERVICE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_014",
+      "label": "Personal care (bathing, grooming a partner)",
+      "concept_id": "ACT_SERVICE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_015",
+      "label": "Body worship",
+      "concept_id": "ACT_SERVICE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_016",
+      "label": "Opening and closing rituals for scenes",
+      "concept_id": "ACT_PROTOCOL_RITUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_017",
+      "label": "Titles or honorifics",
+      "concept_id": "ACT_PROTOCOL_RITUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_018",
+      "label": "Speech or posture protocols",
+      "concept_id": "ACT_PROTOCOL_RITUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_019",
+      "label": "Daily check-in rituals",
+      "concept_id": "ACT_PROTOCOL_RITUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_020",
+      "label": "Scratching",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_021",
+      "label": "Biting",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_022",
+      "label": "Pinching or clamps",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_023",
+      "label": "Electrical stimulation toys",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_024",
+      "label": "Knife or blade play (edge play)",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_025",
+      "label": "Needle play",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_026",
+      "label": "Fire play",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_027",
+      "label": "Breath play / choking",
+      "concept_id": "ACT_SENSATION_PLAY",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_028",
+      "label": "Spanking with a hand",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_029",
+      "label": "Paddles",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_030",
+      "label": "Floggers",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_031",
+      "label": "Crops or riding whips",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_032",
+      "label": "Canes",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_033",
+      "label": "Face slapping",
+      "concept_id": "ACT_IMPACT_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_034",
+      "label": "Ice or cold objects",
+      "concept_id": "ACT_TEMPERATURE_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_035",
+      "label": "Warm oils or warm stones",
+      "concept_id": "ACT_TEMPERATURE_PLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_036",
+      "label": "Wax play with low-temperature candles",
+      "concept_id": "ACT_TEMPERATURE_PLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_037",
+      "label": "Light tickling",
+      "concept_id": "ACT_TICKLING",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_038",
+      "label": "Tickling while restrained",
+      "concept_id": "ACT_TICKLING",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_039",
+      "label": "Padded cuffs or soft ties",
+      "concept_id": "ACT_BONDAGE_RESTRAINT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_040",
+      "label": "Rope bondage",
+      "concept_id": "ACT_BONDAGE_RESTRAINT",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_041",
+      "label": "Decorative rope (shibari / kinbaku)",
+      "concept_id": "ACT_BONDAGE_RESTRAINT",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_042",
+      "label": "Tape or wrap bondage",
+      "concept_id": "ACT_BONDAGE_RESTRAINT",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_043",
+      "label": "Suspension",
+      "concept_id": "ACT_BONDAGE_RESTRAINT",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_044",
+      "label": "Being held down or pinned",
+      "concept_id": "ACT_POSITIONAL_RESTRAINT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_045",
+      "label": "Being told to stay still",
+      "concept_id": "ACT_POSITIONAL_RESTRAINT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_046",
+      "label": "Spreader bars",
+      "concept_id": "ACT_POSITIONAL_RESTRAINT",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_047",
+      "label": "Stress positions",
+      "concept_id": "ACT_POSITIONAL_RESTRAINT",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_048",
+      "label": "Blindfolds",
+      "concept_id": "ACT_BLINDFOLD_SENSORY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_049",
+      "label": "Earplugs or headphones",
+      "concept_id": "ACT_BLINDFOLD_SENSORY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_050",
+      "label": "Hoods",
+      "concept_id": "ACT_BLINDFOLD_SENSORY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_051",
+      "label": "Strangers meeting",
+      "concept_id": "ACT_ROLEPLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_052",
+      "label": "Workplace or authority scenarios (adults)",
+      "concept_id": "ACT_ROLEPLAY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_053",
+      "label": "Medical-themed role-play",
+      "concept_id": "ACT_ROLEPLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_054",
+      "label": "Interrogation or capture scenario",
+      "concept_id": "ACT_ROLEPLAY",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_055",
+      "label": "Consensual non-consent (CNC) role-play",
+      "concept_id": "ACT_ROLEPLAY",
+      "risk": "high"
+    },
+    {
+      "id": "CHK_056",
+      "label": "Alter ego or stage persona",
+      "concept_id": "ACT_CHARACTER_PERSONA",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_057",
+      "label": "Exploring gender expression in play",
+      "concept_id": "ACT_CHARACTER_PERSONA",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_058",
+      "label": "Fantasy or sci-fi characters",
+      "concept_id": "ACT_CHARACTER_PERSONA",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_059",
+      "label": "Uniforms",
+      "concept_id": "ACT_UNIFORMS_COSTUME",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_060",
+      "label": "Lingerie",
+      "concept_id": "ACT_UNIFORMS_COSTUME",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_061",
+      "label": "Full costumes",
+      "concept_id": "ACT_UNIFORMS_COSTUME",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_062",
+      "label": "Masks",
+      "concept_id": "ACT_FETISH_OBJECTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_063",
+      "label": "Gloves",
+      "concept_id": "ACT_FETISH_OBJECTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_064",
+      "label": "Collars as an aesthetic item",
+      "concept_id": "ACT_FETISH_OBJECTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_065",
+      "label": "Leather",
+      "concept_id": "ACT_FABRICS_TEXTURES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_066",
+      "label": "Latex or rubber",
+      "concept_id": "ACT_FABRICS_TEXTURES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_067",
+      "label": "Silk or satin",
+      "concept_id": "ACT_FABRICS_TEXTURES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_068",
+      "label": "Nylon or stockings",
+      "concept_id": "ACT_FABRICS_TEXTURES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_069",
+      "label": "Feet",
+      "concept_id": "ACT_FOOTWEAR_CLOTHING",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_070",
+      "label": "Heels or boots",
+      "concept_id": "ACT_FOOTWEAR_CLOTHING",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_071",
+      "label": "Watching a partner pleasure themselves",
+      "concept_id": "ACT_VOYEURISM_CONSENSUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_072",
+      "label": "Watching others at consenting events",
+      "concept_id": "ACT_VOYEURISM_CONSENSUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_073",
+      "label": "Watching explicit material together",
+      "concept_id": "ACT_VOYEURISM_CONSENSUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_074",
+      "label": "Being watched by a partner",
+      "concept_id": "ACT_EXHIBITIONISM_CONSENSUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_075",
+      "label": "Mirror play",
+      "concept_id": "ACT_EXHIBITIONISM_CONSENSUAL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_076",
+      "label": "Being watched at private consenting events",
+      "concept_id": "ACT_EXHIBITIONISM_CONSENSUAL",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_077",
+      "label": "Taking private photos or video (agreed storage and deletion)",
+      "concept_id": "ACT_EXHIBITIONISM_CONSENSUAL",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_078",
+      "label": "Striptease or dance",
+      "concept_id": "ACT_PERFORMANCE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_079",
+      "label": "Erotic photo session",
+      "concept_id": "ACT_PERFORMANCE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_080",
+      "label": "Teasing messages during the day",
+      "concept_id": "ACT_ANTICIPATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_081",
+      "label": "Pre-negotiated surprises",
+      "concept_id": "ACT_ANTICIPATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_082",
+      "label": "Trust exercises",
+      "concept_id": "ACT_TRUST_VULNERABILITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_083",
+      "label": "Being fully exposed or vulnerable",
+      "concept_id": "ACT_TRUST_VULNERABILITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_084",
+      "label": "Exploring subspace or top space",
+      "concept_id": "ACT_HEADSPACE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_085",
+      "label": "Erotic hypnosis or trance",
+      "concept_id": "ACT_HEADSPACE",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_086",
+      "label": "Edging / orgasm control",
+      "concept_id": "ACT_EDGING_PACING",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_087",
+      "label": "Orgasm denial",
+      "concept_id": "ACT_EDGING_PACING",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_088",
+      "label": "Overstimulation",
+      "concept_id": "ACT_EDGING_PACING",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_089",
+      "label": "Chastity devices",
+      "concept_id": "ACT_EDGING_PACING",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_090",
+      "label": "Kissing",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_091",
+      "label": "Sensual massage",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_092",
+      "label": "Mutual masturbation",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_093",
+      "label": "Oral sex",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_094",
+      "label": "Penetrative sex",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_095",
+      "label": "Anal play",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_096",
+      "label": "Vibrators and other sex toys",
+      "concept_id": "ACT_EROTIC_TOUCH",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_097",
+      "label": "Cuddling after a scene",
+      "concept_id": "ACT_INTIMACY_AFTERCARE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_098",
+      "label": "Water, snacks and blankets ritual",
+      "concept_id": "ACT_INTIMACY_AFTERCARE",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_099",
+      "label": "Pet names and pet behaviour",
+      "concept_id": "ACT_PET_PLAY_ADULT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_100",
+      "label": "Collar and leash",
+      "concept_id": "ACT_PET_PLAY_ADULT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_101",
+      "label": "Non-verbal pet headspace",
+      "concept_id": "ACT_PET_PLAY_ADULT",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_102",
+      "label": "Written agreement or contract",
+      "concept_id": "ACT_RELATIONSHIP_AGREEMENTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_103",
+      "label": "Agreements about other partners",
+      "concept_id": "ACT_RELATIONSHIP_AGREEMENTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_104",
+      "label": "Safer-sex agreements",
+      "concept_id": "ACT_RELATIONSHIP_AGREEMENTS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_105",
+      "label": "Full-time (24/7) dynamic",
+      "concept_id": "ACT_ONGOING_DYNAMICS",
+      "risk": "elevated"
+    },
+    {
+      "id": "CHK_106",
+      "label": "Part-time or scheduled dynamic",
+      "concept_id": "ACT_ONGOING_DYNAMICS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_107",
+      "label": "Long-distance tasks or rituals",
+      "concept_id": "ACT_ONGOING_DYNAMICS",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_108",
+      "label": "Munches (social meetups)",
+      "concept_id": "ACT_EVENTS_COMMUNITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_109",
+      "label": "Play parties",
+      "concept_id": "ACT_EVENTS_COMMUNITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_110",
+      "label": "Clubs or dungeons",
+      "concept_id": "ACT_EVENTS_COMMUNITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_111",
+      "label": "Conventions",
+      "concept_id": "ACT_EVENTS_COMMUNITY",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_112",
+      "label": "Workshops or classes",
+      "concept_id": "ACT_EDUCATION_SKILL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_113",
+      "label": "Reading or learning together",
+      "concept_id": "ACT_EDUCATION_SKILL",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_114",
+      "label": "Yes / no / maybe lists together",
+      "concept_id": "ACT_NEGOTIATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_115",
+      "label": "Safewords",
+      "concept_id": "ACT_NEGOTIATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_116",
+      "label": "Traffic-light check-ins",
+      "concept_id": "ACT_NEGOTIATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_117",
+      "label": "Pre-scene negotiation",
+      "concept_id": "ACT_NEGOTIATION",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_118",
+      "label": "Talking through limits",
+      "concept_id": "ACT_BOUNDARIES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_119",
+      "label": "Revisiting limits over time",
+      "concept_id": "ACT_BOUNDARIES",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_120",
+      "label": "Debrief after a scene",
+      "concept_id": "ACT_AFTERCARE_REPAIR",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_121",
+      "label": "Repair conversation after something went wrong",
+      "concept_id": "ACT_AFTERCARE_REPAIR",
+      "risk": "standard"
+    },
+    {
+      "id": "CHK_122",
+      "label": "Support for drop (sub drop / top drop)",
+      "concept_id": "ACT_AFTERCARE_REPAIR",
+      "risk": "standard"
+    }
+  ]
+}

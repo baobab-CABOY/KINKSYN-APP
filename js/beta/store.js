@@ -23,12 +23,13 @@ export function defaultBeta() {
     domainResponses: {},
     deep: { answers: {}, lastModule: null },
     responses: {},
+    checklist: {}, // { CHK_xxx: { interest, roles[], experience, updated_at } } — traditional checklist
     updatedAt: null
   };
 }
 
 export function defaultBetaPrivate() {
-  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, updatedAt: null };
+  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, checklistLimits: {}, updatedAt: null };
 }
 
 // Vault migration: accepts anything (undefined for pre-beta vaults). Keeps unknown fields; never discards data.
@@ -41,6 +42,7 @@ export function normalizeBeta(raw) {
   out.deep = { ...base.deep, ...(isObj(raw.deep) ? raw.deep : {}) };
   if (!isObj(out.deep.answers)) out.deep.answers = {};
   out.domainResponses = isObj(raw.domainResponses) ? raw.domainResponses : {};
+  out.checklist = isObj(raw.checklist) ? raw.checklist : {};
   out.responses = {};
   if (isObj(raw.responses)) {
     for (const [id, rec] of Object.entries(raw.responses)) {
@@ -57,7 +59,8 @@ export function normalizeBetaPrivate(raw) {
     ...base,
     ...raw,
     notebook: isObj(raw.notebook) ? raw.notebook : {},
-    conceptBoundaries: isObj(raw.conceptBoundaries) ? raw.conceptBoundaries : {}
+    conceptBoundaries: isObj(raw.conceptBoundaries) ? raw.conceptBoundaries : {},
+    checklistLimits: isObj(raw.checklistLimits) ? raw.checklistLimits : {}
   };
 }
 
@@ -145,6 +148,8 @@ export function hasBetaData(beta, priv) {
   return Boolean(beta.ageConfirmedAt)
     || Object.keys(beta.responses || {}).length > 0
     || Object.keys(beta.domainResponses || {}).length > 0
+    || Object.keys(beta.checklist || {}).length > 0
+    || Object.keys(priv?.checklistLimits || {}).length > 0
     || Object.keys(beta.snapshot?.answers || {}).length > 0
     || Object.keys(beta.deep?.answers || {}).length > 0
     || Object.keys(priv?.notebook || {}).length > 0
@@ -161,8 +166,54 @@ export function buildBetaExport(beta, priv, { includePrivate = false, contentVer
     snapshot: beta.snapshot,
     domain_responses: beta.domainResponses,
     deep_map: beta.deep,
-    responses: Object.values(beta.responses)
+    responses: Object.values(beta.responses),
+    checklist: beta.checklist || {}
   };
   if (includePrivate) out.private_boundaries = priv;
+  return out;
+}
+
+// ---- Traditional checklist ------------------------------------------------
+// Single-choice fields (interest, experience): picking the same value again clears it. Roles are multi-select.
+export function setChecklistChoice(beta, itemId, field, value) {
+  if (!['interest', 'experience'].includes(field)) throw new Error(`not a checklist choice: ${field}`);
+  const cur = { roles: [], ...(beta.checklist[itemId] || {}) };
+  cur[field] = cur[field] === value ? null : value;
+  return commitChecklist(beta, itemId, cur);
+}
+
+export function toggleChecklistRole(beta, itemId, role) {
+  const cur = { roles: [], ...(beta.checklist[itemId] || {}) };
+  const set = new Set(cur.roles);
+  set.has(role) ? set.delete(role) : set.add(role);
+  cur.roles = [...set];
+  return commitChecklist(beta, itemId, cur);
+}
+
+function commitChecklist(beta, itemId, cur) {
+  cur.updated_at = now();
+  if (!cur.interest && !cur.experience && !cur.roles.length) delete beta.checklist[itemId];
+  else beta.checklist[itemId] = cur;
+  beta.updatedAt = now();
+  return beta.checklist[itemId] || null;
+}
+
+// Private hard-limit column: stored only in betaPrivate.
+export function toggleChecklistLimit(priv, itemId) {
+  if (priv.checklistLimits[itemId]) delete priv.checklistLimits[itemId];
+  else priv.checklistLimits[itemId] = true;
+  priv.updatedAt = now();
+}
+
+// Counts per concept for views (non-private data only).
+export function checklistSummary(content, beta) {
+  const out = {};
+  content.concepts.forEach(k => {
+    const items = content.checklistByConcept?.[k.id] || [];
+    const answered = items.filter(it => beta.checklist?.[it.id]);
+    const byInterest = {};
+    answered.forEach(it => { const v = beta.checklist[it.id].interest; if (v) byInterest[v] = (byInterest[v] || 0) + 1; });
+    out[k.id] = { total: items.length, answered: answered.length, byInterest };
+  });
   return out;
 }
