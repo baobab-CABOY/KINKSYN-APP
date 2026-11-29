@@ -11,6 +11,8 @@ import { betaMapView } from './beta/views/map-view.js';
 import { betaDataViews } from './beta/views/data-views.js';
 import { betaChecklistView } from './beta/views/checklist-view.js';
 import { betaWheelRadarView } from './beta/views/wheel-radar.js';
+import { betaNegotiationView } from './beta/views/negotiation-view.js';
+import { negotiationMethods } from './beta/negotiation/actions.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -55,6 +57,8 @@ export const app = {
   betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null, showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null },
   betaConfirmDelete: false,
   betaChecklistUi: null,
+  nego: null, // negotiation in progress (session only; saved only on explicit consent → betaPrivate.negotiations)
+  negoDraft: null,
 };
 
 Object.assign(
@@ -78,5 +82,7 @@ Object.assign(
   betaMapView,
   betaDataViews,
   betaChecklistView,
-  betaWheelRadarView
+  betaWheelRadarView,
+  betaNegotiationView,
+  negotiationMethods
 );

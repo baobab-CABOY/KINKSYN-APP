@@ -9,7 +9,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 - **Do not read whole files you don't need.** Use the map below, then `grep -n` for the method and
   `Read` with `offset`/`limit`. Most changes touch 1–2 files.
 - `js/data/*` is pure content (long). Only open it to edit content; grep for an `id:` to jump.
-- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py`. Extend them when adding a flow.
+- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py` + `python3 tests/negotiation_smoke.py`. Extend them when adding a flow.
 - Log user-visible changes in `CHANGELOG.md`; move done items out of `docs/BACKLOG.md`.
 - Deeper detail (profile shape, scoring maths, share format) is in `docs/ARCHITECTURE.md`. Read only when touching those.
 - What's planned (incl. the **Archetypes** spec) is in `docs/ROADMAP.md`; small issues in `docs/BACKLOG.md`.
@@ -74,6 +74,12 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/views/wheel-radar.js` (~230) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring), `renderBetaRadar` (radargram: one spoke per checklist answer), pure `wheelKind`, `radarLength` |
 | `js/beta/views/checklist-view.js` (~160) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group`, `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
 | `js/beta/views/ui-kit.js` | `chip` (aria-pressed), `button`, `card`, `sectionTitle`, `esc` |
+| `js/data/negotiation-v1.js` (~310) | PROVISIONAL negotiation content: `NEGOTIATION_QUESTIONS` (short/long, `who: pair|shared`, option `flag`s, `when` follow-ups), `STARTER_ITEMS`, `LIMIT_EFFECTS`/`HEALTH_EFFECTS` cross-checks, `SAFETY_NOTES`, `SAFER_SWAPS`, `PLAY_EXAMPLES` (per concept: fun/gentle/safer), `ZONE_INFO` |
+| `js/beta/negotiation/engine.js` (~340) | Pure: `newNegotiation`, `buildSteps` (version + dynamic follow-ups/safety step), `activityItems` + `preZone` (checklist targeting), `classifyItem` (fun/grey/danger + reasons), `sceneFlags`, `buildSummary`, `playIdeas`, `summaryText`, `parsePartnerChecklist`, `savedRecord` |
+| `js/beta/negotiation/demos.js` | `NEGOTIATION_DEMOS` — 3 synthetic pre-answered negotiations (short no-checklist, long with both checklists, long mismatched) |
+| `js/beta/negotiation/actions.js` | Mixin `negotiationMethods`: draft/start/import, `negoPick/Toggle/Text/Act/Safety`, step nav, copy, consented save → `betaPrivate.negotiations`, open/delete saved |
+| `js/beta/views/negotiation-view.js` (~250) | `renderBetaNegotiate` (route `negotiate`): start page, setup, pair/shared questions, activities, safety, summary (zones, flags, play examples, agreements) |
+| `tests/negotiation.test.mjs` / `tests/negotiation_smoke.py` | Engine unit tests (9) / Playwright flow, privacy, save, demos, mobile (36 checks) |
 | `tests/beta.test.mjs` | Node unit tests (content integrity, store, migration, model, isolation, export) — `node --test tests/*.test.mjs` |
 | `tests/beta_smoke.py` | Playwright beta flows, privacy isolation, vault migration (plain + encrypted), mobile tap — 45 checks |
 | `tests/beta_views_smoke.py` | Playwright: checklist, 3D brain, wheel, radargram, grid, reference, private-limit isolation across all views — 53 checks |
@@ -90,6 +96,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 - **Checklist item** → edit `js/data/checklist-beta-v1.json` (unique `CHK_` id, valid `concept_id`, risk), then `node tools/gen-questionnaires.mjs`.
 - **New beta view** → add to `BETA_VIEW_MODES` (map-view.js) and the allow-list in `actions.js betaMapSetMode`, render fn in `data-views.js` / `wheel-radar.js`, branch in `renderBetaMapMain`; anything needing listeners goes in `afterBetaRender` (shell-view.js). Read only `this.beta`, never `betaPrivate`.
 - **Beta map look** → cues in `map-svg.js` + legend text in `field-options.js STATE_CUES`; layout in `model.js computeLayout`.
+- **Negotiation question** → add to `NEGOTIATION_QUESTIONS` (`versions`, `who`, `type`, optional `when.concepts` / option `flag`+`flagText` with `{name}`). It renders automatically; add it to `agreementLines` in `engine.js` if it should appear under "What you agreed". Zone rules live in `classifyItem` / `sceneFlags`. Run `node --test tests/*.test.mjs`.
 - **Beta privacy rule** → anything from `app.betaPrivate` must never reach `buildBetaGraphModel`, map/list DOM, share links, PNG or Dyad. `beta_smoke.py` checks this with marker strings.
 
 ## Repo
@@ -100,7 +107,7 @@ Artifact sandbox limits: PNG download is blocked and `#synapse=` URL links don't
 
 ## Beta questionnaire + expanded node-map handoff (2026-11-27) — **implemented in 0.3.0-beta**
 
-Status (0.4.1-beta): Snapshot, Deep Map, traditional Checklist, seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
+Status (0.5.0-beta): Snapshot, Deep Map, traditional Checklist, **Negotiate** (two-person scene negotiation), seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
 
 **Owner's request:** implement the first beta from the versioned product package in this repo. The beta package is the implementation source of truth for new questionnaire content and its new faceted map model.
 

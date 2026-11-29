@@ -22,3 +22,4 @@ jobs:
           python3 tests/smoke.py
           python3 tests/beta_smoke.py
           python3 tests/beta_views_smoke.py
+          python3 tests/negotiation_smoke.py
