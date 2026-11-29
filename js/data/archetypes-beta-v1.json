@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.0.0",
+  "release_status": "beta_draft",
+  "language": "en",
+  "title": "KINKSYN Archetypes (find yours)",
+  "disclaimer": "Adults 18+. Community words people use to describe themselves. A label is something you choose, not a verdict, a score or a type. You can hold several, change them, or use none. No archetype is consent to anything.",
+  "provenance": "Provisional wording drafted for the beta. Needs owner and community review for respectful, current usage before production. Resources are limited to titles already listed elsewhere in the app and still need fact-checking.",
+  "suggestion_policy": "Suggestions are opt-in and rule-based. Each suggestion lists the exact answers that triggered it. There are no weights, scores, rankings or percentages. Private boundaries and hard limits are never read.",
+  "archetypes": [
+    {
+      "id": "ARC_DOMINANT",
+      "label": "Dominant",
+      "aka": ["Dom", "Domme", "leading partner"],
+      "definition": "Someone who enjoys taking the lead in a negotiated power dynamic: setting the pace, giving direction or holding agreed authority for a scene or a relationship.",
+      "often_involves": ["ACT_DOMINANCE", "ACT_POWER_EXCHANGE", "ACT_PROTOCOL_RITUAL", "ACT_NEGOTIATION"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_SUBMISSIVE", "ARC_SERVICE_SUB", "ARC_BRAT"],
+      "misconceptions": [
+        "Being dominant in play does not mean being controlling or aggressive in everyday life.",
+        "A dominant partner is not in charge of the other person's consent; both can stop at any time."
+      ],
+      "safety_notes": [
+        "Authority is borrowed, not owned: it lasts only as long as both people keep agreeing.",
+        "Check in during and after scenes, and take a safeword or signal seriously every time."
+      ],
+      "resources": [
+        { "title": "The New Topping Book", "author": "Dossie Easton & Janet W. Hardy", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_DOMINANCE" },
+        { "concept_id": "ACT_POWER_EXCHANGE", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_006", "CHK_007", "CHK_008"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SUBMISSIVE",
+      "label": "submissive",
+      "aka": ["sub", "yielding partner"],
+      "definition": "Someone who enjoys yielding control within a negotiated dynamic: following direction, letting a partner lead, or offering trust for an agreed time.",
+      "often_involves": ["ACT_SUBMISSION", "ACT_POWER_EXCHANGE", "ACT_TRUST_VULNERABILITY", "ACT_HEADSPACE"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_DOMINANT", "ARC_OWNER"],
+      "misconceptions": [
+        "Submission is an active choice, not weakness or passivity.",
+        "A submissive keeps their own limits, voice and right to stop at all times."
+      ],
+      "safety_notes": [
+        "Negotiate limits and signals before a scene, including a way to stop when speaking is hard.",
+        "Some people feel low after intense scenes (often called drop); plan aftercare and a later check-in."
+      ],
+      "resources": [
+        { "title": "The New Bottoming Book", "author": "Dossie Easton & Janet W. Hardy", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_SUBMISSION" },
+        { "concept_id": "ACT_POWER_EXCHANGE", "directions_any": ["receiving"] },
+        { "checklist_ids": ["CHK_009", "CHK_010"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SWITCH",
+      "label": "Switch",
+      "aka": ["versatile"],
+      "definition": "Someone who enjoys both leading and yielding, or both giving and receiving, depending on the partner, the mood or the scene.",
+      "often_involves": ["ACT_POWER_EXCHANGE", "ACT_DOMINANCE", "ACT_SUBMISSION"],
+      "directions": ["flexible_or_depends"],
+      "pairs_with": ["ARC_SWITCH", "ARC_DOMINANT", "ARC_SUBMISSIVE"],
+      "misconceptions": [
+        "Switching is not indecision or a phase; it is a complete way to play.",
+        "A switch does not have to split time evenly between roles."
+      ],
+      "safety_notes": [
+        "Agree on roles before each scene so both people know who is leading.",
+        "Limits can differ by role; it helps to name them separately."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_POWER_EXCHANGE", "directions_any": ["flexible_or_depends"] },
+        { "concept_id": "ACT_DOMINANCE", "directions_any": ["flexible_or_depends"] },
+        { "concept_id": "ACT_SUBMISSION", "directions_any": ["flexible_or_depends"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_TOP",
+      "label": "Top",
+      "aka": ["giver", "active partner"],
+      "definition": "Someone who enjoys doing the activity in a scene: applying sensation, tying, or otherwise acting on a partner. Topping is about who does the action, not necessarily who holds authority.",
+      "often_involves": ["ACT_SENSATION_PLAY", "ACT_IMPACT_PLAY", "ACT_BONDAGE_RESTRAINT", "ACT_TEMPERATURE_PLAY"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_BOTTOM"],
+      "misconceptions": [
+        "Top and Dominant are not the same thing: someone can top without being in charge.",
+        "Topping is not only physical; reading a partner and pacing are core skills."
+      ],
+      "safety_notes": [
+        "Learn the specific technique and its risks before trying it on a partner.",
+        "Keep watching your partner's responses and stop when unsure."
+      ],
+      "resources": [
+        { "title": "The New Topping Book", "author": "Dossie Easton & Janet W. Hardy", "type": "book" },
+        { "title": "SM 101: A Realistic Introduction", "author": "Jay Wiseman", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_SENSATION_PLAY", "directions_any": ["doing_or_giving"] },
+        { "concept_id": "ACT_BONDAGE_RESTRAINT", "directions_any": ["doing_or_giving"] },
+        { "concept_id": "ACT_TEMPERATURE_PLAY", "directions_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_BOTTOM",
+      "label": "bottom",
+      "aka": ["receiver"],
+      "definition": "Someone who enjoys receiving the activity in a scene: being touched, tied or given sensation. Bottoming is about who receives the action, not necessarily who yields authority.",
+      "often_involves": ["ACT_SENSATION_PLAY", "ACT_IMPACT_PLAY", "ACT_BONDAGE_RESTRAINT", "ACT_TEMPERATURE_PLAY"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_TOP"],
+      "misconceptions": [
+        "bottom and submissive are not the same thing: someone can bottom while directing the scene.",
+        "Receiving is not passive; communicating what works is part of the role."
+      ],
+      "safety_notes": [
+        "Share relevant health information and limits before a scene.",
+        "Use your signals early; stopping is always allowed."
+      ],
+      "resources": [
+        { "title": "The New Bottoming Book", "author": "Dossie Easton & Janet W. Hardy", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_SENSATION_PLAY", "directions_any": ["receiving"] },
+        { "concept_id": "ACT_BONDAGE_RESTRAINT", "directions_any": ["receiving"] },
+        { "concept_id": "ACT_TEMPERATURE_PLAY", "directions_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SADIST",
+      "label": "Sadist (consensual)",
+      "aka": ["sadist", "pain-giver"],
+      "definition": "Someone who enjoys giving intense sensation or pain to a partner who wants to receive it, within agreed limits.",
+      "often_involves": ["ACT_IMPACT_PLAY", "ACT_SENSATION_PLAY"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_MASOCHIST"],
+      "misconceptions": [
+        "In this context the word describes consensual play only; it is not a wish to harm anyone.",
+        "Enjoying a partner's chosen intensity is different from ignoring their limits."
+      ],
+      "safety_notes": [
+        "Learn which body areas are safer for impact and which to avoid.",
+        "Build intensity gradually and keep checking in; marks and soreness should be negotiated."
+      ],
+      "resources": [
+        { "title": "SM 101: A Realistic Introduction", "author": "Jay Wiseman", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_IMPACT_PLAY", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_029", "CHK_030", "CHK_031", "CHK_032"], "roles_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_MASOCHIST",
+      "label": "Masochist (consensual)",
+      "aka": ["masochist", "pain-receiver"],
+      "definition": "Someone who enjoys receiving intense sensation or pain they have chosen, within agreed limits.",
+      "often_involves": ["ACT_IMPACT_PLAY", "ACT_SENSATION_PLAY", "ACT_HEADSPACE"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_SADIST"],
+      "misconceptions": [
+        "Enjoying chosen sensation in play does not mean wanting pain or harm in other parts of life.",
+        "It is not a sign that something is wrong with a person."
+      ],
+      "safety_notes": [
+        "Intense sensation can mask injury; agree on limits before the scene, not during it.",
+        "Plan aftercare and a check-in the next day."
+      ],
+      "resources": [
+        { "title": "The New Bottoming Book", "author": "Dossie Easton & Janet W. Hardy", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_IMPACT_PLAY", "directions_any": ["receiving"] },
+        { "checklist_ids": ["CHK_029", "CHK_030", "CHK_031", "CHK_032"], "roles_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_RIGGER",
+      "label": "Rigger",
+      "aka": ["rope top", "tier"],
+      "definition": "Someone who enjoys tying a partner with rope, whether for restraint, connection or the look of the ties.",
+      "often_involves": ["ACT_BONDAGE_RESTRAINT", "ACT_POSITIONAL_RESTRAINT"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_ROPE_BOTTOM"],
+      "misconceptions": [
+        "Rope does not have to be sexual; many people tie for art, calm or connection.",
+        "Suspension is a specialised skill, not the goal of every rigger."
+      ],
+      "safety_notes": [
+        "Learn about nerve compression and circulation, and keep safety shears within reach.",
+        "Never leave a tied person alone. Suspension needs in-person training."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_BONDAGE_RESTRAINT", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_040", "CHK_041", "CHK_042"], "roles_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_ROPE_BOTTOM",
+      "label": "Rope bottom",
+      "aka": ["rope bunny", "model"],
+      "definition": "Someone who enjoys being tied with rope, for the sensation, the stillness, the headspace or the aesthetics.",
+      "often_involves": ["ACT_BONDAGE_RESTRAINT", "ACT_POSITIONAL_RESTRAINT", "ACT_HEADSPACE"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_RIGGER"],
+      "misconceptions": [
+        "Being tied is not passive: the rope bottom's feedback guides the tie.",
+        "Liking rope does not automatically mean liking other kinds of restraint."
+      ],
+      "safety_notes": [
+        "Speak up straight away about numbness, tingling or cold hands; these can signal nerve pressure.",
+        "Agree on a quick-release plan before you start."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_BONDAGE_RESTRAINT", "directions_any": ["receiving"] },
+        { "checklist_ids": ["CHK_040", "CHK_041", "CHK_042"], "roles_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_BRAT",
+      "label": "Brat",
+      "aka": ["playful submissive"],
+      "definition": "Someone who enjoys playful, teasing resistance inside a negotiated dynamic: pushing back for fun, with a partner who enjoys answering it.",
+      "often_involves": ["ACT_SUBMISSION", "ACT_POWER_EXCHANGE", "ACT_ROLEPLAY"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_BRAT_TAMER"],
+      "misconceptions": [
+        "Bratting is a game both people agreed to, not genuine disrespect.",
+        "Playful resistance is different from a real 'no'; negotiate how to tell them apart."
+      ],
+      "safety_notes": [
+        "Agree on a signal that always means a real stop, separate from in-game protest.",
+        "Check that both people actually enjoy this style; not every dominant does."
+      ],
+      "resources": [],
+      "suggestion_rules": [],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_BRAT_TAMER",
+      "label": "Brat tamer",
+      "aka": ["brat handler"],
+      "definition": "Someone who enjoys a partner's playful resistance and answering it with good humour and agreed structure.",
+      "often_involves": ["ACT_DOMINANCE", "ACT_POWER_EXCHANGE", "ACT_ROLEPLAY"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_BRAT"],
+      "misconceptions": [
+        "Taming is a shared game, not genuine punishment or anger.",
+        "It does not mean overriding a partner's real limits."
+      ],
+      "safety_notes": [
+        "Keep a clear, separate stop signal that always ends the game.",
+        "Talk afterwards about what was fun and what went too far."
+      ],
+      "resources": [],
+      "suggestion_rules": [],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SERVICE_SUB",
+      "label": "Service submissive",
+      "aka": ["service-oriented", "service top (when no submission is involved)"],
+      "definition": "Someone who finds meaning or pleasure in doing things for a partner: practical care, tasks or rituals offered as part of a dynamic.",
+      "often_involves": ["ACT_SERVICE", "ACT_SUBMISSION", "ACT_PROTOCOL_RITUAL"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_DOMINANT", "ARC_OWNER"],
+      "misconceptions": [
+        "Service is a gift that is given, not free labour that is owed.",
+        "A service-oriented person still has needs, limits and a right to rest."
+      ],
+      "safety_notes": [
+        "Agree on what service includes and what it does not, and revisit it over time.",
+        "Watch for service turning into pressure or exhaustion; it should stay chosen."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_SERVICE", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_012", "CHK_013", "CHK_014"], "roles_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_OWNER",
+      "label": "Owner / Master / Mistress (M/s)",
+      "aka": ["Owner", "Master", "Mistress", "M/s dynamic"],
+      "definition": "An adult who holds a negotiated, ongoing role of authority in a Master/slave or owner/property style relationship, with agreements both people keep reviewing.",
+      "often_involves": ["ACT_ONGOING_DYNAMICS", "ACT_PROTOCOL_RITUAL", "ACT_RELATIONSHIP_AGREEMENTS", "ACT_DOMINANCE"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_SLAVE"],
+      "misconceptions": [
+        "The words describe a chosen, consensual dynamic between adults, not literal ownership.",
+        "An ongoing dynamic still depends on both people continuing to agree."
+      ],
+      "safety_notes": [
+        "Keep agreements explicit, reviewable and easy to leave; nobody's consent is permanent.",
+        "Protect the other person's health, money, friendships and independence outside the dynamic."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_ONGOING_DYNAMICS", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_011"], "roles_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SLAVE",
+      "label": "slave / property (M/s)",
+      "aka": ["slave", "property", "M/s dynamic"],
+      "definition": "An adult who chooses a negotiated, ongoing role of deep submission in a Master/slave or owner/property style relationship, with agreements both people keep reviewing.",
+      "often_involves": ["ACT_ONGOING_DYNAMICS", "ACT_SUBMISSION", "ACT_PROTOCOL_RITUAL", "ACT_RELATIONSHIP_AGREEMENTS"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_OWNER"],
+      "misconceptions": [
+        "The word describes a chosen role between adults, not literal ownership or a loss of rights.",
+        "Choosing deep submission does not remove the ability to renegotiate or leave."
+      ],
+      "safety_notes": [
+        "Keep your own support network, money access and a way out of the dynamic.",
+        "Review agreements regularly; consent can be changed or withdrawn."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_ONGOING_DYNAMICS", "directions_any": ["receiving"] },
+        { "checklist_ids": ["CHK_011"], "roles_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_CAREGIVER",
+      "label": "Caregiver (adult age-role)",
+      "aka": ["caregiver", "carer role"],
+      "definition": "An adult who enjoys offering nurturing, comfort and gentle structure to another consenting adult in a caregiving role-play. Strictly between adults; it never involves minors.",
+      "often_involves": ["ACT_DDLG_AGEPLAY_ADULT", "ACT_INTIMACY_AFTERCARE", "ACT_TRUST_VULNERABILITY"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_LITTLE"],
+      "misconceptions": [
+        "This is role-play between consenting adults about care and comfort; it has nothing to do with real children.",
+        "Caregiving dynamics are often non-sexual; people define their own boundaries."
+      ],
+      "safety_notes": [
+        "Adults only. Keep the dynamic private and among consenting adults.",
+        "The person in the comfort headspace may find it harder to speak up; agree on simple check-ins beforehand."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_DDLG_AGEPLAY_ADULT", "directions_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_LITTLE",
+      "label": "Little (adult age-role)",
+      "aka": ["little", "comfort headspace"],
+      "definition": "An adult who enjoys a carefree, comforted headspace in a caregiving role-play with another consenting adult: being looked after, playful and relaxed. Strictly between adults; it never involves minors.",
+      "often_involves": ["ACT_DDLG_AGEPLAY_ADULT", "ACT_HEADSPACE", "ACT_TRUST_VULNERABILITY"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_CAREGIVER"],
+      "misconceptions": [
+        "This is an adult's chosen comfort headspace; it has nothing to do with real children.",
+        "Many people use it for rest and stress relief, and it is often non-sexual."
+      ],
+      "safety_notes": [
+        "Adults only. Keep the dynamic private and among consenting adults.",
+        "Agree on limits before entering the headspace, while it is easier to negotiate clearly."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_DDLG_AGEPLAY_ADULT", "directions_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_HANDLER",
+      "label": "Handler (adult pet play)",
+      "aka": ["handler", "owner (pet play)"],
+      "definition": "An adult who enjoys caring for, training or playing with a consenting adult partner who takes on an animal role.",
+      "often_involves": ["ACT_PET_PLAY_ADULT", "ACT_DOMINANCE", "ACT_PROTOCOL_RITUAL"],
+      "directions": ["doing_or_giving"],
+      "pairs_with": ["ARC_PET"],
+      "misconceptions": [
+        "Pet play is role-play between adults; it does not involve real animals.",
+        "It can be playful, caring or structured, and is not always sexual."
+      ],
+      "safety_notes": [
+        "Agree on non-verbal stop signals, since the pet may not use words.",
+        "Watch for knees, wrists and overheating during long scenes on all fours or in gear."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_PET_PLAY_ADULT", "directions_any": ["doing_or_giving"] },
+        { "checklist_ids": ["CHK_100"], "roles_any": ["doing_or_giving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_PET",
+      "label": "Pet (adult pet play)",
+      "aka": ["pup", "kitten", "pet"],
+      "definition": "An adult who enjoys taking on an animal role (for example a pup or kitten), often for playfulness, simplicity or a non-verbal headspace.",
+      "often_involves": ["ACT_PET_PLAY_ADULT", "ACT_HEADSPACE", "ACT_SUBMISSION"],
+      "directions": ["receiving"],
+      "pairs_with": ["ARC_HANDLER"],
+      "misconceptions": [
+        "Pet play is role-play between adults; it does not involve real animals.",
+        "Not every pet is submissive; some are independent or mischievous."
+      ],
+      "safety_notes": [
+        "Agree on a non-verbal stop signal before going into a wordless headspace.",
+        "Use knee pads and take breaks during physical play."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_PET_PLAY_ADULT", "directions_any": ["receiving"] },
+        { "checklist_ids": ["CHK_099", "CHK_101"], "roles_any": ["receiving"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_PRIMAL",
+      "label": "Primal (predator / prey)",
+      "aka": ["primal", "predator", "prey"],
+      "definition": "Someone who enjoys instinctive, physical play such as chasing, wrestling or pinning, often with less talking and more body language. People may lean predator, prey or both.",
+      "often_involves": ["ACT_POSITIONAL_RESTRAINT", "ACT_HEADSPACE", "ACT_ROLEPLAY"],
+      "directions": ["doing_or_giving", "receiving", "flexible_or_depends"],
+      "pairs_with": ["ARC_PRIMAL"],
+      "misconceptions": [
+        "Primal play is negotiated in advance; it is not a loss of control.",
+        "Physical struggle in play still has agreed limits and a way to stop."
+      ],
+      "safety_notes": [
+        "Agree on a tap-out or other non-verbal stop signal, since words may drop away.",
+        "Clear the space, avoid the neck and head, and check in afterwards."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "checklist_ids": ["CHK_044", "CHK_054"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_VOYEUR",
+      "label": "Voyeur (consensual)",
+      "aka": ["watcher"],
+      "definition": "Someone who enjoys watching, with the full knowledge and consent of the people being watched.",
+      "often_involves": ["ACT_VOYEURISM_CONSENSUAL", "ACT_PERFORMANCE"],
+      "directions": ["observing"],
+      "pairs_with": ["ARC_EXHIBITIONIST"],
+      "misconceptions": [
+        "Consensual watching is the opposite of spying: everyone involved knows and agrees."
+      ],
+      "safety_notes": [
+        "Only watch people who have agreed to be watched, and follow venue rules on photos and approach.",
+        "Never record without explicit permission."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_VOYEURISM_CONSENSUAL" },
+        { "checklist_ids": ["CHK_071", "CHK_072"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_EXHIBITIONIST",
+      "label": "Exhibitionist (consensual)",
+      "aka": ["performer", "show-off"],
+      "definition": "Someone who enjoys being seen, admired or watched by people who have chosen to watch.",
+      "often_involves": ["ACT_EXHIBITIONISM_CONSENSUAL", "ACT_PERFORMANCE", "ACT_UNIFORMS_COSTUME"],
+      "directions": ["being_observed"],
+      "pairs_with": ["ARC_VOYEUR"],
+      "misconceptions": [
+        "Consensual display only involves people who chose to watch; involving unaware people is not part of it."
+      ],
+      "safety_notes": [
+        "Agree on what may be photographed or filmed, how it is stored and when it is deleted.",
+        "Keep play in private spaces or at events where everyone has opted in."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_EXHIBITIONISM_CONSENSUAL" },
+        { "concept_id": "ACT_PERFORMANCE", "directions_any": ["being_observed"] },
+        { "checklist_ids": ["CHK_074", "CHK_075", "CHK_076"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_FETISHIST",
+      "label": "Fetishist",
+      "aka": ["leather person", "rubberist", "material lover"],
+      "definition": "Someone with a strong appreciation for a particular material, object, item of clothing or body part (for example leather, latex or boots) as part of their erotic life.",
+      "often_involves": ["ACT_FETISH_OBJECTS", "ACT_FABRICS_TEXTURES", "ACT_FOOTWEAR_CLOTHING", "ACT_UNIFORMS_COSTUME"],
+      "directions": ["co_creating", "flexible_or_depends"],
+      "pairs_with": ["ARC_SENSUALIST"],
+      "misconceptions": [
+        "A fetish is a common variation in what people find erotic, not something to fix.",
+        "Liking a material can be a style, a community or a pleasure; it need not involve power exchange."
+      ],
+      "safety_notes": [
+        "Check for allergies (for example latex) and follow care instructions for gear.",
+        "Tight materials can cause overheating; take breaks and stay hydrated."
+      ],
+      "resources": [],
+      "suggestion_rules": [
+        { "concept_id": "ACT_FETISH_OBJECTS" },
+        { "concept_id": "ACT_FABRICS_TEXTURES" },
+        { "concept_id": "ACT_FOOTWEAR_CLOTHING" },
+        { "checklist_ids": ["CHK_065", "CHK_066", "CHK_069", "CHK_070"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_EDGE_PLAYER",
+      "label": "Edge player",
+      "aka": ["edgeplay"],
+      "definition": "Someone drawn to activities that carry higher physical or psychological risk, explored with extra knowledge, preparation and negotiation.",
+      "often_involves": ["ACT_SENSATION_PLAY", "ACT_ROLEPLAY", "ACT_BONDAGE_RESTRAINT", "ACT_NEGOTIATION"],
+      "directions": ["doing_or_giving", "receiving"],
+      "pairs_with": ["ARC_EDGE_PLAYER"],
+      "misconceptions": [
+        "Edge play is not about being reckless; people who do it usually prepare the most.",
+        "Where the 'edge' lies is personal and changes over time."
+      ],
+      "safety_notes": [
+        "Learn from experienced educators in person before trying; some risks cannot be fully removed.",
+        "Many educators consider breath restriction and pressure on the neck impossible to make safe; injury can be delayed or invisible.",
+        "Have a plan for emergencies and never play impaired."
+      ],
+      "resources": [
+        { "title": "Playing on the Edge: Sadomasochism, Risk, and Intimacy", "author": "Staci Newmahr", "type": "book" },
+        { "title": "SM 101: A Realistic Introduction", "author": "Jay Wiseman", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "checklist_ids": ["CHK_024", "CHK_025", "CHK_026", "CHK_043", "CHK_055"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_SENSUALIST",
+      "label": "Sensualist",
+      "aka": ["sensation seeker (gentle)"],
+      "definition": "Someone who enjoys slow, gentle or textured sensation: soft touch, warmth and cold, fabrics, anticipation and heightened senses.",
+      "often_involves": ["ACT_SENSATION_PLAY", "ACT_TEMPERATURE_PLAY", "ACT_BLINDFOLD_SENSORY", "ACT_EROTIC_TOUCH", "ACT_ANTICIPATION"],
+      "directions": ["doing_or_giving", "receiving", "co_creating"],
+      "pairs_with": ["ARC_SENSUALIST", "ARC_FETISHIST"],
+      "misconceptions": [
+        "Gentle play is not 'kink-lite'; it is a full style of its own."
+      ],
+      "safety_notes": [
+        "Test temperatures on yourself first and check for skin sensitivities.",
+        "With blindfolds, tell your partner before each new sensation if that was agreed."
+      ],
+      "resources": [
+        { "title": "Come As You Are", "author": "Emily Nagoski", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_TEMPERATURE_PLAY" },
+        { "concept_id": "ACT_BLINDFOLD_SENSORY" },
+        { "checklist_ids": ["CHK_035", "CHK_067", "CHK_091"] }
+      ],
+      "status": "beta_draft"
+    },
+    {
+      "id": "ARC_EXPLORER",
+      "label": "Kink-curious / Explorer",
+      "aka": ["kink-curious", "explorer", "newcomer"],
+      "definition": "Someone who is curious and wants to learn, try things gradually and find their own words over time, without needing a label yet.",
+      "often_involves": ["ACT_EDUCATION_SKILL", "ACT_EVENTS_COMMUNITY", "ACT_NEGOTIATION", "ACT_BOUNDARIES"],
+      "directions": ["not_sure", "flexible_or_depends"],
+      "pairs_with": [],
+      "misconceptions": [
+        "There is no required pace or end point; curiosity on its own is enough.",
+        "You do not need experience to belong in kink communities."
+      ],
+      "safety_notes": [
+        "Start with low-risk activities and people you trust; social meetups (munches) are a common first step.",
+        "Nobody is owed your participation because you are new or curious."
+      ],
+      "resources": [
+        { "title": "Playing Well With Others", "author": "Lee Harrington & Mollena Williams", "type": "book" },
+        { "title": "Tell Me What You Want", "author": "Justin J. Lehmiller", "type": "book" }
+      ],
+      "suggestion_rules": [
+        { "concept_id": "ACT_EDUCATION_SKILL", "states_any": ["curious", "want_to_explore"] },
+        { "concept_id": "ACT_EVENTS_COMMUNITY", "states_any": ["curious", "want_to_explore"] },
+        { "checklist_ids": ["CHK_108", "CHK_112"], "interest_any": ["appealing", "curious"] }
+      ],
+      "status": "beta_draft"
+    }
+  ]
+}

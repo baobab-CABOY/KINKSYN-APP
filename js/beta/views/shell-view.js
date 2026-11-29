@@ -12,6 +12,7 @@ export const betaShellView = {
       : r === 'deep' ? this.renderBetaDeep()
       : r === 'map' ? this.renderBetaMap()
       : r === 'checklist' ? this.renderBetaChecklist()
+      : r === 'archetypes' ? this.renderBetaArchetypes()
       : r === 'data' ? this.renderBetaData()
       : this.renderBetaHome();
     const wide = r === 'map';
@@ -35,7 +36,7 @@ export const betaShellView = {
   },
 
   renderBetaNav() {
-    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['map', 'Views'], ['data', 'Your data']];
+    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['map', 'Views'], ['data', 'Your data']];
     return `<nav aria-label="Beta sections" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
       ${items.map(([id, label]) => `<button type="button" onclick="app.betaGo('${id}')" aria-current="${this.betaRoute === id ? 'page' : 'false'}"
         class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
@@ -105,6 +106,8 @@ export const betaShellView = {
           `${Object.keys(this.beta.checklist).length}/${c.checklist.items.length} items`, "app.betaGo('checklist')", 'Open checklist', 'border-amber-500/30')}
         ${tile('Views: map, 3D brain, wheel & more', '2D graph, rotating 3D brain, wheel, grid, list and a reference glossary. Your answers decorate them; unanswered stays neutral.',
           `${conceptCount} concepts answered`, "app.betaGo('map')", 'Open views', 'border-indigo-500/30')}
+        ${tile('Archetypes: find yours', 'Community words like rigger, switch or service submissive: what they mean, common myths, safety notes. Keep the ones that feel right; suggestions are optional.',
+          `${Object.values(this.beta.archetypes || {}).filter(v => v.choice === 'me' || v.choice === 'maybe').length} chosen`, "app.betaGo('archetypes')", 'Open archetypes', 'border-rose-500/30')}
         ${tile('Your data', 'Where answers are stored, encryption, JSON export and delete.',
           this.vaultPassphrase ? 'encrypted' : 'not encrypted', "app.betaGo('data')", 'Manage data', 'border-white/10')}
       </div>

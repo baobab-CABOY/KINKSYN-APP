@@ -9,7 +9,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 - **Do not read whole files you don't need.** Use the map below, then `grep -n` for the method and
   `Read` with `offset`/`limit`. Most changes touch 1–2 files.
 - `js/data/*` is pure content (long). Only open it to edit content; grep for an `id:` to jump.
-- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py`. Extend them when adding a flow.
+- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py` + `python3 tests/archetypes_smoke.py`. Extend them when adding a flow.
 - Log user-visible changes in `CHANGELOG.md`; move done items out of `docs/BACKLOG.md`.
 - Deeper detail (profile shape, scoring maths, share format) is in `docs/ARCHITECTURE.md`. Read only when touching those.
 - What's planned (incl. the **Archetypes** spec) is in `docs/ROADMAP.md`; small issues in `docs/BACKLOG.md`.
@@ -73,9 +73,13 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/views/data-views.js` (~150) | `renderBeta3D` + `betaBrain(action)`, `renderBetaGrid`, `renderBetaReference` (re-exports `wheelKind`) |
 | `js/beta/views/wheel-radar.js` (~230) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring), `renderBetaRadar` (radargram: one spoke per checklist answer), pure `wheelKind`, `radarLength` |
 | `js/beta/views/checklist-view.js` (~160) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group`, `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
+| `js/data/archetypes-beta-v1.json` | Archetypes "find yours" content (25 draft archetypes, `ARC_*`): definition, aka, often_involves concepts, pairs_with, misconceptions, safety_notes, resources, `suggestion_rules` |
+| `js/beta/archetypes.js` | Pure: `validateArchetypes`, `suggestArchetypes(content, archetypes, beta)` (opt-in, reasons, no scores), `setArchetypeChoice`, `chosenArchetypes`, `archetypeAreas` |
+| `js/beta/views/archetypes-view.js` | Mixin `betaArchetypesView`: `renderBetaArchetypes` (summary, suggestions + Why?, library), `renderBetaArchetypeBadges(conceptId)` (map detail), actions `betaArchetypeChoice/ToggleSuggest/Search/Area/Open/Why/Show/OpenConcept`. UI state `app.betaArchetypeUi` |
 | `js/beta/views/ui-kit.js` | `chip` (aria-pressed), `button`, `card`, `sectionTitle`, `esc` |
 | `tests/beta.test.mjs` | Node unit tests (content integrity, store, migration, model, isolation, export) — `node --test tests/*.test.mjs` |
 | `tests/beta_smoke.py` | Playwright beta flows, privacy isolation, vault migration (plain + encrypted), mobile tap — 45 checks |
+| `tests/archetypes.test.mjs` / `tests/archetypes_smoke.py` | Archetypes: content refs, deterministic explained suggestions, opt-in, betaPrivate isolation, migration, export; browser flow, "Not me" isolation, no %, reload, mobile — 38 checks |
 | `tests/beta_views_smoke.py` | Playwright: checklist, 3D brain, wheel, radargram, grid, reference, private-limit isolation across all views — 53 checks |
 
 ## Recipes

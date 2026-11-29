@@ -1,3 +1,5 @@
+import { ARCHETYPES_URL, validateArchetypes, indexArchetypes } from './archetypes.js';
+
 // Loads + validates + indexes the beta content package (js/data/questionnaire-beta-v1.json).
 // The JSON is the source of truth; this module never edits it.
 
@@ -58,11 +60,13 @@ export function validateChecklist(list, concepts) {
 }
 
 // Adds lookup maps. Returns a new object; the original stays untouched.
-export function indexBetaContent(c, checklist = null) {
+export function indexBetaContent(c, checklist = null, archetypes = null) {
   const items = checklist?.items || [];
   return {
     ...c,
     checklist,
+    archetypes,
+    archetypeById: indexArchetypes(archetypes),
     checklistById: Object.fromEntries(items.map(it => [it.id, it])),
     checklistByConcept: c.concepts.reduce((acc, k) => {
       acc[k.id] = items.filter(it => it.concept_id === k.id);
@@ -90,7 +94,12 @@ export async function loadBetaContent() {
   if (!res2.ok) throw new Error(`Could not load checklist (${res2.status})`);
   const checklist = await res2.json();
   validateChecklist(checklist, raw.concepts);
-  cache = indexBetaContent(raw, checklist);
+  const indexed = indexBetaContent(raw, checklist);
+  const res3 = await fetch(ARCHETYPES_URL, { cache: 'no-cache' });
+  if (!res3.ok) throw new Error(`Could not load archetypes (${res3.status})`);
+  const archetypes = await res3.json();
+  validateArchetypes(indexed, archetypes);
+  cache = indexBetaContent(raw, checklist, archetypes);
   return cache;
 }
 

@@ -10,7 +10,7 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 | Views | 2D graph, 3D brain, Wheel, Grid, List, Reference | beta (0.4.0) |
 | Views | **Wheel restyled** after community "feeling wheel" layouts (two rings, radial labels) | beta (0.4.1) |
 | Views | **Radargram** — one spoke per checklist answer (after the classic "BDSM radargram") | beta (0.4.1) |
-| Discovery | **Archetypes — "find yours"** (spec below) | **next** |
+| Discovery | **Archetypes — "find yours"** (spec below) — opt-in suggestions, 25 draft archetypes | beta (night build) — wording needs community review |
 | Views | Own "how it feels" wheel: emotions people look for in a scene, in original wording | idea |
 | Views | Save wheel / radargram as an image, with a sensitive-content warning before saving | later |
 | Checklist | Per-item notes, giving vs receiving split spokes on the radargram, printable checklist | later |
@@ -20,7 +20,12 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 
 ---
 
-## Archetypes — "find yours" (next)
+## Archetypes — "find yours" (beta, night build)
+
+> **Implemented** in `js/data/archetypes-beta-v1.json`, `js/beta/archetypes.js`, `js/beta/views/archetypes-view.js`.
+> Owner decision on Q2: suggestions are **opt-in** (`beta.archetypeSettings.suggest`, off by default).
+> Still open: Q1 (final list / community wording review), Q3 (classic graph), the optional archetype ring on the wheel.
+> Brat / Brat tamer have no suggestion rules (no answer maps to them cleanly) — library only.
 
 **Goal:** help people find community words that may fit them (e.g. *rigger*, *brat*, *service submissive*,
 *switch*), learn what each means, and keep the ones that feel right — as self-description, never as a verdict.
