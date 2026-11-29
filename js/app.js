@@ -11,6 +11,7 @@ import { betaMapView } from './beta/views/map-view.js';
 import { betaDataViews } from './beta/views/data-views.js';
 import { betaChecklistView } from './beta/views/checklist-view.js';
 import { betaWheelRadarView } from './beta/views/wheel-radar.js';
+import { betaArchetypesView } from './beta/views/archetypes-view.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -55,6 +56,7 @@ export const app = {
   betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null, showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null },
   betaConfirmDelete: false,
   betaChecklistUi: null,
+  betaArchetypeUi: null, // archetypes library UI: { search, area, open[], why[] } (view-only)
 };
 
 Object.assign(
@@ -78,5 +80,6 @@ Object.assign(
   betaMapView,
   betaDataViews,
   betaChecklistView,
-  betaWheelRadarView
+  betaWheelRadarView,
+  betaArchetypesView
 );

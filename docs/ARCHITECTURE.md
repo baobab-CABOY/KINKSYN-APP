@@ -179,3 +179,23 @@ Old vaults normalise to empty `checklist` / `checklistLimits`.
 
 All views read `this.beta` and content only. Search and filters are view state; `renderBeta()` now restores focus and
 caret of the active element after re-rendering.
+
+## Archetypes "find yours" (beta, night build)
+
+- **Content:** `js/data/archetypes-beta-v1.json` (`release_status: beta_draft`). Each archetype: `id` (`ARC_*`), `label`,
+  `aka[]`, `definition`, `often_involves[]` (concept ids), `directions[]` (direction ids), `pairs_with[]` (archetype ids),
+  `misconceptions[]`, `safety_notes[]`, `resources[]`, `suggestion_rules[]`, `status`. Loaded and validated by
+  `loadBetaContent` (`content.archetypes`, `content.archetypeById`); `validateArchetypes` rejects unknown ids, `%`
+  and score-like fields.
+- **Rules** (`js/beta/archetypes.js`, pure): a rule is either `{concept_id, states_any?, directions_any?}` (matches
+  `beta.responses[concept_id]`; default states = every non-negative state) or `{checklist_ids[], interest_any?, roles_any?}`
+  (matches `beta.checklist`; default interest = Yes / Maybe / Fantasy only). An archetype is suggested if any rule
+  matches. `suggestArchetypes(content, archetypes, beta)` → `[{id, reasons[]}]`, library order, `[]` unless
+  `beta.archetypeSettings.suggest === true`, skips archetypes the user already chose. No private argument by design.
+- **Storage:** `beta.archetypes = { ARC_X: { choice: 'me'|'maybe'|'not_me', updated_at } }`,
+  `beta.archetypeSettings = { suggest: false }`. `normalizeBeta` defaults both for old vaults and drops invalid
+  choices; `hasBetaData` counts them; `buildBetaExport` includes `archetypes` with me / maybe only.
+- **UI:** `betaRoute = 'archetypes'` → `renderBetaArchetypes` (summary, suggestion strip with *Why?*, library with search +
+  area filter). View-only UI state in `app.betaArchetypeUi`. Map detail panel calls `renderBetaArchetypeBadges(conceptId)`
+  (me / maybe only). "Not me" renders only on the archetype's own library card.
+- Never used by classic `getArchetypeTitle`, Dyad, share links or the PNG one-pager.

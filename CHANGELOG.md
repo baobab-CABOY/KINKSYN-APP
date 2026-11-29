@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — night build
+### Archetypes
+- New beta tab **Archetypes — find yours**: a library of 25 community words (Dominant, submissive, Switch, Top,
+  bottom, Rigger, Rope bottom, Brat, Service submissive, M/s roles, adult Caregiver / Little, Handler / Pet, Primal,
+  Voyeur, Exhibitionist, Fetishist, Edge player, Sensualist, Explorer …), each with definition, aliases, related
+  concepts (links open the map), common pairings, misconceptions and consent / safety notes. Draft wording.
+- Per archetype: **This is me / Maybe / Not me** (tap again to clear). "Not me" only shows on that card.
+- **Suggested for you** — opt-in toggle ("Suggest archetypes from my answers"), off by default. Rule-based on Deep Map
+  and checklist answers only; each suggestion shows the exact answers behind it (*Why?*). No score, percentage,
+  ranking or single type. Private boundaries / hard limits are never read.
+- "Your archetypes" summary (This is me / Maybe), search + area filter, beta home tile, small badges in the Views
+  detail panel for concepts linked to a chosen archetype.
+- Stored in `beta.archetypes` / `beta.archetypeSettings` (old vaults migrate to empty / off); JSON export includes
+  This is me / Maybe only; "Delete beta answers" clears them.
+- Tests: `tests/archetypes.test.mjs` (11 unit tests), `tests/archetypes_smoke.py` (38 browser checks, in CI).
+
 ## 0.4.1-beta — 2026-11-28
 ### Added
 - **Radargram** view (Views → Radargram): one spoke per answered checklist item, grouped and coloured by area.

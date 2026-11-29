@@ -24,6 +24,8 @@ export function defaultBeta() {
     deep: { answers: {}, lastModule: null },
     responses: {},
     checklist: {}, // { CHK_xxx: { interest, roles[], experience, updated_at } } — traditional checklist
+    archetypes: {}, // { ARC_xxx: { choice: 'me'|'maybe'|'not_me', updated_at } } — self-chosen labels
+    archetypeSettings: { suggest: false }, // opt-in rule-based suggestions
     updatedAt: null
   };
 }
@@ -43,6 +45,11 @@ export function normalizeBeta(raw) {
   if (!isObj(out.deep.answers)) out.deep.answers = {};
   out.domainResponses = isObj(raw.domainResponses) ? raw.domainResponses : {};
   out.checklist = isObj(raw.checklist) ? raw.checklist : {};
+  out.archetypes = {};
+  if (isObj(raw.archetypes)) {
+    for (const [id, v] of Object.entries(raw.archetypes)) if (isObj(v) && ['me', 'maybe', 'not_me'].includes(v.choice)) out.archetypes[id] = v;
+  }
+  out.archetypeSettings = { ...(isObj(raw.archetypeSettings) ? raw.archetypeSettings : {}), suggest: raw.archetypeSettings?.suggest === true };
   out.responses = {};
   if (isObj(raw.responses)) {
     for (const [id, rec] of Object.entries(raw.responses)) {
@@ -149,6 +156,8 @@ export function hasBetaData(beta, priv) {
     || Object.keys(beta.responses || {}).length > 0
     || Object.keys(beta.domainResponses || {}).length > 0
     || Object.keys(beta.checklist || {}).length > 0
+    || Object.keys(beta.archetypes || {}).length > 0
+    || beta.archetypeSettings?.suggest === true
     || Object.keys(priv?.checklistLimits || {}).length > 0
     || Object.keys(beta.snapshot?.answers || {}).length > 0
     || Object.keys(beta.deep?.answers || {}).length > 0
@@ -167,7 +176,9 @@ export function buildBetaExport(beta, priv, { includePrivate = false, contentVer
     domain_responses: beta.domainResponses,
     deep_map: beta.deep,
     responses: Object.values(beta.responses),
-    checklist: beta.checklist || {}
+    checklist: beta.checklist || {},
+    // Self-chosen archetypes: "This is me" / "Maybe" only ("Not me" never leaves the library).
+    archetypes: Object.fromEntries(Object.entries(beta.archetypes || {}).filter(([, v]) => v && ['me', 'maybe'].includes(v.choice)))
   };
   if (includePrivate) out.private_boundaries = priv;
   return out;
