@@ -295,6 +295,7 @@ function agreementLines(nego) {
   push('Stop signals', [...lbl('signals', ans.signals?.shared), ans.signals_note?.shared].filter(Boolean).join(' · '));
   for (const who of ['a', 'b']) {
     push(`${n[who]} — off-limits`, [...lbl('limits', ans.limits?.[who]), ans.limits_note?.[who]].filter(Boolean).join(' · '));
+    push(`${n[who]} — loves`, ans.loves?.[who]);
     push(`${n[who]} — aftercare`, [...lbl('aftercare', ans.aftercare?.[who]), ans.aftercare_note?.[who]].filter(Boolean).join(' · '));
     if (nego.version === 'long') {
       push(`${n[who]} — wants to feel`, lbl('feelings', ans.feelings?.[who]).join(' · '));

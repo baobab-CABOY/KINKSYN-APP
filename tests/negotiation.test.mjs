@@ -129,3 +129,37 @@ test('play examples: safer swaps for risky wishes, never for a refused item', ()
   const s = buildSummary(n, content);
   assert.deepEqual(s.ideas.safer.map(x => x.items[0]), [content.checklistById.CHK_027.label]);
 });
+
+test('flash cards: per person, short, dynamic, matched to demos', async () => {
+  const { flashCards, flashCard, cardText, shortLabel } = await import('../js/beta/negotiation/cards.js');
+  const n = newNegotiation({ names: { a: 'A', b: 'B' } });
+  let [a, b] = flashCards(n, content);
+  assert.equal(a.name, 'A'); assert.equal(b.name, 'B');
+  assert.match(a.stop, /No stop signal/);
+  // answers change the cards live
+  n.answers.signals = { shared: ['word'] }; n.answers.signals_note = { shared: 'banana' };
+  n.answers.limits = { a: ['face'], b: [] };
+  n.answers.loves = { a: 'spit, being called good', b: '' };
+  n.answers.activities = { CHK_033: { a: 'no', b: 'yes' }, CHK_021: { a: 'no', b: 'no' }, CHK_090: { a: 'yes', b: 'yes' }, CHK_028: { a: 'maybe', b: 'yes' } };
+  [a, b] = flashCards(n, content);
+  assert.match(a.stop, /banana/);
+  assert.deepEqual(a.never.shown, ['No face', 'No biting'], 'limit first; face slapping covered by "No face"');
+  assert.deepEqual(a.loves.shown.slice(0, 3), ['spit', 'being called good', 'Kissing'], 'own words first');
+  assert.ok(a.careful.shown.some(x => /spanking/.test(x)));
+  assert.ok(b.loves.shown.includes('Spanking with a hand (slowly)'));
+  assert.equal(b.loves.shown.some(x => /Face/i.test(x)), false, "never lists something the partner refused");
+  assert.equal(shortLabel('Verbal humiliation or degradation (negotiated)'), 'Verbal humiliation');
+  n.answers.checkin = { a: 'not_today' };
+  assert.equal(flashCard(n, content, 'a').blocked, true);
+  for (const d of NEGOTIATION_DEMOS) {
+    const cards = flashCards(d.build(), content);
+    cards.forEach(c => {
+      assert.ok(c.loves.shown.length > 0 && c.after.shown.length > 0, `${d.id} ${c.name} card filled`);
+      Object.values({ n: c.never, c: c.careful, l: c.loves, a: c.after }).forEach(s => assert.ok(s.shown.length <= 6));
+      assert.ok(cardText(c).startsWith(c.name));
+    });
+  }
+  const river = flashCards(NEGOTIATION_DEMOS[1].build(), content)[1];
+  assert.ok(river.never.shown.includes('No face') && river.never.shown.includes('No latex'));
+  assert.equal(river.loves.shown[0], 'counting the strokes');
+});

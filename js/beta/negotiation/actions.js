@@ -69,6 +69,7 @@ export const negotiationMethods = {
 
   negoExit() {
     this.nego = null;
+    this.negoCardFullWho = null;
     this.betaGo('negotiate');
   },
 

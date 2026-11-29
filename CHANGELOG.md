@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.1-beta — 2026-11-29
+### Added
+- **Flash cards** in Negotiate: one short pocket card per person — stop signal, Never / not today, Careful, Loves,
+  Aftercare (max 6 lines each, "+N more"). Built live from the answers: open them on any step with "Flash cards",
+  they're on the summary, and **Scene mode** shows one card full screen (switch person, large text) to keep during
+  play. "Copy cards" copies them as text. A person's own words come first; something the partner refused is never
+  listed under their Loves; limits already covering an item aren't repeated.
+- New question in both versions: **Remember this** — one or two things you love, in your own words (goes on your card).
+- The three demos now include these, so each demo shows both cards.
+- Tests: +1 unit test, +14 browser checks (50 in `negotiation_smoke.py`).
+
 ## 0.5.0-beta — 2026-11-29
 ### Added
 - **Negotiate** (beta → Negotiate): a scene negotiation done **together on one screen**. Short (~10 min) or long

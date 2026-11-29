@@ -74,12 +74,14 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/views/wheel-radar.js` (~230) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring), `renderBetaRadar` (radargram: one spoke per checklist answer), pure `wheelKind`, `radarLength` |
 | `js/beta/views/checklist-view.js` (~160) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group`, `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
 | `js/beta/views/ui-kit.js` | `chip` (aria-pressed), `button`, `card`, `sectionTitle`, `esc` |
-| `js/data/negotiation-v1.js` (~310) | PROVISIONAL negotiation content: `NEGOTIATION_QUESTIONS` (short/long, `who: pair|shared`, option `flag`s, `when` follow-ups), `STARTER_ITEMS`, `LIMIT_EFFECTS`/`HEALTH_EFFECTS` cross-checks, `SAFETY_NOTES`, `SAFER_SWAPS`, `PLAY_EXAMPLES` (per concept: fun/gentle/safer), `ZONE_INFO` |
+| `js/data/negotiation-v1.js` (~310) | PROVISIONAL negotiation content: `NEGOTIATION_QUESTIONS` (short/long, `who: pair|shared`, option `flag`s, `when` follow-ups), `STARTER_ITEMS`, `CARD_LIMITS/HEALTH/STATE` (flash-card wording), `LIMIT_EFFECTS`/`HEALTH_EFFECTS` cross-checks, `SAFETY_NOTES`, `SAFER_SWAPS`, `PLAY_EXAMPLES` (per concept: fun/gentle/safer), `ZONE_INFO` |
 | `js/beta/negotiation/engine.js` (~340) | Pure: `newNegotiation`, `buildSteps` (version + dynamic follow-ups/safety step), `activityItems` + `preZone` (checklist targeting), `classifyItem` (fun/grey/danger + reasons), `sceneFlags`, `buildSummary`, `playIdeas`, `summaryText`, `parsePartnerChecklist`, `savedRecord` |
 | `js/beta/negotiation/demos.js` | `NEGOTIATION_DEMOS` — 3 synthetic pre-answered negotiations (short no-checklist, long with both checklists, long mismatched) |
 | `js/beta/negotiation/actions.js` | Mixin `negotiationMethods`: draft/start/import, `negoPick/Toggle/Text/Act/Safety`, step nav, copy, consented save → `betaPrivate.negotiations`, open/delete saved |
-| `js/beta/views/negotiation-view.js` (~250) | `renderBetaNegotiate` (route `negotiate`): start page, setup, pair/shared questions, activities, safety, summary (zones, flags, play examples, agreements) |
-| `tests/negotiation.test.mjs` / `tests/negotiation_smoke.py` | Engine unit tests (9) / Playwright flow, privacy, save, demos, mobile (36 checks) |
+| `js/beta/negotiation/cards.js` (~110) | Pure flash cards: `flashCards`/`flashCard` (per person: stop, never, careful, loves, aftercare; max 6 lines each), `cardText`, `shortLabel`, `stopLine` |
+| `js/beta/views/negotiation-cards.js` | `renderNegoCards` (panel on steps + summary), `renderNegoCardFull` (scene mode overlay), `negoToggleCards`, `negoCardFull`, `negoCopyCards` |
+| `js/beta/views/negotiation-view.js` (~255) | `renderBetaNegotiate` (route `negotiate`): start page, setup, pair/shared questions, activities, safety, summary (zones, flags, play examples, agreements) |
+| `tests/negotiation.test.mjs` / `tests/negotiation_smoke.py` | Engine + cards unit tests (10) / Playwright flow, cards, scene mode, privacy, save, demos, mobile (50 checks) |
 | `tests/beta.test.mjs` | Node unit tests (content integrity, store, migration, model, isolation, export) — `node --test tests/*.test.mjs` |
 | `tests/beta_smoke.py` | Playwright beta flows, privacy isolation, vault migration (plain + encrypted), mobile tap — 45 checks |
 | `tests/beta_views_smoke.py` | Playwright: checklist, 3D brain, wheel, radargram, grid, reference, private-limit isolation across all views — 53 checks |
@@ -107,7 +109,7 @@ Artifact sandbox limits: PNG download is blocked and `#synapse=` URL links don't
 
 ## Beta questionnaire + expanded node-map handoff (2026-11-27) — **implemented in 0.3.0-beta**
 
-Status (0.5.0-beta): Snapshot, Deep Map, traditional Checklist, **Negotiate** (two-person scene negotiation), seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
+Status (0.5.1-beta): Snapshot, Deep Map, traditional Checklist, **Negotiate** (two-person scene negotiation), seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
 
 **Owner's request:** implement the first beta from the versioned product package in this repo. The beta package is the implementation source of truth for new questionnaire content and its new faceted map model.
 

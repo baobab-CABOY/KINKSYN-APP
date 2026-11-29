@@ -37,12 +37,14 @@ export const betaNegotiationView = {
     return `
       <div class="flex flex-wrap items-center gap-2 justify-between">
         <div class="font-mono text-[11px] text-zinc-400">${esc(this.nego.names.a)} &amp; ${esc(this.nego.names.b)} · ${this.nego.version} · step ${this.nego.step + 1}/${steps.length}${this.nego.demoId ? ' · demo' : ''}</div>
-        ${button('Leave negotiation', 'app.negoExit()', 'ghost')}
+        <span class="flex gap-2">${st.kind === 'summary' ? '' : button(this.negoCardsOpen ? 'Hide flash cards' : 'Flash cards', 'app.negoToggleCards()', 'teal')}${button('Leave negotiation', 'app.negoExit()', 'ghost')}</span>
       </div>
       <div class="h-1.5 rounded-full bg-white/10 overflow-hidden" aria-hidden="true"><div class="h-full bg-gradient-to-r from-purple-500 to-teal-400" style="width:${pct}%"></div></div>
       <div class="flex gap-1 overflow-x-auto pb-1" aria-label="Steps">${steps.map((s, i) => `<button type="button" onclick="app.negoGoStep(${i})" aria-current="${i === this.nego.step}"
         class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-mono border ${i === this.nego.step ? 'border-teal-400/70 text-teal-100 bg-teal-500/15' : 'border-white/10 text-zinc-500 hover:text-zinc-200'}">${esc(s.title)}</button>`).join('')}</div>
       ${body}
+      ${this.negoCardsOpen && st.kind !== 'summary' ? this.renderNegoCards() : ''}
+      ${this.renderNegoCardFull()}
       ${st.kind === 'summary' ? '' : `<div class="flex flex-wrap gap-2 justify-between items-center">
         ${this.nego.step > 0 ? button('← Back', 'app.negoStep(-1)') : '<span></span>'}
         <span class="text-[11px] text-zinc-500">Pause any time. Anyone can stop.</span>
@@ -228,6 +230,7 @@ export const betaNegotiationView = {
       ${sectionTitle('Your zones', `${n.names.a} & ${n.names.b}`, 'A picture of today’s conversation, not a contract. Re-check in the moment.')}
       ${s.flags.length ? card(`<ul class="space-y-1">${s.flags.map(f => `<li class="text-xs ${f.level === 'danger' ? 'text-rose-200' : f.level === 'grey' ? 'text-amber-200' : 'text-zinc-300'}" data-nego-flag="${f.level}">${f.level === 'danger' ? '⛔' : '⚠'} ${esc(f.text)}</li>`).join('')}</ul>`) : ''}
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${zoneCard('fun')}${zoneCard('grey')}${zoneCard('danger')}</div>
+      ${this.renderNegoCards()}
       ${card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Examples of play</h3>
         ${s.ideas.sketch.length ? `<div class="space-y-1"><h4 class="text-xs font-mono uppercase tracking-wider text-purple-300">A scene sketch from your answers</h4>
