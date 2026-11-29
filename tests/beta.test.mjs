@@ -151,6 +151,7 @@ import { validateChecklist } from '../js/beta/content.js';
 import { setChecklistChoice, toggleChecklistRole, toggleChecklistLimit, checklistSummary } from '../js/beta/store.js';
 import { compute3DLayout, project3D } from '../js/beta/model.js';
 import { wheelKind } from '../js/beta/views/data-views.js';
+import { radarLength } from '../js/beta/views/wheel-radar.js';
 
 const checklist = JSON.parse(readFileSync(new URL('../js/data/checklist-beta-v1.json', import.meta.url)));
 const full = indexBetaContent(raw, checklist);
@@ -212,4 +213,12 @@ test('wheel: four non-ordered kinds; unanswered stays separate from not interest
   assert.equal(wheelKind(['tried_before', 'not_interested']), 'no', 'brief example: tried before + not interested');
   assert.equal(wheelKind(['tried_before']), 'unsure', 'experience alone is not interest');
   assert.equal(wheelKind(['fantasy_only']), 'interest');
+});
+
+test('radargram: per-item mirror of Yes / Maybe / No, never a total', () => {
+  assert.equal(radarLength('appealing'), 1);
+  assert.equal(radarLength('curious'), radarLength('fantasy_only'));
+  assert.ok(radarLength('not_interested') < 0, 'No points inward');
+  assert.equal(radarLength('unfamiliar'), 0);
+  assert.equal(radarLength(undefined), null, 'unanswered draws no spoke');
 });

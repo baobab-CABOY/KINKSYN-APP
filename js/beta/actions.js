@@ -73,7 +73,7 @@ export const betaActionMethods = {
   },
 
   betaMapSetMode(mode) {
-    this.betaMap.mode = ['graph', 'brain', 'wheel', 'grid', 'list', 'reference'].includes(mode) ? mode : 'graph';
+    this.betaMap.mode = ['graph', 'brain', 'wheel', 'radar', 'grid', 'list', 'reference'].includes(mode) ? mode : 'graph';
     this.renderBeta();
   },
 

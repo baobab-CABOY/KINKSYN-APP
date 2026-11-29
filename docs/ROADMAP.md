@@ -1,0 +1,70 @@
+# KINKSYS / KINKSYN — Roadmap
+
+Living list of what comes next. Status: **done** · **beta** (shipped, needs feedback) · **next** · **later** · **idea**.
+Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](../CHANGELOG.md).
+
+| Area | Item | Status |
+|---|---|---|
+| Questionnaires | Snapshot (9 steps), modular Deep Map (9 modules) | beta (0.3.0) |
+| Questionnaires | Traditional checklist — 122 specific acts, private hard-limit column | beta (0.4.0) — content needs review |
+| Views | 2D graph, 3D brain, Wheel, Grid, List, Reference | beta (0.4.0) |
+| Views | **Wheel restyled** after community "feeling wheel" layouts (two rings, radial labels) | beta (0.4.1) |
+| Views | **Radargram** — one spoke per checklist answer (after the classic "BDSM radargram") | beta (0.4.1) |
+| Discovery | **Archetypes — "find yours"** (spec below) | **next** |
+| Views | Own "how it feels" wheel: emotions people look for in a scene, in original wording | idea |
+| Views | Save wheel / radargram as an image, with a sensitive-content warning before saving | later |
+| Checklist | Per-item notes, giving vs receiving split spokes on the radargram, printable checklist | later |
+| Sharing | Partner comparison for the beta model — only after a separate consent + privacy design | later |
+| Content | Reviewed definitions for all 36 concepts; owner review of provisional option lists | next |
+| Privacy | Prompt for a vault passphrase before writing private notes | next |
+
+---
+
+## Archetypes — "find yours" (next)
+
+**Goal:** help people find community words that may fit them (e.g. *rigger*, *brat*, *service submissive*,
+*switch*), learn what each means, and keep the ones that feel right — as self-description, never as a verdict.
+
+### How it reconciles with the beta rules
+The beta brief rules out *computed* archetypes, global scores and diagnoses. Archetypes therefore work as
+**self-identification with transparent suggestions**:
+
+1. **Browse** — an archetype library anyone can read (definition, what it often involves, common pairings,
+   common misconceptions, consent/safety notes, learning resources). No answers needed.
+2. **Suggestions with reasons** — from the user's own answers the app may list "archetypes you might relate to",
+   each with the exact answers that triggered it ("because you marked *Bondage and restraint* as *Appealing* with
+   *Doing / giving*"). Rule-based, documented, no hidden weights.
+3. **You decide** — for each archetype: *This is me* · *Maybe* · *Not me* (or ignore). Only "This is me / Maybe"
+   ever show anywhere. Several can be chosen; switching and changing over time is normal.
+4. **Never**: a percentage, a ranking, a single "your type is…", inference of consent, or use in matching/Dyad
+   (any partner use needs its own consent design first).
+
+### Data
+- Content: `js/data/archetypes-beta-v1.json` (versioned, reviewable like the checklist):
+  `{ id, label, aka[], definition, often_involves: [concept ids], directions: [direction ids], pairs_with: [archetype ids],
+  misconceptions[], safety_notes[], resources[], suggestion_rules: [{ concept_id, states_any[], directions_any[] }] }`.
+- Storage: `beta.archetypes = { ARC_RIGGER: { choice: 'me'|'maybe'|'not_me', updated_at } }` — vault migration via
+  `normalizeBeta` (empty default), included in export, deleted with beta answers.
+- Suggestions are computed on the fly from `beta.responses` / `beta.checklist` only (never `betaPrivate`).
+
+### Candidate library (draft, needs community review)
+Dominant · submissive · Switch · Top · bottom · Sadist · Masochist · Rigger · Rope bottom ("rope bunny") ·
+Brat · Brat tamer · Service submissive · Owner / Master / Mistress & slave (M/s, adults, negotiated) ·
+Caregiver & little (adults only) · Handler & pet · Primal (predator / prey) · Voyeur · Exhibitionist ·
+Fetishist (leather, latex, …) · Edge player · Sensualist · Kink-curious / Explorer.
+Wording should come from community sources and be checked for respectful, current usage.
+
+### UI
+- New beta tab **Archetypes**: library (search, filter by area), each card with "This is me / Maybe / Not me".
+- "Suggested for you" strip with the reasons shown inline and a *Why?* link to the exact answers.
+- Views: chosen archetypes as small badges in the detail panel of related concepts; optional archetype ring on the
+  wheel (outside the concepts), never sized or ordered by "fit".
+
+### Tests to add
+Content integrity (ids, concept/direction refs), suggestion rules are explainable and deterministic, "Not me" never
+renders outside the library, no percentages anywhere, nothing read from `betaPrivate`, vault migration.
+
+### Open questions for the owner
+1. Final archetype list and wording (community review?).
+2. Should suggestions be on by default, or opt-in ("Suggest archetypes from my answers")?
+3. Show archetypes on the classic graph too, or keep them beta-only?

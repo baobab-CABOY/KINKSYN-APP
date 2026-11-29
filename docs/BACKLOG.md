@@ -41,11 +41,15 @@ private notebook isolation, export/delete, beta tests (unit + browser).
 Done in 0.4.0-beta: traditional checklist (122 provisional items, private hard-limit column), 3D brain view,
 wheel, grid and reference views.
 
+Roadmap (bigger features, incl. **Archetypes — find yours**): see [`ROADMAP.md`](ROADMAP.md).
+
 Still open:
 - [ ] [content] **Checklist items are a provisional draft** (`js/data/checklist-beta-v1.json`): wording, coverage,
   risk levels and grouping need owner + community review. Age-role concept intentionally has no items.
-- [ ] [content] "Reference documents with the wheels": no such source documents were in the repo/Project; the Wheel and
-  Reference views are an interpretation. Add the intended documents and align the views to them.
+- [x] Reference images provided (BDSM radargram, emotional S/M feeling wheel) → Radargram view added, Wheel restyled
+  (0.4.1). The reference images are third-party works and are intentionally **not** stored in the public repo; the
+  feeling wheel's word list was not copied.
+- [ ] [ux] Radargram is dense with 100+ answers on phones; consider per-area pages or a giving/receiving split.
 - [ ] [ux] 3D view: dense centre at small sizes; consider "focus area" mode, label collision handling, and a
   reduced-detail mode for low-end phones. Usability-test whether people understand it is not anatomy.
 - [ ] [ux] Wheel labels are tiny on phones (tap still works); consider tap-to-zoom on a sector.

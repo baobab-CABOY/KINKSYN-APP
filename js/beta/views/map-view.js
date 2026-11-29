@@ -8,7 +8,7 @@ import { fitView, zoomAt, applyView } from '../map-controller.js';
 
 const labelFrom = (list, id) => list.find(o => o.id === id)?.label || id;
 
-export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
+export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['radar', 'Radargram'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
 
 export const betaMapView = {
   betaMapModel() {
@@ -37,7 +37,7 @@ export const betaMapView = {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-teal-300">Neural Node Map · beta</div>
-          <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, six ways to look at them</h2>
+          <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, seven ways to look at them</h2>
           <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines only show which area a concept belongs to. Grey = not answered.</p>
         </div>
         ${!answered ? `<div class="text-xs text-amber-200/90">Nothing answered yet — ${`<button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button>`}</div>` : ''}
@@ -64,6 +64,7 @@ export const betaMapView = {
     if (mode === 'list') return `<div id="betaMapList" class="p-3 sm:p-4 max-h-[70vh] overflow-y-auto">${this.renderBetaMapList()}</div>`;
     if (mode === 'brain') return this.renderBeta3D();
     if (mode === 'wheel') return this.renderBetaWheel();
+    if (mode === 'radar') return this.renderBetaRadar();
     if (mode === 'grid') return this.renderBetaGrid();
     if (mode === 'reference') return this.renderBetaReference();
     return `<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."

@@ -29,8 +29,11 @@ Open the app and choose **New · Beta** on the landing page (18+ confirmation re
 - **Deep Map** — 9 optional modules in any order; answer only the concepts you want, with several states at once.
 - **Checklist** — the traditional yes / maybe / no list of 122 specific acts with giving/receiving and experience
   columns, risk warnings, and an optional private hard-limit column.
-- **Views** — six ways to see your answers: 2D graph, rotating **3D brain**, **wheel**, grid, list and a printable
-  reference glossary. Unanswered stays neutral grey; nothing is scored.
+- **Views** — seven ways to see your answers: 2D graph, rotating **3D brain**, two-ring **wheel**, **radargram**
+  (one spoke per checklist answer), grid, list and a printable reference glossary. Unanswered stays neutral; nothing
+  is scored.
+
+Roadmap — including **Archetypes: find yours** — is in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **Your data** — where it is stored, encryption status, JSON export and delete.
 
 What it is not: no score, type, diagnosis, compatibility rating, sharing or matching. Answers are not consent.

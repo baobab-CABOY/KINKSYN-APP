@@ -75,7 +75,7 @@ def main():
         page.evaluate("app.betaConceptToggle('ACT_ROLEPLAY','relationship_states','appealing')")
         page.evaluate("app.betaConceptToggle('ACT_TICKLING','relationship_states','not_interested')")
         page.evaluate("app.betaGo('map')")
-        for mode in ["graph", "brain", "wheel", "grid", "list", "reference"]:
+        for mode in ["graph", "brain", "wheel", "radar", "grid", "list", "reference"]:
             page.evaluate(f"app.betaMapSetMode('{mode}')")
             page.wait_for_timeout(150)
             text = page.inner_text("#appRoot")
@@ -111,6 +111,8 @@ def main():
         # ---------- Wheel ----------
         page.evaluate("app.betaMapSetMode('wheel')")
         ok("wheel has 11 areas + 36 concepts", page.locator("#betaWheel [data-wheel-id]").count() == 47)
+        ok("checklist ring is opt-in", page.locator("#betaWheel [data-check-id]").count() == 0)
+        page.evaluate("app.betaMap.wheelChecklist = true; app.renderBeta()")
         ok("wheel checklist ring has every item", page.locator("#betaWheel [data-check-id]").count() == page.evaluate("app.betaContent.checklist.items.length"))
         ok("wheel shows interest / not interested", page.locator('#betaWheel [data-wheel-id="ACT_ROLEPLAY"]').get_attribute("data-kind") == "interest"
            and page.locator('#betaWheel [data-wheel-id="ACT_TICKLING"]').get_attribute("data-kind") == "no")
@@ -119,7 +121,20 @@ def main():
         page.locator('#betaWheel [data-wheel-id="ACT_SERVICE"]').click()
         ok("wheel segment opens detail", page.evaluate("app.betaMap.selected") == "ACT_SERVICE")
 
-        # ---------- Grid / Reference / detail ----------
+        # ---------- Radargram ----------
+        page.evaluate("app.betaMapSetMode('radar')")
+        answered = page.evaluate("Object.values(app.beta.checklist).filter(a => a.interest).length")
+        ok("radar draws one spoke per answered item", page.locator("#betaRadar [data-radar-id]").count() == answered)
+        ok("radar 'No' points inward (hatched)", page.locator('#betaRadar [data-radar-id="CHK_024"]').get_attribute("data-kind") == "no")
+        ok("radar never shows private hard limits", page.locator('#betaRadar [data-radar-id="CHK_028"]').count() == 0)
+        ok("radar shows no numeric scale", not any(ch.isdigit() for ch in page.evaluate("document.getElementById('betaRadar').textContent")))
+        page.evaluate("app.betaMap.radarAll = true; app.renderBeta()")
+        ok("radar can show unanswered items as guides", page.locator("#betaRadar text").count() >= 100)
+        page.evaluate("app.betaMap.radarAll = false; app.renderBeta()")
+        page.locator('#betaRadar [data-radar-id="CHK_024"]').click()
+        ok("radar spoke opens its concept", page.evaluate("app.betaMap.selected") == "ACT_SENSATION_PLAY")
+
+                # ---------- Grid / Reference / detail ----------
         page.evaluate("app.betaMapSetMode('grid')")
         ok("grid lists all 36 concepts", page.locator("#betaGrid [data-grid-id]").count() == 36)
         page.evaluate("app.betaMapSetMode('reference')")

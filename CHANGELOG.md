@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.1-beta — 2026-11-28
+### Added
+- **Radargram** view (Views → Radargram): one spoke per answered checklist item, grouped and coloured by area.
+  Yes reaches the outer ring, Maybe / Fantasy only the middle, No points inward. No numbers or totals; private hard
+  limits never appear. Area filter, search and "show unanswered items".
+- **Roadmap** (`docs/ROADMAP.md`) with the **Archetypes — "find yours"** spec: self-chosen community labels with
+  explained, dismissable suggestions; never a percentage or a single computed type.
+
+### Changed
+- **Wheel restyled** after community "feeling wheel" layouts: two rings (areas, concepts), bold curved area names,
+  large radial concept labels, black hub and separators. The checklist ring is now optional (off by default).
+- Tests: +1 unit test, 9 more browser checks (53 in `beta_views_smoke.py`).
+
 ## 0.4.0-beta — 2026-11-28
 ### Added
 - **Traditional checklist** (beta → "Checklist"): 122 specific acts grouped by area and concept, with the classic
