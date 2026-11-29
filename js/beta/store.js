@@ -23,7 +23,7 @@ export function defaultBeta() {
     domainResponses: {},
     deep: { answers: {}, lastModule: null },
     responses: {},
-    checklist: {}, // { CHK_xxx: { interest, roles[], experience, updated_at } } — traditional checklist
+    checklist: {}, // { CHK_xxx: { interest, roles[], experience, note?, updated_at } } — traditional checklist
     updatedAt: null
   };
 }
@@ -190,9 +190,18 @@ export function toggleChecklistRole(beta, itemId, role) {
   return commitChecklist(beta, itemId, cur);
 }
 
+// Per-item free-text note (user-authored: always escape when rendering). An item with only a note still counts as answered.
+export const CHECKLIST_NOTE_MAX = 2000;
+export function setChecklistNote(beta, itemId, text) {
+  const cur = { roles: [], ...(beta.checklist[itemId] || {}) };
+  const t = text == null ? '' : String(text).slice(0, CHECKLIST_NOTE_MAX);
+  if (t.trim()) cur.note = t; else delete cur.note;
+  return commitChecklist(beta, itemId, cur);
+}
+
 function commitChecklist(beta, itemId, cur) {
   cur.updated_at = now();
-  if (!cur.interest && !cur.experience && !cur.roles.length) delete beta.checklist[itemId];
+  if (!cur.interest && !cur.experience && !cur.roles.length && !(cur.note && String(cur.note).trim())) delete beta.checklist[itemId];
   else beta.checklist[itemId] = cur;
   beta.updatedAt = now();
   return beta.checklist[itemId] || null;

@@ -148,6 +148,136 @@ def main():
         page.evaluate("app.betaSelectNode('ACT_IMPACT_PLAY')")
         ok("detail never counts private hard limits", page.locator("#betaMapDetail", has_text="Checklist items (0/").count() == 1)
 
+        # ---------- Workstream C: checklist notes, copy list, print ----------
+        page.evaluate("app.betaMap.search = ''; app.betaMap.selected = null; app.betaGo('checklist')")
+        page.evaluate("app.betaChecklistGroup('DOM_SENSATION_IMPACT', true)")
+        NOTE = "NOTEMARK-zq7 <b>only with care</b>"
+        btn(item("CHK_024"), "Add note").click()
+        ok("note field opens and gets focus", page.evaluate("document.activeElement.id") == "chkNote-CHK_024")
+        page.fill("#chkNote-CHK_024", NOTE); page.dispatch_event("#chkNote-CHK_024", "change")
+        ok("checklist note saved in beta.checklist", page.evaluate("app.beta.checklist.CHK_024.note") == NOTE)
+        page.evaluate("app.renderBeta()")
+        ok("note visible (escaped) in its checklist item", page.input_value("#chkNote-CHK_024") == NOTE and "<b>only" not in page.inner_html('[data-check-item="CHK_024"]'))
+        ok("checklist buttons name their item for screen readers", btn(item("CHK_024"), "Yes").get_attribute("aria-describedby") == "chkl-CHK_024"
+           and btn(item("CHK_024"), "Yes").get_attribute("data-focus-key") == "chk:CHK_024:interest:appealing")
+        # Yes + hard limit: copy/print leave it out; a clarification hint shows only in the private column
+        page.evaluate("app.betaChecklistChoice('CHK_028','interest','appealing'); app.betaChecklistChoice('CHK_029','interest','curious')")
+        ok("Yes + hard limit shows a clarification hint in the private column", page.locator('[data-check-clash="CHK_028"]').count() == 1)
+        page.evaluate("app.betaChecklistSet('showPrivate', false)")
+        ok("clash hint hidden with the private column", page.locator('[data-check-clash]').count() == 0)
+        page.get_by_role("button", name=re.compile(r"^(✓ )?Copy my list$")).click()
+        ok("copy panel warns about the clipboard", page.locator("#betaChecklistCopy", has_text="other apps").count() == 1)
+        page.get_by_role("button", name=re.compile(r"^(✓ )?Show text$")).click()
+        copy = page.input_value("#betaCopyText")
+        ok("copy list has Yes/Maybe items", "Paddles" in copy and "Maybe / curious:" in copy)
+        ok("copy list excludes hard limits and No", "Spanking with a hand" not in copy and "Knife or blade" not in copy)
+        ok("copy list excludes notes unless ticked", "NOTEMARK" not in copy)
+        page.evaluate("app.betaChecklistChoice('CHK_029','interest','appealing'); app.betaChecklistNote('CHK_029','NOTE29-mark')")
+        page.check("#betaCopyNotes")
+        ok("copy list includes notes when ticked", "NOTE29-mark" in page.evaluate("app.betaChecklistCopyText()")
+           and "Spanking with a hand" not in page.evaluate("app.betaChecklistCopyText()"))
+        page.get_by_role("button", name=re.compile(r"^(✓ )?Copy to clipboard$")).click()
+        page.wait_for_timeout(200)
+        ok("copy to clipboard succeeds or falls back to selectable text", page.locator("#betaCopyText").count() == 1 or page.locator("#toastContainer", has_text="Copied").count() >= 1)
+        page.uncheck("#betaCopyNotes")
+        page.get_by_role("button", name=re.compile(r"^(✓ )?Print answered items$")).click()
+        ok("print view lists answered items only", page.locator('#betaChecklistPrint [data-print-item="CHK_024"]').count() == 1
+           and page.locator('#betaChecklistPrint [data-print-item="CHK_001"]').count() == 0)
+        ok("print view never shows hard limits or unticked notes", page.locator('#betaChecklistPrint [data-print-item="CHK_028"]').count() == 0
+           and "NOTEMARK" not in page.inner_text("#betaChecklistPrint"))
+        page.get_by_role("button", name=re.compile(r"^(✓ )?Back to checklist$")).click()
+        ok("print view returns to checklist", page.locator("[data-check-item]").count() > 0)
+        page.evaluate("app.betaChecklistChoice('CHK_028','interest','appealing')")  # clear again (keeps later checks valid)
+        # B's encrypt-first guard is honoured when present
+        page.evaluate("window.__g = 0; app.betaEnsurePrivateOk = () => { window.__g++; return false; }; app.betaChecklistLimit('CHK_029')")
+        ok("hard-limit toggle defers to betaEnsurePrivateOk", page.evaluate("window.__g") == 1 and page.evaluate("app.betaPrivate.checklistLimits.CHK_029") is None)
+        page.evaluate("delete app.betaEnsurePrivateOk")
+
+        # note: only checklist + detail panel
+        page.evaluate("app.betaGo('map'); app.betaMap.wheelChecklist = true")
+        page.evaluate("app.betaSelectNode('ACT_SENSATION_PLAY')")
+        ok("note visible in concept detail panel", page.locator("#betaMapDetail", has_text="NOTEMARK-zq7").count() == 1)
+        page.evaluate("app.betaMap.selected = null")
+        for mode in ["wheel", "radar", "grid", "brain", "list", "graph", "reference"]:
+            page.evaluate(f"app.betaMapSetMode('{mode}')"); page.wait_for_timeout(80)
+            ok(f"{mode}: note absent from view DOM", "NOTEMARK" not in page.content() and "NOTE29" not in page.content())
+
+        # ---------- Image export ----------
+        page.evaluate("app.betaMapSetMode('wheel')")
+        page.get_by_role("button", name="Save as image…").click()
+        ok("export shows the sensitive-content warning first", page.locator('#betaExportPanel[data-export-step="warn"]', has_text="private interests").count() == 1
+           and page.evaluate("app.betaExportUi.dataUrl") is None)
+        page.get_by_role("button", name="Cancel").click()
+        ok("export cancel closes the warning, nothing created", page.locator("#betaExportPanel").count() == 0 and page.evaluate("app.betaExportUi") is None)
+        page.get_by_role("button", name="Save as image…").click()
+        svg = page.evaluate("app.betaExportSvgMarkup('wheel').svg")
+        ok("export SVG has no item ids, hard-limit ids or handlers", "CHK_" not in svg and "onclick" not in svg and "NOTEMARK" not in svg and "YOUR WHEEL" in svg)
+        page.check("#betaExportNeutral")
+        ok("neutral export drops branding", "kinksys" not in page.evaluate("app.betaExportSvgMarkup('wheel').svg").lower())
+        with page.expect_download() as dl:
+            page.get_by_role("button", name="Save image").click()
+        d = dl.value
+        ok("Save image downloads a PNG with a neutral name", d.suggested_filename.startswith("image-") and d.suggested_filename.endswith(".png"))
+        ok("generated data URL is a PNG", page.evaluate("app.betaExportUi.dataUrl.startsWith('data:image/png;base64,') && app.betaExportUi.dataUrl.length > 5000"))
+        page.get_by_role("button", name="Open image").click()
+        page.wait_for_function("document.getElementById('betaExportImg')?.complete")
+        ok("Open image shows the PNG in-page", page.evaluate("document.getElementById('betaExportImg').naturalWidth") >= 1000)
+        page.get_by_role("button", name="Close").click()
+        ok("closing drops the image from memory", page.evaluate("app.betaExportUi") is None)
+        page.evaluate("app.betaMapSetMode('radar')")
+        page.get_by_role("button", name="Save as image…").click()
+        rsvg = page.evaluate("app.betaExportSvgMarkup('radar').svg")
+        ok("radar export SVG has no ids or hard-limit item", "CHK_" not in rsvg and "Spanking with a hand" not in rsvg)
+        page.get_by_role("button", name="Open image").click()
+        page.wait_for_function("document.getElementById('betaExportImg')?.complete")
+        ok("radar image opens in-page", page.evaluate("document.getElementById('betaExportImg').naturalWidth") >= 1000)
+        page.evaluate("app.betaMapSetMode('grid')")
+        ok("leaving the view drops the pending image", page.evaluate("app.betaExportUi") is None)
+
+        # ---------- Radar giving/receiving split ----------
+        page.evaluate("app.betaChecklistChoice('CHK_023','interest','appealing'); app.betaChecklistRole('CHK_023','doing_or_giving'); app.betaChecklistRole('CHK_029','being_observed'); app.betaMapSetMode('radar')")
+        page.check("#betaRadarSplit")
+        halves = page.locator('#betaRadar [data-radar-id="CHK_023"][data-split="1"] [data-half][data-on="1"]')
+        ok("split radar: two filled half-wedges for an item with both roles", halves.count() == 2)
+        ok("split radar: one-sided item has one empty half", page.locator('#betaRadar [data-radar-id="CHK_029"] [data-half="active"][data-on="0"]').count() == 1
+           and page.locator('#betaRadar [data-radar-id="CHK_029"] [data-half="receptive"][data-on="1"]').count() == 1)
+        ok("split radar: items without roles keep a whole spoke", page.locator('#betaRadar path[data-radar-id="CHK_024"]').count() == 1)
+        ok("split legend explains halves", page.locator("#betaRadarSplitLegend", has_text="receiving or being watched").count() == 1)
+        ok("split radar still has no numbers", not any(ch.isdigit() for ch in page.evaluate("document.getElementById('betaRadar').textContent")))
+        page.uncheck("#betaRadarSplit")
+
+        # ---------- Wheel area zoom ----------
+        page.evaluate("app.betaMapSetMode('wheel'); app.betaMap.wheelChecklist = false; app.renderBeta()")
+        page.locator('#betaWheel [data-wheel-id="DOM_POWER_EXCHANGE"]').click()
+        n_pe = page.evaluate("app.betaContent.conceptsByPrimaryDomain.DOM_POWER_EXCHANGE.length")
+        ok("wheel: tap an area zooms into it", page.get_attribute("#betaWheel", "data-wheel-zoom") == "DOM_POWER_EXCHANGE"
+           and page.locator("#betaWheel [data-wheel-id]").count() == n_pe + 1)
+        ok("wheel zoom: back button focused", page.evaluate("document.activeElement.id") == "betaWheelBack")
+        page.keyboard.press("Enter")
+        ok("wheel zoom: back to full wheel", page.locator("#betaWheel [data-wheel-id]").count() == 47)
+        page.locator('#betaWheel [data-wheel-id="DOM_SENSATION_IMPACT"]').focus(); page.keyboard.press("Enter")
+        ok("wheel zoom is keyboard accessible", page.get_attribute("#betaWheel", "data-wheel-zoom") == "DOM_SENSATION_IMPACT")
+        page.evaluate("app.betaWheelZoom(null)")
+
+        # ---------- 3D idle + focus ----------
+        page.evaluate("app.betaMapSetMode('brain'); app.betaMap.rot.auto = false; app.renderBeta()")
+        page.wait_for_timeout(300)
+        muts = page.evaluate("""() => new Promise(res => { let n = 0; const o = new MutationObserver(l => { n += l.length; });
+            o.observe(document.getElementById('beta3dSvg'), { attributes: true, subtree: true, childList: true });
+            setTimeout(() => { o.disconnect(); res(n); }, 1000); })""")
+        ok(f"3D idle: no DOM writes when not spinning ({muts})", muts <= 2)
+        tz = page.locator('#beta3dSvg .beta-node[data-id="DOM_POWER_EXCHANGE"]').get_attribute("transform")
+        page.get_by_role("button", name="Zoom in").click(); page.wait_for_timeout(100)
+        ok("3D idle: zoom button still redraws", page.locator('#beta3dSvg .beta-node[data-id="DOM_POWER_EXCHANGE"]').get_attribute("transform") != tz)
+        page.evaluate("app.betaBrain('auto')")  # spin on
+        page.wait_for_timeout(200)
+        page.locator('#beta3dSvg .beta-node[data-id="ACT_ROLEPLAY"]').focus()
+        t0 = page.locator('#beta3dSvg .beta-node[data-id="ACT_ROLEPLAY"]').get_attribute("transform")
+        page.wait_for_timeout(900)
+        ok("3D: focus stays on a node while spinning", page.evaluate("document.activeElement?.dataset?.id") == "ACT_ROLEPLAY"
+           and page.locator('#beta3dSvg .beta-node[data-id="ACT_ROLEPLAY"]').get_attribute("transform") != t0)
+        page.evaluate("app.betaBrain('auto')")  # spin off
+
         # ---------- Export + persistence ----------
         page.evaluate("app.betaGo('data')")
         default_export = page.evaluate("app.betaBuildExportText()")
@@ -179,6 +309,26 @@ def main():
         m.locator('#beta3dSvg .beta-node[data-id="DOM_POWER_EXCHANGE"]').tap()
         ok("mobile tap on 3D node opens detail", m.evaluate("app.betaMap.selected") == "DOM_POWER_EXCHANGE")
         ok("mobile 3D has no horizontal overflow", m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        # empty state counts checklist answers (review #18)
+        m.evaluate("app.betaMapSetMode('wheel')")
+        ok("mobile: empty state shown with nothing answered", m.locator("#betaMapEmpty").count() == 1)
+        m.evaluate("app.betaChecklistChoice('CHK_028','interest','appealing'); app.betaChecklistChoice('CHK_001','interest','curious'); app.betaChecklistRole('CHK_001','receiving')")
+        ok("empty state counts checklist answers", m.locator("#betaMapEmpty").count() == 0 and m.locator("#betaMapHint").count() == 1)
+        # wheel tap-to-zoom on a phone
+        m.locator('#betaWheel [data-wheel-id="DOM_POWER_EXCHANGE"]').tap()
+        ok("mobile wheel: tap zooms into area", m.get_attribute("#betaWheel", "data-wheel-zoom") == "DOM_POWER_EXCHANGE")
+        ok("mobile wheel zoom: no horizontal overflow", m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        m.locator("#betaWheelBack").tap()
+        ok("mobile wheel: back to full wheel", m.locator("#betaWheel [data-wheel-id]").count() == 47)
+        # radar one area at a time on phones
+        m.evaluate("app.betaMapSetMode('radar')")
+        first = m.get_attribute("#betaRadar", "data-area")
+        ok("mobile radar defaults to one area", bool(first) and m.locator("#betaRadarList li").count() >= 1)
+        m.locator("#betaRadarNext").tap()
+        ok("mobile radar next area", m.get_attribute("#betaRadar", "data-area") != first)
+        m.locator("#betaRadarAreasToggle").tap()
+        ok("mobile radar 'All areas' toggle", m.get_attribute("#betaRadar", "data-area") == "" and m.locator("#betaRadarList").count() == 0)
+        ok("mobile radar: no horizontal overflow", m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
         mctx.close()
         browser.close()
     httpd.shutdown()

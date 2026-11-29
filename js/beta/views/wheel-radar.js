@@ -4,6 +4,7 @@
 // Yes / Maybe / No the user picked for that single item.
 import { esc } from './ui-kit.js';
 import { DOMAIN_COLORS } from '../field-options.js';
+import { betaExportImageMethods } from '../export-image.js';
 
 // 'tried_before' describes experience, not interest, so it never counts as interest on its own.
 const INTEREST_STATES = ['appealing', 'want_to_explore', 'enjoy_or_would_choose_again', 'currently_practice', 'curious', 'fantasy_only', 'open_under_conditions'];
@@ -23,9 +24,35 @@ export function radarLength(interest) {
 
 const pt = (r, a) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
 const arc = (r0, r1, a0, a1) => {
+  if (a1 - a0 >= Math.PI * 2 - 1e-6) return ringPath(r0, r1); // a full circle can't be one SVG arc
   const large = a1 - a0 > Math.PI ? 1 : 0;
   return `M${pt(r1, a0)} A${r1} ${r1} 0 ${large} 1 ${pt(r1, a1)} L${pt(r0, a1)} A${r0} ${r0} 0 ${large} 0 ${pt(r0, a0)} Z`;
 };
+const ringPath = (r0, r1) => `M${r1} 0 A${r1} ${r1} 0 1 1 ${-r1} 0 A${r1} ${r1} 0 1 1 ${r1} 0 Z M${r0} 0 A${r0} ${r0} 0 1 0 ${-r0} 0 A${r0} ${r0} 0 1 0 ${r0} 0 Z`;
+
+// Giving / receiving split for the radargram. "Active" side = giving or watching, "receptive" = receiving or being watched.
+export const ACTIVE_ROLES = ['doing_or_giving', 'observing'];
+export const RECEPTIVE_ROLES = ['receiving', 'being_observed'];
+export function roleSides(roles = []) {
+  return { active: roles.some(r => ACTIVE_ROLES.includes(r)), receptive: roles.some(r => RECEPTIVE_ROLES.includes(r)) };
+}
+// Two half-wedges of equal length (the length still only mirrors the interest answer). No roles → null (full wedge).
+export function splitWedges(r, ang, half, roles = []) {
+  if (!roles.length) return null;
+  const s = roleSides(roles);
+  const wedge = (a0, a1) => `M0 0 L${pt(r, a0)} L${pt(r, a1)} Z`;
+  return [
+    { side: 'active', on: s.active, d: wedge(ang - half, ang) },
+    { side: 'receptive', on: s.receptive, d: wedge(ang, ang + half) }
+  ];
+}
+// Phones (< 640 px) start with one area at a time; `radarArea` = area id, '__all', or unset (= default for width).
+export function radarAreaMode(radarArea, width) {
+  if (radarArea === '__all') return false;
+  if (radarArea) return true;
+  return width < 640;
+}
+
 // Arc for <textPath>; reversed on the lower half so curved text stays upright.
 const textArc = (r, a0, a1) => {
   const mid = (a0 + a1) / 2;
@@ -55,39 +82,50 @@ function radialLabel(text, angle, r, { size = 12, max = 28, fill = '#e4e4e7', we
 }
 
 export const betaWheelRadarView = {
+  ...betaExportImageMethods,
+
   // ---- Wheel ---------------------------------------------------------------
+  // `betaMap.wheelArea` = area zoomed into (only its concepts, bigger labels), or null for the full wheel.
   renderBetaWheel() {
     const c = this.betaContent;
     const { model, matches } = this.betaMapModel();
     const byId = Object.fromEntries(model.nodes.map(n => [n.id, n]));
     const withChecklist = this.betaMap.wheelChecklist === true;
-    const groups = c.domains.map(d => ({ d, concepts: c.conceptsByPrimaryDomain[d.id] || [] })).filter(g => g.concepts.length);
+    const all = c.domains.map(d => ({ d, concepts: c.conceptsByPrimaryDomain[d.id] || [] })).filter(g => g.concepts.length);
+    const zoomId = all.some(g => g.d.id === this.betaMap.wheelArea) ? this.betaMap.wheelArea : null;
+    const groups = zoomId ? all.filter(g => g.d.id === zoomId) : all;
     const total = groups.reduce((s, g) => s + g.concepts.length, 0);
     const step = (Math.PI * 2) / total;
-    const R = { hub: 112, a0: 116, a1: 176, c0: 182, c1: withChecklist ? 348 : 384, k0: 352, k1: 384 };
+    const R = zoomId
+      ? { hub: 64, a0: 68, a1: 118, c0: 124, c1: withChecklist ? 348 : 384, k0: 352, k1: 384 }
+      : { hub: 112, a0: 116, a1: 176, c0: 182, c1: withChecklist ? 348 : 384, k0: 352, k1: 384 };
     const segs = [], labels = [], seps = [];
+    const key = (id, fn) => `onclick="${fn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${fn}}"`;
     let a = -Math.PI / 2;
     groups.forEach(({ d, concepts }, gi) => {
       const a0 = a, a1 = a + step * concepts.length;
       const dn = byId[d.id];
       const kindD = wheelKind(dn.relationship_states);
-      segs.push(`<path d="${arc(R.a0, R.a1, a0, a1)}" ${segStyle(kindD, dn.color)} opacity="${matches && !matches.has(d.id) ? 0.3 : 1}"
-        data-wheel-id="${d.id}" data-kind="${kindD}" role="button" tabindex="0" aria-label="${esc(`Area ${d.label}`)}"
-        onclick="app.betaSelectNode('${d.id}')" onkeydown="if(event.key==='Enter'){app.betaSelectNode('${d.id}')}" class="cursor-pointer"><title>${esc(d.label)}</title></path>`);
-      labels.push(`<path id="wa-${gi}" d="${textArc((R.a0 + R.a1) / 2, a0, a1)}" fill="none"/>
+      const areaFn = zoomId ? `app.betaSelectNode('${d.id}')` : `app.betaWheelZoom('${d.id}')`;
+      segs.push(`<path d="${arc(R.a0, R.a1, a0, a1)}" fill-rule="evenodd" ${segStyle(kindD, dn.color)} opacity="${matches && !matches.has(d.id) ? 0.3 : 1}"
+        data-wheel-id="${d.id}" data-kind="${kindD}" role="button" tabindex="0" aria-label="${esc(zoomId ? `Area ${d.label}: open details` : `Area ${d.label}: zoom in`)}"
+        ${key(d.id, areaFn)} class="cursor-pointer"><title>${esc(d.label)}</title></path>`);
+      if (!zoomId) {
+        labels.push(`<path id="wa-${gi}" d="${textArc((R.a0 + R.a1) / 2, a0, a1)}" fill="none"/>
         <text font-size="11.5" font-weight="800" letter-spacing="1.2" fill="${kindD === 'interest' ? '#0b0b10' : '#f4f4f5'}" font-family="Inter, sans-serif" pointer-events="none" dominant-baseline="middle">
           <textPath href="#wa-${gi}" startOffset="50%" text-anchor="middle">${esc(this.wheelAreaShort(d.label, (a1 - a0) * ((R.a0 + R.a1) / 2)))}</textPath></text>`);
+      }
       concepts.forEach((k, i) => {
         const ka0 = a0 + step * i, ka1 = ka0 + step;
         const n = byId[k.id];
         const kind = wheelKind(n.relationship_states);
-        segs.push(`<path d="${arc(R.c0, R.c1, ka0, ka1)}" ${segStyle(kind, n.color)} opacity="${matches && !matches.has(k.id) ? 0.3 : 1}"
+        segs.push(`<path d="${arc(R.c0, R.c1, ka0, ka1)}" fill-rule="evenodd" ${segStyle(kind, n.color)} opacity="${matches && !matches.has(k.id) ? 0.3 : 1}"
           data-wheel-id="${k.id}" data-kind="${kind}" role="button" tabindex="0"
           aria-label="${esc(`${k.label}: ${n.relationship_states.map(s => c.stateById[s]?.label).join(', ') || 'not answered'}`)}"
-          onclick="app.betaSelectNode('${k.id}')" onkeydown="if(event.key==='Enter'){app.betaSelectNode('${k.id}')}" class="cursor-pointer"><title>${esc(k.label)}</title></path>`);
-        seps.push(`<line x1="${pt(R.c0, ka0).split(' ')[0]}" y1="${pt(R.c0, ka0).split(' ')[1]}" x2="${pt(R.c1, ka0).split(' ')[0]}" y2="${pt(R.c1, ka0).split(' ')[1]}" stroke="#050507" stroke-width="1.2"/>`);
+          ${key(k.id, `app.betaSelectNode('${k.id}')`)} class="cursor-pointer"><title>${esc(k.label)}</title></path>`);
+        if (concepts.length > 1 || !zoomId) seps.push(`<line x1="${pt(R.c0, ka0).split(' ')[0]}" y1="${pt(R.c0, ka0).split(' ')[1]}" x2="${pt(R.c1, ka0).split(' ')[0]}" y2="${pt(R.c1, ka0).split(' ')[1]}" stroke="#050507" stroke-width="1.2"/>`);
         labels.push(radialLabel(k.label, (ka0 + ka1) / 2, R.c0 + 10, {
-          size: 12.5, max: withChecklist ? 24 : 29, weight: kind === 'interest' ? 700 : 500,
+          size: zoomId ? 19 : 12.5, max: zoomId ? (withChecklist ? 20 : 24) : withChecklist ? 24 : 29, weight: kind === 'interest' ? 700 : 500,
           fill: kind === 'interest' ? '#0b0b10' : n.answer_status === 'answered' ? '#ffffff' : '#a1a1aa'
         }));
         if (withChecklist) {
@@ -96,16 +134,28 @@ export const betaWheelRadarView = {
           items.forEach((it, j) => {
             const ans = this.beta.checklist[it.id];
             const kk = wheelKind(ans?.interest ? [ans.interest] : []);
-            segs.push(`<path d="${arc(R.k0, R.k1, ka0 + istep * j, ka0 + istep * (j + 1))}" ${segStyle(kk, n.color)} stroke="#050507" stroke-width="0.8"
+            segs.push(`<path d="${arc(R.k0, R.k1, ka0 + istep * j, ka0 + istep * (j + 1))}" fill-rule="evenodd" ${segStyle(kk, n.color)} stroke="#050507" stroke-width="0.8"
               data-check-id="${it.id}" data-kind="${kk}" onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(it.label)}</title></path>`);
           });
         }
       });
-      seps.push(`<line x1="${pt(R.a0, a0).split(' ')[0]}" y1="${pt(R.a0, a0).split(' ')[1]}" x2="${pt(R.c1, a0).split(' ')[0]}" y2="${pt(R.c1, a0).split(' ')[1]}" stroke="#050507" stroke-width="5"/>`);
+      if (!zoomId) seps.push(`<line x1="${pt(R.a0, a0).split(' ')[0]}" y1="${pt(R.a0, a0).split(' ')[1]}" x2="${pt(R.c1, a0).split(' ')[0]}" y2="${pt(R.c1, a0).split(' ')[1]}" stroke="#050507" stroke-width="5"/>`);
       a = a1;
     });
+    const zd = zoomId && c.domainById[zoomId];
+    const centre = zoomId
+      ? `<text text-anchor="middle" y="-6" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff" font-family="Inter, sans-serif" pointer-events="none">${esc(this.wheelAreaShort(zd.label, 110))}</text>
+         <text data-brand="1" text-anchor="middle" y="14" font-size="10" fill="#c084fc" font-family="Inter, sans-serif" pointer-events="none">kinksys beta</text>`
+      : `<text data-brand="1" text-anchor="middle" y="-20" font-size="19" font-weight="700" letter-spacing="5" fill="#ffffff" font-family="Inter, sans-serif">YOUR WHEEL</text>
+        <text data-brand="1" text-anchor="middle" y="6" font-size="11" letter-spacing="2" fill="#a1a1aa" font-family="Inter, sans-serif">AREAS · CONCEPTS${withChecklist ? ' · ITEMS' : ''}</text>
+        <text data-brand="1" text-anchor="middle" y="30" font-size="11" fill="#c084fc" font-family="Inter, sans-serif">kinksys beta</text>`;
     return `<div class="p-2 sm:p-4">
-      <svg id="betaWheel" viewBox="-400 -400 800 800" class="block w-full max-w-[760px] mx-auto h-auto" role="group" aria-label="Wheel: areas (inner ring) and concepts (outer ring)">
+      ${this.renderBetaExportPanel('wheel')}
+      ${zoomId ? `<div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+        <button type="button" id="betaWheelBack" onclick="app.betaWheelZoom(null)" class="min-h-[40px] px-3 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono text-teal-100">← Back to full wheel</button>
+        <span class="text-xs text-zinc-300">${esc(zd.label)}</span></div>` : ''}
+      <svg id="betaWheel" viewBox="-400 -400 800 800" class="block w-full max-w-[760px] mx-auto h-auto" role="group" data-wheel-zoom="${zoomId || ''}"
+        aria-label="${esc(zoomId ? `Wheel zoomed into ${zd.label}: its concepts in the outer ring` : 'Wheel: areas (inner ring, select one to zoom in) and concepts (outer ring)')}">
         <defs>${HATCH('wHatch')}</defs>
         <circle r="396" fill="#0b0b0f" stroke="#000" stroke-width="8"/>
         ${segs.join('')}
@@ -114,17 +164,28 @@ export const betaWheelRadarView = {
         ${withChecklist ? `<circle r="${R.k0 - 2}" fill="none" stroke="#050507" stroke-width="4"/>` : ''}
         <circle r="${R.hub}" fill="#000"/>
         ${labels.join('')}
-        <text text-anchor="middle" y="-20" font-size="19" font-weight="700" letter-spacing="5" fill="#ffffff" font-family="Inter, sans-serif">YOUR WHEEL</text>
-        <text text-anchor="middle" y="6" font-size="11" letter-spacing="2" fill="#a1a1aa" font-family="Inter, sans-serif">AREAS · CONCEPTS${withChecklist ? ' · ITEMS' : ''}</text>
-        <text text-anchor="middle" y="30" font-size="11" fill="#c084fc" font-family="Inter, sans-serif">kinksys beta</text>
+        ${centre}
       </svg>
       <div class="flex flex-wrap items-center justify-center gap-3 mt-3 text-[11px] text-zinc-300">
         ${[['interest', 'Some interest or curiosity (bright)'], ['no', 'Not interested (hatched)'], ['unsure', 'Other: unsure, unfamiliar, tried, private (dotted)'], ['none', 'Not answered (muted)']].map(([k, l]) =>
           `<span class="flex items-center gap-1.5"><svg width="20" height="14" aria-hidden="true"><defs>${HATCH(`lg-${k}`)}</defs><rect x="1" y="1" width="18" height="12" rx="2" ${segStyle(k, '#a855f7').replace('url(#wHatch)', `url(#lg-${k})`)}/></svg>${l}</span>`).join('')}
         <label class="flex items-center gap-1.5"><input type="checkbox" class="w-4 h-4 accent-purple-500" ${withChecklist ? 'checked' : ''} onchange="app.betaMap.wheelChecklist=this.checked; app.renderBeta()"/>Add checklist ring</label>
+        <label class="flex items-center gap-1.5"><span>Zoom into</span>
+          <select id="betaWheelZoomSelect" onchange="app.betaWheelZoom(this.value || null)" class="min-h-[32px] bg-black/60 border border-white/10 rounded-lg px-1.5 text-[11px] text-zinc-100">
+            <option value="">Full wheel</option>${all.map(g => `<option value="${g.d.id}" ${zoomId === g.d.id ? 'selected' : ''}>${esc(g.d.label)}</option>`).join('')}
+          </select></label>
+        ${this.renderBetaExportButton('wheel')}
       </div>
-      <p class="text-[11px] text-zinc-500 text-center mt-1">Four kinds of answer, with no order between them. Tap a segment for your exact answers. Hard limits never appear here.</p>
+      <p class="text-[11px] text-zinc-500 text-center mt-1">Four kinds of answer, with no order between them. Tap an area to zoom into it, or a concept for your exact answers. Hard limits never appear here.</p>
     </div>`;
+  },
+
+  betaWheelZoom(id) {
+    const c = this.betaContent;
+    this.betaMap.wheelArea = id && c.domainById[id] ? id : null;
+    if (this.betaMap.wheelArea) { this.betaMap.selected = id; this.betaMap.editing = false; }
+    this.renderBeta();
+    document.getElementById(this.betaMap.wheelArea ? 'betaWheelBack' : 'betaWheelZoomSelect')?.focus({ preventScroll: true });
   },
 
   wheelAreaShort(label, arcLen) {
@@ -136,28 +197,52 @@ export const betaWheelRadarView = {
   },
 
   // ---- Radargram -------------------------------------------------------------
+  // betaMap.radarSplit: giving | receiving half-wedges. betaMap.radarArea: one area at a time (default on phones).
   renderBetaRadar() {
     const c = this.betaContent;
     const cl = c.checklist;
-    const showAll = this.betaMap.radarAll === true;
-    const domains = this.betaMap.domains ? new Set(this.betaMap.domains) : null;
-    const q = (this.betaMap.search || '').trim().toLowerCase();
+    const m = this.betaMap;
+    const showAll = m.radarAll === true;
+    const split = m.radarSplit === true;
+    const domains = m.domains ? new Set(m.domains) : null;
+    const q = (m.search || '').trim().toLowerCase();
+    const areas = c.domains.filter(d => (!domains || domains.has(d.id))
+      && (c.conceptsByPrimaryDomain[d.id] || []).some(k => (c.checklistByConcept[k.id] || []).length));
+    const areaMode = radarAreaMode(m.radarArea, window.innerWidth) && areas.length > 0;
+    let area = null;
+    if (areaMode) {
+      area = areas.find(d => d.id === m.radarArea)
+        || areas.find(d => (c.conceptsByPrimaryDomain[d.id] || []).some(k => (c.checklistByConcept[k.id] || []).some(it => this.beta.checklist[it.id]?.interest)))
+        || areas[0];
+    }
     const order = [];
     c.domains.forEach(d => (c.conceptsByPrimaryDomain[d.id] || []).forEach(k => (c.checklistByConcept[k.id] || []).forEach(it => order.push({ it, d, k }))));
     const items = order.filter(({ it, d }) => (!domains || domains.has(d.id))
+      && (!area || d.id === area.id)
       && (!q || it.label.toLowerCase().includes(q))
       && (showAll || radarLength(this.beta.checklist[it.id]?.interest) !== null));
     const intLabel = id => cl.interest_options.find(o => o.id === id)?.label || 'Not answered';
+    const roleLabel = r => cl.role_options.find(o => o.id === r)?.label || r;
+    const ai = area ? areas.indexOf(area) : -1;
+    const areaNav = areaMode ? `<div class="flex items-center justify-center gap-2" role="group" aria-label="Radargram area">
+        <button type="button" id="betaRadarPrev" onclick="app.betaRadarArea('${areas[(ai - 1 + areas.length) % areas.length].id}')" aria-label="Previous area" class="min-w-[44px] min-h-[44px] rounded-xl border border-white/15 bg-black/40 text-zinc-100">‹</button>
+        <span id="betaRadarAreaLabel" class="text-xs text-white text-center min-w-[140px]" aria-live="polite">${esc(area.label)}</span>
+        <button type="button" id="betaRadarNext" onclick="app.betaRadarArea('${areas[(ai + 1) % areas.length].id}')" aria-label="Next area" class="min-w-[44px] min-h-[44px] rounded-xl border border-white/15 bg-black/40 text-zinc-100">›</button>
+      </div>` : '';
     const controls = `<div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-300">
       <label class="flex items-center gap-1.5"><input type="checkbox" class="w-4 h-4 accent-purple-500" ${showAll ? 'checked' : ''} onchange="app.betaMap.radarAll=this.checked; app.renderBeta()"/>Show unanswered items</label>
-      <span class="text-zinc-500">${items.length} spoke${items.length === 1 ? '' : 's'} · use Filters → Areas to focus</span></div>`;
+      <label class="flex items-center gap-1.5"><input id="betaRadarSplit" type="checkbox" class="w-4 h-4 accent-purple-500" ${split ? 'checked' : ''} onchange="app.betaMap.radarSplit=this.checked; app.renderBeta()"/>Split giving / receiving</label>
+      <button type="button" id="betaRadarAreasToggle" onclick="app.betaRadarArea('${areaMode ? '__all' : (areas[0]?.id || '__all')}')" aria-pressed="${!areaMode}"
+        class="min-h-[36px] px-3 rounded-lg border border-white/15 bg-black/40 font-mono text-zinc-200">${areaMode ? 'All areas' : 'One area at a time'}</button>
+      ${this.renderBetaExportButton('radar')}
+      <span class="text-zinc-500">Filters → Areas also focuses it</span></div>`;
     if (!items.length) {
-      return `<div class="p-6 text-center space-y-3"><p class="text-sm text-zinc-400">Your radargram draws one spoke per checklist item you answer.</p>
+      return `<div class="p-6 text-center space-y-3">${this.renderBetaExportPanel('radar')}${areaNav}<p class="text-sm text-zinc-400">${area ? 'No answered checklist items in this area yet.' : 'Your radargram draws one spoke per checklist item you answer.'}</p>
         <button type="button" onclick="app.betaGo('checklist')" class="min-h-[42px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Open the checklist</button>${controls}</div>`;
     }
-    const R = 300, R0 = 120, RMAYBE = R0 + (R - R0) * 0.6, RNO = 46;
+    const R = areaMode ? 210 : 300, R0 = areaMode ? 84 : 120, RMAYBE = R0 + (R - R0) * 0.6, RNO = areaMode ? 32 : 46;
     const step = (Math.PI * 2) / items.length;
-    const half = step * 0.42;
+    const half = step * (items.length === 1 ? 0.2 : 0.42);
     const len = v => (v === null ? null : v >= 0 ? R0 + (R - R0) * v : R0 - (R0 - RNO) * -v);
     const spokes = [], labels = [], guides = [], bands = [];
     let lastD = null, bandStart = -Math.PI / 2;
@@ -168,29 +253,52 @@ export const betaWheelRadarView = {
       const color = DOMAIN_COLORS[d.id] || '#a855f7';
       guides.push(`<line x1="0" y1="0" x2="${pt(R, ang).split(' ')[0]}" y2="${pt(R, ang).split(' ')[1]}" stroke="#ffffff" stroke-opacity="0.07"/>`);
       const kind = v === null ? 'none' : ans.interest === 'not_interested' ? 'no' : v === 0 ? 'unsure' : ans.interest === 'fantasy_only' ? 'fantasy' : 'interest';
-      const title = `${it.label} — ${intLabel(ans?.interest)}${ans?.roles?.length ? ` · ${ans.roles.map(r => cl.role_options.find(o => o.id === r)?.label).join('/')}` : ''}${ans?.experience ? ` · ${cl.experience_options.find(o => o.id === ans.experience)?.label}` : ''}`;
+      const title = `${it.label} — ${intLabel(ans?.interest)}${ans?.roles?.length ? ` · ${ans.roles.map(roleLabel).join('/')}` : ''}${ans?.experience ? ` · ${cl.experience_options.find(o => o.id === ans.experience)?.label}` : ''}`;
       if (v !== null && v !== 0) {
         const r = len(v);
         const fill = kind === 'no' ? 'fill="url(#rHatch)" stroke="#71717a"' : kind === 'fantasy' ? `fill="url(#rFant)" stroke="${color}"` : `fill="${color}" fill-opacity="0.85" stroke="#0b0b10"`;
-        spokes.push(`<path d="M0 0 L${pt(r, ang - half)} L${pt(r, ang + half)} Z" ${fill} stroke-width="1" data-radar-id="${it.id}" data-kind="${kind}"
-          onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(title)}</title></path>`);
+        const halves = split ? splitWedges(r, ang, half, ans.roles || []) : null;
+        if (halves) {
+          const halfSvg = h => !h.on
+            ? `<path d="${h.d}" fill="none" stroke="#71717a" stroke-width="1" stroke-dasharray="2 3" data-half="${h.side}" data-on="0"/>`
+            : h.side === 'active' ? `<path d="${h.d}" ${fill} stroke-width="1" data-half="active" data-on="1"/>`
+              : `<path d="${h.d}" ${fill} stroke-width="1" data-half="receptive" data-on="1"/><path d="${h.d}" fill="url(#rDots)" pointer-events="none"/>`;
+          spokes.push(`<g data-radar-id="${it.id}" data-kind="${kind}" data-split="1" onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(title)}</title>${halves.map(halfSvg).join('')}</g>`);
+        } else {
+          spokes.push(`<path d="M0 0 L${pt(r, ang - half)} L${pt(r, ang + half)} Z" ${fill} stroke-width="1" data-radar-id="${it.id}" data-kind="${kind}"
+            onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(title)}</title></path>`);
+        }
       } else if (v === 0) {
         spokes.push(`<path d="M${pt(R0 + 7, ang)} L${pt(R0, ang + 0.02)} L${pt(R0 - 7, ang)} L${pt(R0, ang - 0.02)} Z" fill="none" stroke="#e4e4e7" stroke-width="1.4"
           data-radar-id="${it.id}" data-kind="unsure" onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(title)}</title></path>`);
       }
-      labels.push(radialLabel(it.label, ang, R + 24, { size: items.length > 70 ? 8.5 : items.length > 40 ? 10 : 11.5, max: 30, fill: v === null ? '#71717a' : '#e4e4e7', weight: v === 1 ? 700 : 500 }));
+      const size = areaMode ? (items.length > 14 ? 20 : 26) : items.length > 70 ? 8.5 : items.length > 40 ? 10 : 11.5;
+      labels.push(radialLabel(it.label, ang, R + 24, { size, max: areaMode ? 18 : 30, fill: v === null ? '#71717a' : '#e4e4e7', weight: v === 1 ? 700 : 500 }));
       if (lastD && lastD.id !== d.id) { bands.push({ d: lastD, a0: bandStart, a1: -Math.PI / 2 + step * i }); bandStart = -Math.PI / 2 + step * i; }
       lastD = d;
     });
     bands.push({ d: lastD, a0: bandStart, a1: Math.PI * 1.5 });
     const colorOf = id => DOMAIN_COLORS[id] || '#a855f7';
-    const bandSvg = bands.map(b => `<path d="${arc(R + 6, R + 14, b.a0, b.a1)}" fill="${colorOf(b.d.id)}"><title>${esc(b.d.label)}</title></path>`).join('');
+    const bandSvg = bands.map(b => `<path d="${arc(R + 6, R + 14, b.a0, b.a1)}" fill-rule="evenodd" fill="${colorOf(b.d.id)}"><title>${esc(b.d.label)}</title></path>`).join('');
     const legend = [...new Map(bands.map(b => [b.d.id, b.d])).values()].map(d => `<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background:${colorOf(d.id)}"></span>${esc(d.label)}</span>`).join('');
+    const splitLegend = split ? `<div id="betaRadarSplitLegend" class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-300">
+        <span class="flex items-start gap-1.5 max-w-xl"><svg class="shrink-0" width="34" height="18" viewBox="-2 -17 34 18" aria-hidden="true"><path d="M0 0 L14 -15 L16 -15 L16 0 Z" fill="#a855f7"/><path d="M16 0 L16 -15 L18 -15 L32 0 Z" fill="#a855f7" fill-opacity="0.85"/><path d="M16 0 L16 -15 L18 -15 L32 0 Z" fill="url(#lgDots)"/><defs><pattern id="lgDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#0b0b10"/></pattern></defs></svg>
+          <span>Split spokes: <strong class="text-zinc-100">solid half</strong> = giving or watching · <strong class="text-zinc-100">dotted half</strong> = receiving or being watched · dashed outline = that side not picked</span></span>
+        <span class="text-zinc-500">Items with no role picked keep a whole spoke. Both halves always have the same length.</span></div>` : '';
+    const list = areaMode ? `<ul id="betaRadarList" class="max-w-xl mx-auto space-y-1 text-xs" aria-label="${esc(`Items in ${area.label}`)}">${items.map(({ it, k }) => {
+      const ans = this.beta.checklist[it.id];
+      return `<li><button type="button" onclick="app.betaSelectNode('${k.id}')" class="w-full flex justify-between gap-2 text-left px-2 py-1.5 rounded-lg bg-black/40 border border-white/[0.06] min-h-[40px]">
+        <span class="text-zinc-100">${esc(it.label)}</span><span class="text-purple-200 text-right shrink-0">${esc([intLabel(ans?.interest), (ans?.roles || []).map(roleLabel).join('/')].filter(Boolean).join(' · '))}</span></button></li>`;
+    }).join('')}</ul>` : '';
+    const vb = areaMode ? 'viewBox="-460 -460 920 920"' : 'viewBox="-520 -520 1040 1040"';
     return `<div class="p-2 sm:p-4 space-y-2">
-      <svg id="betaRadar" viewBox="-520 -520 1040 1040" class="block w-full max-w-[780px] mx-auto h-auto" role="img" aria-label="Radargram of your checklist answers: one spoke per item, longer for Yes, medium for Maybe, inward for No">
+      ${this.renderBetaExportPanel('radar')}
+      ${areaNav}
+      <svg id="betaRadar" ${vb} data-area="${area ? area.id : ''}" class="block w-full max-w-[780px] mx-auto h-auto" role="img" aria-label="${esc(`Radargram of your checklist answers${area ? ` in ${area.label}` : ''}: one spoke per item, longer for Yes, medium for Maybe, inward for No${split ? '; spokes split into giving and receiving halves' : ''}`)}">
         <defs>
           <pattern id="rHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#1c1c24"/><line x1="0" y1="0" x2="0" y2="6" stroke="#71717a" stroke-width="2"/></pattern>
           <pattern id="rFant" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="6" height="6" fill="#4c1d95"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c4b5fd" stroke-width="2"/></pattern>
+          <pattern id="rDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#0b0b10" fill-opacity="0.85"/></pattern>
         </defs>
         <circle r="${R + 16}" fill="#0b0b10"/>
         <circle r="${R}" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
@@ -198,13 +306,20 @@ export const betaWheelRadarView = {
         <circle r="${R0}" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.5"/>
         <circle r="${RNO}" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-dasharray="2 4"/>
         ${guides.join('')}${bandSvg}${spokes.join('')}
-        <circle r="10" fill="#000"/>
-        ${[['Yes', R], ['Maybe', RMAYBE], ['—', R0], ['No', RNO]].map(([t, r]) => `<text x="5" y="${(-r + 13).toFixed(0)}" font-size="11" fill="#c4b5fd" font-family="Inter, sans-serif" pointer-events="none">${t}</text>`).join('')}
+        <circle r="10" fill="#000" pointer-events="none"/>
+        ${[['Yes', R], ['Maybe', RMAYBE], ['—', R0], ['No', RNO]].map(([t, r]) => `<text x="5" y="${(-r + 13).toFixed(0)}" font-size="${areaMode ? 16 : 11}" fill="#c4b5fd" font-family="Inter, sans-serif" pointer-events="none">${t}</text>`).join('')}
         ${labels.join('')}
       </svg>
       ${controls}
-      <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-300">${legend}</div>
+      ${splitLegend}
+      ${list}
+      ${areaMode ? '' : `<div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-300">${legend}</div>`}
       <p class="text-[11px] text-zinc-500 text-center max-w-2xl mx-auto">One spoke per checklist item, in the order of the checklist. Length only mirrors the answer you picked — Yes reaches the outer ring, Maybe and Fantasy only (striped violet) the middle, No points inward (hatched), and Unsure / Don't know shows as a small diamond on the baseline. Nothing is added up or scored, and hard limits never appear.</p>
     </div>`;
+  },
+
+  betaRadarArea(id) {
+    this.betaMap.radarArea = id === '__all' || this.betaContent.domainById[id] ? id : null;
+    this.renderBeta();
   }
 };

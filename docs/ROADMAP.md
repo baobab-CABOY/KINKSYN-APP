@@ -12,8 +12,8 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 | Views | **Radargram** — one spoke per checklist answer (after the classic "BDSM radargram") | beta (0.4.1) |
 | Discovery | **Archetypes — "find yours"** (spec below) | **next** |
 | Views | Own "how it feels" wheel: emotions people look for in a scene, in original wording | idea |
-| Views | Save wheel / radargram as an image, with a sensitive-content warning before saving | later |
-| Checklist | Per-item notes, giving vs receiving split spokes on the radargram, printable checklist | later |
+| Views | Save wheel / radargram as an image, with a sensitive-content warning before saving | beta (night build) |
+| Checklist | Per-item notes, giving vs receiving split spokes on the radargram, printable checklist, copy my list | beta (night build) |
 | Sharing | Partner comparison for the beta model — only after a separate consent + privacy design | later |
 | Content | Reviewed definitions for all 36 concepts; owner review of provisional option lists | next |
 | Privacy | Prompt for a vault passphrase before writing private notes | next |

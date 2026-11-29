@@ -59,10 +59,10 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/data/questionnaire-beta-v1.json` (963) | **Owner's content source of truth**: 11 domains, 36 concepts, 12 states, 7 directions, Snapshot (9 q), Deep Map (9 modules). Don't edit for UI reasons |
 | `js/beta/content.js` (82) | `loadBetaContent` (fetch+validate+index, cached), `validateBetaContent`, `indexBetaContent`, `questionOptions`, `deepQuestionById` |
 | `js/beta/field-options.js` (91) | PROVISIONAL option lists (time/experience/enjoyment/conditions/boundary status), `DOMAIN_COLORS`, `STATE_CUES`, conflict rules |
-| `js/beta/store.js` (168) | Pure: `defaultBeta/defaultBetaPrivate`, `normalizeBeta*` (vault migration), `toggleListValue`, `setRecordField`, `clearRecord`, `toggleDomainState`, `findStateConflicts`, `hasBetaData`, `buildBetaExport` |
+| `js/beta/store.js` (168) | Pure: `defaultBeta/defaultBetaPrivate`, `normalizeBeta*` (vault migration), `toggleListValue`, `setRecordField`, `clearRecord`, `toggleDomainState`, `findStateConflicts`, `hasBetaData`, `buildBetaExport`, checklist setters incl. `setChecklistNote` |
 | `js/beta/model.js` (~205) | Pure: `buildBetaGraphModel(content, beta)` (no private arg by design), `visibleNodeIds`, `searchMatches`, `computeLayout` (2D force pass), `compute3DLayout` + `project3D` (3D brain) |
 | `js/beta/map-svg.js` (94) | SVG string builders: `renderNodeSvg` (state cues: rings/halo/glyphs/markers), `renderEdgesSvg`, `legendIcon` |
-| `js/beta/brain3d.js` (~160) | 3D brain view engine: `attachBrain3D` (rAF loop, self-stops when its SVG leaves the DOM; drag/keys rotate, wheel/pinch zoom, auto-spin, depth sort), `defaultRotation`. State in `app.betaMap.rot` |
+| `js/beta/brain3d.js` (~190) | 3D brain view engine: `attachBrain3D` (rAF only while spinning, else redraw per interaction via `app.beta3dKick`; pauses when hidden; cached attribute writes; depth sort frozen while a node has focus), `defaultRotation`. State in `app.betaMap.rot` |
 | `js/beta/map-controller.js` (105) | Pan/zoom/pinch on `#betaSvg`; view in `app.betaMap.view`; `fitView`, `zoomAt`, `applyView` (label scaling `--ls`) |
 | `js/beta/flow.js` (159) | Mixin `betaFlowMethods`: `openBeta` (locked-vault + 18+ gate), `betaGo`, `renderBeta`, `betaSave`, Snapshot nav, generic answer handlers (`betaToggleOption/PickOption/SetText`), notebook open |
 | `js/beta/actions.js` (180) | Mixin `betaActionMethods`: concept edits, private boundaries, map filters/selection, export, `betaDeleteAll` |
@@ -71,12 +71,15 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/views/concept-editor.js` | `renderBetaConceptEditor(cid, {context})` — `context:'map'` shows no boundary controls |
 | `js/beta/views/map-view.js` (~250) | "Views" page: `BETA_VIEW_MODES` switcher (graph/brain/wheel/radar/grid/list/reference), `renderBetaMapMain`, filters, 2D SVG, list, detail panel (+ `renderBetaChecklistSummary`), legend, `betaZoom` |
 | `js/beta/views/data-views.js` (~150) | `renderBeta3D` + `betaBrain(action)`, `renderBetaGrid`, `renderBetaReference` (re-exports `wheelKind`) |
-| `js/beta/views/wheel-radar.js` (~230) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring), `renderBetaRadar` (radargram: one spoke per checklist answer), pure `wheelKind`, `radarLength` |
-| `js/beta/views/checklist-view.js` (~160) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group`, `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
+| `js/beta/views/wheel-radar.js` (~300) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (one spoke per checklist answer; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
+| `js/beta/export-image.js` | Wheel/radar PNG export: warning step (`betaExportUi`), pure `sanitizeSvgMarkup` / `buildExportSvg` / `exportFileName`, canvas rasterise, download or in-page "Open image" |
+| `js/beta/checklist-text.js` | Pure: `buildChecklistCopyText` (Yes/Maybe/Fantasy lists), `buildChecklistPrintModel`; take an `exclude` list of hard-limit ids |
+| `js/beta/views/checklist-view.js` (~260) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group/Note`, copy panel (`betaChecklistCopy`), print view (`betaChecklistPrint`), `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
 | `js/beta/views/ui-kit.js` | `chip` (aria-pressed), `button`, `card`, `sectionTitle`, `esc` |
 | `tests/beta.test.mjs` | Node unit tests (content integrity, store, migration, model, isolation, export) — `node --test tests/*.test.mjs` |
 | `tests/beta_smoke.py` | Playwright beta flows, privacy isolation, vault migration (plain + encrypted), mobile tap — 45 checks |
-| `tests/beta_views_smoke.py` | Playwright: checklist, 3D brain, wheel, radargram, grid, reference, private-limit isolation across all views — 53 checks |
+| `tests/beta_views_smoke.py` | Playwright: checklist (+notes, copy list, print), 3D brain (idle loop, focus), wheel (+zoom), radargram (+split, phone areas), grid, reference, image export, private-limit isolation — 109 checks |
+| `tests/views.test.mjs` | Node unit tests for workstream C pure helpers (notes, copy/print builders, split geometry, export sanitising) |
 
 ## Recipes
 - **Add/edit a question** → `js/data/questions.js` (`weights` keys must be node ids). Quick track? add id to `QUICK_PULSE_IDS`. Update demo answers in `quiz.js` if needed. Then `node tools/gen-questionnaires.mjs` (CI fails if `docs/questionnaires/` is stale).

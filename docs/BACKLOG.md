@@ -49,12 +49,12 @@ Still open:
 - [x] Reference images provided (BDSM radargram, emotional S/M feeling wheel) → Radargram view added, Wheel restyled
   (0.4.1). The reference images are third-party works and are intentionally **not** stored in the public repo; the
   feeling wheel's word list was not copied.
-- [ ] [ux] Radargram is dense with 100+ answers on phones; consider per-area pages or a giving/receiving split.
+- [x] [ux] Radargram density on phones → one area at a time + item list, giving/receiving split (night build).
 - [ ] [ux] 3D view: dense centre at small sizes; consider "focus area" mode, label collision handling, and a
   reduced-detail mode for low-end phones. Usability-test whether people understand it is not anatomy.
-- [ ] [ux] Wheel labels are tiny on phones (tap still works); consider tap-to-zoom on a sector.
-- [ ] [ux] Checklist: per-item notes, "copy my yes/maybe list", printable checklist; partner comparison only after a
-  separate consent/privacy design (not in beta).
+- [x] [ux] Wheel tap-to-zoom on an area (night build). Full-wheel labels are still small on phones.
+- [x] [ux] Checklist: per-item notes, "copy my yes/maybe list", printable checklist (night build). Partner comparison
+  still only after a separate consent/privacy design (not in beta). Owner question: should notes be private (`betaPrivate`)?
 - [ ] [content] **Provisional field options** in `js/beta/field-options.js` (time context, experience, enjoyment,
   conditions, boundary statuses) were not defined in the content JSON — owner review needed; consider moving into the JSON.
 - [ ] [content] All 36 concept descriptions are "Neutral beta label. Expand with reviewed definition before production."
@@ -62,7 +62,10 @@ Still open:
 - [ ] [content] No curated `related_to` edges in the JSON yet (renderer supports `related_ids`).
 - [ ] [privacy] Consider requiring or strongly prompting a passphrase before writing the private notebook (today it
   follows the vault setting and is plaintext without one; the UI says so).
-- [ ] [privacy] Map screenshots/exports: no beta map image export exists; if added, warn about sensitive content (spec §8).
+- [x] [privacy] Wheel / radargram image export with a sensitive-content warning first (spec §8, night build). The 2D
+  graph and 3D views have no image export yet.
+- [ ] [ux] 3D view still re-orders nodes (Tab order changes) between focus sessions; a fixed focus order separate from
+  paint order would be cleaner.
 - [ ] [ux] Usability-test question wording, the multi-state legend, graph comprehension and phone interaction.
 - [ ] [ux] Snapshot SNAP_08 ("what next") is stored but doesn't route anywhere yet.
 - [ ] [ux] JSON import (restore an export) is not implemented.

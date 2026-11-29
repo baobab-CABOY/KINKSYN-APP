@@ -22,6 +22,22 @@ export function defaultRotation() {
   return { yaw: 0.6, pitch: -0.22, zoom: null, auto: !reducedMotion() };
 }
 
+// One module-level visibility listener: wakes whichever 3D view is currently attached.
+let activeKick = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && activeKick) activeKick(); });
+}
+
+// Write an attribute only when its value changed (the idle view does zero DOM writes).
+function setAttr(el, name, value) {
+  const cache = el.__b3d || (el.__b3d = {});
+  if (cache[name] === value) return;
+  cache[name] = value;
+  el.setAttribute(name, value);
+}
+
+// Render loop: runs every frame only while auto-spinning (and the tab is visible). Otherwise it draws once per
+// interaction (drag, pinch, wheel, keys, zoom buttons via app.beta3dKick) and then stops.
 export function attachBrain3D(app) {
   const svg = document.getElementById('beta3dSvg');
   if (!svg) return;
@@ -36,6 +52,7 @@ export function attachBrain3D(app) {
   let pinch = null;
   const pointers = new Map();
   let last = performance.now();
+  let pending = 0;
 
   const baseZoom = () => {
     const w = svg.clientWidth || 360, h = svg.clientHeight || 360;
@@ -43,18 +60,28 @@ export function attachBrain3D(app) {
   };
   if (!rot.zoom) rot.zoom = baseZoom();
 
+  const spinning = () => (app.betaMap.rot || rot).auto && !dragging && pointers.size === 0 && !document.hidden;
+
+  function schedule() {
+    if (pending || !document.body.contains(svg)) return;
+    pending = requestAnimationFrame(frame);
+  }
+
   function frame(now) {
-    if (!document.body.contains(svg)) return; // view was re-rendered or left: stop this loop
+    pending = 0;
+    if (!document.body.contains(svg)) { if (activeKick === schedule) activeKick = null; return; } // view left: stop
     const dt = Math.min(64, now - last);
     last = now;
-    if (rot.auto && !dragging && pointers.size === 0) rot.yaw += dt * 0.00018;
+    const r = app.betaMap.rot || rot;
+    if (spinning()) r.yaw += dt * 0.00018;
     draw();
-    requestAnimationFrame(frame);
+    if (spinning()) schedule();
   }
 
   function draw() {
+    const r = app.betaMap.rot || rot;
     const w = svg.clientWidth || 360, h = svg.clientHeight || 360;
-    const opts = { yaw: rot.yaw, pitch: rot.pitch, zoom: rot.zoom, cx: w / 2, cy: h / 2 };
+    const opts = { yaw: r.yaw, pitch: r.pitch, zoom: r.zoom, cx: w / 2, cy: h / 2 };
     const z0 = baseZoom();
     const proj = {};
     nodeEls.forEach(el => {
@@ -62,26 +89,28 @@ export function attachBrain3D(app) {
       const p = project3D(pos[id], opts);
       proj[id] = p;
       const front = Math.max(0, Math.min(1, 0.5 - p.z / (2 * R * 1.1))); // 1 = nearest
-      const s = 0.85 * (p.scale / rot.zoom) * Math.sqrt(rot.zoom / z0);
-      el.setAttribute('transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${s.toFixed(3)})`);
-      el.setAttribute('opacity', (0.28 + 0.72 * front).toFixed(2));
-      el.dataset.back = front < 0.45 ? '1' : '0';
+      const s = 0.85 * (p.scale / r.zoom) * Math.sqrt(r.zoom / z0);
+      setAttr(el, 'transform', `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) scale(${s.toFixed(3)})`);
+      setAttr(el, 'opacity', (0.28 + 0.72 * front).toFixed(2));
+      setAttr(el, 'data-back', front < 0.45 ? '1' : '0');
     });
     edgeEls.forEach(el => {
       const a = proj[el.dataset.s], b = proj[el.dataset.t];
       if (!a || !b) return;
-      el.setAttribute('x1', a.x.toFixed(1)); el.setAttribute('y1', a.y.toFixed(1));
-      el.setAttribute('x2', b.x.toFixed(1)); el.setAttribute('y2', b.y.toFixed(1));
+      setAttr(el, 'x1', a.x.toFixed(1)); setAttr(el, 'y1', a.y.toFixed(1));
+      setAttr(el, 'x2', b.x.toFixed(1)); setAttr(el, 'y2', b.y.toFixed(1));
       const front = Math.max(0, Math.min(1, 0.5 - (a.z + b.z) / (4 * R * 1.1)));
-      if (!el.dataset.hi) el.setAttribute('stroke-opacity', (0.04 + 0.16 * front).toFixed(3));
+      if (!el.dataset.hi) setAttr(el, 'stroke-opacity', (0.04 + 0.16 * front).toFixed(3));
     });
     shellEls.forEach((el, i) => {
-      el.setAttribute('d', SHELL_RINGS[i].map((pt, j) => {
+      setAttr(el, 'd', SHELL_RINGS[i].map((pt, j) => {
         const p = project3D(pt, opts);
         return `${j ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
       }).join(''));
     });
-    // Painter's order: far nodes first. Only touch the DOM when the order changes.
+    // Painter's order: far nodes first. Moving a focused element in the DOM blurs it and reshuffles the Tab
+    // order, so the order is frozen while a node has keyboard focus (review #4); it resumes on focusout.
+    if (nodesGroup.contains(document.activeElement)) return;
     const sorted = nodeEls.slice().sort((a, b) => proj[b.dataset.id].z - proj[a.dataset.id].z);
     const key = sorted.map(e => e.dataset.id).join();
     if (key !== order) {
@@ -107,6 +136,7 @@ export function attachBrain3D(app) {
       rot.zoom = Math.max(0.15, Math.min(4, rot.zoom * (d / pinch)));
       pinch = d;
       if (dragging) dragging.moved = true;
+      schedule();
       return;
     }
     if (!dragging) return;
@@ -118,6 +148,7 @@ export function attachBrain3D(app) {
     if (dragging.moved) {
       rot.yaw = dragging.yaw + dx * 0.008;
       rot.pitch = Math.max(-1.3, Math.min(1.3, dragging.pitch + dy * 0.008));
+      schedule();
     }
   });
   const end = e => {
@@ -128,12 +159,14 @@ export function attachBrain3D(app) {
       setTimeout(() => { app.betaMapDragged = false; }, 0);
       dragging = null;
     }
+    schedule(); // resume auto-spin (if on) or draw the final pose
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
   svg.addEventListener('wheel', e => {
     e.preventDefault();
     rot.zoom = Math.max(0.15, Math.min(4, rot.zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+    schedule();
   }, { passive: false });
   svg.addEventListener('keydown', e => {
     if (e.target !== svg) return;
@@ -143,8 +176,13 @@ export function attachBrain3D(app) {
     rot.yaw += k[0];
     rot.pitch = Math.max(-1.3, Math.min(1.3, rot.pitch + k[1]));
     rot.auto = false;
+    schedule();
   });
+  // Re-sort once focus leaves the nodes (the order was frozen while a node was focused).
+  nodesGroup.addEventListener('focusout', () => schedule());
 
+  activeKick = schedule;
+  app.beta3dKick = () => { last = performance.now(); schedule(); };
   draw();
-  requestAnimationFrame(frame);
+  schedule();
 }

@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased — night build
+
+### Views & checklist
+- **Save wheel / radargram as an image** (PNG). A sensitive-content warning always comes first (Cancel / Save image /
+  Open image). Optional **neutral image** (no app name, title or footer, neutral file name). "Open image" shows the PNG
+  on the page for long-press / right-click saving where downloads are blocked (artifact host). The exported SVG is
+  stripped of ids, data attributes, handlers and tooltips; private boundaries, hard limits and notes are never in it.
+- **Checklist notes** per item (stored in `beta.checklist[id].note`, included in the JSON export). Shown only on that
+  item and in the concept detail panel, never on wheel / radar / grid / 3D / graph / list. An item with only a note counts
+  as answered.
+- **Copy my list**: Yes / Maybe / Fantasy-only items as plain text (clipboard, with a selectable-text fallback and a
+  clipboard warning). Never includes hard limits; notes only when "Include my notes" is ticked.
+- **Printable checklist**: print-friendly page of answered items (hard limits never printed; notes optional).
+- Checklist: "Yes + hard limit" now shows a clarification hint in the private column (never auto-resolved);
+  answer buttons name their item for screen readers (`aria-describedby`) and carry `data-focus-key`s.
+- **Radargram giving / receiving split**: spokes with roles become two half-wedges (solid = giving / watching, dotted =
+  receiving / being watched, dashed outline = side not picked); same length, still no numbers.
+- **Radargram on phones**: one area at a time (< 640 px) with previous / next buttons, an "All areas" toggle and a
+  readable item list under the chart.
+- **Wheel zoom**: tap (or Enter on) an area to zoom into its concepts with bigger labels; "Back to full wheel" and a
+  "Zoom into" selector.
+- **3D brain**: the render loop now stops when idle (no spin, no drag) and redraws only on interaction; pauses while
+  the tab is hidden; skips unchanged attribute writes; never moves a focused node in the DOM (keyboard focus stays).
+- Views: "Nothing answered yet" now counts checklist answers (checklist-only users get a pointer to the Radargram);
+  the legend remembers being closed; phones under 400 px get a "List view" shortcut on the 2D graph; the grid no
+  longer shows per-answer tallies.
+
 ## 0.4.1-beta — 2026-11-28
 ### Added
 - **Radargram** view (Views → Radargram): one spoke per answered checklist item, grouped and coloured by area.
