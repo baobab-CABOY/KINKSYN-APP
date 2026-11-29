@@ -42,6 +42,7 @@ Roadmap (bigger features, incl. **Archetypes — find yours**): see [`ROADMAP.md
 Still open:
 - [ ] [content] **Negotiation content is provisional** (`js/data/negotiation-v1.js`): question wording, limit/health
   cross-checks, safety notes, play examples and safer swaps need owner + educator review. No generated readable copy yet.
+- [ ] [negotiate] Flash cards: no PNG/lock-screen export yet (would need the sensitive-image warning from the roadmap).
 - [ ] [negotiate] Pair answers are visible to both while answering (same screen). Consider a "cover my column" mode
   for answers someone wants to give before seeing the other's.
 - [ ] [content] **Checklist items are a provisional draft** (`js/data/checklist-beta-v1.json`): wording, coverage,

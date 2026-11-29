@@ -129,6 +129,9 @@ export const NEGOTIATION_QUESTIONS = [
       { id: 'veto', label: 'The follower can veto any order' }
     ] },
   // ---- limits & care ----
+  { id: 'loves', who: 'pair', type: 'text', versions: ['short', 'long'], title: 'Remember this',
+    prompt: 'One or two things you love that your partner should remember — a few words each (e.g. "slow neck kisses", "hearing my name").',
+    help: 'These go on your flash card.' },
   { id: 'limits', who: 'pair', type: 'multi', versions: ['short', 'long'], title: 'Off-limits today',
     prompt: "What's off the table for you today?",
     note: 'Other limits, in your own words',
@@ -302,6 +305,26 @@ export const SAFER_SWAPS = {
   CHK_027: 'Control without touching breath: a hand resting on the collarbone or chest, wrists held, a whispered order.',
   CHK_043: 'Floor rope: a simple chest or wrist tie while lying down, shears within reach.',
   CHK_055: 'Struggle play with a tap-out that is always respected, and the story kept in words — leave CNC for long, separate conversations.'
+};
+
+// Flash cards: short wording for the pocket card each person keeps about the other.
+export const CARD_LIMITS = {
+  face: 'No face', neck: 'No neck', chest: 'No chest', genitals: 'No genitals', no_sex: 'No sex today',
+  clothed: 'Stays clothed', no_marks: 'No marks', no_restraint: 'No restraint', no_photos: 'No photos'
+};
+export const CARD_HEALTH = {
+  joints: { level: 'careful', text: 'Easy on joints / back / wrists' },
+  breathing: { level: 'never', text: 'Nothing that restricts breathing' },
+  circulation: { level: 'careful', text: 'Watch circulation — loose ties, short holds' },
+  meds: { level: 'careful', text: 'Bruises or bleeds more easily' },
+  latex: { level: 'never', text: 'No latex' },
+  mobility: { level: 'careful', text: 'Cushions — easy on kneeling / holding positions' },
+  emotional: { level: 'careful', text: 'Tender today — check in often' }
+};
+export const CARD_STATE = {
+  checkin: { gentle: 'Gentle today', tired: 'Tired — keep it short', not_today: 'NOT TODAY' },
+  substances: { light: 'Had a drink — nothing risky', impaired: 'Impaired — cuddles only' },
+  marks: { none: 'No marks', hidden: 'Marks only where clothes hide them' }
 };
 
 export const ZONE_INFO = {

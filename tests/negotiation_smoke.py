@@ -77,6 +77,12 @@ def main():
         btn(page.locator('[data-nego-col="b"]'), "Okay — gentle please").click()
         ok("pair answers stored per person", page.evaluate("app.nego.answers.checkin") == {"a": "grounded", "b": "gentle"})
 
+        # Flash cards: live panel updates as you answer.
+        page.get_by_role("button", name="Flash cards").click()
+        ok("flash card panel shows one card per person", page.locator("[data-nego-card]").count() == 2)
+        ok("card warns when no stop signal yet", page.locator('[data-nego-card="a"]', has_text="No stop signal yet").count() == 1)
+        ok("card shows today's state", page.locator('[data-nego-card="b"] [data-card-sec="careful"]', has_text="Gentle today").count() == 1)
+
         # Jump to activities.
         page.evaluate("""(() => { const b=[...document.querySelectorAll('[aria-label=Steps] button')].find(x=>x.textContent.trim()==='What to play with'); b.click(); })()""")
         ok("activities targeted from checklists", page.get_by_text("Targeted from your checklists").count() == 1)
@@ -99,6 +105,16 @@ def main():
         # Summary
         page.evaluate("app.negoGoStep(999)")
         ok("summary shows three zones", page.locator("[data-nego-zone]").count() == 3)
+        ok("summary shows flash cards", page.locator("[data-nego-cards] [data-nego-card]").count() == 2)
+        ok("card: both-yes item under Loves", page.locator('[data-nego-card="a"] [data-card-sec="loves"]', has_text="Blindfolds").count() == 1)
+        ok("card: a person's no under their Never", page.locator('[data-nego-card="b"] [data-card-sec="never"]', has_text="No spanking with a hand").count() == 1)
+        ok("card: refused item not under the other's Loves", page.locator('[data-nego-card="a"] [data-card-sec="loves"]', has_text="Spanking").count() == 0)
+        page.get_by_role("button", name="Scene mode").click()
+        ok("scene mode opens partner card full screen", page.locator('[data-nego-fullcard="b"]').count() == 1)
+        page.get_by_role("button", name="Show Robin's card").click()
+        ok("scene mode switches card", page.locator('[data-nego-fullcard="a"]').count() == 1)
+        page.locator('[data-nego-fullcard] button', has_text="Close").click()
+        ok("scene mode closes", page.locator("[data-nego-fullcard]").count() == 0)
         z = lambda zone, item: page.locator(f'[data-nego-zone="{zone}"] [data-nego-result="{item}"]').count() == 1
         ok("both yes → fun", z("fun", "CHK_048"))
         ok("yes + maybe → grey", z("grey", "CHK_034"))
@@ -133,6 +149,8 @@ def main():
             page.locator(f'[data-nego-demo="{d}"]').click()
             counts = [page.locator(f'[data-nego-zone="{zz}"] [data-nego-result]').count() for zz in ["fun", "grey", "danger"]]
             ok(f"demo {d}: all three zones filled", all(c > 0 for c in counts))
+            ok(f"demo {d}: both flash cards have loves + aftercare", page.locator('[data-nego-card] [data-card-sec="loves"]').count() == 2
+               and page.locator('[data-nego-card] [data-card-sec="after"]').count() == 2)
             page.get_by_role("button", name="Leave negotiation").click()
         page.locator('[data-nego-demo="impact_couple"]').click()
         page.evaluate("app.negoGoStep(0)")
@@ -149,6 +167,8 @@ def main():
         m.check("#betaAgeCheck"); m.evaluate("app.betaConfirmAge()")
         m.locator('[data-nego-demo="first_date"]').tap()
         ok("mobile: summary renders", m.locator("[data-nego-zone]").count() == 3)
+        m.get_by_role("button", name="Scene mode").tap()
+        ok("mobile: scene mode card readable", m.locator('[data-nego-fullcard="b"]').count() == 1)
         ok("mobile: no horizontal overflow", m.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
         browser.close()
     httpd.shutdown()

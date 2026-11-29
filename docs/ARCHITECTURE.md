@@ -285,6 +285,13 @@ low intensity / gentle with elevated items, or both checklists wanting only the 
 Scene-wide `sceneFlags`: option flags, same role, intensity gap ≥ 2, one-sided degrading words, no stop signal
 (danger), non-verbal-risk items without a non-verbal signal, safer-sex gaps, latex + barriers.
 
+**Flash cards** (`cards.js`, pure): `flashCard(nego, content, who)` → `{ name, role, blocked, stop, feel, never, careful,
+loves, after }`; each list is `{ shown (≤6), more }`. Never = person's limits (`CARD_LIMITS`), limit note, never-level
+health (`CARD_HEALTH`), "no marks", words to avoid, their No items (unless a limit already covers them). Careful =
+today's state (`CARD_STATE`), careful-level health + note, triggers, their Maybe items. Loves = own words (`loves`
+question) first, their Yes items in fun (or grey "slowly", unless the partner said no), liked words. Rebuilt on every
+render, so they follow the answers. Scene mode state: `app.negoCardFullWho`.
+
 **Privacy / consent design** (first partner use of beta data):
 - In person, one screen. Person A's checklist is used only if A leaves the box ticked; B's only if B's export is
   imported in this tab. `cleanChecklist` keeps `interest` + `roles`; anything else (incl. `private_boundaries` in an

@@ -14,6 +14,7 @@ import { betaWheelRadarView } from './beta/views/wheel-radar.js';
 import { betaArchetypesView } from './beta/views/archetypes-view.js';
 import { betaNegotiationView } from './beta/views/negotiation-view.js';
 import { negotiationMethods } from './beta/negotiation/actions.js';
+import { betaNegotiationCardsView } from './beta/views/negotiation-cards.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -63,6 +64,8 @@ export const app = {
   betaArchetypeUi: null, // archetypes library UI: { search, area, open[], why[] } (view-only)
   nego: null, // negotiation in progress (session only; saved only on explicit consent → betaPrivate.negotiations)
   negoDraft: null,
+  negoCardsOpen: false, // flash-card panel on question steps
+  negoCardFullWho: null, // 'a' | 'b' while a card is shown full screen (scene mode)
 };
 
 Object.assign(
@@ -89,5 +92,6 @@ Object.assign(
   betaWheelRadarView,
   betaArchetypesView,
   betaNegotiationView,
-  negotiationMethods
+  negotiationMethods,
+  betaNegotiationCardsView
 );

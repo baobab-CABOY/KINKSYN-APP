@@ -14,6 +14,7 @@ export const NEGOTIATION_DEMOS = [
       Object.assign(n.answers, {
         checkin: P('grounded', 'gentle'), substances: P('sober', 'light'),
         frame: S('sensual'), duration: S('medium'), roles: P('lead', 'follow'),
+        loves: P('slow neck kisses, being asked what I want', 'hearing "good", ice on my back'),
         limits: P(['no_photos'], ['no_sex', 'no_marks']), limits_note: P('', 'Please no hair pulling'),
         signals: S(['traffic', 'checkins']),
         aftercare: P(['cuddles', 'talk'], ['water', 'blanket', 'reassurance'])
@@ -57,6 +58,7 @@ export const NEGOTIATION_DEMOS = [
         impact_detail: S(['warmup', 'fleshy', 'build_slow', 'no_spine']),
         bondage_detail: S(['shears', 'hands', 'never_alone']),
         power_detail: S(['scene_only', 'opening', 'closing', 'titles']),
+        loves: P('hearing River count out loud', 'counting the strokes, being held tight after'),
         limits: P([], ['face']), marks: P('hidden', 'hidden'),
         words: P(['praise', 'titles', 'degrading'], ['praise', 'titles']), words_note: P('', 'No comments about weight'),
         triggers: P('', 'Being ignored after the scene'),
@@ -90,6 +92,7 @@ export const NEGOTIATION_DEMOS = [
         health: P(['circulation'], ['none']), feelings: P(['held', 'released'], ['held', 'seen']),
         frame: S('explore'), duration: S('open'), intensity: P('2', '4'), roles: P('follow', 'follow'),
         bondage_detail: S(['shears']), roleplay_detail: S('Strangers at a gallery opening; "curtain" ends the scene.'),
+        loves: P('leather against my skin', 'eye contact'),
         limits: P(['no_photos'], []), marks: P('none', 'any'),
         words: P(['pet_names'], ['praise', 'dirty']), media: S('talk'),
         safer_sex: S(['not_relevant']), signals: S(['word']), signals_note: S('red'),
