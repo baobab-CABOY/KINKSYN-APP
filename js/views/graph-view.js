@@ -7,6 +7,11 @@ export const graphView = {
         <div class="flex-1 flex flex-col bg-[#08080c] relative min-w-0">
           <div id="canvasWrapper" class="relative w-full flex-1 min-h-[340px] sm:min-h-[430px]">
             <canvas id="neuralCanvas"></canvas>
+            ${this.ephemeralProfile ? `
+            <div role="status" class="absolute bottom-3 left-3 right-3 sm:right-auto z-10 glass-panel rounded-xl px-3 py-2 border border-amber-400/40 text-[11px] font-mono text-amber-100 flex flex-wrap items-center gap-2">
+              <span>${this.ephemeralProfile.kind === 'preview' ? 'Shared map preview — not saved, not your profile' : 'Demo map — not saved'}</span>
+              <button type="button" onclick="app.goHome()" class="px-2 py-1 rounded-lg border border-white/15 hover:bg-white/10 text-zinc-100">${this.ephemeralProfile.kind === 'preview' ? 'Close preview' : 'Leave demo'}</button>
+            </div>` : ''}
 
             <div class="absolute top-3 left-3 right-3 sm:right-auto flex flex-wrap items-center gap-1.5 z-10 pointer-events-auto">
               <div class="glass-panel rounded-xl p-1 flex items-center gap-1">

@@ -5,6 +5,35 @@ import { toggleDomainState } from './store.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']); // also flagged in JSON via private_by_default
 
+// SNAP_08 option → where the Snapshot finish button goes. Unmapped options fall back to the map.
+const SNAP_NEXT = {
+  'Explore my map': { route: 'map', toast: 'Snapshot saved — here is your map' },
+  'Learn vocabulary': { route: 'map', mode: 'reference', toast: 'Snapshot saved — here is the vocabulary reference' },
+  'Complete the Deep Map': { route: 'deep', toast: 'Snapshot saved — continue with the Deep Map' },
+  'Reflect privately': { route: 'deep', module: 'DEEP_H', toast: 'Snapshot saved — your private notebook is below' },
+  'Stop here for now': { route: 'home', toast: 'Snapshot saved — come back any time' },
+  default: { route: 'map', toast: 'Snapshot saved — here is your map' }
+};
+
+// ---- Focus restore helpers (renderBeta) ------------------------------------
+const FOCUS_ATTRS = ['data-focus-key', 'onclick', 'onchange', 'oninput'];
+function focusRef(el, root) {
+  if (el.id) return { id: el.id };
+  for (const attr of FOCUS_ATTRS) {
+    const val = el.getAttribute(attr);
+    if (val) {
+      const same = [...root.querySelectorAll(`[${attr}]`)].filter(x => x.getAttribute(attr) === val);
+      return { attr, val, index: Math.max(0, same.indexOf(el)) };
+    }
+  }
+  return null;
+}
+function findFocusRef(ref, root) {
+  if (ref.id) return document.getElementById(ref.id);
+  const same = [...root.querySelectorAll(`[${ref.attr}]`)].filter(x => x.getAttribute(ref.attr) === ref.val);
+  return same[ref.index] || same[0] || null;
+}
+
 export const betaFlowMethods = {
   async openBeta(route = 'home') {
     if (this.vaultStatus === 'locked') {
@@ -57,16 +86,17 @@ export const betaFlowMethods = {
   renderBeta() {
     if (this.view !== 'beta') return;
     const y = window.scrollY;
-    // Keep keyboard focus (e.g. a search box) across the re-render.
-    const active = document.activeElement;
-    const focusId = active && active.id ? active.id : null;
-    const caret = focusId && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+    // Keep keyboard focus across the re-render: by id, else by data-focus-key (ui-kit chip/button),
+    // else by the onclick/onchange string; duplicates are matched by their position among equals.
     const root = document.getElementById('appRoot');
+    const active = document.activeElement;
+    const ref = root && active && active !== document.body && root.contains(active) ? focusRef(active, root) : null;
+    const caret = ref && typeof active.selectionStart === 'number' ? active.selectionStart : null;
     if (root) root.innerHTML = this.renderBetaView();
     this.afterBetaRender();
     window.scrollTo(0, y);
-    if (focusId) {
-      const el = document.getElementById(focusId);
+    if (ref) {
+      const el = findFocusRef(ref, root);
       if (el) {
         el.focus({ preventScroll: true });
         if (caret !== null && el.setSelectionRange) try { el.setSelectionRange(caret, caret); } catch (_) { /* ignore */ }
@@ -88,11 +118,59 @@ export const betaFlowMethods = {
     window.scrollTo(0, 0);
   },
 
+  // SNAP_08 ("What would you like to do next?") picks where "Save & see my map" goes.
   betaSnapFinish() {
     this.beta.snapshot.completedAt = new Date().toISOString();
     this.betaSave();
-    this.showToast('Snapshot saved — here is your map');
-    this.betaGo('map');
+    const next = SNAP_NEXT[this.beta.snapshot.answers.SNAP_08?.value] || SNAP_NEXT.default;
+    if (next.mode) this.betaMap.mode = next.mode;
+    this.showToast(next.toast);
+    if (next.route === 'deep') this.betaGo('deep', next.module || null);
+    else this.betaGo(next.route);
+  },
+
+  // True when any concept, area or checklist answer exists (for empty states, e.g. map-view).
+  betaHasAnyAnswers() {
+    const b = this.beta || {};
+    return Object.keys(b.responses || {}).length > 0
+      || Object.keys(b.domainResponses || {}).length > 0
+      || Object.keys(b.checklist || {}).length > 0;
+  },
+
+  // ---- Passphrase prompt before the first private write (owner decision) ----
+  // Returns true when it is OK to write to betaPrivate now (a passphrase is set, or the user chose to
+  // continue without encryption earlier this session). Otherwise shows an in-page prompt and returns false;
+  // `next` runs after the user continues without encryption, or after they save with a passphrase.
+  betaEnsurePrivateOk(next) {
+    if (this.vaultPassphrase || this.betaPrivateOkSession) return true;
+    this.askInPage({
+      title: 'Encrypt your private notes first?',
+      text: 'Private boundaries and the notebook are the most sensitive part of this beta. Right now this vault is saved in this browser without encryption. Set a passphrase so they are stored encrypted (it cannot be recovered if forgotten), or continue without encryption for this session.',
+      buttons: [
+        { id: 'pass', label: 'Set a passphrase (recommended)', variant: 'teal' },
+        { id: 'plain', label: 'Continue without encryption' }
+      ]
+    }).then(choice => {
+      if (choice === 'plain') {
+        this.betaPrivateOkSession = true;
+        if (typeof next === 'function') next();
+      } else if (choice === 'pass') {
+        this.betaPrivatePendingNext = typeof next === 'function' ? next : null;
+        this.openVaultModal();
+      } else {
+        this.renderBeta(); // dismissed: put controls (e.g. a boundary select) back to the stored value
+      }
+    });
+    return false;
+  },
+
+  // Called by the vault after a save; runs a private write that waited for a passphrase.
+  betaRunPendingPrivateWrite() {
+    const next = this.betaPrivatePendingNext;
+    if (!next || !this.vaultPassphrase) return;
+    this.betaPrivatePendingNext = null;
+    this.closeModal('vaultModal');
+    next();
   },
 
   // ---- Generic answers (Snapshot + Deep Map) ------------------------------
@@ -110,6 +188,7 @@ export const betaFlowMethods = {
   },
 
   betaToggleOption(qid, idx) {
+    if (this.betaIsPrivateQuestion(qid) && !this.betaEnsurePrivateOk(() => this.betaToggleOption(qid, idx))) return;
     const q = this.betaQuestion(qid);
     const opt = questionOptions(this.betaContent, q)[idx];
     if (!opt) return;
@@ -123,6 +202,7 @@ export const betaFlowMethods = {
   },
 
   betaPickOption(qid, idx) {
+    if (this.betaIsPrivateQuestion(qid) && !this.betaEnsurePrivateOk(() => this.betaPickOption(qid, idx))) return;
     const q = this.betaQuestion(qid);
     const opt = questionOptions(this.betaContent, q)[idx];
     if (!opt) return;
@@ -141,6 +221,10 @@ export const betaFlowMethods = {
   },
 
   betaSetText(qid, el) {
+    if (this.betaIsPrivateQuestion(qid)) {
+      const value = el ? el.value : '';
+      if (!this.betaEnsurePrivateOk(() => this.betaSetText(qid, { value }))) return;
+    }
     const store = this.betaAnswerStore(qid);
     const text = el && el.value.trim() ? el.value : '';
     const cur = { ...(store[qid] || {}) };
@@ -164,7 +248,13 @@ export const betaFlowMethods = {
   },
 
   betaOpenNotebook() {
+    if (!this.betaEnsurePrivateOk(() => this.betaOpenNotebook())) return;
     this.betaNotebookOpen = true;
     this.renderBeta();
+  },
+
+  betaIsPrivateQuestion(qid) {
+    const q = this.betaQuestion(qid);
+    return Boolean(q && q.module_id && PRIVATE_MODULES.has(q.module_id));
   }
 };

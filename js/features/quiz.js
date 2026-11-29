@@ -10,11 +10,14 @@ export const quizMethods = {
   },
 
   startQuiz(mode = 'full') {
+    this.exitEphemeralProfile();
     this.destroyGraph();
     this.quizMode = mode === 'quick' ? 'quick' : 'full';
     this.currentQIndex = 0;
     this.answers = {};
-    this.partnerProfile = null;
+    // A shared link opened without an own profile waits here; after the quiz it becomes the overlay.
+    this.partnerProfile = this.sharedPartnerPending || null;
+    this.sharedPartnerPending = null;
     this.activePresetKey = null;
     this.view = 'quiz';
     this.render();
@@ -49,7 +52,19 @@ export const quizMethods = {
     this.showToast(`Map generated from ${answeredCount} of ${activeQs.length} scenarios`);
   },
 
-  loadDemoProfile() {
+  // With a saved classic map, the demo asks first (in-page) and is then shown without being saved:
+  // the saved map stays on disk and comes back when the user leaves the demo (goHome / startQuiz).
+  // With nothing saved, the demo behaves as before (it becomes the profile).
+  loadDemoProfile(confirmed = false) {
+    if (!confirmed && !this.ephemeralProfile && this.vaultProfile()) {
+      this.askInPage({
+        title: 'Show the demo map?',
+        text: 'You have a saved map. The demo is shown in its place until you leave it; it is not saved, and your saved map stays exactly as it is.',
+        buttons: [{ id: 'demo', label: 'Show the demo (not saved)', variant: 'primary' }, { id: 'cancel', label: 'Cancel' }]
+      }).then(choice => { if (choice === 'demo') this.loadDemoProfile(true); });
+      return;
+    }
+    if (this.vaultProfile() || this.ephemeralProfile) this.enterEphemeralProfile('demo');
     this.quizMode = 'full'; // demo answers cover all 24 questions
     this.answers = {
       q1: { resonance: 'core', polarity: 0 },
@@ -77,12 +92,12 @@ export const quizMethods = {
       q23: { resonance: 'core', polarity: 0 },
       q24: { resonance: 'core', polarity: 2 }
     };
-    this.computeProfile();
+    this.computeProfile(); // while a demo is temporary, persistVault writes the stashed real profile
     this.polarityView = 'overlay';
     this.filterMode = 'all';
     this.view = 'graph';
     this.render();
-    this.showToast('Demo Holistic Neural Map illuminated');
+    this.showToast(this.ephemeralProfile ? 'Demo map shown — not saved' : 'Demo Holistic Neural Map illuminated');
   },
 
   selectAnswer(resonanceId) {
@@ -114,8 +129,25 @@ export const quizMethods = {
       this.currentQIndex--;
       this.render();
     } else {
-      this.goHome();
+      this.quitQuiz();
     }
+  },
+
+  // Leaving the quiz discards unsaved answers: ask first (in-page) if there are any.
+  quitQuiz() {
+    if (!Object.keys(this.answers || {}).length) {
+      this.goHome();
+      return;
+    }
+    this.askInPage({
+      title: 'Leave the quiz?',
+      text: 'Your answers in this quiz are not saved yet and will be discarded.',
+      buttons: [{ id: 'keep', label: 'Keep answering', variant: 'primary' }, { id: 'leave', label: 'Leave and discard', variant: 'danger' }]
+    }).then(choice => {
+      if (choice !== 'leave') return;
+      this.answers = {};
+      this.goHome();
+    });
   },
 
   nextQuestion() {

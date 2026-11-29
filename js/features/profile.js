@@ -252,10 +252,15 @@ export const profileMethods = {
     return btoa(JSON.stringify(compact));
   },
 
+  // Share links are untrusted input: cap the length, require an object, clamp every number.
   decodeProfile(str) {
     try {
-      const clean = str.includes('#synapse=') ? str.split('#synapse=')[1] : str.trim();
+      const text = String(str || '');
+      const clean = (text.includes('#synapse=') ? text.split('#synapse=')[1] : text).trim();
+      if (!clean || clean.length > 4000) return null;
       const parsed = JSON.parse(atob(clean));
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+      const pct = v => { const n = Number(v); return Number.isFinite(n) ? Math.round(Math.min(100, Math.max(0, n))) : 0; };
       const nodes = {
         core: {
           id: 'core',
@@ -270,8 +275,9 @@ export const profileMethods = {
       };
 
       const allIds = [...Object.keys(DRIVERS), ...ACTIVITIES.map(a => a.id)];
+      if (!allIds.some(k => Array.isArray(parsed[k]))) return null; // nothing we recognise
       allIds.forEach(k => {
-        const arr = parsed[k];
+        const arr = Array.isArray(parsed[k]) ? parsed[k] : null;
         if (!arr) {
           nodes[k] = {
             id: k,
@@ -285,18 +291,19 @@ export const profileMethods = {
           };
           return;
         }
-        const score = Number(arr[0]) || 0;
-        const polCode = arr[2];
-        const rec = arr[3] !== undefined ? Number(arr[3]) : (polCode === 1 ? Math.round(score * 0.2) : score);
-        const give = arr[4] !== undefined ? Number(arr[4]) : (polCode === 0 ? Math.round(score * 0.2) : score);
+        const score = pct(arr[0]);
+        const polCode = [0, 1, 2].includes(arr[2]) ? arr[2] : 2; // 0 receive · 1 give · 2 both
+        const rec = arr[3] !== undefined ? pct(arr[3]) : (polCode === 1 ? Math.round(score * 0.2) : score);
+        const give = arr[4] !== undefined ? pct(arr[4]) : (polCode === 0 ? Math.round(score * 0.2) : score);
+        const fantasy = pct(arr[1]);
         const isLimit = arr[5] === 1;
         nodes[k] = {
           id: k,
           score,
           receivingScore: rec,
           givingScore: give,
-          fantasyRatio: Number(arr[1]) || 0,
-          isPrimarilyFantasy: (Number(arr[1]) || 0) >= 55,
+          fantasyRatio: fantasy,
+          isPrimarilyFantasy: fantasy >= 55,
           polarity: polCode === 0 ? 'Receive (Sub / Bottom)' : polCode === 1 ? 'Give (Dom / Top)' : 'Switch / Both',
           statusTag: isLimit ? 'Hard Limit' : score > 0 ? 'Embodied Reality' : 'Neutral / No Charge'
         };

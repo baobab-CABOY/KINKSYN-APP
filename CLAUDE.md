@@ -10,6 +10,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
   `Read` with `offset`/`limit`. Most changes touch 1–2 files.
 - `js/data/*` is pure content (long). Only open it to edit content; grep for an `id:` to jump.
 - After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py` + `python3 tests/archetypes_smoke.py`. Extend them when adding a flow.
+- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `python3 tests/beta_smoke.py` + `python3 tests/beta_views_smoke.py` + `python3 tests/hardening_smoke.py` (`KINK_PORT=…` to run in parallel). Extend them when adding a flow.
 - Log user-visible changes in `CHANGELOG.md`; move done items out of `docs/BACKLOG.md`.
 - Deeper detail (profile shape, scoring maths, share format) is in `docs/ARCHITECTURE.md`. Read only when touching those.
 - What's planned (incl. the **Archetypes** spec) is in `docs/ROADMAP.md`; small issues in `docs/BACKLOG.md`.
@@ -35,15 +36,15 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/main.js` (23) | Sets `window.app`, boots `app.init()` |
 | `js/app.js` (50) | **State fields** + mixin assembly. Add new state/mixins here |
 | `js/config.js` | `VAULT_STORAGE_KEY`, `APP_VERSION` |
-| `js/core/crypto.js` (57) | `vaultCrypto`: PBKDF2 (100k) → AES-256-GCM encrypt/decrypt |
+| `js/core/crypto.js` (~75) | `vaultCrypto`: PBKDF2 (100k) → AES-256-GCM encrypt/decrypt; chunked `bytesToBase64`/`base64ToBytes` |
 | `js/core/utils.js` | `escapeHtml` |
 | `js/data/nodes.js` (437) | `CORE_NODE`, `DRIVERS` (7), `ACTIVITIES` (10, each lists `drivers`), `ALL_NODES_MAP`. Each node: label, color, definition, possibleDrivers, scenes{starter,deeper,aftercare}, resources[3] |
 | `js/data/questions.js` (308) | `CHAPTERS` (4), `QUICK_PULSE_IDS` (10), `QUESTIONS` (24: chapter, scenario, prompt, hasPolarity, polarityLabels, `weights{nodeId:factor}`), `RESONANCE_OPTIONS` (core/curious/fantasy/neutral/limit) |
 | `js/data/presets.js` (72) | `PARTNER_PRESETS` alex / sam / river (full node maps) |
-| `js/ui/shell.js` (204) | `init` (vault boot + `#synapse=` hash), `goHome`, `closeModal`, `openEthicsModal`, `setDrawerTab`, `setFilterMode`, `setPolarityView`, `selectGraphNode`, `showToast`, `destroyGraph`, `renderHeader`, `render`, `initGraphCanvas` |
+| `js/ui/shell.js` (~400) | `init` (vault boot + `#synapse=` hash, cleared; no-profile links → `sharedPartnerPending`), `enterEphemeralProfile`/`exitEphemeralProfile` (demo/preview, never saved), `initModalA11y` (dialog focus/Escape/backdrop), `askInPage` (in-page confirm → Promise), `goHome`, `closeModal`, `openEthicsModal`, `setDrawerTab`, `setFilterMode`, `setPolarityView`, `selectGraphNode`, `showToast`, `destroyGraph`, `renderHeader`, `render`, `initGraphCanvas` |
 | `js/features/quiz.js` (140) | `getActiveQuestions`, `startQuiz`, `jumpToChapter`, `finishEarlyAndViewMap`, `loadDemoProfile` (demo answers inline), `selectAnswer`, `selectPolarity`, `prevQuestion`, `nextQuestion` |
 | `js/features/profile.js` (319) | `computeProfile` (answers → `app.profile`), `updateLiveNodeState` (Refine Live tab), `getArchetypeTitle`, `encodeProfile`/`decodeProfile` (share links) |
-| `js/features/vault.js` (228) | `checkLocalVaultOnBoot`, `hydrateVaultData`, `persistVault`, `unlockVaultWithPassphrase`, `wipeLocalVault`, `captureSnapshot`, `restoreSnapshot`, `openVaultModal`, `renderVaultModal` |
+| `js/features/vault.js` (~330) | `checkLocalVaultOnBoot`, `hydrateVaultData`, `persistVault` (+ `vaultGeneration` guard, `cancelPendingVaultWrites`, `vaultProfile`), `vaultSaveFromModal`, `vaultRemoveEncryption`, `unlockVaultWithPassphrase`, `wipeLocalVault`, `captureSnapshot`, `restoreSnapshot`, `openVaultModal`, `renderVaultModal` |
 | `js/features/journal.js` (36) | `addJournalEntry`, `deleteJournalEntry` |
 | `js/features/export-png.js` (433) | `openPngExportModal`, `renderOnePagerCanvas` (1200×1860 poster), `drawMiniNeuralGraph`, `drawRoundRect`, `truncateText`, `downloadOnePagerPng` |
 | `js/features/dyad.js` (339) | `setShareScope`, `openShareModal`, `copyShareLink`, `applyPartnerCode`, `loadSavedPartner`, `loadPartnerPreset`, `clearPartnerProfile`, `updatePartnerModalUI`, `renderDyadSynthesisHTML` (matching rules) |
@@ -64,8 +65,10 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/map-svg.js` (94) | SVG string builders: `renderNodeSvg` (state cues: rings/halo/glyphs/markers), `renderEdgesSvg`, `legendIcon` |
 | `js/beta/brain3d.js` (~190) | 3D brain view engine: `attachBrain3D` (rAF only while spinning, else redraw per interaction via `app.beta3dKick`; pauses when hidden; cached attribute writes; depth sort frozen while a node has focus), `defaultRotation`. State in `app.betaMap.rot` |
 | `js/beta/map-controller.js` (105) | Pan/zoom/pinch on `#betaSvg`; view in `app.betaMap.view`; `fitView`, `zoomAt`, `applyView` (label scaling `--ls`) |
-| `js/beta/flow.js` (159) | Mixin `betaFlowMethods`: `openBeta` (locked-vault + 18+ gate), `betaGo`, `renderBeta`, `betaSave`, Snapshot nav, generic answer handlers (`betaToggleOption/PickOption/SetText`), notebook open |
-| `js/beta/actions.js` (180) | Mixin `betaActionMethods`: concept edits, private boundaries, map filters/selection, export, `betaDeleteAll` |
+| `js/beta/flow.js` (~270) | Mixin `betaFlowMethods`: `openBeta` (locked-vault + 18+ gate), `betaGo`, `renderBeta` (focus restore by id / `data-focus-key` / onclick), `betaEnsurePrivateOk(next)` (passphrase prompt before private writes), `betaHasAnyAnswers`, SNAP_08 routing in `betaSnapFinish`, `betaSave`, Snapshot nav, generic answer handlers (`betaToggleOption/PickOption/SetText`), notebook open |
+| `js/beta/actions.js` (~260) | Mixin `betaActionMethods`: concept edits, private boundaries, map filters/selection, export, import (`betaImportText/File`, `betaApplyImport`), `betaDeleteAll` (async, race-safe), `resetBetaViewState` |
+| `js/beta/import.js` | Pure: `parseBetaImport` (validate/sanitize an export), `applyBetaImport` (merge/replace; private only on opt-in) |
+| `js/beta/conflicts.js` | Pure: `checklistConflicts(beta, betaPrivate)` → Yes/Maybe + private hard limit ids (private column only) |
 | `js/beta/views/shell-view.js` (136) | `renderBetaView` dispatcher, nav, gate, beta home, "Your data" page, `betaStorageText` (honest storage wording) |
 | `js/beta/views/question-view.js` (213) | Question renderer, Snapshot steps + review, Deep Map hub/modules, concept inventory (module B), notebook gate (module H) |
 | `js/beta/views/concept-editor.js` | `renderBetaConceptEditor(cid, {context})` — `context:'map'` shows no boundary controls |
@@ -84,6 +87,12 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/archetypes.js` | Pure: `validateArchetypes`, `suggestArchetypes(content, archetypes, beta)` (opt-in, reasons, no scores), `setArchetypeChoice`, `chosenArchetypes`, `archetypeAreas` |
 | `js/beta/views/archetypes-view.js` | Mixin `betaArchetypesView`: `renderBetaArchetypes` (summary, suggestions + Why?, library), `renderBetaArchetypeBadges(conceptId)` (map detail), actions `betaArchetypeChoice/ToggleSuggest/Search/Area/Open/Why/Show/OpenConcept`. UI state `app.betaArchetypeUi` |
 | `tests/archetypes.test.mjs` / `tests/archetypes_smoke.py` | Archetypes: content refs, deterministic explained suggestions, opt-in, betaPrivate isolation, migration, export; browser flow, "Not me" isolation, no %, reload, mobile — 38 checks |
+| `js/beta/views/wheel-radar.js` (~230) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring), `renderBetaRadar` (radargram: one spoke per checklist answer), pure `wheelKind`, `radarLength` |
+| `js/beta/views/checklist-view.js` (~160) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group`, `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
+| `js/beta/views/ui-kit.js` | `chip` (aria-pressed), `button`, `card`, `sectionTitle`, `esc`, `focusKeyAttr` (`data-focus-key`, default = onclick) |
+| `tests/hardening.test.mjs` | Node: import validation (hostile JSON), chunked base64 + >200 KB crypto round trip, checklist conflicts |
+| `tests/hardening_smoke.py` | Playwright: delete race, demo guard, modals, viewport, vault modal, share links, focus, private-write prompt, import, SNAP_08 |
+| `tests/beta_views_smoke.py` | Playwright: checklist, 3D brain, wheel, radargram, grid, reference, private-limit isolation across all views — 53 checks |
 
 ## Recipes
 - **Add/edit a question** → `js/data/questions.js` (`weights` keys must be node ids). Quick track? add id to `QUICK_PULSE_IDS`. Update demo answers in `quiz.js` if needed. Then `node tools/gen-questionnaires.mjs` (CI fails if `docs/questionnaires/` is stale).
@@ -97,6 +106,8 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 - **Checklist item** → edit `js/data/checklist-beta-v1.json` (unique `CHK_` id, valid `concept_id`, risk), then `node tools/gen-questionnaires.mjs`.
 - **New beta view** → add to `BETA_VIEW_MODES` (map-view.js) and the allow-list in `actions.js betaMapSetMode`, render fn in `data-views.js` / `wheel-radar.js`, branch in `renderBetaMapMain`; anything needing listeners goes in `afterBetaRender` (shell-view.js). Read only `this.beta`, never `betaPrivate`.
 - **Beta map look** → cues in `map-svg.js` + legend text in `field-options.js STATE_CUES`; layout in `model.js computeLayout`.
+- **Confirm something** → `await this.askInPage({ title, text, buttons:[{id,label,variant}] })`, never `window.confirm`.
+- **Write to `betaPrivate`** → first `if (!this.betaEnsurePrivateOk(() => retry())) return;`.
 - **Beta privacy rule** → anything from `app.betaPrivate` must never reach `buildBetaGraphModel`, map/list DOM, share links, PNG or Dyad. `beta_smoke.py` checks this with marker strings.
 
 ## Repo

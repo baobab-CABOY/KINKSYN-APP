@@ -44,11 +44,39 @@ and the off-polarity side = 22 % of score (switch = 92 % each).
 `#synapse=` + base64(JSON) of `{ nodeId: [score, fantasyRatio, polCode, rec, give, isLimit] }`, core omitted.
 Scope `vibe` keeps only top-3 drivers + Hard Limit nodes; missing nodes decode as `statusTag: 'Scoped / Hidden'`.
 Not encrypted: anyone holding the link can read it (the fragment never reaches a server).
+`decodeProfile` treats links as untrusted: ≤ 4000 chars, must be an object with ≥ 1 known node array, every number
+clamped to 0–100 (`Number.isFinite`, else 0), polarity code ∈ {0,1,2} (else 2). On boot (`shell.js init`) the hash is
+removed with `history.replaceState` before decoding. With an own profile the link becomes `partnerProfile`; without
+one (or with a locked vault) it is held in `sharedPartnerPending` (memory only) — landing offers "Take the quiz to
+compare" (becomes the overlay in `startQuiz`) or "Preview their map" (temporary profile, below); unlock also adopts it
+as the overlay.
 
 ## Vault payload (`persistVault`)
 `{ profile, snapshots[≤15], journalEntries[], savedPartners[≤8], updatedAt }`, stored plain or as
 AES-GCM envelope (`PBKDF2-SHA256, 100k iterations, 16-byte salt, 12-byte IV`). Passphrase kept in memory only.
 `computeProfile` and every edit autosave; with no passphrase that means **plaintext localStorage**.
+
+**Write serialisation + generation counter (night build).** `persistVault` runs one `writeVaultNow` at a time and
+coalesces (`persistPending` / `persistAgain`). `writeVaultNow` captures `vaultGeneration` before encrypting and drops
+its result if the counter changed meanwhile. `cancelPendingVaultWrites()` bumps the counter, clears queued writes and
+awaits the running one. `wipeLocalVault` (async) and `betaDeleteAll` (async): clear memory → cancel → `removeItem` →
+await → `removeItem` again (or re-save legacy data). `resetBetaViewState()` clears map/checklist view state too.
+
+**Temporary profiles.** `enterEphemeralProfile(kind)` / `exitEphemeralProfile()` (shell.js): the demo (when a saved
+map exists) and the shared-map preview replace `app.profile` on screen only; the real one sits in
+`ephemeralProfile.stash` and `vaultProfile()` is what every write saves. Exited by `goHome`, `startQuiz`,
+`hydrateVaultData`.
+
+**Vault modal.** The passphrase is never rendered into HTML. `vaultSaveFromModal()`: empty field = keep current mode;
+typed value = (re)encrypt. `vaultRemoveEncryption()` asks in-page, then `persistVault('')`. `#vaultModalStatus` shows
+the real state. Base64 for the envelope is chunked (`bytesToBase64` / `base64ToBytes` in `crypto.js`).
+
+**Modals + in-page dialogs (shell.js).** `initModalA11y()` (called from `init`): the 4 static modals carry
+`role="dialog" aria-modal aria-labelledby` in `index.html`; a MutationObserver on their `class` moves focus in on
+open and back to the trigger on close (found again by its `onclick` if re-rendered); one `keydown` handler does
+Escape + Tab trap; backdrop click closes. `askInPage({title, text, buttons})` → `Promise<id|null>` is the in-page
+replacement for `window.confirm` (text set via `textContent`); used by demo, quiz exit, remove encryption, private-write
+prompt.
 
 ## Dyad matching (`renderDyadSynthesisHTML`)
 - Any node Hard Limit on either side is excluded.
@@ -208,3 +236,32 @@ caret of the active element after re-rendering.
   area filter). View-only UI state in `app.betaArchetypeUi`. Map detail panel calls `renderBetaArchetypeBadges(conceptId)`
   (me / maybe only). "Not me" renders only on the archetype's own library card.
 - Never used by classic `getArchetypeTitle`, Dyad, share links or the PNG one-pager.
+
+## Hardening (night build)
+
+### Focus restore (`flow.js renderBeta`)
+Before re-rendering, the focused control is remembered by `id`, else `data-focus-key` (ui-kit `chip`/`button`
+add it; default = the onclick string, override via `{ focusKey }` / 5th arg), else its `onclick`/`onchange`/`oninput`
+string — plus its index among equal values. Afterwards the same element is focused again (caret kept for inputs).
+Views not using ui-kit (e.g. checklist `mini()`) are covered by the onclick fallback.
+
+### Private-write guard (`flow.js betaEnsurePrivateOk(next)`)
+Returns `true` if a passphrase is set or the user chose "Continue without encryption" this session
+(`betaPrivateOkSession`, memory only). Otherwise shows the in-page prompt and returns `false`; "Continue" runs
+`next()`, "Set a passphrase" opens the vault modal and `next()` runs after a save with a passphrase
+(`betaRunPendingPrivateWrite`, called by `vaultSaveFromModal`). Called from `betaOpenNotebook`, private-module
+answer handlers, `betaBoundarySet`, `betaBoundaryDetails`, and import with private boundaries.
+
+### Import (`js/beta/import.js`, pure)
+`parseBetaImport(textOrObj, content)` → `{ ok, data, private, counts, dropped, truncated }` or `{ ok:false, error }`.
+Requires `export_type: kinksyn_beta_self_reflection`, ≤ 2 MB. Keeps only known concept / domain / checklist /
+question / module ids (own-property lookups) and known option values; free text ≤ 2000 chars; dates must parse;
+DEEP_H answers only via `private_boundaries.notebook`; concept `boundary` is always the stub.
+`applyBetaImport(beta, priv, parsed, { mode: 'merge'|'replace', includePrivate })`: merge = file wins per id;
+replace = beta answers become the file's (age confirmation kept). Private data changes only with `includePrivate`.
+UI: "Import / restore" card in `renderBetaData` (file or paste → preview → Apply). Everything rendered is counts or
+escaped.
+
+### Checklist conflicts (`js/beta/conflicts.js`, pure)
+`checklistConflicts(beta, betaPrivate)` → sorted item ids with interest Yes/Maybe (`appealing`/`curious`) **and** a
+private hard limit. Reads private data: for the private checklist column only.

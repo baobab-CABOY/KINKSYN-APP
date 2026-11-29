@@ -337,7 +337,7 @@ export const insightPanelView = {
                     <div class="p-3 rounded-xl bg-black/50 border border-white/[0.08] space-y-1.5">
                       <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-[10px] text-amber-300">${dateStr} · ${escapeHtml(entry.partnerTag)}</span>
-                        <button type="button" onclick="app.deleteJournalEntry('${entry.id}')" class="text-[10px] font-mono text-zinc-500 hover:text-rose-400">Delete</button>
+                        <button type="button" onclick="app.deleteJournalEntry('${String(entry.id).replace(/[^\w-]/g, '')}')" class="text-[10px] font-mono text-zinc-500 hover:text-rose-400">Delete</button>
                       </div>
                       <div class="inline-block px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/25 font-mono text-[10px] text-teal-200">
                         ${escapeHtml(entry.somaticState)}

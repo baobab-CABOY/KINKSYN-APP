@@ -50,6 +50,9 @@ def main():
 
         # Demo profile + graph canvas
         page.evaluate("app.loadDemoProfile()")
+        # a saved profile exists (quiz above): the demo asks in-page first, then is shown unsaved
+        ok("demo asks before hiding the saved map", page.evaluate("!!document.querySelector('#inpageDialog [data-choice=demo]')"))
+        page.evaluate("document.querySelector('#inpageDialog [data-choice=demo]').click()")
         page.wait_for_timeout(300)
         ok("graph engine running", page.evaluate("!!app.graphEngine"))
         ok("demo hard limit (impact)", page.evaluate("app.profile.nodes.impact.statusTag") == "Hard Limit")

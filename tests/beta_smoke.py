@@ -105,6 +105,9 @@ def main():
         ed = page.locator('[data-concept-editor="ACT_TICKLING"]')
         ed.locator("summary").click()
         ed.locator("select#bb-ACT_TICKLING").select_option("hard_limit")
+        # first private write without a passphrase asks first (hardening); continue unencrypted for this run
+        ok("first private write prompts for a passphrase", page.locator("#inpageDialog").is_visible())
+        page.get_by_role("button", name="Continue without encryption").click()
         page.locator('[data-concept-editor="ACT_TICKLING"] details textarea').fill(MARK_BOUNDARY)
         page.locator('[data-concept-editor="ACT_TICKLING"] details textarea').dispatch_event("change")
         ok("boundary stored only in betaPrivate", page.evaluate("app.betaPrivate.conceptBoundaries.ACT_TICKLING.details") == MARK_BOUNDARY

@@ -20,6 +20,17 @@ export const landingView = {
             </p>
           </div>
 
+          ${this.sharedPartnerPending ? `
+          <div role="status" class="text-left glass-panel rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.06] space-y-2">
+            <div class="text-sm font-semibold text-amber-100">A shared partner map was opened</div>
+            <p class="text-xs text-zinc-300 leading-relaxed">It is not saved and it is not your profile. Take a quiz to compare it with your own map (it becomes the partner overlay), or just preview it.</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="app.startQuiz('quick')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-mono">Take the quiz to compare</button>
+              <button type="button" onclick="app.previewSharedPartner()" class="px-3 py-2 rounded-xl border border-white/15 hover:bg-white/10 text-zinc-100 text-xs font-mono">Preview their map</button>
+              <button type="button" onclick="app.dismissSharedPartner()" class="px-3 py-2 rounded-xl border border-white/10 text-zinc-400 hover:text-white text-xs font-mono">Dismiss</button>
+            </div>
+          </div>` : ''}
+
           <!-- Beta entry (separate model: no scores, no matching) -->
           <button type="button" onclick="app.openBeta('home')" class="w-full text-left glass-panel rounded-2xl p-4 sm:p-5 border border-indigo-400/40 hover:border-indigo-300/80 bg-indigo-500/[0.06] hover:bg-indigo-500/[0.12] transition space-y-1.5 shadow-lg">
             <div class="flex items-center justify-between gap-2">

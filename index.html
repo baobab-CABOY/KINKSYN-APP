@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KINKSYS // Desire & Polarity Engine</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,15 +62,15 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
 
   <!-- Local-First Encrypted Vault & Time-Lapse Snapshots Modal -->
-  <div id="vaultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+  <div id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
     <div class="glass-panel rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-white/10 max-h-[90vh] overflow-y-auto animate-enter">
       <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-white/[0.08]">
         <div>
-          <span class="font-mono text-[10px] uppercase tracking-widest text-teal-400">Zero-Knowledge Device Storage · AES-256-GCM</span>
-          <h3 class="text-base sm:text-lg font-semibold text-white mt-0.5">KINKSYS — Local Privacy Vault</h3>
+          <span id="vaultModalStatus" class="font-mono text-[10px] uppercase tracking-widest text-teal-400">Device storage</span>
+          <h3 id="vaultModalTitle" class="text-base sm:text-lg font-semibold text-white mt-0.5">KINKSYS — Local Privacy Vault</h3>
         </div>
-        <button type="button" onclick="app.closeModal('vaultModal')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" onclick="app.closeModal('vaultModal')" aria-label="Close" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -81,15 +81,15 @@
   </div>
 
   <!-- Ethical Philosophy & Sustainable Model Modal -->
-  <div id="ethicsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-black/80 backdrop-blur-sm">
+  <div id="ethicsModal" role="dialog" aria-modal="true" aria-labelledby="ethicsModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-black/80 backdrop-blur-sm">
     <div class="glass-panel rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-white/10 max-h-[90vh] overflow-y-auto animate-enter">
       <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-white/[0.08]">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-teal-400">Whole-Person Charter & Ethical Architecture</span>
-          <h3 class="text-base sm:text-lg font-semibold text-white mt-0.5">Why KINKSYS Exists & How We Sustain It</h3>
+          <h3 id="ethicsModalTitle" class="text-base sm:text-lg font-semibold text-white mt-0.5">Why KINKSYS Exists & How We Sustain It</h3>
         </div>
-        <button type="button" onclick="app.closeModal('ethicsModal')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" onclick="app.closeModal('ethicsModal')" aria-label="Close" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -150,15 +150,15 @@
   </div>
 
   <!-- One-Pager PNG Export Preview Modal -->
-  <div id="pngModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+  <div id="pngModal" role="dialog" aria-modal="true" aria-labelledby="pngModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
     <div class="glass-panel rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl border border-white/10 max-h-[92vh] flex flex-col animate-enter">
       <div class="flex items-start justify-between gap-4 pb-3 border-b border-white/[0.08] shrink-0">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-purple-400">KINKSYS // DESIRE & POLARITY ENGINE</span>
-          <h3 class="text-base sm:text-lg font-semibold text-white mt-0.5">One-Pager Desire Blueprint (PNG)</h3>
+          <h3 id="pngModalTitle" class="text-base sm:text-lg font-semibold text-white mt-0.5">One-Pager Desire Blueprint (PNG)</h3>
         </div>
-        <button type="button" onclick="app.closeModal('pngModal')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" onclick="app.closeModal('pngModal')" aria-label="Close" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
@@ -181,15 +181,15 @@
   </div>
 
   <!-- Dyad Synthesis & Scoped Profile Linking Studio Modal -->
-  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+  <div id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
     <div class="glass-panel rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border border-white/10 max-h-[92vh] overflow-y-auto animate-enter">
       <div class="flex items-start justify-between gap-4 pb-3.5 border-b border-white/[0.08]">
         <div>
           <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400">Consensual Dyad Synthesis & Scoped Sharing</span>
-          <h3 class="text-base sm:text-xl font-semibold text-white mt-0.5">Link Profiles & Co-Create Exploration</h3>
+          <h3 id="shareModalTitle" class="text-base sm:text-xl font-semibold text-white mt-0.5">Link Profiles & Co-Create Exploration</h3>
         </div>
-        <button type="button" onclick="app.closeShareModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" onclick="app.closeShareModal()" aria-label="Close" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition">
+          <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
