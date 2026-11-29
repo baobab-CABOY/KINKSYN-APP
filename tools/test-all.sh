@@ -20,8 +20,10 @@ wait
 for s in "${SUITES[@]}"; do
   log="/tmp/kink-test-$s.log"
   last=$(grep -E 'RESULT|passed' "$log" | tail -1)
-  if grep -qE '^(FAIL|ERROR)|\[FAIL\]|Traceback|RESULT: FAIL' "$log" || [ -z "$last" ]; then
-    fail=1; echo "FAIL    $s: ${last:-crashed}"; grep -E '^(FAIL|ERROR)|\[FAIL\]|Error:' "$log" | head -5
+  # The suite's own RESULT line decides; a Traceback only counts if the suite never printed one
+  # (server threads sometimes log a harmless BrokenPipe after the run).
+  if grep -qE '^(FAIL|ERROR)|\[FAIL\]|RESULT: FAIL' "$log" || [ -z "$last" ] || ! echo "$last" | grep -qE 'OK|, 0 page errors'; then
+    fail=1; echo "FAIL    $s: ${last:-crashed}"; grep -E '^(FAIL|ERROR)|\[FAIL\]|Error' "$log" | head -5
   else
     echo "ok      $s: $last"
   fi
