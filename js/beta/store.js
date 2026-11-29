@@ -29,7 +29,7 @@ export function defaultBeta() {
 }
 
 export function defaultBetaPrivate() {
-  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, checklistLimits: {}, updatedAt: null };
+  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, checklistLimits: {}, negotiations: [], updatedAt: null };
 }
 
 // Vault migration: accepts anything (undefined for pre-beta vaults). Keeps unknown fields; never discards data.
@@ -60,7 +60,8 @@ export function normalizeBetaPrivate(raw) {
     ...raw,
     notebook: isObj(raw.notebook) ? raw.notebook : {},
     conceptBoundaries: isObj(raw.conceptBoundaries) ? raw.conceptBoundaries : {},
-    checklistLimits: isObj(raw.checklistLimits) ? raw.checklistLimits : {}
+    checklistLimits: isObj(raw.checklistLimits) ? raw.checklistLimits : {},
+    negotiations: Array.isArray(raw.negotiations) ? raw.negotiations.filter(isObj) : []
   };
 }
 
@@ -153,7 +154,8 @@ export function hasBetaData(beta, priv) {
     || Object.keys(beta.snapshot?.answers || {}).length > 0
     || Object.keys(beta.deep?.answers || {}).length > 0
     || Object.keys(priv?.notebook || {}).length > 0
-    || Object.keys(priv?.conceptBoundaries || {}).length > 0;
+    || Object.keys(priv?.conceptBoundaries || {}).length > 0
+    || (priv?.negotiations || []).length > 0;
 }
 
 // JSON export. Boundaries are excluded unless the user explicitly opts in.

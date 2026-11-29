@@ -162,6 +162,7 @@ export const betaActionMethods = {
     this.betaMap = { ...this.betaMap, selected: null, editing: false };
     this.betaOpenConcept = null;
     this.betaNotebookOpen = false;
+    this.nego = null;
     this.betaConfirmDelete = false;
     const legacyLeft = this.profile || this.journalEntries.length || this.snapshots.length || this.savedPartners.length;
     if (legacyLeft) {

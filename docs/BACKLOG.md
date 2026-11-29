@@ -44,6 +44,10 @@ wheel, grid and reference views.
 Roadmap (bigger features, incl. **Archetypes — find yours**): see [`ROADMAP.md`](ROADMAP.md).
 
 Still open:
+- [ ] [content] **Negotiation content is provisional** (`js/data/negotiation-v1.js`): question wording, limit/health
+  cross-checks, safety notes, play examples and safer swaps need owner + educator review. No generated readable copy yet.
+- [ ] [negotiate] Pair answers are visible to both while answering (same screen). Consider a "cover my column" mode
+  for answers someone wants to give before seeing the other's.
 - [ ] [content] **Checklist items are a provisional draft** (`js/data/checklist-beta-v1.json`): wording, coverage,
   risk levels and grouping need owner + community review. Age-role concept intentionally has no items.
 - [x] Reference images provided (BDSM radargram, emotional S/M feeling wheel) → Radargram view added, Wheel restyled

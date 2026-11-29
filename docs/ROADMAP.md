@@ -10,11 +10,13 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 | Views | 2D graph, 3D brain, Wheel, Grid, List, Reference | beta (0.4.0) |
 | Views | **Wheel restyled** after community "feeling wheel" layouts (two rings, radial labels) | beta (0.4.1) |
 | Views | **Radargram** — one spoke per checklist answer (after the classic "BDSM radargram") | beta (0.4.1) |
+| Together | **Negotiate** — short/long two-person scene negotiation, fun/grey/danger zones, play examples, 3 demos | beta (0.5.0) — content needs review |
+| Together | Negotiation on two devices (each answers privately, then reveal) — needs an E2EE design | idea |
 | Discovery | **Archetypes — "find yours"** (spec below) | **next** |
 | Views | Own "how it feels" wheel: emotions people look for in a scene, in original wording | idea |
 | Views | Save wheel / radargram as an image, with a sensitive-content warning before saving | later |
 | Checklist | Per-item notes, giving vs receiving split spokes on the radargram, printable checklist | later |
-| Sharing | Partner comparison for the beta model — only after a separate consent + privacy design | later |
+| Sharing | Partner comparison for the beta model — only after a separate consent + privacy design (Negotiate is the first, in-person, consent-gated use: see ARCHITECTURE) | later |
 | Content | Reviewed definitions for all 36 concepts; owner review of provisional option lists | next |
 | Privacy | Prompt for a vault passphrase before writing private notes | next |
 
