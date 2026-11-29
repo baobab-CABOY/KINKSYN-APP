@@ -192,9 +192,12 @@ export const betaActionMethods = {
     this.betaMap = {
       ...this.betaMap,
       selected: null, rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null,
-      showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null, initialized: false
+      showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null, initialized: false,
+      wheelArea: null, radarSplit: false, radarArea: null
     };
     this.betaChecklistUi = null;
+    this.betaArchetypeUi = null;
+    this.betaExportUi = null;
     this.beta3dLayout = null;
     this.betaOpenConcept = null;
     this.betaNotebookOpen = false;

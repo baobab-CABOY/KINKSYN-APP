@@ -136,3 +136,35 @@ test('conflicts: Yes/Maybe + private hard limit only', () => {
   assert.deepEqual(checklistConflicts(beta, defaultBetaPrivate()), []);
   assert.deepEqual(checklistConflicts(null, null), []);
 });
+
+// ---- Integration (merge of workstreams A + B): archetypes survive import ----
+import { parseBetaImport as _parse, applyBetaImport as _apply } from '../js/beta/import.js';
+import { buildBetaExport as _export, defaultBeta as _db, defaultBetaPrivate as _dp } from '../js/beta/store.js';
+import { indexBetaContent as _index } from '../js/beta/content.js';
+import { readFileSync as _read } from 'node:fs';
+import { test as _test } from 'node:test';
+import _assert from 'node:assert/strict';
+
+_test('import: archetype choices round-trip; unknown ids and "not me" dropped; settings kept on replace', () => {
+  const raw = JSON.parse(_read(new URL('../js/data/questionnaire-beta-v1.json', import.meta.url)));
+  const chk = JSON.parse(_read(new URL('../js/data/checklist-beta-v1.json', import.meta.url)));
+  const arc = JSON.parse(_read(new URL('../js/data/archetypes-beta-v1.json', import.meta.url)));
+  const content = _index(raw, chk, arc);
+  const ids = (arc.archetypes || arc.items || []).map(a => a.id);
+  const b = _db();
+  b.archetypes[ids[0]] = { choice: 'me' };
+  b.archetypes[ids[1]] = { choice: 'not_me' };
+  const file = _export(b, _dp());
+  file.archetypes.ARC_FAKE = { choice: 'me' };
+  const parsed = _parse(JSON.stringify(file), content);
+  _assert.equal(parsed.ok, true);
+  _assert.deepEqual(Object.keys(parsed.data.archetypes), [ids[0]]);
+  const target = _db();
+  target.archetypeSettings.suggest = true;
+  target.archetypes[ids[2]] = { choice: 'maybe' };
+  const merged = _apply(target, _dp(), parsed, { mode: 'merge' }).beta;
+  _assert.ok(merged.archetypes[ids[0]] && merged.archetypes[ids[2]]);
+  const replaced = _apply(target, _dp(), parsed, { mode: 'replace' }).beta;
+  _assert.deepEqual(Object.keys(replaced.archetypes), [ids[0]]);
+  _assert.equal(replaced.archetypeSettings.suggest, true);
+});

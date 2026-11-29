@@ -63,6 +63,10 @@ def main():
         ok("high-risk items carry a visible warning", item("CHK_024").filter(has_text="higher risk").count() == 1)
         page.get_by_role("button", name="Show private hard-limit column").click()
         btn(item("CHK_028"), "Hard limit (private)").click()
+        # Integration with hardening: the first private write asks about a passphrase first.
+        ok("first hard limit asks about encryption first", page.get_by_role("button", name="Continue without encryption").count() == 1
+           and page.evaluate("!(app.betaPrivate.checklistLimits || {}).CHK_028"))
+        page.get_by_role("button", name="Continue without encryption").click()
         ok("checklist hard limit stored only privately", page.evaluate("app.betaPrivate.checklistLimits.CHK_028") is True
            and page.evaluate("app.beta.checklist.CHK_028") is None)
         page.fill("#betaChecklistSearch", "rope")
@@ -222,7 +226,7 @@ def main():
         page.get_by_role("button", name="Open image").click()
         page.wait_for_function("document.getElementById('betaExportImg')?.complete")
         ok("Open image shows the PNG in-page", page.evaluate("document.getElementById('betaExportImg').naturalWidth") >= 1000)
-        page.get_by_role("button", name="Close").click()
+        page.locator("#betaExportPanel").get_by_role("button", name="Close").click()
         ok("closing drops the image from memory", page.evaluate("app.betaExportUi") is None)
         page.evaluate("app.betaMapSetMode('radar')")
         page.get_by_role("button", name="Save as image…").click()

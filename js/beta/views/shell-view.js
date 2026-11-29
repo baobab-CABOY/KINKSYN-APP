@@ -138,7 +138,7 @@ export const betaShellView = {
           <div class="font-semibold text-teal-200">This file contains</div>
           <ul class="list-disc pl-5 space-y-0.5">
             <li>${pv.counts.concepts} concept answers · ${pv.counts.areas} area answers · ${pv.counts.checklist} checklist answers</li>
-            <li>${pv.counts.snapshot} Snapshot answers · ${pv.counts.deep} Deep Map answers</li>
+            <li>${pv.counts.snapshot} Snapshot answers · ${pv.counts.deep} Deep Map answers · ${pv.counts.archetypes || 0} archetype choices</li>
             <li>${pv.private ? `${pv.counts.private} private boundary entries (not imported unless you tick the box)` : 'no private boundaries'}</li>
             ${pv.dropped ? `<li class="text-amber-200">${pv.dropped} unknown or invalid items will be left out</li>` : ''}
             ${pv.truncated ? `<li class="text-amber-200">${pv.truncated} long texts will be shortened</li>` : ''}
@@ -158,7 +158,7 @@ export const betaShellView = {
         <p>${this.betaStorageText()}</p>
         <p>${this.betaThirdPartyText()}</p>
         <p>The beta is not included in classic share links, Dyad, or the PNG one-pager. It is stored in the same local vault as the classic profile, journal and snapshots.</p>
-        <p class="text-xs text-zinc-500">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${privateCount} private boundary entries (incl. checklist hard limits).</p>
+        <p class="text-xs text-zinc-500">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${Object.values(this.beta.archetypes || {}).filter(a => a.choice !== 'not_me').length} archetype choices · ${privateCount} private boundary entries (incl. checklist hard limits).</p>
         <div class="pt-1">${button(this.vaultPassphrase ? 'Change vault passphrase' : 'Encrypt with a passphrase', 'app.openVaultModal()', 'teal')}</div>
       </div>`)}
       ${card(`<div class="space-y-3">

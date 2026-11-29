@@ -171,6 +171,15 @@ export function parseBetaImport(input, content) {
   }
 
   const checklist = sanitizeChecklist(content, raw.checklist, counter);
+  // Archetypes: only known ids (when the library is loaded) and only the exportable choices.
+  const archetypes = {};
+  if (isObj(raw.archetypes)) {
+    for (const [aid, v] of Object.entries(raw.archetypes)) {
+      const known = content.archetypeById ? has(content.archetypeById, aid) : /^ARC_[A-Z0-9_]{1,40}$/.test(aid);
+      if (!known || !isObj(v) || !['me', 'maybe'].includes(v.choice)) { counter.dropped++; continue; }
+      archetypes[aid] = { choice: v.choice, updated_at: isoDate(v.updated_at) };
+    }
+  }
   const moduleIds = new Set(content.questionnaires.deep_map.modules.map(m => m.id));
   const nSnap = content.questionnaires.snapshot.questions.length;
   const step = Number.isInteger(raw.snapshot && raw.snapshot.step) ? Math.max(0, Math.min(nSnap - 1, raw.snapshot.step)) : 0;
@@ -182,7 +191,7 @@ export function parseBetaImport(input, content) {
   const data = {
     snapshot: { answers: snapAnswers, step, completedAt: isoDate(raw.snapshot && raw.snapshot.completedAt) },
     deep: { answers: deepAnswers, lastModule },
-    responses, domainResponses, checklist
+    responses, domainResponses, checklist, archetypes
   };
   return {
     ok: true,
@@ -192,6 +201,7 @@ export function parseBetaImport(input, content) {
       concepts: Object.keys(responses).length,
       areas: Object.keys(domainResponses).length,
       checklist: Object.keys(checklist).length,
+      archetypes: Object.keys(archetypes).length,
       snapshot: Object.keys(snapAnswers).length,
       deep: Object.keys(deepAnswers).length,
       private: privateCount(priv)
@@ -215,7 +225,9 @@ export function applyBetaImport(beta, priv, parsed, { mode = 'merge', includePri
       ageConfirmedAt: beta.ageConfirmedAt, content_version: beta.content_version,
       snapshot: { ...d.snapshot, answers: { ...d.snapshot.answers } },
       deep: { ...d.deep, answers: { ...d.deep.answers } },
-      responses: { ...d.responses }, domainResponses: { ...d.domainResponses }, checklist: { ...d.checklist }
+      responses: { ...d.responses }, domainResponses: { ...d.domainResponses }, checklist: { ...d.checklist },
+      archetypes: { ...(d.archetypes || {}) },
+      archetypeSettings: { ...(beta.archetypeSettings || { suggest: false }) } // a setting, not an answer: kept
     };
   } else {
     nextBeta = {
@@ -225,7 +237,8 @@ export function applyBetaImport(beta, priv, parsed, { mode = 'merge', includePri
       deep: { ...beta.deep, answers: { ...beta.deep.answers, ...d.deep.answers } },
       responses: { ...beta.responses, ...d.responses },
       domainResponses: { ...beta.domainResponses, ...d.domainResponses },
-      checklist: { ...beta.checklist, ...d.checklist }
+      checklist: { ...beta.checklist, ...d.checklist },
+      archetypes: { ...(beta.archetypes || {}), ...(d.archetypes || {}) }
     };
   }
   nextBeta.updatedAt = new Date().toISOString();
