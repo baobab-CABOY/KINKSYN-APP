@@ -1,12 +1,12 @@
 """Headless beta tests (Snapshot, Deep Map, Neural Node Map, privacy, vault migration).
 Run from repo root:  python3 tests/beta_smoke.py      Synthetic data only.
 """
-import functools, http.server, json, socketserver, sys, threading
+import functools, os, http.server, json, socketserver, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PORT = 8766
+PORT = int(os.environ.get("KINK_PORT", "8766"))  # override to run suites in parallel
 KEY = 'synapse_v4_vault'
 MARK_NOTEBOOK = 'SYNTH_NOTEBOOK_7731'
 MARK_BOUNDARY = 'SYNTH_BOUNDARY_4417'

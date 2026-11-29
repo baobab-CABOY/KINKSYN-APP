@@ -1,12 +1,12 @@
 """Headless tests for beta round 2: traditional checklist, 3D brain, Wheel, Grid, Reference.
 Run from repo root:  python3 tests/beta_views_smoke.py      Synthetic data only.
 """
-import functools, http.server, re, socketserver, sys, threading
+import functools, os, http.server, re, socketserver, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PORT = 8767
+PORT = int(os.environ.get("KINK_PORT", "8767"))  # override to run suites in parallel
 KEY = 'synapse_v4_vault'
 # Tests run without the Tailwind CDN: give the SVGs the size Tailwind would.
 SIZE_CSS = "#beta3dSvg,#betaSvg{display:block;width:100%;height:480px}"

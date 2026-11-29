@@ -2,12 +2,12 @@
 Serves the repo on a local port, drives the main flows in Chromium, fails on JS errors.
 CDN failures (Tailwind/Fonts offline) are ignored; layout is not checked, only behaviour.
 """
-import functools, http.server, socketserver, sys, threading
+import functools, os, http.server, socketserver, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PORT = 8765
+PORT = int(os.environ.get("KINK_PORT", "8765"))  # override to run suites in parallel
 
 
 def serve():
