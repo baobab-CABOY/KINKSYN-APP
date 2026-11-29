@@ -1,6 +1,7 @@
 // Beta flow: entry (locked-vault + 18+ gate), routing, Snapshot + Deep Map answer handlers.
 // Answers never touch legacy app.profile / computeProfile / Dyad.
 import { loadBetaContent, questionOptions, deepQuestionById } from './content.js';
+import { PRIVATE_WRITE_PROMPT } from '../config.js';
 import { toggleDomainState } from './store.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']); // also flagged in JSON via private_by_default
@@ -142,7 +143,8 @@ export const betaFlowMethods = {
   // continue without encryption earlier this session). Otherwise shows an in-page prompt and returns false;
   // `next` runs after the user continues without encryption, or after they save with a passphrase.
   betaEnsurePrivateOk(next) {
-    if (this.vaultPassphrase || this.betaPrivateOkSession) return true;
+    const promptOn = this.privatePromptEnabled ?? PRIVATE_WRITE_PROMPT; // tests can turn it on per page
+    if (!promptOn || this.vaultPassphrase || this.betaPrivateOkSession) return true;
     this.askInPage({
       title: 'Encrypt your private notes first?',
       text: 'Private boundaries and the notebook are the most sensitive part of this beta. Right now this vault is saved in this browser without encryption. Set a passphrase so they are stored encrypted (it cannot be recovered if forgotten), or continue without encryption for this session.',

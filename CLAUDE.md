@@ -34,7 +34,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `css/styles.css` (70) | Scrollbars, glass panel, grid bg, animations, canvas cursor |
 | `js/main.js` (23) | Sets `window.app`, boots `app.init()` |
 | `js/app.js` (50) | **State fields** + mixin assembly. Add new state/mixins here |
-| `js/config.js` | `VAULT_STORAGE_KEY`, `APP_VERSION` |
+| `js/config.js` | `VAULT_STORAGE_KEY`, `APP_VERSION`, `PRIVATE_WRITE_PROMPT` (false = no passphrase prompt before private writes; tests set `app.privatePromptEnabled = true` to exercise it) |
 | `js/core/crypto.js` (~75) | `vaultCrypto`: PBKDF2 (100k) → AES-256-GCM encrypt/decrypt; chunked `bytesToBase64`/`base64ToBytes` |
 | `js/core/utils.js` | `escapeHtml` |
 | `js/data/nodes.js` (437) | `CORE_NODE`, `DRIVERS` (7), `ACTIVITIES` (10, each lists `drivers`), `ALL_NODES_MAP`. Each node: label, color, definition, possibleDrivers, scenes{starter,deeper,aftercare}, resources[3] |

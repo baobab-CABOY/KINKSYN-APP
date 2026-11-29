@@ -27,7 +27,7 @@ exact answers behind each suggestion. No scores, rankings or single "type"; "Not
 
 **Privacy & reliability (hardening)**
 - Deleting/wiping can no longer be undone by an in-flight encrypted save; abandoned private writes are dropped.
-- **Passphrase prompt** before the first private note / boundary / hard limit (or continue unencrypted, per session).
+- **Passphrase prompt** before the first private note / boundary / hard limit — built and tested, currently switched off.
 - **JSON import / restore** (validated, preview first; private boundaries only when ticked).
 - Demo never overwrites your saved map; shared links are validated, cleared from the URL and never become your
   own profile; vault modal never puts the passphrase in the page; chunked encryption encoding for large vaults.
@@ -46,7 +46,8 @@ exact answers behind each suggestion. No scores, rankings or single "type"; "Not
 
 ## Decisions I made for you (change any)
 - Archetype suggestions are **opt-in** (off by default).
-- Private notes without a passphrase: **prompt, but allow continuing unencrypted** for the session.
+- Private notes without a passphrase: the prompt exists but is **switched off for now** (owner, 2026-11-29) —
+  flip `PRIVATE_WRITE_PROMPT` in `js/config.js` to bring it back.
 - Checklist notes are ordinary (not private) answers: never in views, but included in the JSON export.
 - An item marked both **Yes and hard limit** is left out of copied/printed lists.
 - Tailwind stays on the CDN for now; the privacy text now says so plainly.

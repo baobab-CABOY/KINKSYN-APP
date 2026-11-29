@@ -2,6 +2,11 @@
 
 ## 0.5.0-beta — 2026-11-29 (night build)
 
+### Owner decision (2026-11-29)
+- The "set a passphrase?" prompt before private notes, boundaries and hard limits is **off for now** to make testing
+  easier (`PRIVATE_WRITE_PROMPT = false` in `js/config.js`). Encryption remains optional in the Vault, and the
+  "Your data" page still says plainly when data is stored unencrypted.
+
 ### Verification fixes
 - An abandoned private write (chose "Set a passphrase", then closed the vault) can no longer be replayed after
   "Delete beta answers" or "Wipe Local Data"; the "continue without encryption" choice is asked again after a delete,

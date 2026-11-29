@@ -63,10 +63,8 @@ def main():
         ok("high-risk items carry a visible warning", item("CHK_024").filter(has_text="higher risk").count() == 1)
         page.get_by_role("button", name="Show private hard-limit column").click()
         btn(item("CHK_028"), "Hard limit (private)").click()
-        # Integration with hardening: the first private write asks about a passphrase first.
-        ok("first hard limit asks about encryption first", page.get_by_role("button", name="Continue without encryption").count() == 1
-           and page.evaluate("!(app.betaPrivate.checklistLimits || {}).CHK_028"))
-        page.get_by_role("button", name="Continue without encryption").click()
+        # PRIVATE_WRITE_PROMPT is off (owner decision 2026-11-29): the hard limit saves straight away.
+        ok("hard limit saves without an encryption prompt", page.get_by_role("button", name="Continue without encryption").count() == 0)
         ok("checklist hard limit stored only privately", page.evaluate("app.betaPrivate.checklistLimits.CHK_028") is True
            and page.evaluate("app.beta.checklist.CHK_028") is None)
         page.fill("#betaChecklistSearch", "rope")

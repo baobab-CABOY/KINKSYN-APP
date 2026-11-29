@@ -236,8 +236,10 @@ def main():
         page.close()
 
         # ---------- 8. Passphrase prompt before first private write ----------
+        # The prompt is switched off by default (config PRIVATE_WRITE_PROMPT); this section turns it on to test it.
         page = new_page(browser, **D)
         enter_beta(page)
+        page.evaluate("app.privatePromptEnabled = true")
         page.evaluate("app.betaGo('deep', 'DEEP_H')")
         page.evaluate("app.betaOpenNotebook()")
         ok("private-write prompt shown before notebook", page.locator("#inpageDialog").is_visible()
@@ -248,6 +250,7 @@ def main():
         page.close()
         page = new_page(browser, **D)
         enter_beta(page)
+        page.evaluate("app.privatePromptEnabled = true")
         page.evaluate("app.betaGo('deep', 'DEEP_B'); app.betaOpenConcept = 'ACT_TICKLING'; app.renderBeta()")
         ed = page.locator('[data-concept-editor="ACT_TICKLING"]')
         sel = ed.locator("select#bb-ACT_TICKLING")
