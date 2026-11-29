@@ -77,3 +77,12 @@ html, body {
 #beta3dSvg .beta-node { cursor: pointer; outline: none; }
 #beta3dSvg .beta-node[data-back="1"] .beta-lbl-minor { display: none; }
 @media print { header, nav[aria-label="Beta sections"], #betaMapDetail, #toastContainer { display: none !important; } #betaReference { max-height: none !important; overflow: visible !important; } }
+
+/* Beta checklist print view (workstream C) */
+@media print {
+  .beta-noprint { display: none !important; }
+  body, #appRoot, .bg-grid-pattern { background: #fff !important; }
+  .beta-print-sheet { background: #fff !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+  .beta-print-sheet, .beta-print-sheet * { color: #000 !important; }
+  .beta-print-sheet section { break-inside: avoid-page; }
+}

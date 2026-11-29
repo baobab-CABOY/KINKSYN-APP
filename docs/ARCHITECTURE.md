@@ -170,12 +170,21 @@ Old vaults normalise to empty `checklist` / `checklistLimits`.
 | Mode | Renderer | Notes |
 |---|---|---|
 | `graph` | `map-view.js` + `map-controller.js` | 2D SVG, pan/zoom/pinch |
-| `brain` | `data-views.js renderBeta3D` + `brain3d.js` | `compute3DLayout`: areas on a brain-like ellipsoid (fibonacci points, axes 1.25/0.92/1.05), concepts inside toward their areas, fixed relaxation. `project3D`: yaw→pitch rotation + perspective. Per frame only transforms/opacity change; DOM re-ordered only when depth order changes. Loop stops when its SVG is removed. Respects `prefers-reduced-motion` (no auto-spin). |
-| `wheel` | `wheel-radar.js renderBetaWheel` | Two-ring wheel in the style of community "feeling wheels" (0.4.1): curved bold area names (inner ring, `<textPath>`), radial concept labels (outer ring), black hub, thick separators; optional checklist ring (off by default). Four non-ordered kinds (`wheelKind`): interest (bright) / not interested (hatched) / other — unsure, unfamiliar, tried-only, private (dotted) / not answered (muted area tone). `tried_before` alone is experience, not interest. |
-| `radar` | `wheel-radar.js renderBetaRadar` | Radargram (0.4.1) after the classic "BDSM radargram": one wedge per **answered checklist item**, in checklist order, coloured by area with an area band. `radarLength`: Yes → outer ring, Maybe / Fantasy only (striped) → middle, No → inward of the baseline (hatched), Don't know / Prefer not → diamond on the baseline. No numbers, no totals; hard limits never read. Area filter + search apply; "Show unanswered items" draws label guides. |
-| `grid` | `renderBetaGrid` | Concepts × 12 states (dots), directions, checklist counts. Sticky first column. |
+| `brain` | `data-views.js renderBeta3D` + `brain3d.js` | `compute3DLayout`: areas on a brain-like ellipsoid (fibonacci points, axes 1.25/0.92/1.05), concepts inside toward their areas, fixed relaxation. `project3D`: yaw→pitch rotation + perspective. Frames run only while auto-spinning (and the tab is visible); otherwise one redraw per interaction (drag, pinch, wheel, keys, zoom buttons via `app.beta3dKick`). Attribute writes are skipped when unchanged; painter's-order re-sorting is frozen while a node has keyboard focus. Loop stops when its SVG is removed. Respects `prefers-reduced-motion` (no auto-spin). |
+| `wheel` | `wheel-radar.js renderBetaWheel` | Two-ring wheel in the style of community "feeling wheels" (0.4.1): curved bold area names (inner ring, `<textPath>`), radial concept labels (outer ring), black hub, thick separators; optional checklist ring (off by default). Area zoom: `betaMap.wheelArea` (tap/Enter on an area, `betaWheelZoom`). Four non-ordered kinds (`wheelKind`): interest (bright) / not interested (hatched) / other — unsure, unfamiliar, tried-only, private (dotted) / not answered (muted area tone). `tried_before` alone is experience, not interest. |
+| `radar` | `wheel-radar.js renderBetaRadar` | Radargram (0.4.1) after the classic "BDSM radargram": one wedge per **answered checklist item**, in checklist order, coloured by area with an area band. `radarLength`: Yes → outer ring, Maybe / Fantasy only (striped) → middle, No → inward of the baseline (hatched), Don't know / Prefer not → diamond on the baseline. No numbers, no totals; hard limits never read. Area filter + search apply; "Show unanswered items" draws label guides. `betaMap.radarSplit`: half-wedges per side (`splitWedges`, `roleSides`: giving/watching vs receiving/being watched). `betaMap.radarArea`: one area at a time (default < 640 px, `radarAreaMode`) + item list. |
+| `grid` | `renderBetaGrid` | Concepts × 12 states (dots), directions, checklist progress (answered / items, no per-answer tallies). Sticky first column. |
 | `list` | `renderBetaMapList` | Accessible alternative with the same information. |
 | `reference` | `renderBetaReference` | Glossary of areas → concepts → checklist items with risk marks; search; print CSS. |
+
+Image export (`js/beta/export-image.js`, mixed into the wheel/radar view object): warning step first
+(`app.betaExportUi`), then `XMLSerializer` → `sanitizeSvgMarkup` (drops ids-bearing `data-*`, handlers, roles, classes,
+`<title>`; with `neutral` also `data-brand` texts) → `buildExportSvg` (dark background, footer unless neutral) →
+canvas → PNG data URL → download link, or shown in-page ("Open image"). Leaving the view or Close drops the data URL.
+
+Checklist extras (`checklist-view.js` + pure `js/beta/checklist-text.js`): per-item `note`, "Copy my list"
+(`buildChecklistCopyText`), print view (`buildChecklistPrintModel`, `.beta-noprint` + print CSS). Both builders take
+an `exclude` list (hard-limit ids from `betaPrivate`, passed by the view) and never output anything about limits.
 
 All views read `this.beta` and content only. Search and filters are view state; `renderBeta()` now restores focus and
 caret of the active element after re-rendering.

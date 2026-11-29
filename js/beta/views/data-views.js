@@ -46,6 +46,7 @@ export const betaDataViews = {
     if (action === 'out') rot.zoom = Math.max(0.15, (rot.zoom || 1) / 1.2);
     if (action === 'reset') this.betaMap.rot = { ...defaultRotation(), auto: rot.auto };
     if (action === 'auto' || action === 'reset') this.renderBeta();
+    else this.beta3dKick?.(); // idle loop: redraw once for zoom changes
   },
 
   // ---- Grid ----------------------------------------------------------------
@@ -65,7 +66,7 @@ export const betaDataViews = {
           <th scope="row" class="sticky left-0 bg-[#0e0e14] text-left font-normal text-xs text-zinc-100 px-2 py-1.5 min-w-[150px] max-w-[200px]">${esc(k.label)}</th>
           ${states.map(st => `<td class="text-center">${n.relationship_states.includes(st.id) ? `<span class="inline-block w-2.5 h-2.5 rounded-full bg-purple-300" aria-label="${esc(st.label)}" title="${esc(st.label)}"></span>` : ''}</td>`).join('')}
           <td class="text-[11px] text-zinc-300 px-2 whitespace-nowrap">${n.action_directions.map(x => esc(c.directionById[x]?.label || x)).join(', ')}</td>
-          <td class="text-[11px] text-zinc-400 px-2 whitespace-nowrap">${s.total ? `${s.answered}/${s.total}${s.byInterest.appealing ? ` · ${s.byInterest.appealing} yes` : ''}${s.byInterest.curious ? ` · ${s.byInterest.curious} maybe` : ''}${s.byInterest.not_interested ? ` · ${s.byInterest.not_interested} no` : ''}` : '—'}</td>
+          <td class="text-[11px] text-zinc-400 px-2 whitespace-nowrap">${s.total ? `${s.answered}/${s.total} answered${[['appealing', 'some yes'], ['curious', 'some maybe'], ['fantasy_only', 'some fantasy'], ['not_interested', 'some no']].filter(([k]) => s.byInterest[k]).map(([, l]) => ` · ${l}`).join('')}` : '—'}</td>
         </tr>`;
       }).join('');
     }).join('');

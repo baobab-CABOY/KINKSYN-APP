@@ -32,7 +32,9 @@ export const betaMapView = {
       if (picked.length && !m.domains) m.domains = [...picked];
       m.initialized = true;
     }
-    const answered = Object.keys(this.beta.responses).length + Object.keys(this.beta.domainResponses).length;
+    // Checklist answers count too (review #18): a checklist-only user is not "nothing answered".
+    const conceptAnswers = Object.keys(this.beta.responses).length + Object.keys(this.beta.domainResponses).length;
+    const answered = conceptAnswers + Object.keys(this.beta.checklist || {}).length;
     return `
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
@@ -40,7 +42,8 @@ export const betaMapView = {
           <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, seven ways to look at them</h2>
           <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines only show which area a concept belongs to. Grey = not answered.</p>
         </div>
-        ${!answered ? `<div class="text-xs text-amber-200/90">Nothing answered yet — ${`<button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button>`}</div>` : ''}
+        ${!answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
+          : !conceptAnswers && ['graph', 'brain', 'wheel', 'grid', 'list'].includes(m.mode) ? `<div id="betaMapHint" class="text-xs text-teal-200/90">Only checklist answers so far — see them in the <button type="button" class="underline" onclick="app.betaMapSetMode('radar')">Radargram</button>, or <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button> to fill the concepts.</div>` : ''}
       </div>
       ${this.renderBetaMapToolbar()}
       ${m.filtersOpen ? this.renderBetaMapFilters() : ''}
@@ -51,7 +54,7 @@ export const betaMapView = {
         </div>
         <aside id="betaMapDetail" class="space-y-3 min-w-0">
           ${this.renderBetaMapDetail()}
-          <details class="glass-panel rounded-2xl border border-white/10" ${window.innerWidth >= 1024 ? 'open' : ''}>
+          <details id="betaLegend" class="glass-panel rounded-2xl border border-white/10" ${(m.legendOpen ?? window.innerWidth >= 1024) ? 'open' : ''} ontoggle="app.betaMap.legendOpen = this.open">
             <summary class="cursor-pointer p-3 text-xs font-mono text-zinc-300 min-h-[44px] flex items-center">Legend — what the marks mean</summary>
             <div class="px-3 pb-3">${this.renderBetaLegend()}</div>
           </details>
@@ -61,6 +64,7 @@ export const betaMapView = {
 
   renderBetaMapMain() {
     const mode = this.betaMap.mode;
+    if (this.betaExportUi && this.betaExportUi.kind !== mode) this.betaExportUi = null; // leaving a view drops its pending image
     if (mode === 'list') return `<div id="betaMapList" class="p-3 sm:p-4 max-h-[70vh] overflow-y-auto">${this.renderBetaMapList()}</div>`;
     if (mode === 'brain') return this.renderBeta3D();
     if (mode === 'wheel') return this.renderBetaWheel();
@@ -72,7 +76,8 @@ export const betaMapView = {
       <div class="absolute bottom-2 right-2 flex gap-1">
         ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
           class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
-      </div></div>`;
+      </div>
+      ${window.innerWidth < 400 ? `<button type="button" onclick="app.betaMapSetMode('list')" class="absolute top-2 left-2 min-h-[36px] px-2.5 rounded-lg glass-panel border border-white/15 text-[11px] font-mono text-zinc-200">Small screen? List view</button>` : ''}</div>`;
   },
 
   renderBetaMapToolbar() {
@@ -209,7 +214,9 @@ export const betaMapView = {
       <ul class="space-y-1">${items.map(it => {
         const a = this.beta.checklist[it.id];
         const bits = a ? [a.interest && lab(cl.interest_options, a.interest), a.roles?.length && a.roles.map(r => lab(cl.role_options, r)).join('/'), a.experience && lab(cl.experience_options, a.experience)].filter(Boolean).join(' · ') : '';
-        return `<li class="flex justify-between gap-2 text-[11px]"><span class="text-zinc-300">${esc(it.label)}</span><span class="${a ? 'text-purple-200' : 'text-zinc-600'} text-right shrink-0">${esc(bits || '—')}</span></li>`;
+        // The item note is shown here (and in the checklist) only — never on wheel/radar/grid/3D/graph/list.
+        return `<li class="text-[11px]" data-detail-check="${it.id}"><div class="flex justify-between gap-2"><span class="text-zinc-300">${esc(it.label)}</span><span class="${a ? 'text-purple-200' : 'text-zinc-600'} text-right shrink-0">${esc(bits || (a?.note ? 'note only' : '—'))}</span></div>
+          ${a?.note ? `<div class="text-zinc-400 pl-2 border-l border-white/10 mt-0.5 whitespace-pre-wrap break-words">Note: ${esc(a.note)}</div>` : ''}</li>`;
       }).join('')}</ul>
     </div>`;
   },
