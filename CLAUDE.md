@@ -1,6 +1,6 @@
 # KINKSYS — context map for Claude
 
-Local-first, adult self-discovery web app ("KINKSYS // Desire & Polarity Engine").
+Local-first, adult self-discovery web app ("KINKSYS · Map your kinks").
 A quiz maps answers onto an 18-node graph (1 core + 7 psychological drivers + 10 erotic pathways),
 viewable through Receiving / Giving / Overlay lenses, with an encrypted local vault, journal,
 PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no build step.
@@ -9,7 +9,7 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 - **Do not read whole files you don't need.** Use the map below, then `grep -n` for the method and
   `Read` with `offset`/`limit`. Most changes touch 1–2 files.
 - `js/data/*` is pure content (long). Only open it to edit content; grep for an `id:` to jump.
-- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `tests/beta_smoke.py` + `tests/beta_views_smoke.py` + `tests/archetypes_smoke.py` + `tests/hardening_smoke.py` (`KINK_PORT=…` to run suites in parallel). Extend them when adding a flow.
+- After a change: `node --test tests/*.test.mjs` + `python3 tests/smoke.py` + `tests/beta_smoke.py` + `tests/beta_views_smoke.py` + `tests/archetypes_smoke.py` + `tests/hardening_smoke.py` + `tests/demo_views_smoke.py` (`KINK_PORT=…` to run suites in parallel). Extend them when adding a flow.
 - Log user-visible changes in `CHANGELOG.md`; move done items out of `docs/BACKLOG.md`.
 - Deeper detail (profile shape, scoring maths, share format) is in `docs/ARCHITECTURE.md`. Read only when touching those.
 - What's planned (incl. the **Archetypes** spec) is in `docs/ROADMAP.md`; small issues in `docs/BACKLOG.md`.
@@ -53,15 +53,15 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/views/insight-panel.js` (365) | `renderInsightPanel`: Guide & Scenes / Refine Live / Journal tabs |
 | `js/graph/engine.js` (527) | `class NeuralGraphEngine`: layout, physics float, pan/zoom/drag, hitTest, draw (edges, pulses, glows, partner rings, "mutual gold") |
 | `tests/smoke.py` | Playwright smoke test of every main flow |
-| `tools/gen-questionnaires.mjs` | Writes `docs/questionnaires/quick-pulse.md`, `full-deep-dive.md`, `checklist-beta-v1.md` from the data (generated, don't hand-edit) |
+| `tools/gen-questionnaires.mjs` | Writes `docs/questionnaires/quick-pulse.md`, `full-deep-dive.md`, `checklist-beta-v1.md`, `beta-v1.md` from the data (generated, don't hand-edit) |
 | **Beta (separate model)** | Everything below is `js/beta/`. Never feeds legacy `computeProfile`, archetypes or Dyad. |
 | `js/data/checklist-beta-v1.json` | PROVISIONAL traditional checklist (122 acts → concept ids, risk standard/elevated/high, interest/role/experience options). Readable copy generated to `docs/questionnaires/checklist-beta-v1.md` |
 | `js/data/questionnaire-beta-v1.json` (963) | **Owner's content source of truth**: 11 domains, 36 concepts, 12 states, 7 directions, Snapshot (9 q), Deep Map (9 modules). Don't edit for UI reasons |
 | `js/beta/content.js` (82) | `loadBetaContent` (fetch+validate+index, cached), `validateBetaContent`, `indexBetaContent`, `questionOptions`, `deepQuestionById` |
 | `js/beta/field-options.js` (91) | PROVISIONAL option lists (time/experience/enjoyment/conditions/boundary status), `DOMAIN_COLORS`, `STATE_CUES`, conflict rules |
 | `js/beta/store.js` (168) | Pure: `defaultBeta/defaultBetaPrivate`, `normalizeBeta*` (vault migration), `toggleListValue`, `setRecordField`, `clearRecord`, `toggleDomainState`, `findStateConflicts`, `hasBetaData`, `buildBetaExport`, checklist setters incl. `setChecklistNote` |
-| `js/beta/model.js` (~205) | Pure: `buildBetaGraphModel(content, beta)` (no private arg by design), `visibleNodeIds`, `searchMatches`, `computeLayout` (2D force pass), `compute3DLayout` + `project3D` (3D brain) |
-| `js/beta/map-svg.js` (94) | SVG string builders: `renderNodeSvg` (state cues: rings/halo/glyphs/markers), `renderEdgesSvg`, `legendIcon` |
+| `js/beta/model.js` (~205) | Pure: `buildBetaGraphModel(content, beta)` (no private arg by design), `visibleNodeIds`, `searchMatches`, `computeLayout` (2D radial: areas inner ring, concepts outer ring, `RADIAL`), `compute3DLayout` + `project3D` (3D brain) |
+| `js/beta/map-svg.js` (94) | SVG string builders: `renderNodeSvg` (state cues: rings/halo/glyphs/markers; `radial:true` = glow + radial labels), `renderRadialEdgesSvg`, `radialBackdrop/Core`, `legendIcon` |
 | `js/beta/brain3d.js` (~190) | 3D brain view engine: `attachBrain3D` (rAF only while spinning, else redraw per interaction via `app.beta3dKick`; pauses when hidden; cached attribute writes; depth sort frozen while a node has focus), `defaultRotation`. State in `app.betaMap.rot` |
 | `js/beta/map-controller.js` (105) | Pan/zoom/pinch on `#betaSvg`; view in `app.betaMap.view`; `fitView`, `zoomAt`, `applyView` (label scaling `--ls`) |
 | `js/beta/flow.js` (~270) | Mixin `betaFlowMethods`: `openBeta` (locked-vault + 18+ gate), `betaGo`, `renderBeta` (focus restore by id / `data-focus-key` / onclick), `betaEnsurePrivateOk(next)` (passphrase prompt before private writes), `betaHasAnyAnswers`, SNAP_08 routing in `betaSnapFinish`, `betaSave`, Snapshot nav, generic answer handlers (`betaToggleOption/PickOption/SetText`), notebook open |
@@ -72,8 +72,8 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/views/question-view.js` (213) | Question renderer, Snapshot steps + review, Deep Map hub/modules, concept inventory (module B), notebook gate (module H) |
 | `js/beta/views/concept-editor.js` | `renderBetaConceptEditor(cid, {context})` — `context:'map'` shows no boundary controls |
 | `js/beta/views/map-view.js` (~250) | "Views" page: `BETA_VIEW_MODES` switcher (graph/brain/wheel/radar/grid/list/reference), `renderBetaMapMain`, filters, 2D SVG, list, detail panel (+ `renderBetaChecklistSummary`), legend, `betaZoom` |
-| `js/beta/views/data-views.js` (~150) | `renderBeta3D` + `betaBrain(action)`, `renderBetaGrid`, `renderBetaReference` (re-exports `wheelKind`) |
-| `js/beta/views/wheel-radar.js` (~300) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (one spoke per checklist answer; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
+| `js/beta/views/data-views.js` (~150) | `renderBeta3D` + `betaBrain(action)`, `renderBetaGrid` (+ `renderBetaChecklistGrid`, `betaMap.gridSource`), `renderBetaReference` (re-exports `wheelKind`) |
+| `js/beta/views/wheel-radar.js` (~300) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (source `betaMap.radarSource` 'answers' = one spoke per concept via `conceptRadarAnswer`, or 'checklist' = one per act; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
 | `js/beta/export-image.js` | Wheel/radar PNG export: warning step (`betaExportUi`), pure `sanitizeSvgMarkup` / `buildExportSvg` / `exportFileName`, canvas rasterise, download or in-page "Open image" |
 | `js/beta/checklist-text.js` | Pure: `buildChecklistCopyText` (Yes/Maybe/Fantasy lists), `buildChecklistPrintModel`; take an `exclude` list of hard-limit ids |
 | `js/beta/views/checklist-view.js` (~260) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group/Note`, copy panel (`betaChecklistCopy`), print view (`betaChecklistPrint`), `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |
@@ -86,6 +86,8 @@ PNG one-pager, and partner "Dyad Synthesis" via share links. No backend, no buil
 | `js/beta/archetypes.js` | Pure: `validateArchetypes`, `suggestArchetypes(content, archetypes, beta)` (opt-in, reasons, no scores), `setArchetypeChoice`, `chosenArchetypes`, `archetypeAreas` |
 | `js/beta/views/archetypes-view.js` | Mixin `betaArchetypesView`: `renderBetaArchetypes` (summary, suggestions + Why?, library), `renderBetaArchetypeBadges(conceptId)` (map detail), actions `betaArchetypeChoice/ToggleSuggest/Search/Area/Open/Why/Show/OpenConcept`. UI state `app.betaArchetypeUi` |
 | `tests/archetypes.test.mjs` / `tests/archetypes_smoke.py` | Archetypes: content refs, deterministic explained suggestions, opt-in, betaPrivate isolation, migration, export; browser flow, "Not me" isolation, no %, reload, mobile — 38 checks |
+| `js/beta/demo-profiles.js` | Pure: `DEMO_KINDS`, `buildDemoProfile(content, kind)` → fully answered `{beta, betaPrivate}` for sub / dom / switch. Loaded via `betaOpenDemo/betaLoadDemo/betaExitDemo` (flow.js); real answers wait in `app.betaDemo.stash` and `vault.js` writes the stash, never the demo |
+| `tests/demo.test.mjs` / `tests/demo_views_smoke.py` | Demos complete + valid + never saved; questionnaire radar, checklist grid, wheel lighting, radial 2D graph, SNAP_03 labels, landing copy — 31 checks |
 | `tests/hardening.test.mjs` | Node: import validation (hostile JSON), chunked base64 + >200 KB crypto round trip, checklist conflicts |
 | `tests/hardening_smoke.py` | Playwright: delete race, demo guard, modals, viewport, vault modal, share links, focus, private-write prompt, import, SNAP_08 |
 
@@ -113,7 +115,7 @@ Artifact sandbox limits: PNG download is blocked and `#synapse=` URL links don't
 
 ## Beta questionnaire + expanded node-map handoff (2026-11-27) — **implemented in 0.3.0-beta**
 
-Status (0.5.0-beta, night build): Archetypes (opt-in suggestions), JSON import, image export, hardening (see `docs/NIGHT_BUILD_SUMMARY.md`); plus Snapshot, Deep Map, traditional Checklist, seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
+Status (0.6.0-beta): owner review round — reworded questions, radial 2D graph, questionnaire radar/grid, wheel lighting, 3 demo profiles, concise landing (see CHANGELOG). Earlier (0.5.0-beta, night build): Archetypes (opt-in suggestions), JSON import, image export, hardening (see `docs/NIGHT_BUILD_SUMMARY.md`); plus Snapshot, Deep Map, traditional Checklist, seven data views (2D graph, 3D brain, wheel, radargram, grid, list, reference), private notebook + checklist hard limits, export/delete and vault v2 migration are live behind the landing-page "Beta" card (`app.view = 'beta'`, sub-route `app.betaRoute`). Details: `docs/ARCHITECTURE.md` → "Beta implementation". Open items: `docs/BACKLOG.md` → Beta.
 
 **Owner's request:** implement the first beta from the versioned product package in this repo. The beta package is the implementation source of truth for new questionnaire content and its new faceted map model.
 

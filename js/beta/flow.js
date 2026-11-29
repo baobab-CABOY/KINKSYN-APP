@@ -2,6 +2,7 @@
 // Answers never touch legacy app.profile / computeProfile / Dyad.
 import { loadBetaContent, questionOptions, deepQuestionById } from './content.js';
 import { PRIVATE_WRITE_PROMPT } from '../config.js';
+import { buildDemoProfile, DEMO_KINDS } from './demo-profiles.js';
 import { toggleDomainState } from './store.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']); // also flagged in JSON via private_by_default
@@ -59,6 +60,37 @@ export const betaFlowMethods = {
     this.render();
   },
 
+  // ---- Demo profiles (never saved: the real answers wait in betaDemo.stash; see vault.js) ----
+  async betaOpenDemo(kind) {
+    if (this.view !== 'beta' || !this.betaContent) await this.openBeta('map');
+    if (this.view !== 'beta') return; // locked vault or load error
+    if (!this.beta.ageConfirmedAt && !this.betaDemo) { this.betaPendingDemo = kind; return; }
+    this.betaLoadDemo(kind);
+  },
+
+  betaLoadDemo(kind) {
+    if (!DEMO_KINDS.some(k => k.id === kind) || !this.betaContent) return;
+    if (!this.betaDemo) this.betaDemo = { kind, stash: { beta: this.beta, betaPrivate: this.betaPrivate } };
+    const { beta, betaPrivate } = buildDemoProfile(this.betaContent, kind);
+    this.betaDemo.kind = kind;
+    this.beta = beta;
+    this.betaPrivate = betaPrivate;
+    this.betaMap.selected = null;
+    if (this.betaRoute === 'gate' || this.betaRoute === 'home' || this.betaRoute === 'data') this.betaRoute = 'map';
+    this.render();
+    this.showToast(`Demo: ${DEMO_KINDS.find(k => k.id === kind).label} — not saved`);
+  },
+
+  betaExitDemo() {
+    if (!this.betaDemo) return;
+    this.beta = this.betaDemo.stash.beta;
+    this.betaPrivate = this.betaDemo.stash.betaPrivate;
+    this.betaDemo = null;
+    this.betaMap.selected = null;
+    this.render();
+    this.showToast('Back to your own answers');
+  },
+
   betaConfirmAge() {
     const box = document.getElementById('betaAgeCheck');
     if (!box || !box.checked) {
@@ -67,6 +99,7 @@ export const betaFlowMethods = {
     }
     this.beta.ageConfirmedAt = new Date().toISOString();
     this.betaSave();
+    if (this.betaPendingDemo) { const k = this.betaPendingDemo; this.betaPendingDemo = null; this.betaLoadDemo(k); return; }
     this.betaGo(this.betaPendingRoute && this.betaPendingRoute !== 'gate' ? this.betaPendingRoute : 'home');
   },
 
@@ -197,7 +230,8 @@ export const betaFlowMethods = {
     const store = this.betaAnswerStore(qid);
     const vals = new Set(store[qid]?.values || []);
     vals.has(opt.value) ? vals.delete(opt.value) : vals.add(opt.value);
-    if (vals.size) store[qid] = { values: [...vals], item_version: '1.0' };
+    const text = store[qid]?.text;
+    if (vals.size || text) store[qid] = { ...(vals.size ? { values: [...vals] } : {}), ...(text ? { text } : {}), item_version: '1.0' };
     else delete store[qid];
     this.betaSave();
     this.renderBeta();

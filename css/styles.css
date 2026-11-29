@@ -86,3 +86,8 @@ html, body {
   .beta-print-sheet, .beta-print-sheet * { color: #000 !important; }
   .beta-print-sheet section { break-inside: avoid-page; }
 }
+
+/* Beta wheel / radargram: hover lights a segment; the selected spoke gets a white edge */
+#betaWheel [data-wheel-id], #betaWheel [data-check-id], #betaRadar [data-radar-id] { transition: filter .15s ease, opacity .15s ease; }
+#betaWheel [data-wheel-id]:hover, #betaWheel [data-check-id]:hover, #betaRadar [data-radar-id]:hover { filter: brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35)); }
+#betaRadar [data-selected="1"], #betaRadar [data-selected="1"] path { stroke: #fff; stroke-width: 2.5; }

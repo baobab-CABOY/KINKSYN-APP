@@ -124,7 +124,7 @@ def main():
         ok("wheel segment opens detail", page.evaluate("app.betaMap.selected") == "ACT_SERVICE")
 
         # ---------- Radargram ----------
-        page.evaluate("app.betaMapSetMode('radar')")
+        page.evaluate("app.betaMap.radarSource='checklist'; app.betaMapSetMode('radar')")
         answered = page.evaluate("Object.values(app.beta.checklist).filter(a => a.interest).length")
         ok("radar draws one spoke per answered item", page.locator("#betaRadar [data-radar-id]").count() == answered)
         ok("radar 'No' points inward (hatched)", page.locator('#betaRadar [data-radar-id="CHK_024"]').get_attribute("data-kind") == "no")
@@ -226,7 +226,7 @@ def main():
         ok("Open image shows the PNG in-page", page.evaluate("document.getElementById('betaExportImg').naturalWidth") >= 1000)
         page.locator("#betaExportPanel").get_by_role("button", name="Close").click()
         ok("closing drops the image from memory", page.evaluate("app.betaExportUi") is None)
-        page.evaluate("app.betaMapSetMode('radar')")
+        page.evaluate("app.betaMap.radarSource='checklist'; app.betaMapSetMode('radar')")
         page.get_by_role("button", name="Save as image…").click()
         rsvg = page.evaluate("app.betaExportSvgMarkup('radar').svg")
         ok("radar export SVG has no ids or hard-limit item", "CHK_" not in rsvg and "Spanking with a hand" not in rsvg)
@@ -237,7 +237,7 @@ def main():
         ok("leaving the view drops the pending image", page.evaluate("app.betaExportUi") is None)
 
         # ---------- Radar giving/receiving split ----------
-        page.evaluate("app.betaChecklistChoice('CHK_023','interest','appealing'); app.betaChecklistRole('CHK_023','doing_or_giving'); app.betaChecklistRole('CHK_029','being_observed'); app.betaMapSetMode('radar')")
+        page.evaluate("app.betaChecklistChoice('CHK_023','interest','appealing'); app.betaChecklistRole('CHK_023','doing_or_giving'); app.betaChecklistRole('CHK_029','being_observed'); app.betaMap.radarSource='checklist'; app.betaMapSetMode('radar')")
         page.check("#betaRadarSplit")
         halves = page.locator('#betaRadar [data-radar-id="CHK_023"][data-split="1"] [data-half][data-on="1"]')
         ok("split radar: two filled half-wedges for an item with both roles", halves.count() == 2)
@@ -323,7 +323,7 @@ def main():
         m.locator("#betaWheelBack").tap()
         ok("mobile wheel: back to full wheel", m.locator("#betaWheel [data-wheel-id]").count() == 47)
         # radar one area at a time on phones
-        m.evaluate("app.betaMapSetMode('radar')")
+        m.evaluate("app.betaMap.radarSource='checklist'; app.betaMapSetMode('radar')")
         first = m.get_attribute("#betaRadar", "data-area")
         ok("mobile radar defaults to one area", bool(first) and m.locator("#betaRadarList li").count() >= 1)
         m.locator("#betaRadarNext").tap()

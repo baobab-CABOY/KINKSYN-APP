@@ -2,6 +2,7 @@
 import { esc, card, button, sectionTitle } from './ui-kit.js';
 import { attachMapController } from '../map-controller.js';
 import { attachBrain3D } from '../brain3d.js';
+import { DEMO_KINDS } from '../demo-profiles.js';
 
 export const betaShellView = {
   renderBetaView() {
@@ -24,6 +25,7 @@ export const betaShellView = {
       <div class="flex-1 bg-grid-pattern px-3 sm:px-6 py-4 sm:py-6">
         <div class="${wide ? 'max-w-7xl' : 'max-w-3xl'} mx-auto space-y-4 ${animate ? 'animate-enter' : ''}">
           ${r === 'gate' ? '' : this.renderBetaNav()}
+          ${r === 'gate' ? '' : this.renderBetaDemoBar()}
           ${body}
         </div>
       </div>`;
@@ -43,6 +45,17 @@ export const betaShellView = {
           this.betaRoute === id ? 'border-teal-400/70 bg-teal-500/20 text-teal-100' : 'border-white/10 bg-black/40 text-zinc-400 hover:text-zinc-100'
         }">${label}</button>`).join('')}
     </nav>`;
+  },
+
+  // Demo banner (while a demo is on) — switch between the three, or go back to your own answers.
+  renderBetaDemoBar() {
+    if (!this.betaDemo) return '';
+    return `<div id="betaDemoBar" role="status" class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.08]">
+      <span class="text-xs text-amber-100 font-medium mr-1">Demo — not saved</span>
+      ${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaLoadDemo('${k.id}')" aria-pressed="${this.betaDemo.kind === k.id}"
+        class="px-2.5 py-1 rounded-lg border text-xs font-mono ${this.betaDemo.kind === k.id ? 'border-amber-300 bg-amber-400/25 text-white' : 'border-white/15 text-zinc-300 hover:text-white'}">${k.label}</button>`).join('')}
+      <button type="button" onclick="app.betaExitDemo()" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10">Exit demo</button>
+    </div>`;
   },
 
   betaStorageText() {
@@ -117,6 +130,11 @@ export const betaShellView = {
         ${tile('Your data', 'Where answers are stored, encryption, JSON export and delete.',
           this.vaultPassphrase ? 'encrypted' : 'not encrypted', "app.betaGo('data')", 'Manage data', 'border-white/10')}
       </div>
+      ${this.betaDemo ? '' : `<div class="glass-panel rounded-2xl border border-amber-400/30 p-4 space-y-2">
+        <h3 class="text-sm font-semibold text-white">Try a demo profile</h3>
+        <p class="text-xs text-zinc-400">Fully answered examples. Your own answers are kept aside and nothing is saved.</p>
+        <div class="flex flex-wrap gap-2">${DEMO_KINDS.map(k => button(`${k.label} — ${k.blurb}`, `app.betaLoadDemo('${k.id}')`, 'ghost')).join('')}</div>
+      </div>`}
       <p class="text-[11px] text-zinc-500 font-mono">Content v${esc(c.schema_version)} · ${esc(c.release_status)} · the classic quiz and graph are unchanged (KINKSYS logo → home).</p>`;
   },
 

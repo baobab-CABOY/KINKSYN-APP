@@ -83,55 +83,28 @@ export function searchMatches(model, query) {
 // Deterministic layout (a navigation aid, not a semantic claim — spec §6).
 // Domains are fixed on a ring. Concepts start near their domain(s) and a fixed-iteration force pass
 // pulls them toward their domains and pushes all nodes apart. Same input → same positions.
+// 2D "neural" layout (radial, deterministic): a central core, the 11 areas on an inner ring and the
+// 36 concepts on an outer ring, grouped next to their main area. Labels sit outside the ring, so they never overlap.
+export const RADIAL = { domainR: 270, conceptR: 480 };
 export function computeLayout(content) {
-  const pos = {};
-  const R = 420;
-  const n = content.domains.length;
-  content.domains.forEach((d, i) => {
-    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    pos[d.id] = { x: Math.cos(a) * R, y: Math.sin(a) * R, fixed: true };
-  });
-  content.concepts.forEach((k, i) => {
-    const pts = k.domain_ids.map(id => pos[id]);
-    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
-    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-    const a = i * 2.399963; // golden-angle jitter, deterministic
-    pos[k.id] = { x: cx * 0.8 + Math.cos(a) * 40, y: cy * 0.8 + Math.sin(a) * 40 };
-  });
-  const concepts = content.concepts;
-  const all = [...content.domains.map(d => d.id), ...concepts.map(k => k.id)];
-  const REST = 135;
-  for (let it = 0; it < 400; it++) {
-    const cool = 1 - it / 400;
-    // springs to own domains
-    concepts.forEach(k => {
-      const p = pos[k.id];
-      k.domain_ids.forEach(dId => {
-        const d = pos[dId];
-        const dx = d.x - p.x, dy = d.y - p.y, dist = Math.hypot(dx, dy) || 1;
-        const f = ((dist - REST) / dist) * 0.06;
-        p.x += dx * f; p.y += dy * f;
-      });
-    });
-    // repulsion
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const p = pos[all[i]], q = pos[all[j]];
-        if (p.fixed && q.fixed) continue;
-        let dx = q.x - p.x, dy = q.y - p.y;
-        let dist = Math.hypot(dx, dy);
-        if (dist < 0.01) { dx = 0.5; dy = 0.3; dist = 0.58; }
-        const min = p.fixed || q.fixed ? 105 : 92;
-        if (dist < min * 1.6) {
-          const push = (Math.min(min * 1.6 - dist, 60) / dist) * 0.9 * (0.35 + cool);
-          if (!p.fixed) { p.x -= dx * push * (q.fixed ? 1 : 0.5); p.y -= dy * push * (q.fixed ? 1 : 0.5); }
-          if (!q.fixed) { q.x += dx * push * (p.fixed ? 1 : 0.5); q.y += dy * push * (p.fixed ? 1 : 0.5); }
-        }
-      }
-    }
-  }
   const out = {};
-  all.forEach(id => { out[id] = { x: Math.round(pos[id].x * 10) / 10, y: Math.round(pos[id].y * 10) / 10 }; });
+  const groups = content.domains.map(d => ({ d, ks: content.concepts.filter(k => k.domain_ids[0] === d.id) }));
+  const slots = content.concepts.length + groups.length; // one empty slot between groups
+  const step = (Math.PI * 2) / slots;
+  let slot = 0;
+  const round = v => Math.round(v * 10) / 10;
+  groups.forEach(({ d, ks }) => {
+    const start = slot;
+    ks.forEach(k => {
+      const a = slot * step - Math.PI / 2;
+      out[k.id] = { x: round(Math.cos(a) * RADIAL.conceptR), y: round(Math.sin(a) * RADIAL.conceptR), a: Math.round(a * 1000) / 1000 };
+      slot++;
+    });
+    const mid = ks.length ? (start + slot - 1) / 2 : start;
+    const a = mid * step - Math.PI / 2;
+    out[d.id] = { x: round(Math.cos(a) * RADIAL.domainR), y: round(Math.sin(a) * RADIAL.domainR), a: Math.round(a * 1000) / 1000 };
+    slot++; // gap
+  });
   return out;
 }
 

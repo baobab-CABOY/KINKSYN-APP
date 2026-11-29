@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.6.0-beta — 2026-11-29 (owner review round)
+
+### Questions
+- Reviewed every Snapshot and Deep Map question for wording and answer options (stable ids kept).
+- **SNAP_03 "Do you use any labels for yourself?"** now offers real labels (Dominant, Submissive, Switch, Top,
+  Bottom, Brat, Rigger, Rope bunny, Little, Caregiver, Pet, …) plus "I don't use labels", "Not sure yet" and
+  "Other (write below)" with a text box. Picking more labels keeps what you wrote.
+- Answer states renamed so there is a simple yes: **Yes, I'm into it**, Want to try, Maybe, under conditions,
+  Tried it, Do it now, Love it, Not for me, Don't know what it is, Not sure, Skip / private.
+- Sides renamed: Giving / doing, Receiving, Watching, Being watched, Together equally, Either / switch.
+- All 36 concepts have real one-line definitions (the "Neutral beta label…" placeholders are gone).
+- Deep Map: shorter prompts, kink-specific options (munches, play parties, safewords, aftercare), more roles,
+  own-words box on roles and "what is kink to you", "How do you want to use this map?" is now pick-any.
+  Old answers using a renamed option still show (as the text you picked).
+- `docs/questionnaires/beta-v1.md` is now generated from the data.
+
+### Views
+- **2D graph redone** in the style of the first (classic) map: a central "You" core, the 11 areas on an inner ring,
+  the 36 concepts on an outer ring next to their area, curved neural links, a starfield, and a glow on everything
+  you're into. Labels sit outside the ring, so they no longer overlap. Short area names on the map.
+- **Wheel**: everything relevant lights up — lit segments glow, an area lights up when anything inside it does,
+  and selecting a concept lights its areas and its checklist items (the rest dims). Hover lights a segment.
+- **Radar**: two versions — **From my answers** (one spoke per concept, from the questionnaire; split by side
+  works too) and **From the checklist** (as before). Defaults to your answers.
+- **Grid**: two versions — **From my answers** (as before) and **From the checklist** (one row per act with
+  interest, side and experience). Hard limits never appear.
+
+### Demo profiles
+- Three fully answered demos — **Very sub**, **Very dom**, **Very switch** — every concept, area, question,
+  checklist item and archetype answered (plus sample private limits and notes). Open them from the landing page
+  ("Try a demo") or Beta home; switch between them from the demo bar. Your own answers are kept aside and the
+  demo is never saved.
+
+### Landing page
+- New headline "Map your kinks." with one short line; the "Desire & Polarity Engine" tagline is gone (header now
+  says "map your kinks"); shorter cards; the four feature boxes are now: Know what you like · Find your role ·
+  Keep limits private · Talk with a partner.
+
 ## 0.5.0-beta — 2026-11-29 (night build)
 
 ### Owner decision (2026-11-29)

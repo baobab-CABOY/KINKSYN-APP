@@ -9,39 +9,39 @@
     },
     {
       "id": "fantasy_only",
-      "label": "Fantasy / imagination"
+      "label": "Fantasy only"
     },
     {
       "id": "appealing",
-      "label": "Appealing to me"
+      "label": "Yes, I'm into it"
     },
     {
       "id": "want_to_explore",
-      "label": "Would like to explore"
+      "label": "Want to try"
     },
     {
       "id": "open_under_conditions",
-      "label": "Open under certain conditions"
+      "label": "Maybe, under conditions"
     },
     {
       "id": "tried_before",
-      "label": "Tried before"
+      "label": "Tried it"
     },
     {
       "id": "currently_practice",
-      "label": "Currently practice"
+      "label": "Do it now"
     },
     {
       "id": "enjoy_or_would_choose_again",
-      "label": "Enjoy / would choose again"
+      "label": "Love it"
     },
     {
       "id": "not_interested",
-      "label": "Not interested"
+      "label": "Not for me"
     },
     {
       "id": "unfamiliar",
-      "label": "Unfamiliar to me"
+      "label": "Don't know what it is"
     },
     {
       "id": "unsure",
@@ -49,13 +49,13 @@
     },
     {
       "id": "prefer_not_to_answer",
-      "label": "Prefer not to answer"
+      "label": "Skip / private"
     }
   ],
   "direction_options": [
     {
       "id": "doing_or_giving",
-      "label": "Doing / giving"
+      "label": "Giving / doing"
     },
     {
       "id": "receiving",
@@ -63,19 +63,19 @@
     },
     {
       "id": "observing",
-      "label": "Observing"
+      "label": "Watching"
     },
     {
       "id": "being_observed",
-      "label": "Being observed"
+      "label": "Being watched"
     },
     {
       "id": "co_creating",
-      "label": "Co-creating together"
+      "label": "Together, equally"
     },
     {
       "id": "flexible_or_depends",
-      "label": "Flexible / depends"
+      "label": "Either / switch"
     },
     {
       "id": "not_sure",
@@ -147,8 +147,8 @@
         "DOM_POWER_EXCHANGE",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "One person agrees to lead or hold control and another agrees to follow or give it up, for a scene or longer.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_DOMINANCE",
@@ -157,8 +157,8 @@
         "DOM_POWER_EXCHANGE",
         "DOM_ROLEPLAY_PERSONA"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Taking the lead: giving direction, setting the pace, holding control within what was agreed.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_SUBMISSION",
@@ -167,8 +167,8 @@
         "DOM_POWER_EXCHANGE",
         "DOM_ROLEPLAY_PERSONA"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Yielding the lead: following direction, letting someone else hold control within what was agreed.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_SERVICE",
@@ -177,8 +177,8 @@
         "DOM_POWER_EXCHANGE",
         "DOM_LIFESTYLE_RELATIONSHIPS"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Finding meaning or pleasure in doing things for someone: tasks, care, attention, being useful.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_PROTOCOL_RITUAL",
@@ -187,8 +187,8 @@
         "DOM_POWER_EXCHANGE",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Rules, rituals, forms of address, positions or routines that give a dynamic its shape.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_SENSATION_PLAY",
@@ -197,8 +197,8 @@
         "DOM_SENSATION_IMPACT",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Playing with physical feeling: soft, sharp, light, intense, contrasting sensations.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_IMPACT_PLAY",
@@ -206,8 +206,8 @@
       "domain_ids": [
         "DOM_SENSATION_IMPACT"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Spanking, paddling, flogging and other rhythmic impact, from light to intense.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_TEMPERATURE_PLAY",
@@ -216,8 +216,8 @@
         "DOM_SENSATION_IMPACT",
         "DOM_FETISH_SENSORY"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Using warmth or cold (ice, warm oil, wax made for skin) as part of play.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_TICKLING",
@@ -226,8 +226,8 @@
         "DOM_SENSATION_IMPACT",
         "DOM_ROLEPLAY_PERSONA"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Tickling and other playful, laughter-based sensation.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_BONDAGE_RESTRAINT",
@@ -236,8 +236,8 @@
         "DOM_BONDAGE_RESTRAINT",
         "DOM_POWER_EXCHANGE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Being tied or restrained, or tying someone: rope, cuffs, straps, tape.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_POSITIONAL_RESTRAINT",
@@ -245,8 +245,8 @@
       "domain_ids": [
         "DOM_BONDAGE_RESTRAINT"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Holding positions, being held down, or limiting movement without (or with few) tools.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_BLINDFOLD_SENSORY",
@@ -255,8 +255,8 @@
         "DOM_BONDAGE_RESTRAINT",
         "DOM_SENSATION_IMPACT"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Taking away a sense — blindfolds, hoods, earplugs — to heighten the others.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_ROLEPLAY",
@@ -265,8 +265,8 @@
         "DOM_ROLEPLAY_PERSONA",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Playing out a scenario together: a scene, a story, a setting with its own roles.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_CHARACTER_PERSONA",
@@ -274,8 +274,8 @@
       "domain_ids": [
         "DOM_ROLEPLAY_PERSONA"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Stepping into a different character or a side of yourself you don't usually show.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_UNIFORMS_COSTUME",
@@ -284,8 +284,8 @@
         "DOM_ROLEPLAY_PERSONA",
         "DOM_FETISH_SENSORY"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Uniforms, costumes or outfits that signal a role or change the feel of a scene.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_FETISH_OBJECTS",
@@ -293,8 +293,8 @@
       "domain_ids": [
         "DOM_FETISH_SENSORY"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Objects or materials with special erotic charge: leather, latex, rubber, specific items.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_FABRICS_TEXTURES",
@@ -303,8 +303,8 @@
         "DOM_FETISH_SENSORY",
         "DOM_SENSATION_IMPACT"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Focus on how things feel on skin: silk, fur, nylon, lace, rough or smooth textures.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_FOOTWEAR_CLOTHING",
@@ -312,8 +312,8 @@
       "domain_ids": [
         "DOM_FETISH_SENSORY"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Erotic focus on particular clothing, shoes, boots, stockings or how they're worn.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_VOYEURISM_CONSENSUAL",
@@ -321,8 +321,8 @@
       "domain_ids": [
         "DOM_OBSERVATION_PERFORMANCE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Watching others who know and agree to being watched — in person, at events, or on camera.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_EXHIBITIONISM_CONSENSUAL",
@@ -330,8 +330,8 @@
       "domain_ids": [
         "DOM_OBSERVATION_PERFORMANCE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Being seen or showing off for people who agreed to watch.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_PERFORMANCE",
@@ -340,8 +340,8 @@
         "DOM_OBSERVATION_PERFORMANCE",
         "DOM_ROLEPLAY_PERSONA"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Planned erotic or theatrical display: a show, a demo, a striptease, a scene for an audience.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_ANTICIPATION",
@@ -349,8 +349,8 @@
       "domain_ids": [
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Waiting, suspense, not knowing what comes next — the build-up as the pleasure.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_TRUST_VULNERABILITY",
@@ -359,8 +359,8 @@
         "DOM_PSYCHOLOGICAL_EMOTIONAL",
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Choosing to be exposed or vulnerable with someone, and the trust that makes it possible.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_HEADSPACE",
@@ -368,8 +368,8 @@
       "domain_ids": [
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Getting deeply absorbed: subspace, domspace, a floaty or focused state during play.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_EDGING_PACING",
@@ -378,8 +378,8 @@
         "DOM_EROTIC_INTIMACY",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Teasing, delaying, bringing close then backing off; controlling the pace of pleasure.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_EROTIC_TOUCH",
@@ -388,8 +388,8 @@
         "DOM_EROTIC_INTIMACY",
         "DOM_SENSATION_IMPACT"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Erotic touching, kissing and caressing as its own focus.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_INTIMACY_AFTERCARE",
@@ -398,8 +398,8 @@
         "DOM_EROTIC_INTIMACY",
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Closeness after play: cuddling, warmth, staying together, coming back down.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_DDLG_AGEPLAY_ADULT",
@@ -408,8 +408,8 @@
         "DOM_ROLEPLAY_PERSONA",
         "DOM_POWER_EXCHANGE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Adults playing caregiver and little roles (e.g. Daddy/Mommy and little), by agreement. Adults only.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_PET_PLAY_ADULT",
@@ -418,8 +418,8 @@
         "DOM_ROLEPLAY_PERSONA",
         "DOM_POWER_EXCHANGE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Adults taking on animal roles (pup, kitten, pony) and handler or owner roles, by agreement.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_RELATIONSHIP_AGREEMENTS",
@@ -428,8 +428,8 @@
         "DOM_LIFESTYLE_RELATIONSHIPS",
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Agreements about how a relationship works: exclusivity, openness, rules, check-ins.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_ONGOING_DYNAMICS",
@@ -438,8 +438,8 @@
         "DOM_LIFESTYLE_RELATIONSHIPS",
         "DOM_POWER_EXCHANGE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "A dynamic that lasts beyond a scene: 24/7, part-time, or Dom/sub relationships.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_EVENTS_COMMUNITY",
@@ -447,8 +447,8 @@
       "domain_ids": [
         "DOM_COMMUNITY_SOCIAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Munches, play parties, clubs, festivals and other kink community spaces.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_EDUCATION_SKILL",
@@ -457,8 +457,8 @@
         "DOM_COMMUNITY_SOCIAL",
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Learning skills: workshops, classes, mentors, practice (rope, impact, safety).",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_NEGOTIATION",
@@ -466,8 +466,8 @@
       "domain_ids": [
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Talking through what you want, don't want and how to check in, before and during play.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_BOUNDARIES",
@@ -475,8 +475,8 @@
       "domain_ids": [
         "DOM_COMMUNICATION_CARE"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Knowing your limits and being able to say them clearly.",
+      "status": "beta_reviewed_copy"
     },
     {
       "id": "ACT_AFTERCARE_REPAIR",
@@ -485,8 +485,8 @@
         "DOM_COMMUNICATION_CARE",
         "DOM_PSYCHOLOGICAL_EMOTIONAL"
       ],
-      "description": "Neutral beta label. Expand with reviewed definition before production.",
-      "status": "beta_draft"
+      "description": "Checking in after play, and talking things through if something didn't go well.",
+      "status": "beta_reviewed_copy"
     }
   ],
   "questionnaires": {
@@ -501,11 +501,10 @@
           "prompt": "What brings you here today?",
           "options": [
             "Understand myself",
-            "Find words for interests",
-            "Explore curiosity",
-            "Prepare to communicate with someone",
+            "Find words for what I like",
+            "Explore a curiosity",
+            "Prepare to talk with a partner",
             "Learn about the community",
-            "Explore connection",
             "Just looking"
           ],
           "required": false
@@ -513,62 +512,87 @@
         {
           "id": "SNAP_02",
           "type": "single_select",
-          "prompt": "How familiar are you with kink and BDSM language?",
+          "prompt": "How familiar are you with kink / BDSM?",
           "options": [
-            "I'm new to it",
-            "I know a few terms",
-            "I'm fairly familiar",
-            "I'm very familiar",
+            "New to it",
+            "Know a few terms",
+            "Fairly familiar",
+            "Very familiar",
             "Prefer not to say"
           ],
           "required": false
         },
         {
           "id": "SNAP_03",
-          "type": "optional_text",
-          "prompt": "Do you use any words or labels for yourself?",
+          "type": "multi_select",
+          "prompt": "Do you use any labels for yourself?",
           "options": [
-            "I don't use a label",
-            "I'm not sure",
-            "I'd like to write my own"
+            "Dominant",
+            "Submissive",
+            "Switch",
+            "Top",
+            "Bottom",
+            "Brat",
+            "Brat tamer",
+            "Sadist",
+            "Masochist",
+            "Rigger",
+            "Rope bunny",
+            "Service sub",
+            "Master / Mistress",
+            "Slave",
+            "Pet",
+            "Handler / Owner",
+            "Little",
+            "Caregiver",
+            "Primal",
+            "Voyeur",
+            "Exhibitionist",
+            "Kinky (no specific label)",
+            "I don't use labels",
+            "Not sure yet",
+            "Other (write below)"
           ],
-          "required": false
+          "required": false,
+          "allow_text": true,
+          "help": "Pick any that fit, add your own, or say you don't use labels."
         },
         {
           "id": "SNAP_04",
           "type": "multi_select",
-          "prompt": "Which areas would you like to see on your map?",
+          "prompt": "Which areas do you want on your map?",
           "source": "domains",
           "required": false
         },
         {
           "id": "SNAP_05",
           "type": "per_selected_domain_states",
-          "prompt": "How do you relate to each area you selected?",
+          "prompt": "How do you feel about each area?",
           "source": "relationship_state_options",
           "multi_select": true,
-          "required": false
+          "required": false,
+          "help": "Pick as many as are true. “Yes, I'm into it” is the simple yes."
         },
         {
           "id": "SNAP_06",
           "type": "multi_select",
-          "prompt": "Are there ways of participating that tend to interest you?",
+          "prompt": "Which side do you usually enjoy?",
           "source": "direction_options",
           "required": false
         },
         {
           "id": "SNAP_07",
           "type": "multi_select",
-          "prompt": "What can make an experience meaningful or appealing to you?",
+          "prompt": "What makes it good for you?",
           "options": [
-            "Sensation",
+            "Physical sensation",
             "Playfulness",
             "Trust and connection",
-            "Power dynamics",
+            "Power and control",
             "Ritual or structure",
-            "Aesthetics or materials",
+            "Look and materials",
             "Emotional intensity",
-            "Curiosity and learning",
+            "Learning something new",
             "Community",
             "Something else",
             "Not sure"
@@ -578,7 +602,7 @@
         {
           "id": "SNAP_08",
           "type": "single_select",
-          "prompt": "What would you like to do next?",
+          "prompt": "What next?",
           "options": [
             "Explore my map",
             "Learn vocabulary",
@@ -593,7 +617,7 @@
         {
           "id": "SNAP_09",
           "type": "review",
-          "prompt": "Review your answers. You can change or skip anything.",
+          "prompt": "Review your answers. Change or skip anything.",
           "required": false
         }
       ]
@@ -611,28 +635,29 @@
             {
               "id": "DEEP_A1",
               "type": "multi_select",
-              "prompt": "Which descriptions, if any, feel relevant to your relationship with kink?",
+              "prompt": "What is kink to you?",
               "options": [
-                "Part of my identity",
+                "Part of who I am",
                 "A set of interests",
                 "A private fantasy life",
                 "A way to connect with others",
-                "A community or culture I'm part of",
+                "A community I'm part of",
                 "Something I'm exploring",
                 "None of these",
-                "I prefer my own words"
+                "Other (write below)"
               ],
-              "required": false
+              "required": false,
+              "allow_text": true
             },
             {
               "id": "DEEP_A2",
               "type": "single_select",
-              "prompt": "How do your interests tend to change over time?",
+              "prompt": "Do your interests change over time?",
               "options": [
                 "Mostly stable",
-                "They evolve gradually",
-                "They change with context or relationships",
-                "I'm still discovering them",
+                "They evolve slowly",
+                "They change with the person or context",
+                "Still discovering them",
                 "Not sure"
               ],
               "required": false
@@ -665,13 +690,13 @@
             {
               "id": "DEEP_C1",
               "type": "single_select",
-              "prompt": "When something interests you in fantasy, how often does that translate into real-life exploration?",
+              "prompt": "Do your fantasies tend to become real-life play?",
               "options": [
                 "Often",
                 "Sometimes",
                 "Rarely",
-                "It depends on the person or context",
-                "I prefer fantasy to remain fantasy",
+                "Depends on the person",
+                "I keep fantasy as fantasy",
                 "Not sure"
               ],
               "required": false
@@ -679,15 +704,15 @@
             {
               "id": "DEEP_C2",
               "type": "multi_select",
-              "prompt": "What helps you decide whether to explore something in real life?",
+              "prompt": "What helps you decide to try something for real?",
               "options": [
-                "Learning more",
+                "Learning more about it",
                 "Talking it through",
-                "Trust with the people involved",
+                "Trusting the person",
                 "Starting gently",
-                "Understanding risks and practicalities",
-                "Time to reflect",
-                "I don't want to translate every fantasy into action",
+                "Knowing the risks",
+                "Time to think",
+                "Some fantasies should stay fantasies",
                 "Other"
               ],
               "required": false
@@ -701,7 +726,7 @@
             {
               "id": "DEEP_D1",
               "type": "multi_select",
-              "prompt": "Which role descriptions, if any, do you find useful for yourself?",
+              "prompt": "Which roles fit you?",
               "options": [
                 "Dominant",
                 "Submissive",
@@ -710,23 +735,33 @@
                 "Bottom",
                 "Sadist",
                 "Masochist",
+                "Brat",
+                "Brat tamer",
                 "Service-oriented",
-                "Observer",
-                "Performer",
-                "Other words",
+                "Rigger",
+                "Rope bunny",
+                "Caregiver",
+                "Little",
+                "Pet",
+                "Handler / Owner",
+                "Voyeur / Observer",
+                "Exhibitionist / Performer",
                 "No labels",
-                "Not sure"
+                "Not sure",
+                "Other (write below)"
               ],
-              "required": false
+              "required": false,
+              "allow_text": true
             },
             {
               "id": "DEEP_D2",
               "type": "single_select",
-              "prompt": "How fixed do these roles feel?",
+              "prompt": "How fixed are your roles?",
               "options": [
-                "Usually consistent",
-                "Fluid and context-dependent",
-                "Different across activities or people",
+                "Always the same",
+                "Mostly the same",
+                "Change with the person",
+                "Change with the activity",
                 "I don't think in roles",
                 "Not sure"
               ],
@@ -741,7 +776,7 @@
             {
               "id": "DEEP_E1",
               "type": "multi_select",
-              "prompt": "Which qualities might make an experience especially meaningful?",
+              "prompt": "What makes a scene feel meaningful?",
               "options": [
                 "Trust",
                 "Play",
@@ -762,14 +797,14 @@
             {
               "id": "DEEP_E2",
               "type": "multi_select",
-              "prompt": "Which contexts might matter to your interests?",
+              "prompt": "Where or with whom?",
               "options": [
                 "Solo",
                 "With one partner",
-                "With multiple people",
-                "In a group or community setting",
+                "With several people",
+                "At a party or event",
                 "Private setting",
-                "Public-facing but consensual setting",
+                "In front of a consenting audience",
                 "Online",
                 "Depends on the activity",
                 "Prefer not to say"
@@ -785,13 +820,13 @@
             {
               "id": "DEEP_F1",
               "type": "single_select",
-              "prompt": "How would you describe your current experience overall?",
+              "prompt": "How much experience do you have overall?",
               "options": [
                 "New / mostly learning",
                 "Some experience",
                 "Regular experience",
-                "Extensive experience",
-                "Varies a lot by activity",
+                "A lot of experience",
+                "Varies by activity",
                 "Prefer not to say"
               ],
               "required": false
@@ -799,7 +834,7 @@
             {
               "id": "DEEP_F2",
               "type": "multi_select",
-              "prompt": "What would you like to learn or develop?",
+              "prompt": "What would you like to get better at?",
               "options": [
                 "Vocabulary",
                 "Communication",
@@ -822,14 +857,15 @@
             {
               "id": "DEEP_G1",
               "type": "multi_select",
-              "prompt": "What helps you feel able to communicate clearly?",
+              "prompt": "What helps you communicate clearly?",
               "options": [
                 "Talking beforehand",
-                "Written discussion",
-                "Clear options and boundaries",
-                "Check-ins during an experience",
-                "Time to reflect",
-                "A trusted facilitator or educator",
+                "Writing it down",
+                "Clear options and limits",
+                "Check-ins during play",
+                "Safewords or signals",
+                "Time to think",
+                "A trusted educator",
                 "Other",
                 "Not sure"
               ],
@@ -838,15 +874,15 @@
             {
               "id": "DEEP_G2",
               "type": "multi_select",
-              "prompt": "What forms of care or follow-up do you value?",
+              "prompt": "What aftercare do you like?",
               "options": [
-                "Physical comfort",
+                "Cuddles / physical comfort",
                 "Emotional check-in",
                 "Quiet time",
                 "Reassurance or affection",
-                "Practical support",
-                "Debrief later",
-                "Space and independence",
+                "Water, food, blanket",
+                "Talking it over later",
+                "Space to be alone",
                 "Depends",
                 "Other"
               ],
@@ -863,12 +899,12 @@
             {
               "id": "DEEP_H1",
               "type": "multi_select",
-              "prompt": "Would you like to note any boundaries for your own reference?",
+              "prompt": "Which kinds of limits do you want to keep private notes about?",
               "options": [
-                "Hard limit",
-                "Conditional / context-dependent limit",
-                "Something I need to discuss first",
-                "Something I'm unsure about",
+                "Hard limits",
+                "Soft / conditional limits",
+                "Things to discuss first",
+                "Things I'm unsure about",
                 "Not now"
               ],
               "required": false
@@ -876,7 +912,7 @@
             {
               "id": "DEEP_H2",
               "type": "optional_text",
-              "prompt": "Add a private note if useful. This is not consent for any activity and should not be shared automatically.",
+              "prompt": "Private note (optional). This is not consent to anything and is never shared automatically.",
               "required": false
             }
           ]
@@ -888,30 +924,30 @@
             {
               "id": "DEEP_I1",
               "type": "multi_select",
-              "prompt": "What kinds of community involvement interest you?",
+              "prompt": "What kind of community interests you?",
               "options": [
-                "Learning events",
-                "Workshops",
-                "Social events",
+                "Munches / social meetups",
+                "Workshops and classes",
+                "Play parties",
                 "Online community",
                 "Volunteering",
                 "Making friends",
-                "Finding mentors or educators",
-                "No community involvement",
+                "Mentors or educators",
+                "No community for now",
                 "Not sure"
               ],
               "required": false
             },
             {
               "id": "DEEP_I2",
-              "type": "single_select",
-              "prompt": "How would you like to use this map?",
+              "type": "multi_select",
+              "prompt": "How do you want to use this map?",
               "options": [
                 "Private reflection",
                 "Guide my learning",
                 "Prepare conversations",
-                "Revisit as my interests evolve",
-                "Maybe share selected parts later",
+                "Revisit as I change",
+                "Share parts later",
                 "Not sure"
               ],
               "required": false

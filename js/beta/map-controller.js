@@ -11,8 +11,8 @@ export function fitView(svg, layout = null) {
   let minX = -560, maxX = 560, minY = -540, maxY = 540;
   const pts = layout ? Object.values(layout).filter(Boolean) : [];
   if (pts.length) {
-    minX = Math.min(...pts.map(p => p.x)) - 150; maxX = Math.max(...pts.map(p => p.x)) + 150;
-    minY = Math.min(...pts.map(p => p.y)) - 45; maxY = Math.max(...pts.map(p => p.y)) + 60;
+    minX = Math.min(...pts.map(p => p.x)) - 290; maxX = Math.max(...pts.map(p => p.x)) + 290;
+    minY = Math.min(...pts.map(p => p.y)) - 290; maxY = Math.max(...pts.map(p => p.y)) + 290;
   }
   const k = Math.max(MIN_K, Math.min(1.4, Math.min(w / (maxX - minX), h / (maxY - minY))));
   return { k, x: w / 2 - ((minX + maxX) / 2) * k, y: h / 2 - ((minY + maxY) / 2) * k };
@@ -25,7 +25,7 @@ function apply(app) {
   const svg = document.getElementById('betaSvg');
   if (svg && v) {
     // Keep labels readable when zoomed out; hide minor labels when far out (tap still opens details).
-    svg.style.setProperty('--ls', Math.min(1.9, Math.max(1, 0.8 / v.k)).toFixed(2));
+    svg.style.setProperty('--ls', Math.min(2.3, Math.max(1, 0.9 / v.k)).toFixed(2));
     svg.classList.toggle('beta-far', v.k < 0.6);
   }
 }

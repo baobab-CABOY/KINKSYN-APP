@@ -94,8 +94,8 @@ export const vaultMethods = {
     const payload = {
       ...(this.vaultExtras || {}),
       schemaVersion: VAULT_SCHEMA_VERSION,
-      beta: this.beta,
-      betaPrivate: this.betaPrivate,
+      beta: this.betaDemo ? this.betaDemo.stash.beta : this.beta, // a demo is never written
+      betaPrivate: this.betaDemo ? this.betaDemo.stash.betaPrivate : this.betaPrivate,
       profile: this.vaultProfile() || null,
       snapshots: this.snapshots,
       journalEntries: this.journalEntries,

@@ -100,7 +100,7 @@ test('suggestions: deterministic, explained, library order, no scores', () => {
   assert.deepEqual(ids, order, 'library order, not by fit');
   const rig = s1.find(s => s.id === 'ARC_RIGGER');
   assert.deepEqual(Object.keys(rig).sort(), ['id', 'reasons']);
-  assert.ok(rig.reasons.some(r => r.includes('Bondage and restraint') && r.includes('Appealing to me') && r.includes('Doing / giving')));
+  assert.ok(rig.reasons.some(r => r.includes('Bondage and restraint') && r.includes("Yes, I'm into it") && r.includes('Giving / doing')));
   assert.ok(rig.reasons.some(r => r.includes('Rope bondage') && r.includes('Yes') && r.includes('Giving')));
   s1.forEach(s => {
     assert.ok(s.reasons.length > 0);

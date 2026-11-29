@@ -4,6 +4,9 @@ import { questionOptions } from '../content.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']);
 
+const textBox = (qid, text, label) => `<label class="block space-y-1"><span class="text-[11px] text-zinc-400">${label}</span>
+  <textarea rows="3" maxlength="600" onchange="app.betaSetText('${qid}', this)" class="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400">${esc(text || '')}</textarea></label>`;
+
 export const betaQuestionView = {
   // Read-only lookup (no side effects).
   betaGetAnswer(qid) {
@@ -35,7 +38,9 @@ export const betaQuestionView = {
     const opts = questionOptions(c, q);
     let body = '';
     if (q.type === 'multi_select') {
+      const otherPicked = (a.values || []).some(v => /other|own words|write below/i.test(v));
       body = `<div class="flex flex-wrap gap-2">${opts.map((o, i) => chip(o.label, (a.values || []).includes(o.value), `app.betaToggleOption('${q.id}', ${i})`)).join('')}</div>
+        ${q.allow_text && (otherPicked || a.text) ? textBox(q.id, a.text, 'Your own words (saved when you leave the box)') : ''}
         <p class="text-[11px] text-zinc-500">Choose any that fit, or none.</p>`;
     } else if (q.type === 'single_select') {
       body = `<div class="flex flex-wrap gap-2" role="radiogroup">${opts.map((o, i) => chip(o.label, a.value === o.value, `app.betaPickOption('${q.id}', ${i})`, { tone: 'teal' })).join('')}</div>
@@ -44,8 +49,7 @@ export const betaQuestionView = {
       const writeOwn = opts.find(o => /own/i.test(o.label));
       const showText = !opts.length || a.text || (writeOwn && a.value === writeOwn.value);
       body = `${opts.length ? `<div class="flex flex-wrap gap-2">${opts.map((o, i) => chip(o.label, a.value === o.value, `app.betaPickOption('${q.id}', ${i})`, { tone: 'teal' })).join('')}</div>` : ''}
-        ${showText ? `<label class="block space-y-1"><span class="text-[11px] text-zinc-400">In your own words (optional, saved when you leave the box)</span>
-          <textarea rows="3" maxlength="600" onchange="app.betaSetText('${q.id}', this)" class="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400">${esc(a.text || '')}</textarea></label>` : ''}`;
+        ${showText ? textBox(q.id, a.text, 'In your own words (optional, saved when you leave the box)') : ''}`;
     } else if (q.type === 'per_selected_domain_states') {
       const picked = this.beta.snapshot.answers.SNAP_04?.values || [];
       body = picked.length ? picked.map(dId => {
@@ -56,7 +60,7 @@ export const betaQuestionView = {
           <div class="text-[11px] text-zinc-500">${esc(d?.description || '')}</div>
           <div class="flex flex-wrap gap-1.5">${c.relationship_state_options.map(s => chip(s.label, cur.includes(s.id), `app.betaToggleDomainState('${dId}', '${s.id}')`)).join('')}</div>
         </div>`;
-      }).join('') + '<p class="text-[11px] text-zinc-500">Several can be true at once (for example “Curious” and “Fantasy / imagination”). None of these is better or worse.</p>'
+      }).join('') + '<p class="text-[11px] text-zinc-500">Several can be true at once (for example “Curious” and “Fantasy only”). None of these is better or worse.</p>'
         : `<p class="text-sm text-zinc-400">No areas picked in the previous step. Go back to pick some, or skip.</p>`;
     } else if (q.type === 'review') {
       body = this.renderBetaReview();
@@ -64,6 +68,7 @@ export const betaQuestionView = {
     const answered = q.type !== 'review' && this.betaAnswerSummary(q);
     return `<section aria-labelledby="q-${q.id}" class="space-y-3">
       <h3 id="q-${q.id}" class="text-base sm:text-lg font-medium text-white leading-snug">${esc(q.prompt)}</h3>
+      ${q.help ? `<p class="text-xs text-zinc-400 -mt-1">${esc(q.help)}</p>` : ''}
       ${body}
       ${answered && q.type !== 'per_selected_domain_states' ? `<button type="button" onclick="app.betaClearAnswer('${q.id}')" class="text-[11px] font-mono text-zinc-500 hover:text-rose-300 underline">Clear this answer</button>` : ''}
     </section>`;

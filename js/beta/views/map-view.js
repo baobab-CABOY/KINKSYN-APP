@@ -2,13 +2,13 @@
 // Reads ONLY `this.beta` (via buildBetaGraphModel) — never betaPrivate.
 import { esc, chip, button } from './ui-kit.js';
 import { buildBetaGraphModel, visibleNodeIds, searchMatches, computeLayout } from '../model.js';
-import { renderNodeSvg, renderEdgesSvg, SVG_DEFS, legendIcon } from '../map-svg.js';
+import { renderNodeSvg, renderRadialEdgesSvg, radialBackdrop, radialCore, SVG_DEFS, legendIcon } from '../map-svg.js';
 import { STATE_CUES, TIME_CONTEXT_OPTIONS, EXPERIENCE_OPTIONS, ENJOYMENT_OPTIONS, CONDITION_OPTIONS } from '../field-options.js';
 import { fitView, zoomAt, applyView } from '../map-controller.js';
 
 const labelFrom = (list, id) => list.find(o => o.id === id)?.label || id;
 
-export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['radar', 'Radargram'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
+export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
 
 export const betaMapView = {
   betaMapModel() {
@@ -72,7 +72,7 @@ export const betaMapView = {
     if (mode === 'grid') return this.renderBetaGrid();
     if (mode === 'reference') return this.renderBetaReference();
     return `<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
-        class="block w-full h-[min(60vh,115vw)] min-h-[320px] lg:h-[70vh] touch-none select-none bg-[#09090e]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
+        class="block w-full h-[min(68vh,115vw)] min-h-[340px] lg:h-[78vh] touch-none select-none bg-[#06060a]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
       <div class="absolute bottom-2 right-2 flex gap-1">
         ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
           class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
@@ -123,8 +123,10 @@ export const betaMapView = {
     const sel = this.betaMap.selected;
     const collapsed = new Set(this.betaMap.collapsed);
     const stateById = this.betaContent.stateById;
-    return `<g>${renderEdgesSvg(model, pos, visible, sel)}</g><g>${model.nodes.filter(n => visible.has(n.id)).map(n =>
-      renderNodeSvg(n, pos[n.id], { selected: sel === n.id, dimmed: matches && !matches.has(n.id), collapsed: collapsed.has(n.id), stateById })).join('')}</g>`;
+    // Draw lit nodes last so their glow sits on top of neighbours.
+    const nodes = model.nodes.filter(n => visible.has(n.id)).sort((a, b) => (a.type === 'domain') - (b.type === 'domain'));
+    return `${radialBackdrop()}<g>${renderRadialEdgesSvg(model, pos, visible, sel)}</g>${radialCore()}<g>${nodes.map(n =>
+      renderNodeSvg(n, pos[n.id], { selected: sel === n.id, dimmed: matches && !matches.has(n.id), collapsed: collapsed.has(n.id), stateById, radial: true })).join('')}</g>`;
   },
 
   renderBetaMapList() {
@@ -161,7 +163,7 @@ export const betaMapView = {
     if (!n) return '';
     const stateList = n.relationship_states.length
       ? `<ul class="space-y-1">${n.relationship_states.map(s => `<li class="flex items-center gap-2 text-xs text-zinc-200">${legendIcon(s)}<span>${esc(c.stateById[s]?.label || s)}</span></li>`).join('')}</ul>`
-      : '<p class="text-xs text-zinc-500">Not answered. (This is different from “Not interested”.)</p>';
+      : '<p class="text-xs text-zinc-500">Not answered. (This is different from “Not for me”.)</p>';
     if (n.type === 'domain') {
       const concepts = c.concepts.filter(k => k.domain_ids.includes(id));
       const isCollapsed = this.betaMap.collapsed.includes(id);
@@ -224,7 +226,7 @@ export const betaMapView = {
   renderBetaLegend() {
     const c = this.betaContent;
     return `<ul class="space-y-1">
-      <li class="flex items-center gap-2 text-[11px] text-zinc-300">${legendIcon('unanswered')}<span><strong class="text-zinc-100">Not answered</strong> — neutral grey (not the same as “Not interested”)</span></li>
+      <li class="flex items-center gap-2 text-[11px] text-zinc-300">${legendIcon('unanswered')}<span><strong class="text-zinc-100">Not answered</strong> — neutral grey (not the same as “Not for me”)</span></li>
       ${c.relationship_state_options.map(s => `<li class="flex items-center gap-2 text-[11px] text-zinc-300">${legendIcon(s.id)}<span><strong class="text-zinc-100">${esc(s.label)}</strong> — ${esc(STATE_CUES[s.id] || '')}</span></li>`).join('')}
     </ul>
     <p class="text-[11px] text-zinc-500 mt-2">Several marks can appear on one node. Larger nodes are areas, smaller are concepts — size never means intensity. Lines show taxonomy membership only. Private boundaries never appear here.</p>`;

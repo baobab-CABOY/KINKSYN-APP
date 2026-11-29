@@ -50,7 +50,15 @@ export const betaDataViews = {
   },
 
   // ---- Grid ----------------------------------------------------------------
+  // betaMap.gridSource: 'answers' (default, one row per concept) | 'checklist' (one row per act).
+  betaGridSourceSwitch(source) {
+    return `<div class="flex items-center gap-2 mb-2" role="group" aria-label="Grid source"><div class="flex rounded-xl border border-white/10 overflow-hidden">
+      ${[['answers', 'From my answers'], ['checklist', 'From the checklist']].map(([id, l]) => `<button type="button" id="betaGridSrc-${id}" onclick="app.betaMap.gridSource='${id}'; app.renderBeta()" aria-pressed="${source === id}"
+        class="min-h-[38px] px-3 text-xs font-mono ${source === id ? 'bg-purple-500/30 text-white' : 'bg-black/40 text-zinc-400'}">${l}</button>`).join('')}</div></div>`;
+  },
+
   renderBetaGrid() {
+    if (this.betaMap.gridSource === 'checklist') return this.renderBetaChecklistGrid();
     const c = this.betaContent;
     const { model, visible, matches } = this.betaMapModel();
     const byId = Object.fromEntries(model.nodes.map(n => [n.id, n]));
@@ -71,6 +79,7 @@ export const betaDataViews = {
       }).join('');
     }).join('');
     return `<div class="p-2 sm:p-3">
+      ${this.betaGridSourceSwitch('answers')}
       <p class="text-[11px] text-zinc-500 mb-2">Each dot is an answer you chose. Columns have no order or weight. Scroll sideways on small screens.</p>
       <div class="overflow-x-auto max-h-[70vh] overflow-y-auto">
         <table id="betaGrid" class="text-left border-collapse">
@@ -81,6 +90,56 @@ export const betaDataViews = {
             <th class="sticky top-0 bg-[#0e0e14] text-[11px] text-zinc-400 px-2">Checklist</th>
           </tr></thead>
           <tbody>${rows || `<tr><td class="text-xs text-zinc-500 p-3">No concepts match the current filters.</td></tr>`}</tbody>
+        </table>
+      </div>
+    </div>`;
+  },
+
+  // Checklist grid: one row per act, dots for Yes / Maybe / … , side and experience. Hard limits are never read.
+  renderBetaChecklistGrid() {
+    const c = this.betaContent;
+    const cl = c.checklist;
+    const m = this.betaMap;
+    const domains = m.domains ? new Set(m.domains) : null;
+    const q = (m.search || '').trim().toLowerCase();
+    const showAll = m.radarAll === true;
+    const colorOf = { appealing: 'bg-emerald-300', curious: 'bg-sky-300', fantasy_only: 'bg-violet-300', not_interested: 'bg-zinc-500', unfamiliar: 'bg-amber-200', prefer_not_to_answer: 'bg-zinc-300' };
+    const cols = cl.interest_options.length + cl.role_options.length + cl.experience_options.length;
+    let shown = 0;
+    const rows = c.domains.filter(d => !domains || domains.has(d.id)).map(d => {
+      const its = (c.conceptsByPrimaryDomain[d.id] || []).flatMap(k => (c.checklistByConcept[k.id] || []).map(it => ({ it, k })))
+        .filter(({ it }) => (!q || it.label.toLowerCase().includes(q)) && (showAll || this.beta.checklist[it.id]));
+      if (!its.length) return '';
+      shown += its.length;
+      const dot = (on, cls, label) => `<td class="text-center">${on ? `<span class="inline-block w-2.5 h-2.5 rounded-full ${cls}" aria-label="${esc(label)}" title="${esc(label)}"></span>` : ''}</td>`;
+      return `<tr><th colspan="${cols + 1}" class="sticky left-0 text-left text-xs font-semibold text-teal-200 bg-[#0e0e14] pt-3 pb-1 px-2">${esc(d.label)}</th></tr>` + its.map(({ it, k }) => {
+        const a = this.beta.checklist[it.id] || {};
+        return `<tr data-grid-id="${it.id}" class="border-t border-white/[0.05] hover:bg-white/[0.03] cursor-pointer" onclick="app.betaSelectNode('${k.id}')">
+          <th scope="row" class="sticky left-0 bg-[#0e0e14] text-left font-normal text-xs ${a.interest ? 'text-zinc-100' : 'text-zinc-500'} px-2 py-1.5 min-w-[170px] max-w-[240px]">${esc(it.label)}</th>
+          ${cl.interest_options.map(o => dot(a.interest === o.id, colorOf[o.id] || 'bg-purple-300', o.label)).join('')}
+          ${cl.role_options.map(o => dot((a.roles || []).includes(o.id), 'bg-purple-300', o.label)).join('')}
+          ${cl.experience_options.map(o => dot(a.experience === o.id, 'bg-teal-300', o.label)).join('')}
+        </tr>`;
+      }).join('');
+    }).join('');
+    const head = (opts, group) => opts.map(o => `<th scope="col" class="sticky top-0 bg-[#0e0e14] px-1 align-bottom"><span class="block text-[10px] text-zinc-400 [writing-mode:vertical-rl] rotate-180 h-24" title="${esc(`${group}: ${o.label}`)}">${esc(o.label)}</span></th>`).join('');
+    return `<div class="p-2 sm:p-3">
+      ${this.betaGridSourceSwitch('checklist')}
+      <div class="flex flex-wrap items-center gap-3 mb-2 text-[11px] text-zinc-500">
+        <span>One row per act from the checklist${showAll ? '' : ` (answered only — ${shown})`}. Hard limits are never shown here.</span>
+        <label class="flex items-center gap-1.5 text-zinc-300"><input type="checkbox" class="w-4 h-4 accent-purple-500" ${showAll ? 'checked' : ''} onchange="app.betaMap.radarAll=this.checked; app.renderBeta()"/>Show unanswered items</label>
+      </div>
+      <div class="overflow-x-auto max-h-[70vh] overflow-y-auto">
+        <table id="betaChecklistGrid" class="text-left border-collapse">
+          <thead>
+            <tr><th class="sticky left-0 top-0 bg-[#0e0e14] z-10"></th>
+              <th colspan="${cl.interest_options.length}" class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 border-b border-white/10">Interest</th>
+              <th colspan="${cl.role_options.length}" class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 border-b border-white/10">Side</th>
+              <th colspan="${cl.experience_options.length}" class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 border-b border-white/10">Experience</th></tr>
+            <tr class="align-bottom"><th class="sticky left-0 top-0 bg-[#0e0e14] z-10 text-[11px] text-zinc-400 px-2 py-1">Act</th>
+              ${head(cl.interest_options, 'Interest')}${head(cl.role_options, 'Side')}${head(cl.experience_options, 'Experience')}</tr>
+          </thead>
+          <tbody>${rows || `<tr><td colspan="${cols + 1}" class="text-xs text-zinc-500 p-3">No checklist answers yet${q || domains ? ' for these filters' : ''}. <button type="button" class="underline text-purple-300" onclick="app.betaGo('checklist')">Open the checklist</button></td></tr>`}</tbody>
         </table>
       </div>
     </div>`;

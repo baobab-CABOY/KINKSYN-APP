@@ -156,6 +156,7 @@ export const betaActionMethods = {
   },
 
   async betaDeleteAll() {
+    if (this.betaDemo) this.betaExitDemo(); // delete acts on your real answers, never on a demo
     if (!this.betaConfirmDelete) {
       this.betaConfirmDelete = true;
       this.renderBeta();
@@ -242,6 +243,7 @@ export const betaActionMethods = {
   betaApplyImport() {
     const parsed = this.betaImportPreview;
     if (!parsed) return;
+    if (this.betaDemo) this.betaExitDemo(); // import into your real answers
     const includePrivate = Boolean(parsed.private && document.getElementById('betaImportPrivate')?.checked);
     const mode = document.querySelector('input[name="betaImportMode"]:checked')?.value === 'replace' ? 'replace' : 'merge';
     const run = () => {
