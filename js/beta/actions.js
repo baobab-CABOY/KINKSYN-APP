@@ -165,6 +165,10 @@ export const betaActionMethods = {
     this.betaPrivate = defaultBetaPrivate();
     this.resetBetaViewState();
     this.betaConfirmDelete = false;
+    // A private write the user started but never finished must not be replayed after a delete,
+    // and the 'continue without encryption' choice is asked again.
+    this.betaPrivatePendingNext = null;
+    this.betaPrivateOkSession = false;
     // Invalidate any encrypted save still running with the old answers, so it can't write them back.
     const done = this.cancelPendingVaultWrites();
     const legacyLeft = this.vaultProfile() || this.journalEntries.length || this.snapshots.length || this.savedPartners.length;

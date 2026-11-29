@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — night build
+## 0.5.0-beta — 2026-11-29 (night build)
+
+### Verification fixes
+- An abandoned private write (chose "Set a passphrase", then closed the vault) can no longer be replayed after
+  "Delete beta answers" or "Wipe Local Data"; the "continue without encryption" choice is asked again after a delete,
+  wipe or "Remove encryption".
+- "Capture Snapshot" is disabled while a demo / preview map is shown.
+- Import now carries archetype choices (validated; "Not me" never imported) and keeps the suggestions setting on replace.
+
 ### Archetypes
 - New beta tab **Archetypes — find yours**: a library of 25 community words (Dominant, submissive, Switch, Top,
   bottom, Rigger, Rope bottom, Brat, Service submissive, M/s roles, adult Caregiver / Little, Handler / Pet, Primal,
@@ -20,7 +28,7 @@
 - **Save wheel / radargram as an image** (PNG). A sensitive-content warning always comes first (Cancel / Save image /
   Open image). Optional **neutral image** (no app name, title or footer, neutral file name). "Open image" shows the PNG
   on the page for long-press / right-click saving where downloads are blocked (artifact host). The exported SVG is
-  stripped of ids, data attributes, handlers and tooltips; private boundaries, hard limits and notes are never in it.
+  stripped of data attributes, handlers, classes and tooltips (only structural pattern/text-path ids remain, no answer data); private boundaries, hard limits and notes are never in it.
 - **Checklist notes** per item (stored in `beta.checklist[id].note`, included in the JSON export). Shown only on that
   item and in the concept detail panel, never on wheel / radar / grid / 3D / graph / list. An item with only a note counts
   as answered.
@@ -29,7 +37,7 @@
 - **Printable checklist**: print-friendly page of answered items (hard limits never printed; notes optional).
 - Checklist: "Yes + hard limit" now shows a clarification hint in the private column (never auto-resolved);
   answer buttons name their item for screen readers (`aria-describedby`) and carry `data-focus-key`s.
-- **Radargram giving / receiving split**: spokes with roles become two half-wedges (solid = giving / watching, dotted =
+- **Radargram giving / receiving split** (optional toggle, off by default): spokes with roles become two half-wedges (solid = giving / watching, dotted =
   receiving / being watched, dashed outline = side not picked); same length, still no numbers.
 - **Radargram on phones**: one area at a time (< 640 px) with previous / next buttons, an "All areas" toggle and a
   readable item list under the chart.

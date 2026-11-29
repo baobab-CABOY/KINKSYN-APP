@@ -46,8 +46,7 @@ def main():
         context = browser.new_context(**ctx)
         page = context.new_page()
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
-        page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text
-                and "Vault save error" not in m.text and errors.append(f"console: {m.text}"))
+        page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
         page.add_init_script(f"document.addEventListener('DOMContentLoaded', () => {{ const s = document.createElement('style'); s.textContent = {json.dumps(TEST_CSS)}; document.head.appendChild(s); }})")
         page.goto(url + hash_part)
@@ -279,7 +278,9 @@ def main():
         export = json.loads(page.evaluate("app.betaBuildExportText()"))
         page.evaluate("app.betaConfirmDelete = true; app.betaDeleteAll()")
         page.wait_for_timeout(300)
+        ok("delete asks about encryption again next time", page.evaluate("app.betaPrivateOkSession") is False)
         enter_beta(page)
+        page.evaluate("app.betaPrivateOkSession = true")  # user chooses 'continue without encryption' again
         page.evaluate("app.betaGo('data')")
         page.evaluate("(t) => app.betaImportText(t)", json.dumps(export))
         ok("import shows a preview before applying", page.locator("#betaImportPreview").is_visible()
@@ -345,6 +346,12 @@ def main():
             r = page.evaluate("[app.betaRoute, app.betaMap.mode, app.betaDeepModule]")
             ok(f"SNAP_08 '{choice}' routes to {route}", r[0] == route and (extra is None or extra in r[1:]))
             page.evaluate("app.betaMap.mode = 'graph'")
+        # Verification B1/B3: an abandoned private write is never replayed after delete; consent is asked again.
+        page.evaluate("app.betaPrivateOkSession = true; app.betaPrivatePendingNext = () => { app.betaPrivate.notebook.DEEP_H2 = { text: 'ABANDONED_7781' }; }")
+        page.evaluate("app.betaConfirmDelete = true; app.betaDeleteAll()")
+        page.wait_for_timeout(300)
+        ok("delete drops a pending private write and session consent",
+           page.evaluate("app.betaPrivatePendingNext === null && app.betaPrivateOkSession === false"))
         page.close()
 
         browser.close()

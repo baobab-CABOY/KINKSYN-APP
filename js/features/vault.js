@@ -177,6 +177,7 @@ export const vaultMethods = {
       buttons: [{ id: 'cancel', label: 'Keep encryption', variant: 'teal' }, { id: 'remove', label: 'Remove encryption', variant: 'danger' }]
     });
     if (choice !== 'remove') return;
+    this.betaPrivateOkSession = false; // ask again before the next private write
     await this.persistVault('');
     this.renderVaultModal();
     this.showToast('Encryption removed — vault saved as plain text');
@@ -195,6 +196,8 @@ export const vaultMethods = {
     this.beta = normalizeBeta(null);
     this.betaPrivate = normalizeBetaPrivate(null);
     this.vaultExtras = {};
+    this.betaPrivatePendingNext = null; // never replay an abandoned private write after a wipe
+    this.betaPrivateOkSession = false;
     this.snapshots = [];
     this.journalEntries = [];
     this.savedPartners = [];
@@ -215,6 +218,10 @@ export const vaultMethods = {
 
   captureSnapshot() {
     if (!this.profile) return;
+    if (this.ephemeralProfile) {
+      this.showToast('Snapshots are off while a demo or preview map is shown');
+      return;
+    }
     const labelInput = document.getElementById('snapshotLabelInput');
     const label = labelInput && labelInput.value.trim()
       ? labelInput.value.trim()
