@@ -129,7 +129,7 @@ export const dyadMethods = {
       const savedHtml = this.savedPartners.map(sp => {
         const active = this.activePresetKey === sp.id;
         return `
-          <button type="button" onclick="app.loadSavedPartner('${sp.id}')" class="${active ? 'px-2.5 py-2 rounded-lg border border-amber-400/70 bg-amber-500/20 text-left transition' : 'px-2.5 py-2 rounded-lg border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 text-left transition'}">
+          <button type="button" onclick="app.loadSavedPartner('${String(sp.id).replace(/[^\w-]/g, '')}')" class="${active ? 'px-2.5 py-2 rounded-lg border border-amber-400/70 bg-amber-500/20 text-left transition' : 'px-2.5 py-2 rounded-lg border border-teal-500/30 bg-teal-500/10 hover:bg-teal-500/20 text-left transition'}">
             <div class="text-[11px] font-semibold text-teal-100 truncate">${escapeHtml(sp.name)}</div>
             <div class="text-[10px] text-teal-300/80 truncate">Saved in Vault</div>
           </button>
