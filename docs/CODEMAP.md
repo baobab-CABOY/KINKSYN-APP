@@ -6,6 +6,8 @@
 ## Files (lines ≈)
 | File | What lives there |
 |---|---|
+| `css/tailwind.css` (generated) | Prebuilt Tailwind (from `css/tailwind.in.css` + `tools/tailwind.config.js`, fonts `@font-face` → `assets/fonts/*.woff2`, OFL). Rebuild: `tools/build-css.sh` |
+| `tools/test-all.sh` / `tools/shot.py` / `tools/build-css.sh` | Quiet parallel test runner / styled screenshots / CSS build (pinned tailwindcss 3.4.19) |
 | `index.html` (264) | Head, Tailwind config, header shell, 4 static modals (vault, ethics/charter, PNG, share/dyad) |
 | `assets/` | `logo.png` (512px, transparent, light lavender for dark UI), `favicon.png` |
 | `css/styles.css` (70) | Scrollbars, glass panel, grid bg, animations, canvas cursor |
@@ -48,9 +50,10 @@
 | `js/beta/views/shell-view.js` (136) | `renderBetaView` dispatcher, nav, gate, beta home, "Your data" page, `betaStorageText` (honest storage wording) |
 | `js/beta/views/question-view.js` (213) | Question renderer, Snapshot steps + review, Deep Map hub/modules, concept inventory (module B), notebook gate (module H) |
 | `js/beta/views/concept-editor.js` | `renderBetaConceptEditor(cid, {context})` — `context:'map'` shows no boundary controls |
-| `js/beta/views/map-view.js` (~250) | "Views" page: `BETA_VIEW_MODES` switcher (graph/brain/wheel/radar/grid/list/reference), `renderBetaMapMain`, filters, 2D SVG, list, detail panel (+ `renderBetaChecklistSummary`), legend, `betaZoom` |
+| `js/beta/views/map-detail.js` (~90) | `renderBetaMapDetail`, `renderBetaChecklistSummary`, `renderBetaLegend` (spread into `betaMapView`) |
+| `js/beta/views/map-view.js` (~170) | "Views" page: `BETA_VIEW_MODES` switcher (graph/brain/wheel/radar/grid/list/reference), `renderBetaMapMain`, filters, 2D SVG, list, detail panel (+ `renderBetaChecklistSummary`), legend, `betaZoom` |
 | `js/beta/views/data-views.js` (~150) | `renderBeta3D` + `betaBrain(action)`, `renderBetaGrid` (+ `renderBetaChecklistGrid`, `betaMap.gridSource`), `renderBetaReference` (re-exports `wheelKind`) |
-| `js/beta/views/wheel-radar.js` (~300) | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (source `betaMap.radarSource` 'answers' = one spoke per concept via `conceptRadarAnswer`, or 'checklist' = one per act; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
+| `js/beta/views/wheel-radar.js` | Shim: assembles `betaWheelRadarView` from `wheel-view.js` (wheel) + `radar-view.js` (radargram) + export-image; re-exports pure helpers from `wheel-radar-shared.js` (geometry, `wheelKind`, `radarLength`, `conceptRadarAnswer`, `directionRoles`, `splitWedges`, `roleSides`, `radarAreaMode`). Old row: | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (source `betaMap.radarSource` 'answers' = one spoke per concept via `conceptRadarAnswer`, or 'checklist' = one per act; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
 | `js/beta/export-image.js` | Wheel/radar PNG export: warning step (`betaExportUi`), pure `sanitizeSvgMarkup` / `buildExportSvg` / `exportFileName`, canvas rasterise, download or in-page "Open image" |
 | `js/beta/checklist-text.js` | Pure: `buildChecklistCopyText` (Yes/Maybe/Fantasy lists), `buildChecklistPrintModel`; take an `exclude` list of hard-limit ids |
 | `js/beta/views/checklist-view.js` (~260) | Traditional checklist page + actions: `renderBetaChecklist`, `betaChecklistChoice/Role/Limit/Set/Group/Note`, copy panel (`betaChecklistCopy`), print view (`betaChecklistPrint`), `betaOpenChecklist(conceptId)`. UI state `app.betaChecklistUi` |

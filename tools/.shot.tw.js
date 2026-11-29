@@ -1,0 +1,1 @@
+module.exports={darkMode:'class',content:['/home/claude/kinksyn-app/index.html','/home/claude/kinksyn-app/js/**/*.js'],theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}};

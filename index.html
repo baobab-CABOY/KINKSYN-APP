@@ -4,31 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KINKSYS · Map your kinks</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    if (window.tailwind) tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              bg: '#08080c',
-              panel: '#101016',
-              card: '#15151d',
-              border: 'rgba(255, 255, 255, 0.08)',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Prebuilt Tailwind + self-hosted fonts: no third-party requests. Rebuild: tools/build-css.sh -->
+  <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>

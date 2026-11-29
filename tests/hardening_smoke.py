@@ -181,7 +181,7 @@ def main():
         ok("vault modal HTML never contains the passphrase", "synthetic-pass" not in html
            and page.evaluate("document.getElementById('setVaultPassInput').value") == '')
         ok("no injected element from passphrase", page.evaluate("window.__pwned") is None)
-        ok("vault header says encrypted when it is", "Encrypted" in page.inner_text("#vaultModalStatus"))
+        ok("vault header says encrypted when it is", "Encrypted" in page.text_content("#vaultModalStatus"))
         page.get_by_role("button", name="Save to vault").click()
         page.wait_for_timeout(600)
         ok("empty field while encrypted keeps encryption", stored(page)['encrypted'] is True)
@@ -339,7 +339,7 @@ def main():
         opts = page.evaluate("app.betaContent.snapshotQuestionById.SNAP_08 && (app.betaContent.snapshotQuestionById.SNAP_08.options || []).map(o => o.value || o)")
         page.evaluate("app.betaGo('data')")
         txt = page.inner_text("#appRoot")
-        ok("data page names the third-party script", "cdn.tailwindcss.com" in txt)
+        ok("data page says nothing loads from other websites", "loads nothing from other websites" in txt and "cdn.tailwindcss.com" not in txt)
         ok("betaHasAnyAnswers counts checklist", page.evaluate("app.betaHasAnyAnswers()") is False
            and page.evaluate("app.beta.checklist.CHK_001 = { interest: 'appealing', roles: [] }; app.betaHasAnyAnswers()") is True)
         ok("SNAP_08 has options", bool(opts))

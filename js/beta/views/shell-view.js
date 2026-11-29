@@ -66,9 +66,9 @@ export const betaShellView = {
     return 'Saved only in this browser on this device, <strong class="text-amber-200">without encryption</strong>. Anyone with access to this browser profile could read it. Set a vault passphrase to encrypt it.';
   },
 
-  // Honest wording: third-party code runs inside this page (Tailwind Play CDN script, Google Fonts CSS).
+  // Honest wording: since 0.7.1 the page loads no third-party code or fonts (prebuilt CSS, self-hosted fonts).
   betaThirdPartyText() {
-    return 'This app\'s own code sends your answers nowhere: no account, server, sync or analytics. But the page loads a third-party script (cdn.tailwindcss.com) and fonts (Google Fonts). That script runs inside this page and could technically read what is on it and in this browser\'s storage; the font requests reveal your IP address to Google.';
+    return 'This app sends your answers nowhere: no account, server, sync or analytics. Styles and fonts are part of the app itself, so the page loads nothing from other websites. Your host (GitHub Pages) still sees that you opened the app, like any website.';
   },
 
   renderBetaGate() {

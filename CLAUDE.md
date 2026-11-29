@@ -9,11 +9,12 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
   Then `grep -n` the code and `Read` with offset/limit. Never read whole `js/data/*` or `archive/` (old reviews, night-build notes).
 - Test with `tools/test-all.sh` (parallel, one line per suite; logs in `/tmp/kink-test-*.log` — open only on failure).
   Subset: `tools/test-all.sh beta_smoke`. Unit only: `node --test tests/*.test.mjs`.
-- Look at UI changes with `python3 tools/shot.py [--mob] "name=JS"` → `/tmp/s-name.png` (styled, CDN-free).
+- Look at UI changes with `python3 tools/shot.py [--mob] "name=JS"` → `/tmp/s-name.png`.
 - Don't paste long outputs back; pipe through `tail`/`grep`.
 
 ## Stack & conventions
-- Plain HTML + ES modules + Tailwind Play CDN. Serve over HTTP (`python3 -m http.server`).
+- Plain HTML + ES modules. Styling = prebuilt `css/tailwind.css` (+ `css/styles.css`), fonts self-hosted in `assets/fonts`.
+  **New Tailwind classes → run `tools/build-css.sh`** and commit the CSS (CI fails if stale). Serve over HTTP.
 - One global `app` (`js/app.js`): state fields + mixins via `Object.assign`; methods use `this`.
   Inline handlers call `app.x()`. Views return HTML strings (innerHTML).
 - `app.render()` redraws the view; beta pages use `app.renderBeta()` (keeps focus).

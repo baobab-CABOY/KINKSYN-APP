@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1-beta — 2026-11-29 (lighter + more private)
+- **No third-party requests any more**: styling is a prebuilt CSS file and the fonts (Inter, JetBrains Mono,
+  SIL Open Font License) are part of the app. The Tailwind CDN script and Google Fonts are gone, so nothing
+  outside the app runs inside the page. "Your data" wording updated. Faster first load, no unstyled flash.
+- Code: wheel and radargram split into `wheel-view.js` / `radar-view.js` (+ shared helpers); map detail panel
+  moved to `map-detail.js`. `CLAUDE.md` slimmed to ~5 KB (details in `docs/CODEMAP.md`); new `tools/test-all.sh`,
+  `tools/shot.py`, `tools/build-css.sh`; CI checks the CSS is up to date.
+
 ## 0.7.0-beta — 2026-11-29 (owner review round + Negotiate merged)
 
 One line again: the night build, the owner review round and the Negotiate module are now together.

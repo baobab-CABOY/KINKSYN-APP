@@ -13,6 +13,8 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Questionnaire docs up to date
         run: node tools/gen-questionnaires.mjs && git diff --exit-code docs/questionnaires && test -z "$(git status --porcelain docs/questionnaires)"
+      - name: Prebuilt CSS up to date
+        run: tools/build-css.sh && git diff --exit-code css/tailwind.css
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Smoke test

@@ -6,7 +6,6 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[privacy]** Autosave writes the profile + journal to localStorage **unencrypted** whenever no passphrase is set
   (after every quiz/edit). Options: no autosave until the user opts in, or prompt for a passphrase on first save.
   (Beta private notes now prompt before the first write — night build; classic autosave unchanged.)
-- **[privacy]** Tailwind Play CDN + Google Fonts run inside the page (wording now says so). Real fix: prebuilt CSS.
 - **[privacy]** Share links are plain base64; the charter says "zero-knowledge". Consider an optional link passphrase
   or wording that makes clear the link itself is readable.
 - **[content]** Resource lists (books, guides, videos) need fact-checking before release. Several titles/authors look
@@ -21,7 +20,6 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[ux]** Naming is mixed: KINKSYN / KINKY SYNAPSES / SYNAPSE. Pick one (storage key `synapse_v4_vault` must stay or be migrated).
 
 ## Tech
-- **[tech]** Tailwind Play CDN is not meant for production (runtime JIT, flash of unstyled content, needs network).
   Move to a prebuilt CSS file when the design settles.
 - **[tech]** Demo answers live in `quiz.js`; could move to `js/data/presets.js`.
 - **[tech]** Inline `onclick="app.…"` handlers; fine for now, consider event delegation if views grow.
