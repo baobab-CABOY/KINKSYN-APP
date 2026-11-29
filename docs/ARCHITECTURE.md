@@ -265,3 +265,32 @@ escaped.
 ### Checklist conflicts (`js/beta/conflicts.js`, pure)
 `checklistConflicts(beta, betaPrivate)` → sorted item ids with interest Yes/Maybe (`appealing`/`curious`) **and** a
 private hard limit. Reads private data: for the private checklist column only.
+
+## Negotiation module (0.5.0-beta)
+
+Route `app.betaRoute = 'negotiate'`. Content `js/data/negotiation-v1.js`; logic `js/beta/negotiation/engine.js` (pure);
+UI `js/beta/views/negotiation-view.js` + `js/beta/negotiation/actions.js`.
+
+**State** `app.nego` (session only): `{ version, names{a,b}, step, demoId, checklistA, checklistB, showAll, search,
+answers }`. `answers[qid]` is `{a,b}` for pair questions or `{shared}`; free text under `qid + '_note'`;
+`answers.activities = { CHK_x: {a,b} }` (`yes|maybe|no`); `answers.safety = { CHK_x: [done_before|learned|gear|skip] }`.
+
+**Steps** = `buildSteps(nego, content)`: setup → questions for the version → follow-ups whose `when.concepts` match a
+Yes/Maybe activity → safety (only if an elevated/high item has Yes/Maybe and no No) → summary.
+
+**Zones** (`classifyItem`): danger if anyone said no, a limit/health/media cross-check says danger, a high-risk item
+lacks done_before + gear + learned (or anyone had a drink / asked for gentle), "skip" was chosen, "not today", or
+impairment. Otherwise grey for maybe, one-sided answers, grey cross-checks, elevated items without done_before + gear,
+low intensity / gentle with elevated items, or both checklists wanting only the same role. Otherwise fun.
+Scene-wide `sceneFlags`: option flags, same role, intensity gap ≥ 2, one-sided degrading words, no stop signal
+(danger), non-verbal-risk items without a non-verbal signal, safer-sex gaps, latex + barriers.
+
+**Privacy / consent design** (first partner use of beta data):
+- In person, one screen. Person A's checklist is used only if A leaves the box ticked; B's only if B's export is
+  imported in this tab. `cleanChecklist` keeps `interest` + `roles`; anything else (incl. `private_boundaries` in an
+  export) is dropped. `betaPrivate.checklistLimits` and the notebook are never read.
+- Items someone marked No on their checklist are hidden from the targeted list and only counted, not named.
+- Nothing is stored unless both tick consent on the summary; then `savedRecord` (names + answers, no checklists) is
+  prepended to `betaPrivate.negotiations` (max 50) and persisted with the vault (encrypted only with a passphrase).
+  Included in JSON export only with the "private" box; removed by "Delete beta answers". Demos are never saved.
+- Never reaches the map model, views, share links, PNG or Dyad.

@@ -25,3 +25,4 @@ jobs:
           python3 tests/archetypes_smoke.py
           python3 tests/hardening_smoke.py
           python3 tests/demo_views_smoke.py
+          python3 tests/negotiation_smoke.py

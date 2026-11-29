@@ -1,6 +1,28 @@
 # Changelog
 
-## 0.6.0-beta — 2026-11-29 (owner review round)
+## 0.7.0-beta — 2026-11-29 (owner review round + Negotiate merged)
+
+One line again: the night build, the owner review round and the Negotiate module are now together.
+Negotiate gained a Beta-nav tab next to Archetypes; demo profiles carry an empty saved-negotiations list.
+
+### Negotiate (first shipped on `main` as 0.5.0-beta)
+- **Negotiate** (beta → Negotiate): a scene negotiation done **together on one screen**. Short (~10 min) or long
+  (~30 min) version. "Pair" questions show one column per person; "shared" ones are decided together.
+  - Covers check-in, substances, mood, time, roles, activities (Yes / Maybe / No each, for today), limits, stop
+    signals, aftercare; the long version adds relationship context, other partners, body & health, feelings,
+    intensity, marks, words, triggers, safer sex, photos, debrief.
+  - **Dynamic**: if Person A's checklist (this device) and/or Person B's checklist (imported from their beta JSON
+    export) are available, the activity list starts from items marked Yes/Maybe, both-Yes first; items someone
+    marked No are left out without being shown. Follow-up questions appear for what you pick (impact, restraint,
+    role-play, power exchange), and a **safety step** appears for elevated / high-risk items.
+  - **Zones**: fun (both yes), grey (maybe, one-sided, needs care, role or intensity mismatch), danger (any no, a
+    limit or health cross-check, high-risk without training + plan, "not today", impairment). Every item shows why.
+  - **Examples of play**: a scene sketch from your answers, ideas for the fun zone, gentle ways to try grey items,
+    and safer swaps for risky wishes (never for something someone refused).
+  - **Three demos**: first time together (short), long-term couple with both checklists (long), mismatched rope night (long).
+  - Copy as text; save only when both tick consent → stored with private boundaries (`betaPrivate.negotiations`),
+    without the imported checklists. Private hard limits and the notebook are never read.
+- Tests: `tests/negotiation.test.mjs` (9 unit tests), `tests/negotiation_smoke.py` (36 browser checks); CI runs both.
 
 ### Questions
 - Reviewed every Snapshot and Deep Map question for wording and answer options (stable ids kept).

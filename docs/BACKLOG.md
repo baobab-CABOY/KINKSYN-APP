@@ -42,6 +42,10 @@ wheel, grid and reference views.
 Roadmap (bigger features, incl. **Archetypes — find yours**): see [`ROADMAP.md`](ROADMAP.md).
 
 Still open:
+- [ ] [content] **Negotiation content is provisional** (`js/data/negotiation-v1.js`): question wording, limit/health
+  cross-checks, safety notes, play examples and safer swaps need owner + educator review. No generated readable copy yet.
+- [ ] [negotiate] Pair answers are visible to both while answering (same screen). Consider a "cover my column" mode
+  for answers someone wants to give before seeing the other's.
 - [ ] [content] **Checklist items are a provisional draft** (`js/data/checklist-beta-v1.json`): wording, coverage,
   risk levels and grouping need owner + community review. Age-role concept intentionally has no items.
 - [x] Reference images provided (BDSM radargram, emotional S/M feeling wheel) → Radargram view added, Wheel restyled
@@ -57,6 +61,7 @@ Still open:
   conditions, boundary statuses) were not defined in the content JSON — owner review needed; consider moving into the JSON.
 - [x] [content] All 36 concept descriptions written (0.6.0-beta, status `beta_reviewed_copy`) — still worth a community read.
 - [ ] [content] Renamed inline options change the stored value (inline options are stored as their text). Old answers still display; consider stable option ids in the JSON.
+- [ ] [ux] A negotiation saved while a demo profile is on is dropped with the demo (by design, but no warning yet).
 - [ ] [ux] Demo profiles are one-click and unsaved; consider a "copy demo into my answers" only if owners ask (risk of mixing).
 - [ ] [content] Naming: beta content says "KINKSYN Snapshot / Deep Map", app is branded KINKSYS. Pick one.
 - [ ] [content] No curated `related_to` edges in the JSON yet (renderer supports `related_ids`).

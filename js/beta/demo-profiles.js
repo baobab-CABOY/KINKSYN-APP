@@ -233,6 +233,7 @@ export function buildDemoProfile(content, kind) {
     },
     conceptBoundaries: Object.fromEntries(Object.entries(CONCEPT_BOUNDARIES[kind]).map(([id, v]) => [id, { ...v, shareable: false, updated_at: stamp }])),
     checklistLimits: Object.fromEntries(limits.map(id => [id, true])),
+    negotiations: [],
     updatedAt: stamp
   };
   return { beta, betaPrivate };

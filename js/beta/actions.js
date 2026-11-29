@@ -165,6 +165,7 @@ export const betaActionMethods = {
     this.beta = defaultBeta();
     this.betaPrivate = defaultBetaPrivate();
     this.resetBetaViewState();
+    this.nego = null;
     this.betaConfirmDelete = false;
     // A private write the user started but never finished must not be replayed after a delete,
     // and the 'continue without encryption' choice is asked again.
