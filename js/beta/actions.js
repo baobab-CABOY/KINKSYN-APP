@@ -4,6 +4,7 @@ import {
   toggleListValue, setRecordField, clearRecord, defaultBeta, defaultBetaPrivate, buildBetaExport, hasBetaData
 } from './store.js';
 import { BOUNDARY_STATUS_OPTIONS } from './field-options.js';
+import { parseBetaImport, applyBetaImport, IMPORT_MAX_BYTES } from './import.js';
 
 const SCALAR_FIELDS = new Set(['time_context', 'experience', 'enjoyment', 'note']);
 
@@ -41,6 +42,7 @@ export const betaActionMethods = {
   betaBoundarySet(conceptId, el) {
     const status = el.value;
     if (!BOUNDARY_STATUS_OPTIONS.some(o => o.id === status)) return;
+    if (!this.betaEnsurePrivateOk(() => this.betaBoundarySet(conceptId, { value: status }))) return;
     const cur = this.betaPrivate.conceptBoundaries[conceptId] || {};
     if (status === 'not_disclosed' && !cur.details) delete this.betaPrivate.conceptBoundaries[conceptId];
     else this.betaPrivate.conceptBoundaries[conceptId] = { ...cur, status, shareable: false, updated_at: new Date().toISOString() };
@@ -50,7 +52,9 @@ export const betaActionMethods = {
   },
 
   betaBoundaryDetails(conceptId, el) {
-    const details = el.value.trim() ? el.value : null;
+    const raw = el.value;
+    if (!this.betaEnsurePrivateOk(() => this.betaBoundaryDetails(conceptId, { value: raw }))) return;
+    const details = raw.trim() ? raw : null;
     const cur = this.betaPrivate.conceptBoundaries[conceptId] || { status: 'not_disclosed' };
     if (!details && cur.status === 'not_disclosed') delete this.betaPrivate.conceptBoundaries[conceptId];
     else this.betaPrivate.conceptBoundaries[conceptId] = { ...cur, details, shareable: false, updated_at: new Date().toISOString() };
@@ -151,7 +155,7 @@ export const betaActionMethods = {
     this.betaShowExport(); // also show it, for browsers/frames that block downloads
   },
 
-  betaDeleteAll() {
+  async betaDeleteAll() {
     if (!this.betaConfirmDelete) {
       this.betaConfirmDelete = true;
       this.renderBeta();
@@ -159,20 +163,93 @@ export const betaActionMethods = {
     }
     this.beta = defaultBeta();
     this.betaPrivate = defaultBetaPrivate();
-    this.betaMap = { ...this.betaMap, selected: null, editing: false };
-    this.betaOpenConcept = null;
-    this.betaNotebookOpen = false;
+    this.resetBetaViewState();
     this.betaConfirmDelete = false;
-    const legacyLeft = this.profile || this.journalEntries.length || this.snapshots.length || this.savedPartners.length;
-    if (legacyLeft) {
-      this.persistVault(); // rewrites the vault with empty beta data, legacy data kept
-    } else if (this.vaultStatus !== 'locked') {
+    // Invalidate any encrypted save still running with the old answers, so it can't write them back.
+    const done = this.cancelPendingVaultWrites();
+    const legacyLeft = this.vaultProfile() || this.journalEntries.length || this.snapshots.length || this.savedPartners.length;
+    this.showToast('Beta answers and private notes deleted from this device');
+    this.betaGo('gate');
+    if (this.vaultStatus === 'locked') return; // nothing of ours on disk to rewrite while locked
+    if (!legacyLeft) {
       localStorage.removeItem(VAULT_STORAGE_KEY);
       this.vaultPassphrase = null;
       this.vaultStatus = 'empty';
     }
-    this.showToast('Beta answers and private notes deleted from this device');
-    this.betaGo('gate');
+    await done;
+    if (legacyLeft) {
+      await this.persistVault(); // rewrites the vault with empty beta data, legacy data kept
+    } else {
+      localStorage.removeItem(VAULT_STORAGE_KEY);
+      this.vaultPassphrase = null;
+      this.vaultStatus = 'empty';
+      this.renderHeader();
+    }
+  },
+
+  // View state that could hint at deleted answers (areas picked, search text, open panels).
+  resetBetaViewState() {
+    this.betaMap = {
+      ...this.betaMap,
+      selected: null, rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null,
+      showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null, initialized: false
+    };
+    this.betaChecklistUi = null;
+    this.beta3dLayout = null;
+    this.betaOpenConcept = null;
+    this.betaNotebookOpen = false;
+    this.betaDeepModule = null;
+    this.betaImportPreview = null;
+  },
+
+  // ---- Import / restore (js/beta/import.js validates; nothing applies before the preview) ----
+  betaImportText(text) {
+    const parsed = parseBetaImport(String(text || ''), this.betaContent);
+    this.betaImportPreview = parsed.ok ? parsed : null;
+    this.betaImportError = parsed.ok ? null : parsed.error;
+    this.renderBeta();
+    document.getElementById(parsed.ok ? 'betaImportPreview' : 'betaImportErrorMsg')?.scrollIntoView({ block: 'nearest' });
+  },
+
+  betaImportFile(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    if (file.size > IMPORT_MAX_BYTES) {
+      this.betaImportPreview = null;
+      this.betaImportError = 'File is too large for a beta export.';
+      this.renderBeta();
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => this.betaImportText(reader.result);
+    reader.onerror = () => { this.betaImportError = 'Could not read that file.'; this.renderBeta(); };
+    reader.readAsText(file);
+  },
+
+  betaCancelImport() {
+    this.betaImportPreview = null;
+    this.betaImportError = null;
+    this.renderBeta();
+  },
+
+  betaApplyImport() {
+    const parsed = this.betaImportPreview;
+    if (!parsed) return;
+    const includePrivate = Boolean(parsed.private && document.getElementById('betaImportPrivate')?.checked);
+    const mode = document.querySelector('input[name="betaImportMode"]:checked')?.value === 'replace' ? 'replace' : 'merge';
+    const run = () => {
+      const next = applyBetaImport(this.beta, this.betaPrivate, parsed, { mode, includePrivate });
+      this.beta = next.beta;
+      this.betaPrivate = next.betaPrivate;
+      this.betaImportPreview = null;
+      this.betaImportError = null;
+      this.betaMap = { ...this.betaMap, selected: null, view: null };
+      this.betaSave();
+      this.showToast(`Import applied (${mode === 'replace' ? 'replaced' : 'merged'}${includePrivate ? ', incl. private boundaries' : ''})`);
+      this.renderBeta();
+    };
+    if (includePrivate && !this.betaEnsurePrivateOk(run)) return;
+    run();
   },
 
   betaHasData() {

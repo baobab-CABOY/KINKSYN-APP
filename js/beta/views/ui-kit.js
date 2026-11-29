@@ -3,14 +3,19 @@ import { escapeHtml } from '../../core/utils.js';
 
 export const esc = escapeHtml;
 
+// Stable key used by renderBeta (flow.js) to put keyboard focus back on the same control after a
+// re-render. Defaults to the onclick string (ids/indices only), so equal actions share a key; renderBeta
+// disambiguates duplicates by their order on the page.
+export const focusKeyAttr = (key) => `data-focus-key="${esc(key)}"`;
+
 // Toggle chip. `onclick` must be a trusted JS string (ids/indices only, never user text).
-export function chip(label, selected, onclick, { title = '', tone = 'purple' } = {}) {
+export function chip(label, selected, onclick, { title = '', tone = 'purple', focusKey = '' } = {}) {
   const on = {
     purple: 'border-purple-400/80 bg-purple-500/25 text-white',
     teal: 'border-teal-400/80 bg-teal-500/20 text-white',
     rose: 'border-rose-400/70 bg-rose-500/20 text-white'
   }[tone];
-  return `<button type="button" onclick="${onclick}" aria-pressed="${selected ? 'true' : 'false'}" ${title ? `title="${esc(title)}"` : ''}
+  return `<button type="button" onclick="${onclick}" ${focusKeyAttr(focusKey || onclick)} aria-pressed="${selected ? 'true' : 'false'}" ${title ? `title="${esc(title)}"` : ''}
     class="min-h-[40px] px-3 py-2 rounded-xl border text-xs sm:text-[13px] text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 ${
       selected ? on : 'border-white/10 bg-black/40 text-zinc-300 hover:bg-white/[0.06]'
     }">${selected ? '<span aria-hidden="true">✓ </span>' : ''}${esc(label)}</button>`;
@@ -24,14 +29,14 @@ export function sectionTitle(eyebrow, title, sub = '') {
   </div>`;
 }
 
-export function button(label, onclick, variant = 'ghost', extra = '') {
+export function button(label, onclick, variant = 'ghost', extra = '', focusKey = '') {
   const cls = {
     primary: 'bg-purple-600 hover:bg-purple-500 text-white border-purple-500',
     teal: 'bg-teal-600 hover:bg-teal-500 text-white border-teal-500',
     ghost: 'bg-white/[0.04] hover:bg-white/[0.09] text-zinc-200 border-white/10',
     danger: 'bg-rose-600/80 hover:bg-rose-600 text-white border-rose-500'
   }[variant];
-  return `<button type="button" onclick="${onclick}" ${extra} class="min-h-[42px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 ${cls}">${esc(label)}</button>`;
+  return `<button type="button" onclick="${onclick}" ${focusKeyAttr(focusKey || onclick)} ${extra} class="min-h-[42px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 ${cls}">${esc(label)}</button>`;
 }
 
 export const card = (inner, extra = '') => `<div class="glass-panel rounded-2xl border border-white/10 p-4 sm:p-5 ${extra}">${inner}</div>`;
