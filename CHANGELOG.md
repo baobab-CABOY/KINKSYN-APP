@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased — night build
+### Hardening
+- **Delete can no longer be undone by a running encrypted save.** "Wipe Local Data" and "Delete beta answers" now
+  invalidate in-flight vault writes (generation counter) and wait for them before removing the vault.
+- **Demo no longer replaces a saved classic map.** With a saved map, Demo asks in-page first and is then shown
+  *unsaved* ("Demo map — not saved"); leaving it brings your map back. Without a saved map it behaves as before.
+- **Vault modal:** the passphrase is never written into the page; an empty field keeps the current setting; turning
+  encryption off is a separate "Remove encryption…" action with a confirmation; the header says "Encrypted" only when
+  it is. Snapshot labels/ids are escaped.
+- **Encrypted saves on iPhone:** base64 encoding is chunked (no `String.fromCharCode(...bigArray)`), tested > 200 KB.
+- **Share links:** decoded numbers are clamped (scores 0–100, polarity 0–2), garbage links are rejected. A link
+  opened without an own profile (or with a locked vault) is **never adopted as your profile**: it waits as a partner
+  map (take the quiz to compare, or "Preview their map", unsaved). The `#synapse=` hash is cleared after loading, so
+  reloads don't re-import it.
+- **Accessibility:** all four modals are real dialogs (`role="dialog"`, `aria-modal`, label), close on Escape and
+  backdrop click, trap Tab, move focus in and back to the trigger. Beta answers keep keyboard focus on the control you
+  pressed after re-rendering (`data-focus-key`). Pinch-zoom is allowed again (viewport). Charter is in the mobile header.
+- **Passphrase prompt before private notes:** the first write to private boundaries / the notebook in a session,
+  with no passphrase set, asks "Set a passphrase (recommended)" or "Continue without encryption".
+- **Beta JSON import / restore** ("Your data"): the file is validated (unknown ids and values dropped, long text
+  shortened), a preview shows counts, then merge or replace. Private boundaries are imported only if you tick the box.
+- **Honest privacy wording:** the beta gate and "Your data" page now say that a third-party script
+  (cdn.tailwindcss.com) and Google Fonts load inside the page; this app's own code sends answers nowhere.
+- Snapshot "What would you like to do next?" now decides where "Save & see my map" goes (map, vocabulary reference,
+  Deep Map, private notebook or beta home). Classic quiz Back on question 1 / Exit asks before discarding answers.
+- Tests: `tests/hardening_smoke.py` (70 browser checks), `tests/hardening.test.mjs` (6 unit tests); in CI.
+
 ## 0.4.1-beta — 2026-11-28
 ### Added
 - **Radargram** view (Views → Radargram): one spoke per answered checklist item, grouped and coloured by area.

@@ -5,22 +5,20 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 ## Privacy & safety (do first)
 - **[privacy]** Autosave writes the profile + journal to localStorage **unencrypted** whenever no passphrase is set
   (after every quiz/edit). Options: no autosave until the user opts in, or prompt for a passphrase on first save.
+  (Beta private notes now prompt before the first write — night build; classic autosave unchanged.)
+- **[privacy]** Tailwind Play CDN + Google Fonts run inside the page (wording now says so). Real fix: prebuilt CSS.
 - **[privacy]** Share links are plain base64; the charter says "zero-knowledge". Consider an optional link passphrase
   or wording that makes clear the link itself is readable.
 - **[content]** Resource lists (books, guides, videos) need fact-checking before release. Several titles/authors look
   invented or misattributed (e.g. some "Loving BDSM", "OMGYes", "Evie Lupine" items, "The Heart of Dominance").
 
 ## Bugs
-- **[bug]** Opening a shared `#synapse=` link with no saved profile loads the *partner's* map as your own profile.
 - **[bug]** `loadSavedPartner` / presets don't persist which partner is active across reloads.
-- **[bug]** Hash stays in the URL after loading; re-renders/reloads re-import it.
+- **[bug]** Unlocking the vault replaces a classic result computed while locked, without asking (review #12).
 - **[bug]** One-pager PNG footer line may overflow 1200 px width (unverified visually).
 
 ## UX
-- **[ux]** Modals: close on Escape and backdrop click; focus trap.
-- **[ux]** Quiz "Back" on Q1 exits to landing without confirmation; answers are lost.
 - **[ux]** Naming is mixed: KINKSYN / KINKY SYNAPSES / SYNAPSE. Pick one (storage key `synapse_v4_vault` must stay or be migrated).
-- **[ux]** Charter button hidden on mobile header (only reachable from landing link).
 
 ## Tech
 - **[tech]** Tailwind Play CDN is not meant for production (runtime JIT, flash of unstyled content, needs network).
@@ -60,12 +58,13 @@ Still open:
 - [ ] [content] All 36 concept descriptions are "Neutral beta label. Expand with reviewed definition before production."
 - [ ] [content] Naming: beta content says "KINKSYN Snapshot / Deep Map", app is branded KINKSYS. Pick one.
 - [ ] [content] No curated `related_to` edges in the JSON yet (renderer supports `related_ids`).
-- [ ] [privacy] Consider requiring or strongly prompting a passphrase before writing the private notebook (today it
-  follows the vault setting and is plaintext without one; the UI says so).
+- [x] [privacy] Passphrase prompt before the first private write (notebook, concept boundary) — night build. The
+  checklist hard-limit action (`checklist-view.js`) must call `betaEnsurePrivateOk` too (merge step).
 - [ ] [privacy] Map screenshots/exports: no beta map image export exists; if added, warn about sensitive content (spec §8).
 - [ ] [ux] Usability-test question wording, the multi-state legend, graph comprehension and phone interaction.
-- [ ] [ux] Snapshot SNAP_08 ("what next") is stored but doesn't route anywhere yet.
-- [ ] [ux] JSON import (restore an export) is not implemented.
+- [x] [ux] Snapshot SNAP_08 ("what next") routes the finish button (night build). "Prepare a conversation" and
+  "Explore community" have no destination yet and go to the map.
+- [x] [ux] JSON import (restore an export) — night build. Whole-vault file backup (classic + beta) still open.
 - [ ] [ux] Map: refit on window resize; labels at far zoom are hidden for unanswered concepts only.
 - [ ] [tech] Classic quiz while the vault is locked now shows "unlock to save" instead of overwriting the vault — the
   result isn't saved until unlocked; consider prompting unlock before starting the classic quiz too.
