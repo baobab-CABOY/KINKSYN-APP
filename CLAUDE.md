@@ -6,7 +6,7 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 
 ## Token rules
 - This file is the only thing to read up front. For a file's details: `grep -n "<name>" docs/CODEMAP.md`.
-  Then `grep -n` the code and `Read` with offset/limit. Never read whole `js/data/*` or `archive/` (old reviews, night-build notes).
+  Then `grep -n` the code and `Read` with offset/limit. Never read whole `js/data/*`.
 - Test with `tools/test-all.sh` (parallel, one line per suite; logs in `/tmp/kink-test-*.log` — open only on failure).
   Subset: `tools/test-all.sh beta_smoke`. Unit only: `node --test tests/*.test.mjs`.
 - Look at UI changes with `python3 tools/shot.py [--mob] "name=JS"` → `/tmp/s-name.png`.
@@ -54,9 +54,18 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 - One request = one branch off `main` = one PR = one `APP_VERSION` bump. CI: `.github/workflows/ci.yml`.
 - Sandbox: `gh` GraphQL blocked → `gh api` REST; push with `git -c push.negotiate=true push`.
   A draft PR can't be merged via REST: fast-forward `main` instead when the owner says merge.
-- Private copy: claude.ai artifact slug `fa725d93-869f-400d-8ef1-6ba9de43c37a` (republish with `publish_files`).
-- Finish: CHANGELOG, `docs/BACKLOG.md`, `docs/CODEMAP.md` rows, this file (≤ 8 KB).
+- Preview = ONE claude.ai artifact, slug `fa725d93-869f-400d-8ef1-6ba9de43c37a` (https://claude.ai/artifact/XviqpoQ5B2m27467vGqSe5):
+  republish it with `publish_files` from the PR branch (or `main` when no PR is open).
+- Sandbox can't push tags or delete remote branches → backups are branches; the owner deletes merged branches on GitHub.
+  `archive/backups` holds old branch tips, the v0.1 prototype and old reviews (`git show archive/backups:<path>`).
+
+## Finish (pick one)
+- **small** (fix/wording, no file added/moved/renamed): version bump, 1–2 CHANGELOG lines, `tools/test-all.sh`,
+  one phone screenshot of the change, republish preview.
+- **feature**: the above + desktop screenshot, `docs/CODEMAP.md` rows, `docs/BACKLOG.md`, this file (≤ 8 KB),
+  Project overview doc (versions, PRs, decisions).
+- CHANGELOG keeps the last 3 releases, ≤ ~6 lines each; move older ones to `docs/history/CHANGELOG-older.md`.
 
 ## More docs (read only when needed)
 `docs/ARCHITECTURE.md` (data shapes, vault, share format, beta internals) · `docs/ROADMAP.md` · `docs/BACKLOG.md` ·
-`docs/beta/*` (owner specs + `HANDOFF.md`) · `CHANGELOG.md`.
+`docs/beta/*` (owner specs) · `CHANGELOG.md` · `docs/history/*`.
