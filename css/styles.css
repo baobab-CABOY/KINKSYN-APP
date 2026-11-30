@@ -70,7 +70,10 @@ html, body {
 }
 
 /* Beta node map */
-#betaSvg.beta-far .beta-lbl-minor { display: none; }
+#betaSvg .beta-lbl-minor { transition: opacity .25s ease; }
+#betaSvg.beta-far .beta-lbl-minor { opacity: 0; }
+/* "Show" slider on the 2D graph / 3D brain */
+.beta-range { accent-color: #a855f7; height: 28px; touch-action: pan-y; }
 #betaSvg .beta-node { cursor: pointer; outline: none; }
 .beta-node .beta-focus { display: none; }
 .beta-node:focus-visible .beta-focus { display: inline; }

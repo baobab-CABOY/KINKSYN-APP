@@ -1,4 +1,4 @@
-// Beta actions: concept records, private boundaries, map interactions, export + delete.
+// Beta actions: concept records, private boundaries, export + delete. (Map/graph interactions: views/map-actions.js.)
 import { VAULT_STORAGE_KEY } from '../config.js';
 import {
   toggleListValue, setRecordField, clearRecord, defaultBeta, defaultBetaPrivate, buildBetaExport, hasBetaData
@@ -60,64 +60,6 @@ export const betaActionMethods = {
     else this.betaPrivate.conceptBoundaries[conceptId] = { ...cur, details, shareable: false, updated_at: new Date().toISOString() };
     this.betaPrivate.updatedAt = new Date().toISOString();
     this.betaSave();
-  },
-
-  // ---- Map interactions (view-only state; never touch answers) -------------
-  betaSelectNode(id) {
-    if (this.betaMapDragged) return; // a drag, not a tap
-    this.betaMap.selected = id;
-    this.betaMap.editing = false;
-    this.renderBeta();
-    document.getElementById('betaMapDetail')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  },
-
-  betaMapEdit(on) {
-    this.betaMap.editing = Boolean(on);
-    this.renderBeta();
-  },
-
-  betaMapSetMode(mode) {
-    this.betaMap.mode = ['graph', 'brain', 'wheel', 'radar', 'grid', 'list', 'reference'].includes(mode) ? mode : 'graph';
-    this.renderBeta();
-  },
-
-  betaMapToggleFilter(kind, id) {
-    const key = kind === 'domain' ? 'domains' : 'states';
-    if (id === '__all') this.betaMap[key] = null;
-    else {
-      const set = new Set(this.betaMap[key] || []);
-      set.has(id) ? set.delete(id) : set.add(id);
-      this.betaMap[key] = set.size ? [...set] : null;
-    }
-    if (kind === 'domain') this.betaMap.view = null; // refit to the new set of areas
-    this.renderBeta();
-  },
-
-  betaMapToggleUnanswered() {
-    this.betaMap.showUnanswered = !this.betaMap.showUnanswered;
-    this.renderBeta();
-  },
-
-  betaMapToggleCollapse(domainId) {
-    const set = new Set(this.betaMap.collapsed);
-    if (domainId === '__all') this.betaMap.collapsed = set.size ? [] : this.betaContent.domains.map(d => d.id);
-    else {
-      set.has(domainId) ? set.delete(domainId) : set.add(domainId);
-      this.betaMap.collapsed = [...set];
-    }
-    this.betaMap.view = null;
-    this.renderBeta();
-  },
-
-  betaMapToggleFilters() {
-    this.betaMap.filtersOpen = !this.betaMap.filtersOpen;
-    this.renderBeta();
-  },
-
-  betaMapSearch(el) {
-    this.betaMap.search = el.value;
-    if (['graph', 'list'].includes(this.betaMap.mode)) this.betaRefreshMapParts(); // cheap partial refresh
-    else this.renderBeta(); // other views re-render; renderBeta restores focus to the search box
   },
 
   // ---- Export + delete ----------------------------------------------------
@@ -198,7 +140,7 @@ export const betaActionMethods = {
     this.betaMap = {
       ...this.betaMap,
       selected: null, rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null,
-      showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null, initialized: false,
+      showUnanswered: true, collapsed: [], expanded: [], allBranches: false, minWarmth: 0, search: '', editing: false, filtersOpen: false, view: null, initialized: false,
       wheelArea: null, radarSplit: false, radarArea: null
     };
     this.betaChecklistUi = null;

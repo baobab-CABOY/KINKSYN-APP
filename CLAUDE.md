@@ -28,7 +28,8 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 | Classic | `js/features/{quiz,profile,journal,dyad,export-png}.js`, `js/views/*`, `js/graph/engine.js`, data `js/data/{nodes,questions,presets}.js` |
 | Vault (localStorage, optional AES-GCM) | `js/features/vault.js`, `js/core/crypto.js` |
 | Beta flow / actions / store | `js/beta/{flow,actions,store,content,import,conflicts}.js` |
-| Beta views | `js/beta/views/*` (shell, question, map, data-views, wheel-radar, checklist, archetypes, negotiation), `js/beta/{model,map-svg,map-controller,brain3d,export-image}.js` |
+| Beta views | `js/beta/views/*` (shell, question, map, data-views, wheel-radar, checklist, archetypes, negotiation), `js/beta/export-image.js` |
+| **2D graph / 3D brain** | **Read `docs/modules/graph.md` first** (9 files, one line each): `js/beta/{intensity,model,map-svg,map-controller,brain3d}.js`, `views/{map-view,brain-view,map-actions,map-detail}.js` |
 | Beta content (owner's) | `js/data/{questionnaire-beta-v1,checklist-beta-v1,archetypes-beta-v1}.json`, `js/data/negotiation-v1.js` |
 | Demos | `js/beta/demo-profiles.js` (sub/dom/switch), `js/beta/negotiation/demos.js` |
 | Tests | `tests/*.test.mjs` (node), `tests/*_smoke.py` (Playwright) |
@@ -36,7 +37,7 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 
 ## Recipes (short — full list in `docs/CODEMAP.md`)
 - Beta content change → edit the JSON (stable ids), run the generator + tests.
-- New beta view → `BETA_VIEW_MODES` (map-view.js) + allow-list in `actions.js betaMapSetMode` + render fn. Read `this.beta` only.
+- New beta view → `BETA_VIEW_MODES` (map-view.js) + allow-list in `map-actions.js betaMapSetMode` + render fn. Read `this.beta` only.
 - New persisted field → `app.js` state + `vault.js` payload + hydrate (+ `store.js normalize*` for beta).
 - Write to `betaPrivate` → first `if (!this.betaEnsurePrivateOk(() => retry())) return;`.
 
@@ -44,6 +45,7 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 - `betaPrivate` (notebook, boundaries, checklist hard limits, saved negotiations) never reaches graph models,
   views, share links, URLs, PNG, Dyad, archetypes or default exports. `buildBetaGraphModel` takes no private arg.
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
+  Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
 - Beta states are multi-select, non-ordinal; unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
 - Honest storage wording: plaintext unless a passphrase is set; share links are readable base64.
 - Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.

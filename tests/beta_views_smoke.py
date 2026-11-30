@@ -76,7 +76,7 @@ def main():
         # ---------- Views: nothing private leaks ----------
         page.evaluate("app.betaConceptToggle('ACT_ROLEPLAY','relationship_states','appealing')")
         page.evaluate("app.betaConceptToggle('ACT_TICKLING','relationship_states','not_interested')")
-        page.evaluate("app.betaGo('map')")
+        page.evaluate("app.betaGo('map'); app.betaMap.allBranches = true")
         for mode in ["graph", "brain", "wheel", "radar", "grid", "list", "reference"]:
             page.evaluate(f"app.betaMapSetMode('{mode}')")
             page.wait_for_timeout(150)

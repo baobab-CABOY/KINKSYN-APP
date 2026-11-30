@@ -5,11 +5,16 @@ import { buildBetaGraphModel, visibleNodeIds, searchMatches, computeLayout } fro
 import { renderNodeSvg, renderRadialEdgesSvg, radialBackdrop, radialCore, SVG_DEFS } from '../map-svg.js';
 import { betaMapDetailView } from './map-detail.js';
 import { fitView, zoomAt, applyView } from '../map-controller.js';
+import { graphVisible, hubWarmth, WARMTH_STEPS, MAX_WARMTH } from '../intensity.js';
+import { betaMapActions } from './map-actions.js';
+import { betaBrainView } from './brain-view.js';
 
 export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
 
 export const betaMapView = {
   ...betaMapDetailView,
+  ...betaMapActions,
+  ...betaBrainView,
 
   betaMapModel() {
     this.betaLayout = this.betaLayout || computeLayout(this.betaContent);
@@ -22,6 +27,45 @@ export const betaMapView = {
       collapsed: new Set(m.collapsed)
     });
     return { model, visible, matches: searchMatches(model, m.search) };
+  },
+
+  // 2D graph + 3D brain only: ordinary filters, then the "Show" slider and areas-first (intensity.js).
+  betaGraphModel() {
+    const base = this.betaMapModel();
+    // A search opens the areas of its matches, so a hit is never hidden inside a closed area.
+    const open = new Set(this.betaMap.expanded || []);
+    if (base.matches) base.model.nodes.forEach(n => { if (n.type === 'concept' && base.matches.has(n.id)) n.domain_ids.forEach(d => open.add(d)); });
+    const g = graphVisible(base.model, base.visible, { ...this.betaMap, expanded: [...open] });
+    this.betaGraphHub = g.hubMode;
+    const min = this.betaMap.minWarmth || 0;
+    const passing = new Set([...base.visible].filter(id => (g.warm[id] || 0) >= min)); // incl. folded-away branches
+    return { ...base, visible: g.ids, hubMode: g.hubMode, hidden: g.hidden, warm: g.warm, hubW: hubWarmth(base.model, g.warm, passing) };
+  },
+
+  betaGraphHint(g) {
+    const m = this.betaMap;
+    const shown = g.model.nodes.filter(n => n.type === 'concept' && g.visible.has(n.id)).length;
+    if (!g.visible.size || (!shown && !g.hubMode)) return 'Nothing at this level yet — slide left to see more.';
+    if (g.hubMode) return (m.expanded || []).length ? 'Tap an open area again to close it.' : 'Tap an area to open its branches. Brighter = warmer answers inside.';
+    return m.allBranches ? 'All branches shown.' : 'Only a few branches at this level, so all are shown.';
+  },
+
+  // Slider + areas-first toggle, shared by the 2D graph and the 3D brain. Words only, never a number.
+  renderBetaGraphControls() {
+    const m = this.betaMap;
+    const v = m.minWarmth || 0;
+    const g = this.betaGraphModel();
+    const live = m.mode === 'graph';
+    return `<div id="betaGraphControls" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 border-b border-white/10 bg-black/40">
+      <label class="flex items-center gap-2 flex-1 min-w-[220px]"><span class="text-[11px] font-mono text-zinc-400 shrink-0">Show</span>
+        <input id="betaWarmth" type="range" min="0" max="${MAX_WARMTH}" step="1" value="${v}" aria-valuetext="${esc(WARMTH_STEPS[v].label)}"
+          ${live ? 'oninput="app.betaMapWarmth(this.value, true)"' : ''} onchange="app.betaMapWarmth(this.value)"
+          class="beta-range flex-1 min-w-[110px]" aria-describedby="betaWarmthLabel" />
+        <span id="betaWarmthLabel" class="text-[11px] text-purple-100 shrink-0 w-[118px]">${esc(WARMTH_STEPS[v].label)}</span></label>
+      <button type="button" onclick="app.betaMapAllBranches()" aria-pressed="${Boolean(m.allBranches)}"
+        class="min-h-[36px] px-2.5 rounded-lg border ${m.allBranches ? 'border-purple-400/60 text-white bg-purple-500/20' : 'border-white/15 text-zinc-300 bg-black/40'} text-[11px] font-mono">${m.allBranches ? 'All branches' : 'Areas first'}</button>
+      <p id="betaGraphHint" class="basis-full text-[10px] text-zinc-500">${esc(this.betaGraphHint(g))}</p>
+    </div>`;
   },
 
   renderBetaMap() {
@@ -40,7 +84,7 @@ export const betaMapView = {
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-teal-300">Neural Node Map · beta</div>
           <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, seven ways to look at them</h2>
-          <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines only show which area a concept belongs to. Grey = not answered.</p>
+          <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines show which area a concept belongs to; on the 2D graph and 3D brain, brighter and thicker = warmer words you picked (never a score). Grey = not answered.</p>
         </div>
         ${!answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
           : !conceptAnswers && ['graph', 'brain', 'wheel', 'grid', 'list'].includes(m.mode) ? `<div id="betaMapHint" class="text-xs text-teal-200/90">Only checklist answers so far — see them in the <button type="button" class="underline" onclick="app.betaMapSetMode('radar')">Radargram</button>, or <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button> to fill the concepts.</div>` : ''}
@@ -71,7 +115,7 @@ export const betaMapView = {
     if (mode === 'radar') return this.renderBetaRadar();
     if (mode === 'grid') return this.renderBetaGrid();
     if (mode === 'reference') return this.renderBetaReference();
-    return `<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
+    return `${this.renderBetaGraphControls()}<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
         class="block w-full h-[min(68vh,115vw)] min-h-[340px] lg:h-[78vh] touch-none select-none bg-[#06060a]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
       <div class="absolute bottom-2 right-2 flex gap-1">
         ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
@@ -82,7 +126,7 @@ export const betaMapView = {
 
   renderBetaMapToolbar() {
     const m = this.betaMap;
-    const activeFilters = (m.states ? m.states.length : 0) + (m.showUnanswered ? 0 : 1) + m.collapsed.length;
+    const activeFilters = (m.states ? m.states.length : 0) + (m.showUnanswered ? 0 : 1) + m.collapsed.length + (m.minWarmth ? 1 : 0);
     return `<div class="flex flex-wrap items-center gap-2">
       <div class="flex rounded-xl border border-white/10 overflow-x-auto max-w-full" role="group" aria-label="View">
         ${BETA_VIEW_MODES.map(([v, label]) => `<button type="button" onclick="app.betaMapSetMode('${v}')" aria-pressed="${m.mode === v}"
@@ -117,16 +161,24 @@ export const betaMapView = {
   },
 
   renderBetaMapSvg() {
-    const { model, visible, matches } = this.betaMapModel();
+    const g = this.betaGraphModel();
+    const { model, visible, matches, hidden, warm, hubW } = g;
     const pos = this.betaLayout;
-    this.betaVisiblePos = Object.fromEntries([...visible].map(id => [id, pos[id]])); // used by "Fit"
+    // "Fit" frames every area of the current filter (stable: opening an area or moving the slider never refits).
+    const frame = this.betaMapModel().visible;
+    const areas = new Set(this.betaContent.domains.map(d => d.id));
+    this.betaVisiblePos = Object.fromEntries([...frame].filter(id => areas.has(id)).map(id => [id, pos[id]]));
+    // Only areas showing → frame them closely (bigger on a phone); opening one never refits, so nothing jumps.
+    this.betaFitPad = g.hubMode && !(this.betaMap.expanded || []).length ? 120 : 290;
     const sel = this.betaMap.selected;
     const collapsed = new Set(this.betaMap.collapsed);
     const stateById = this.betaContent.stateById;
-    // Draw lit nodes last so their glow sits on top of neighbours.
-    const nodes = model.nodes.filter(n => visible.has(n.id)).sort((a, b) => (a.type === 'domain') - (b.type === 'domain'));
-    return `${radialBackdrop()}<g>${renderRadialEdgesSvg(model, pos, visible, sel)}</g>${radialCore()}<g>${nodes.map(n =>
-      renderNodeSvg(n, pos[n.id], { selected: sel === n.id, dimmed: matches && !matches.has(n.id), collapsed: collapsed.has(n.id), stateById, radial: true })).join('')}</g>`;
+    // Areas last (on top); within concepts, warmer last so their glow sits above cooler neighbours.
+    const nodes = model.nodes.filter(n => visible.has(n.id))
+      .sort((a, b) => ((a.type === 'domain') - (b.type === 'domain')) || ((warm[a.id] || 0) - (warm[b.id] || 0)));
+    return `${radialBackdrop()}<g>${renderRadialEdgesSvg(model, pos, visible, sel, hubW)}</g>${radialCore()}<g>${nodes.map(n =>
+      renderNodeSvg(n, pos[n.id], { selected: sel === n.id, dimmed: matches && !matches.has(n.id), collapsed: collapsed.has(n.id) || hidden[n.id] > 0, stateById, radial: true,
+        warmth: n.type === 'domain' ? hubW[n.id] : warm[n.id] })).join('')}</g>`;
   },
 
   renderBetaMapList() {
@@ -154,6 +206,14 @@ export const betaMapView = {
   betaRefreshMapParts() {
     const vp = document.getElementById('betaViewport');
     if (vp) vp.innerHTML = this.renderBetaMapSvg();
+    const lbl = document.getElementById('betaWarmthLabel');
+    if (lbl) {
+      const step = WARMTH_STEPS[this.betaMap.minWarmth || 0];
+      lbl.textContent = step.label;
+      document.getElementById('betaWarmth')?.setAttribute('aria-valuetext', step.label);
+      const hint = document.getElementById('betaGraphHint');
+      if (hint) hint.textContent = this.betaGraphHint(this.betaGraphModel());
+    }
     const list = document.getElementById('betaMapList');
     if (list) list.innerHTML = this.renderBetaMapList();
     const count = document.getElementById('betaMatchCount');
@@ -164,7 +224,7 @@ export const betaMapView = {
   betaZoom(f) {
     const svg = document.getElementById('betaSvg');
     if (!svg) return;
-    if (!f) this.betaMap.view = fitView(svg, this.betaVisiblePos || this.betaLayout);
+    if (!f) this.betaMap.view = fitView(svg, this.betaVisiblePos || this.betaLayout, this.betaFitPad);
     else zoomAt(this, f, svg.clientWidth / 2, svg.clientHeight / 2);
     applyView(this);
   }

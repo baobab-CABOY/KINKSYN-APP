@@ -74,17 +74,17 @@ def main():
 
         # ---------- demo profiles ----------
         page.evaluate("app.betaGo('home')")
-        page.get_by_role("button", name="Very dom — Loves to lead, set rules, tie and give.").click()
+        page.get_by_role("button", name="Dom — Leans toward leading, setting rules and tying.").click()
         ok("demo bar shows", page.locator("#betaDemoBar").is_visible())
         ok("dom demo: every concept answered", page.evaluate("Object.keys(app.beta.responses).length") == 36)
         ok("dom demo: every checklist item answered", page.evaluate("Object.keys(app.beta.checklist).length") == page.evaluate("app.betaContent.checklist.items.length"))
         ok("dom demo: dominant is 'into it', submissive is 'not for me'",
            "appealing" in page.evaluate("app.beta.responses.ACT_DOMINANCE.relationship_states")
            and page.evaluate("app.beta.responses.ACT_SUBMISSION.relationship_states") == ["not_interested"])
-        page.locator("#betaDemoBar").get_by_role("button", name="Very sub").click()
+        page.locator("#betaDemoBar").get_by_role("button", name="Sub", exact=True).click()
         ok("switching demo: sub", page.evaluate("app.betaDemo.kind") == "sub"
            and page.evaluate("app.beta.responses.ACT_DOMINANCE.relationship_states") == ["not_interested"])
-        page.locator("#betaDemoBar").get_by_role("button", name="Very switch").click()
+        page.locator("#betaDemoBar").get_by_role("button", name="Switch", exact=True).click()
         ok("switching demo: switch uses 'Either / switch'", "flexible_or_depends" in page.evaluate("app.beta.responses.ACT_POWER_EXCHANGE.action_directions"))
         page.evaluate("app.persistVault()")
         page.wait_for_timeout(400)
@@ -96,8 +96,35 @@ def main():
         # ---------- views with the switch demo ----------
         page.evaluate("app.betaGo('map'); app.betaMapSetMode('graph')")
         page.wait_for_selector("#betaSvg .beta-node")
+        ok("2D graph: areas first (11 hubs)", page.locator("#betaSvg .beta-node").count() == 11 and page.locator("#betaGraphControls").count() == 1)
+        page.evaluate("app.betaMapWarmth(4, true)")
+        love = page.locator('#betaSvg .beta-node[data-states*="enjoy_or_would_choose_again"]').count()
+        ok("slider 'Love it only': under 10 branches → all shown, no hubs", page.inner_text("#betaWarmthLabel") == "Love it only"
+           and 0 < page.evaluate("[...document.querySelectorAll('#betaSvg .beta-node')].filter(n => !n.dataset.id.startsWith('DOM_')).length") < 10
+           and page.evaluate("[...document.querySelectorAll('#betaSvg .beta-node')].filter(n => !n.dataset.id.startsWith('DOM_')).every(n => n.dataset.w === '4')"))
+        ok("slider hides areas with nothing at that level", page.evaluate("document.querySelectorAll('#betaSvg .beta-node[data-id^=DOM_]').length") < 11)
+        ok("no numbers shown for warmth", "%" not in page.inner_text("#betaGraphControls") and not any(ch.isdigit() for ch in page.inner_text("#betaGraphControls")))
+        page.evaluate("app.betaMapWarmth(0); app.betaMapAllBranches(true)")
         ok("2D graph: 47 nodes on a radial layout", page.locator("#betaSvg .beta-node").count() == 47)
-        ok("2D graph: lit nodes glow", page.locator("#betaSvg .beta-glow").count() >= 10)
+        ok("2D graph: glow varies with warmth (demo half lit)", 4 <= page.locator('#betaSvg .beta-glow[data-w="4"]').count() < page.locator('#betaSvg .beta-glow[data-w="3"]').count()
+           and page.locator("#betaSvg .beta-glow").count() >= 10 and page.locator("#betaSvg .beta-glow").count() < 40)
+        jump = page.evaluate("""(async () => {
+          const svg = document.getElementById('betaSvg'); const r = svg.getBoundingClientRect();
+          const ev = (t, id, x, y) => svg.dispatchEvent(new PointerEvent(t, { pointerId: id, clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+          const frame = () => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+          ev('pointerdown', 1, 100, 100); ev('pointermove', 1, 160, 100); ev('pointermove', 1, 200, 100);
+          ev('pointerdown', 2, 300, 200); ev('pointermove', 2, 340, 220); ev('pointerup', 2, 340, 220);
+          await frame(); const before = { ...app.betaMap.view };
+          ev('pointermove', 1, 203, 101); await frame(); const after = { ...app.betaMap.view };
+          ev('pointerup', 1, 203, 101);
+          return Math.hypot(after.x - before.x, after.y - before.y);
+        })()""")
+        ok("2D graph: lifting one finger after a pinch doesn't jump", jump < 5)
+        k0 = page.evaluate("app.betaMap.view.k")
+        page.mouse.move(300, 300); page.locator("#betaSvg").dispatch_event("wheel", {"deltaY": -4, "deltaMode": 0, "clientX": 300, "clientY": 300})
+        page.wait_for_timeout(50)
+        ok("2D graph: small wheel step = small zoom", 1 < page.evaluate("app.betaMap.view.k") / k0 < 1.05)
+        ok("2D graph: warmer paths are thicker", page.evaluate("(() => { const w = v => [...document.querySelectorAll(`#betaSvg path[data-w='${v}']:not([stroke-dasharray])`)].map(p => +p.getAttribute('stroke-width')); const a = w(4), b = w(1); return a.length && b.length && Math.min(...a) > Math.max(...b); })()"))
         ok("2D graph: short area labels", page.locator('#betaSvg .beta-node[data-id="DOM_POWER_EXCHANGE"] text').last.text_content() == "Power")
 
         page.evaluate("app.betaMap.radarSource = undefined; app.betaMapSetMode('radar')")

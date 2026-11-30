@@ -1,6 +1,8 @@
 // SVG rendering of the Neural Node Map. Pure string builders (no DOM).
 // Encoding (spec §3): each relationship state adds its own cue; cues stack. Size is fixed by node type.
 import { esc } from './views/ui-kit.js';
+import { DOMAIN_COLORS } from './field-options.js';
+import { GLOW, EDGE, warmthOf } from './intensity.js';
 
 export const NODE_R = { domain: 24, concept: 11 };
 const NEUTRAL_FILL = '#26262f';
@@ -49,9 +51,15 @@ export function nodeAriaLabel(n, stateById) {
   return `${kind}: ${n.label}. ${st}.`;
 }
 
-// Answers that read as "into it" glow (the 2D neural view). Others keep their cue only.
+// Answers that read as "into it" glow; how much depends on the words picked (intensity.js — view only).
 export const GLOW_STATES = ['appealing', 'enjoy_or_would_choose_again', 'currently_practice', 'want_to_explore'];
 export const isLit = states => states.some(s => GLOW_STATES.includes(s));
+const gid = color => `bg${color.replace('#', '')}`;
+// Soft glow = a radial gradient per colour (much cheaper to pan/zoom than a blur filter on every node).
+function glowSvg(color, r, warmth) {
+  const g = GLOW[warmth];
+  return g ? `<circle r="${r + g.pad}" fill="url(#${gid(color)})" opacity="${g.op}" class="beta-glow" data-w="${warmth}" pointer-events="none"/>` : '';
+}
 
 // Label outside the ring, along the radius (radial layout); falls back to a label under the node.
 function radialLabel(n, r, angle, answered, selected) {
@@ -63,23 +71,23 @@ function radialLabel(n, r, angle, answered, selected) {
       fill="${answered ? '#f4f4f5' : '#8b8b96'}" pointer-events="none">${esc(short(n.label, 25))}</text>`;
 }
 
-export function renderNodeSvg(n, p, { selected, dimmed, collapsed, stateById, radial = false }) {
+export function renderNodeSvg(n, p, { selected, dimmed, collapsed, stateById, radial = false, warmth = null }) {
   const r = NODE_R[n.type];
   const answered = n.answer_status === 'answered';
   const states = n.relationship_states;
   const color = answered ? n.color : NEUTRAL_STROKE;
-  const lit = radial && isLit(states);
+  const w = warmth ?? (radial ? warmthOf(states) : 0);
   const label = radial && n.type === 'concept' && Number.isFinite(p.a) ? radialLabel(n, r, p.a, answered, selected)
     : `<text class="${n.type === 'concept' && !answered && !selected ? 'beta-lbl-minor' : ''}" y="${r + 15 + (states.length ? 6 : 0)}" text-anchor="middle" font-family="Inter, sans-serif"
       style="font-size:calc(${n.type === 'domain' ? 12.5 : 10.5}px * var(--ls, 1))" font-weight="${n.type === 'domain' ? 600 : 400}"
       fill="${answered ? '#f4f4f5' : '#a1a1aa'}" pointer-events="none"${radial && n.type === 'domain' ? ' paint-order="stroke" stroke="#07070c" stroke-width="4"' : ''}>${esc(radial && n.type === 'domain' ? domainShort(n.label) : short(n.label, n.type === 'domain' ? 30 : 24))}</text>`;
-  return `<g class="beta-node" data-id="${n.id}" data-status="${n.answer_status}" data-states="${states.join(' ')}"
+  return `<g class="beta-node" data-id="${n.id}" data-status="${n.answer_status}" data-states="${states.join(' ')}" data-w="${w}"
       transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})" opacity="${dimmed ? 0.22 : 1}"
       tabindex="0" role="button" aria-label="${esc(nodeAriaLabel(n, stateById))}"
       onclick="app.betaSelectNode('${n.id}')"
       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();app.betaSelectNode('${n.id}')}">
     <title>${esc(n.label)}</title>
-    ${lit ? `<circle r="${r + 10}" fill="${n.color}" opacity="0.45" filter="url(#betaGlow)" class="beta-glow"/>` : ''}
+    ${glowSvg(n.color, r, w)}
     ${selected ? `<circle r="${r + 18}" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.5"/>` : ''}
     <circle r="${r + 16}" fill="transparent"/>
     <circle class="beta-focus" r="${r + 21}" fill="none" stroke="#c4b5fd" stroke-width="2.5" stroke-dasharray="5 3"/>
@@ -104,28 +112,31 @@ export function renderEdgesSvg(model, pos, visible, selectedId) {
 }
 
 // Neural-style edges for the radial layout: core → areas, area → its concepts (curved),
-// and faint curves to a concept's other areas. Uniform width: edges are taxonomy only, never strength.
-export function renderRadialEdgesSvg(model, pos, visible, selectedId) {
+// and faint curves to a concept's other areas. Width/brightness = how warm the person's own words are (view-only, intensity.js).
+export function renderRadialEdgesSvg(model, pos, visible, selectedId, hubW = {}) {
   const byId = Object.fromEntries(model.nodes.map(n => [n.id, n]));
   const out = [];
   model.nodes.filter(n => n.type === 'domain' && visible.has(n.id)).forEach(d => {
     const p = pos[d.id];
-    const on = d.answer_status === 'answered';
-    out.push(`<line x1="0" y1="0" x2="${p.x}" y2="${p.y}" stroke="${d.color}" stroke-opacity="${on ? 0.55 : 0.18}" stroke-width="1.4"/>`);
+    const e = EDGE[hubW[d.id] || 0];
+    const on = d.answer_status === 'answered' || hubW[d.id] > 0;
+    out.push(`<line x1="0" y1="0" x2="${p.x}" y2="${p.y}" stroke="${d.color}" stroke-opacity="${on ? Math.max(0.2, e.op) : 0.1}" stroke-width="${(e.w + 0.3).toFixed(1)}"/>`);
   });
   model.edges.filter(e => e.type === 'belongs_to' && visible.has(e.source) && visible.has(e.target)).forEach(e => {
     const k = byId[e.source], d = byId[e.target];
     const a = pos[k.id], b = pos[d.id];
     const primary = k.domain_ids[0] === d.id;
     const hi = selectedId && (selectedId === k.id || selectedId === d.id);
-    const lit = isLit(k.relationship_states);
+    const w = warmthOf(k.relationship_states);
     const mid = 390;
     const ca = Math.atan2(a.y, a.x), cb = Math.atan2(b.y, b.x);
     const path = primary
       ? `M ${b.x} ${b.y} C ${(Math.cos(cb) * mid).toFixed(1)} ${(Math.sin(cb) * mid).toFixed(1)}, ${(Math.cos(ca) * mid).toFixed(1)} ${(Math.sin(ca) * mid).toFixed(1)}, ${a.x} ${a.y}`
       : `M ${b.x} ${b.y} Q ${((a.x + b.x) * 0.18).toFixed(1)} ${((a.y + b.y) * 0.18).toFixed(1)}, ${a.x} ${a.y}`;
-    const op = hi ? 0.9 : primary ? (lit ? 0.55 : k.answer_status === 'answered' ? 0.28 : 0.12) : (lit ? 0.16 : 0.06);
-    out.push(`<path d="${path}" fill="none" stroke="${hi ? '#f5f3ff' : d.color}" stroke-opacity="${op}" stroke-width="${hi ? 1.8 : 1.2}"${primary ? '' : ' stroke-dasharray="3 5"'}/>`);
+    // Strength follows the person's own words (view-only emphasis): "Love it" paths are thick and bright.
+    const st = k.answer_status === 'answered' ? EDGE[w] : { op: 0.06, w: 1 };
+    const op = hi ? 0.95 : primary ? st.op : st.op * 0.3;
+    out.push(`<path d="${path}" fill="none" stroke="${hi ? '#f5f3ff' : d.color}" stroke-opacity="${op.toFixed(2)}" stroke-width="${(hi ? Math.max(1.8, st.w) : primary ? st.w : 1).toFixed(1)}" data-w="${w}"${primary ? '' : ' stroke-dasharray="3 5"'}/>`);
   });
   return out.join('');
 }
@@ -145,7 +156,7 @@ export function radialCore() {
 }
 
 export const SVG_DEFS = `<defs><filter id="betaGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
-  <radialGradient id="betaNebula"><stop offset="0%" stop-color="#7c3aed" stop-opacity="0.16"/><stop offset="60%" stop-color="#4c1d95" stop-opacity="0.06"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="betaHalo"><stop offset="40%" stop-color="#a78bfa" stop-opacity="0.55"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>`;
+  <radialGradient id="betaNebula"><stop offset="0%" stop-color="#7c3aed" stop-opacity="0.16"/><stop offset="60%" stop-color="#4c1d95" stop-opacity="0.06"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>${[...new Set([...Object.values(DOMAIN_COLORS), '#a1a1aa', '#5b5b66'])].map(c => `<radialGradient id="${gid(c)}"><stop offset="30%" stop-color="${c}" stop-opacity="1"/><stop offset="100%" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}<radialGradient id="betaHalo"><stop offset="40%" stop-color="#a78bfa" stop-opacity="0.55"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>`;
 
 // Small legend icon for one state (or 'unanswered').
 export function legendIcon(stateId) {

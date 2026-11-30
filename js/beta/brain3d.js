@@ -2,6 +2,7 @@
 // Plain SVG + a tiny projection (no library) so it works offline, in tests and keeps nodes focusable.
 // Rotation state lives in app.betaMap.rot so re-renders (answer edits, selection) keep the orientation.
 import { project3D, BRAIN_AXES } from './model.js';
+import { wheelFactor } from './map-controller.js';
 
 const R = 320;
 const SHELL_RINGS = (() => {
@@ -100,7 +101,7 @@ export function attachBrain3D(app) {
       setAttr(el, 'x1', a.x.toFixed(1)); setAttr(el, 'y1', a.y.toFixed(1));
       setAttr(el, 'x2', b.x.toFixed(1)); setAttr(el, 'y2', b.y.toFixed(1));
       const front = Math.max(0, Math.min(1, 0.5 - (a.z + b.z) / (4 * R * 1.1)));
-      if (!el.dataset.hi) setAttr(el, 'stroke-opacity', (0.04 + 0.16 * front).toFixed(3));
+      if (!el.dataset.hi) setAttr(el, 'stroke-opacity', ((Number(el.dataset.op) || 0.12) * (0.3 + 0.7 * front)).toFixed(3));
     });
     shellEls.forEach((el, i) => {
       setAttr(el, 'd', SHELL_RINGS[i].map((pt, j) => {
@@ -119,37 +120,37 @@ export function attachBrain3D(app) {
     }
   }
 
+  // Gestures are relative to the previous event, so going from two fingers back to one never snaps the rotation.
   svg.addEventListener('pointerdown', e => {
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1) dragging = { x: e.clientX, y: e.clientY, yaw: rot.yaw, pitch: rot.pitch, moved: false };
+    if (pointers.size === 1) dragging = { x: e.clientX, y: e.clientY, moved: false };
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       pinch = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dragging) dragging.moved = true;
     }
   });
   svg.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && pinch) {
+    if (pointers.size >= 2 && pinch) {
       const [a, b] = [...pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       rot.zoom = Math.max(0.15, Math.min(4, rot.zoom * (d / pinch)));
       pinch = d;
-      if (dragging) dragging.moved = true;
       schedule();
       return;
     }
     if (!dragging) return;
-    const dx = e.clientX - dragging.x, dy = e.clientY - dragging.y;
-    if (!dragging.moved && Math.hypot(dx, dy) > 6) {
+    if (!dragging.moved) {
+      if (Math.hypot(e.clientX - dragging.x, e.clientY - dragging.y) <= 6) return;
       dragging.moved = true;
       try { svg.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
     }
-    if (dragging.moved) {
-      rot.yaw = dragging.yaw + dx * 0.008;
-      rot.pitch = Math.max(-1.3, Math.min(1.3, dragging.pitch + dy * 0.008));
-      schedule();
-    }
+    rot.yaw += (e.clientX - prev.x) * 0.008;
+    rot.pitch = Math.max(-1.3, Math.min(1.3, rot.pitch + (e.clientY - prev.y) * 0.008));
+    schedule();
   });
   const end = e => {
     pointers.delete(e.pointerId);
@@ -165,7 +166,7 @@ export function attachBrain3D(app) {
   svg.addEventListener('pointercancel', end);
   svg.addEventListener('wheel', e => {
     e.preventDefault();
-    rot.zoom = Math.max(0.15, Math.min(4, rot.zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+    rot.zoom = Math.max(0.15, Math.min(4, rot.zoom * wheelFactor(e)));
     schedule();
   }, { passive: false });
   svg.addEventListener('keydown', e => {

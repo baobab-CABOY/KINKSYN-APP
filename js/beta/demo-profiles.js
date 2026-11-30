@@ -1,26 +1,28 @@
-// Three fully answered demo profiles for the beta (very sub / very dom / very switch).
+// Three fully answered demo profiles for the beta (sub / dom / switch — leaning, not extreme).
 // PURE: buildDemoProfile(content, kind) → { beta, betaPrivate }. Never saved — see flow.js betaLoadDemo.
 // Every concept, domain, Snapshot + Deep Map question, checklist item and archetype gets an answer.
 
 export const DEMO_KINDS = [
-  { id: 'sub', label: 'Very sub', blurb: 'Loves to yield, be tied, serve and receive.' },
-  { id: 'dom', label: 'Very dom', blurb: 'Loves to lead, set rules, tie and give.' },
-  { id: 'switch', label: 'Very switch', blurb: 'Enjoys both sides, depending on the person.' }
+  { id: 'sub', label: 'Sub', blurb: 'Leans toward yielding, being tied and serving.' },
+  { id: 'dom', label: 'Dom', blurb: 'Leans toward leading, setting rules and tying.' },
+  { id: 'switch', label: 'Switch', blurb: 'Likes both sides, depending on the person.' }
 ];
 
 // Tier per concept: [sub, dom, switch]. L love · Y yes · E want to try · F fantasy · M maybe · N no · U unfamiliar
+// Mostly "yes" and "maybe", only a few "love it" each, so the maps are about half lit and the three demos
+// are easy to tell apart when you switch between them.
 const TIERS = {
-  ACT_POWER_EXCHANGE: 'LLL', ACT_DOMINANCE: 'NLL', ACT_SUBMISSION: 'LNL', ACT_SERVICE: 'LYE', ACT_PROTOCOL_RITUAL: 'YLM',
-  ACT_SENSATION_PLAY: 'LLL', ACT_IMPACT_PLAY: 'LLL', ACT_TEMPERATURE_PLAY: 'EYY', ACT_TICKLING: 'YML',
-  ACT_BONDAGE_RESTRAINT: 'LLY', ACT_POSITIONAL_RESTRAINT: 'YYY', ACT_BLINDFOLD_SENSORY: 'LYY',
-  ACT_ROLEPLAY: 'YYL', ACT_CHARACTER_PERSONA: 'FML', ACT_UNIFORMS_COSTUME: 'MYE',
-  ACT_FETISH_OBJECTS: 'MYE', ACT_FABRICS_TEXTURES: 'YMY', ACT_FOOTWEAR_CLOTHING: 'NYM',
-  ACT_VOYEURISM_CONSENSUAL: 'MLY', ACT_EXHIBITIONISM_CONSENSUAL: 'EML', ACT_PERFORMANCE: 'FME',
-  ACT_ANTICIPATION: 'LLY', ACT_TRUST_VULNERABILITY: 'LYL', ACT_HEADSPACE: 'LYY',
-  ACT_EDGING_PACING: 'YLL', ACT_EROTIC_TOUCH: 'LLL', ACT_INTIMACY_AFTERCARE: 'LYL',
-  ACT_DDLG_AGEPLAY_ADULT: 'FUN', ACT_PET_PLAY_ADULT: 'EYM',
-  ACT_RELATIONSHIP_AGREEMENTS: 'YYL', ACT_ONGOING_DYNAMICS: 'ELM',
-  ACT_EVENTS_COMMUNITY: 'EYL', ACT_EDUCATION_SKILL: 'YLY', ACT_NEGOTIATION: 'YLL', ACT_BOUNDARIES: 'LLL', ACT_AFTERCARE_REPAIR: 'LLY'
+  ACT_POWER_EXCHANGE: 'YYL', ACT_DOMINANCE: 'NLY', ACT_SUBMISSION: 'LNY', ACT_SERVICE: 'YME', ACT_PROTOCOL_RITUAL: 'MYM',
+  ACT_SENSATION_PLAY: 'YYL', ACT_IMPACT_PLAY: 'EYY', ACT_TEMPERATURE_PLAY: 'EME', ACT_TICKLING: 'MNY',
+  ACT_BONDAGE_RESTRAINT: 'LYE', ACT_POSITIONAL_RESTRAINT: 'YEM', ACT_BLINDFOLD_SENSORY: 'YEY',
+  ACT_ROLEPLAY: 'MEL', ACT_CHARACTER_PERSONA: 'FMY', ACT_UNIFORMS_COSTUME: 'MFE',
+  ACT_FETISH_OBJECTS: 'NMM', ACT_FABRICS_TEXTURES: 'EMM', ACT_FOOTWEAR_CLOTHING: 'NEM',
+  ACT_VOYEURISM_CONSENSUAL: 'MYE', ACT_EXHIBITIONISM_CONSENSUAL: 'ENY', ACT_PERFORMANCE: 'FMF',
+  ACT_ANTICIPATION: 'YYY', ACT_TRUST_VULNERABILITY: 'LMY', ACT_HEADSPACE: 'YEM',
+  ACT_EDGING_PACING: 'MYY', ACT_EROTIC_TOUCH: 'YYY', ACT_INTIMACY_AFTERCARE: 'YMY',
+  ACT_DDLG_AGEPLAY_ADULT: 'FUN', ACT_PET_PLAY_ADULT: 'ENM',
+  ACT_RELATIONSHIP_AGREEMENTS: 'MYM', ACT_ONGOING_DYNAMICS: 'ELM',
+  ACT_EVENTS_COMMUNITY: 'EMY', ACT_EDUCATION_SKILL: 'MYM', ACT_NEGOTIATION: 'YLY', ACT_BOUNDARIES: 'YYY', ACT_AFTERCARE_REPAIR: 'YYM'
 };
 const KIND_INDEX = { sub: 0, dom: 1, switch: 2 };
 
@@ -162,7 +164,8 @@ export function buildDemoProfile(content, kind) {
   const domainResponses = {};
   for (const d of content.domains) {
     const tiers = content.concepts.filter(c => c.domain_ids.includes(d.id)).map(c => tierOf(c.id));
-    const best = tiers.sort((a, b) => order.indexOf(a) - order.indexOf(b))[0] || 'M';
+    let best = tiers.sort((a, b) => order.indexOf(a) - order.indexOf(b))[0] || 'M';
+    if (best === 'L' && tiers.filter(t => t === 'L').length < 2) best = 'Y'; // one "love it" doesn't make the whole area love
     domainResponses[d.id] = { relationship_states: [...TIER_RECORD[best].relationship_states], updated_at: stamp };
   }
 
