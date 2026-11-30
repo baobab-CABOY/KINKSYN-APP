@@ -20,7 +20,7 @@ python3 tests/smoke.py
 ## Layout
 See [`CLAUDE.md`](CLAUDE.md) for the file map, [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for data model and
 scoring, [`docs/BACKLOG.md`](docs/BACKLOG.md) for known issues, [`CHANGELOG.md`](CHANGELOG.md) for history.
-The original single-file prototype is in `archive/` for reference only (not loaded).
+The original single-file prototype and old review notes are kept on the `archive/backups` branch (not loaded).
 
 ## Beta: Snapshot, Deep Map, Checklist & data views (0.4.0-beta)
 

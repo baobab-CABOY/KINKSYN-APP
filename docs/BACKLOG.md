@@ -20,7 +20,8 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[ux]** Naming is mixed: KINKSYN / KINKY SYNAPSES / SYNAPSE. Pick one (storage key `synapse_v4_vault` must stay or be migrated).
 
 ## Tech
-  Move to a prebuilt CSS file when the design settles.
+- **[tech]** Owner, on GitHub: delete merged branches `night-build`, `chore/slim-context`, `feat/negotiation-module`, `feat/nego-flashcards`, `feat/nego-flashcards-v2`, `backup/feat-nego-flashcards` (all kept in `archive/backups`; sandbox cannot delete).
+- **[tech]** Split big files when next touched: `views/insight-panel.js`, `beta/views/negotiation-view.js`, `beta/negotiation/engine.js`, `features/vault.js`.
 - **[tech]** Demo answers live in `quiz.js`; could move to `js/data/presets.js`.
 - **[tech]** Inline `onclick="app.…"` handlers; fine for now, consider event delegation if views grow.
 
