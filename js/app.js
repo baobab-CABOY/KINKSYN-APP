@@ -56,7 +56,7 @@ export const app = {
   betaDeepModule: null,
   betaOpenConcept: null, // concept expanded in Deep Map B
   betaNotebookOpen: false, // session-only reveal of the private notebook
-  betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null, showUnanswered: true, collapsed: [], search: '', editing: false, filtersOpen: false, view: null },
+  betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null, showUnanswered: true, collapsed: [], expanded: [], allBranches: false, minWarmth: 0, search: '', editing: false, filtersOpen: false, view: null },
   betaDemo: null, // { kind, stash:{beta,betaPrivate} } while a demo profile is shown (never saved)
   betaPendingDemo: null,
   betaConfirmDelete: false,
