@@ -75,8 +75,6 @@ Still open:
   checklist hard-limit action (`checklist-view.js`) must call `betaEnsurePrivateOk` too (merge step).
 - [ ] [privacy] Map screenshots/exports: no beta map image export exists; if added, warn about sensitive content (spec §8).
 - [ ] [ux] Usability-test question wording, the multi-state legend, graph comprehension and phone interaction.
-- [ ] [graph] Owner check: slider steps & warmth levels (Love 4 · Yes/Do it now 3 · Want to try 2 · Curious/Fantasy/Maybe/Tried 1) — wording + order.
-- [ ] [graph] Areas-first on phone: branches of an opened area can still run off-screen at small zoom; consider auto-zoom.
 - [ ] [graph] Legend doesn't yet explain glow/path strength; detail panel "Collapse area" overlaps with Areas first.
 - [x] [ux] Snapshot SNAP_08 ("what next") routes the finish button (night build). "Prepare a conversation" and
   "Explore community" have no destination yet and go to the map.

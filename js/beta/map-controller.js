@@ -73,12 +73,15 @@ export function glideTo(app, target) {
   glideId = requestAnimationFrame(step);
 }
 
-// Bring a world point (layout coords) to the middle of the map, keeping the zoom.
-export function centerOn(app, wx, wy) {
+// Bring a world point (layout coords) to the middle of the map. With `span`, also zoom OUT (never in)
+// so a circle of that world radius around the point fits on screen.
+export function centerOn(app, wx, wy, span = 0) {
   const svg = document.getElementById('betaSvg');
   const v = app.betaMap.view;
   if (!svg || !v) return;
-  glideTo(app, { k: v.k, x: svg.clientWidth / 2 - wx * v.k, y: svg.clientHeight / 2 - wy * v.k });
+  const w = svg.clientWidth || 360, h = svg.clientHeight || 360;
+  const k = span ? Math.max(MIN_K, Math.min(v.k, Math.min(w, h) / (2 * span))) : v.k;
+  glideTo(app, { k, x: w / 2 - wx * k, y: h / 2 - wy * k });
 }
 
 function pan(app, dx, dy) {

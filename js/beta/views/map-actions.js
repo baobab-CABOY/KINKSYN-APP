@@ -5,6 +5,7 @@ import { centerOn } from '../map-controller.js';
 import { RADIAL } from '../model.js';
 
 const GRAPHS = ['graph', 'brain'];
+const BRANCH_SPAN = 330; // world radius around an opened area's branches (ring + labels) that should stay on screen
 
 export const betaMapActions = {
   betaSelectNode(id) {
@@ -24,7 +25,8 @@ export const betaMapActions = {
     this.renderBeta();
     // Opening an area glides the map toward its branches (between the area and its outer ring).
     const p = glide && this.betaLayout?.[id];
-    if (p) { const a = Math.atan2(p.y, p.x), r = (RADIAL.domainR + RADIAL.conceptR) / 2 + 40; centerOn(this, Math.cos(a) * r, Math.sin(a) * r); }
+    // On small screens it also zooms out just enough that the branches and their labels fit (never zooms in).
+    if (p) { const a = Math.atan2(p.y, p.x), r = (RADIAL.domainR + RADIAL.conceptR) / 2 + 40; centerOn(this, Math.cos(a) * r, Math.sin(a) * r, BRANCH_SPAN); }
     // On the graphs, don't scroll the page (it made the map look like it jumped); the panel is next to / under it.
     if (!GRAPHS.includes(m.mode)) document.getElementById('betaMapDetail')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   },

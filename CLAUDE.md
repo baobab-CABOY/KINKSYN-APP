@@ -46,7 +46,7 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
   views, share links, URLs, PNG, Dyad, archetypes or default exports. `buildBetaGraphModel` takes no private arg.
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
   Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
-- Beta states are multi-select, non-ordinal; unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
+- Beta states are multi-select, non-ordinal (except the owner-approved graph warmth order in `intensity.js`); unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
 - Honest storage wording: plaintext unless a passphrase is set; share links are readable base64.
 - Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.
 - Owner content changes only when he asks; otherwise flag it.
