@@ -4,6 +4,7 @@ import { attachMapController } from '../map-controller.js';
 import { attachBrain3D } from '../brain3d.js';
 import { DEMO_KINDS } from '../demo-profiles.js';
 import { toolkitCount } from '../toolkit/store.js';
+import { LIBRARY } from '../toolkit/registry.js';
 
 export const betaShellView = {
   renderBetaView() {
@@ -18,11 +19,13 @@ export const betaShellView = {
       : r === 'negotiate' ? this.renderBetaNegotiate()
       : r === 'toolkit' ? this.renderBetaToolkit()
       : r === 'library' ? this.renderBetaLibrary()
+      : r === 'journeys' ? this.renderBetaJourneys()
+      : r === 'tutorial' ? this.renderBetaTutorial()
       : r === 'data' ? this.renderBetaData()
       : this.renderBetaHome();
     const wide = r === 'map';
     // Animate only when the screen changes, not on every answer tap (avoids flicker).
-    const key = `${r}|${this.betaDeepModule}|${this.beta.snapshot.step}|${this.nego ? this.nego.step : '-'}|${this.tkUi?.tool || '-'}|${this.libUi?.article || '-'}`;
+    const key = `${r}|${this.betaDeepModule}|${this.beta.snapshot.step}|${this.nego ? this.nego.step : '-'}|${this.tkUi?.tool || '-'}|${this.libUi?.article || '-'}|${this.libUi?.root || '-'}|${this.journeyUi?.open || '-'}|${this.tutorialUi?.chapter ?? '-'}`;
     const animate = this.betaAnimKey !== key;
     this.betaAnimKey = key;
     return `
@@ -42,7 +45,7 @@ export const betaShellView = {
   },
 
   renderBetaNav() {
-    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['toolkit', 'Toolkit'], ['library', 'Library'], ['map', 'Views'], ['data', 'Your data']];
+    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['toolkit', 'Toolkit'], ['library', 'Library'], ['map', 'Views'], ['journeys', 'Examples'], ['tutorial', 'Tutorial'], ['data', 'Your data']];
     return `<nav aria-label="Beta sections" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
       ${items.map(([id, label]) => `<button type="button" onclick="app.betaGo('${id}')" aria-current="${this.betaRoute === id ? 'page' : 'false'}"
         class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
@@ -54,6 +57,7 @@ export const betaShellView = {
   // Demo banner (while a demo is on) — switch between the three, or go back to your own answers.
   renderBetaDemoBar() {
     if (!this.betaDemo) return '';
+    if (this.betaDemo.journey) return this.renderJourneyBar();
     return `<div id="betaDemoBar" role="status" class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.08]">
       <span class="text-xs text-amber-100 font-medium mr-1">Demo — not saved</span>
       ${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaLoadDemo('${k.id}')" aria-pressed="${this.betaDemo.kind === k.id}"
@@ -118,6 +122,7 @@ export const betaShellView = {
       </div>`;
     return `
       ${sectionTitle('KINKSYN beta', 'Map your interests in your own words', c.disclaimer)}
+      ${this.renderTutorialNudge ? this.renderTutorialNudge() : ''}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         ${tile(snap.title, 'A short first pass: what brings you here, which areas you want on your map, and how you relate to them.',
           `~${snap.estimated_minutes} min · ${snapAnswered}/${snap.questions.length - 1} answered`,
@@ -131,9 +136,11 @@ export const betaShellView = {
           `${(this.betaPrivate.negotiations || []).length} saved`, "app.betaGo('negotiate')", this.nego ? 'Continue negotiation' : 'Start negotiating', 'border-rose-500/30')}
         ${tile('Toolkit: the scene cycle', '20 tools from first meeting to aftercare: signals card, body map, scene plan, safety kit, readiness check, drop watch, debrief, risk lens, emergency steps and more. All private.',
           `${toolkitCount(this.betaPrivate.toolkit)} entries`, "app.tkHome()", 'Open toolkit', 'border-teal-500/30')}
-        ${tile('Library: know before you go', '24 short, sourced articles: consent frameworks, negotiation, drop, rope and impact safety, breath play, kink vs abuse, Canadian law, first aid, community and more.',
-          '24 articles', "app.libOpen(null)", 'Open library', 'border-teal-500/30')}
-        ${tile('Views: map, 3D brain, wheel & more', '2D graph, rotating 3D brain, wheel, grid, list and a reference glossary. Your answers decorate them; unanswered stays neutral.',
+        ${tile('Library: know before you go', 'Short, sourced articles and research: consent frameworks, drop, rope and impact safety, breath play, kink vs abuse, Canadian law, first aid, what studies say, practices in depth, community and more.',
+          `${LIBRARY.length} articles`, "app.libOpen(null)", 'Open library', 'border-teal-500/30')}
+        ${tile('Example journeys', 'Follow 10 fictional people through the whole app — newcomer, rope pair, D/s couple, organiser, pup and more. Every step opens the real page with their data. Nothing is saved.',
+          '10 people', "app.journeyOpen(null)", 'Meet them', 'border-amber-500/30')}
+        ${tile('Views: map, 3D brain, tree, wheel & more', '2D graph, rotating 3D brain, wheel, grid, list and a reference glossary. Your answers decorate them; unanswered stays neutral.',
           `${conceptCount} concepts answered`, "app.betaGo('map')", 'Open views', 'border-indigo-500/30')}
         ${tile('Archetypes: find yours', 'Community words like rigger, switch or service submissive: what they mean, common myths, safety notes. Keep the ones that feel right; suggestions are optional.',
           `${Object.values(this.beta.archetypes || {}).filter(v => v.choice === 'me' || v.choice === 'maybe').length} chosen`, "app.betaGo('archetypes')", 'Open archetypes', 'border-rose-500/30')}

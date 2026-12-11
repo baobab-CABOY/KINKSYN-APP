@@ -84,6 +84,19 @@ every source is https and was opened on 2026-12-10.
 7. **[lost work]** The 0.8.0 Tree view from 2026-12-01 was never pushed and is gone (sandbox reset). Needs a rebuild
    if still wanted.
 
-## 7. Not built (on purpose)
+## 7. Round 2 (0.9.0, 2026-12-11)
+- **Research added** (31 articles): prevalence (Joyal & Carpentier 2017 Quebec; Holvoet 2017 Belgium; Richters 2008
+  Australia), ICD-11 removal of sadomasochism/fetishism, trauma myth, altered states (Ambler 2017), serious leisure,
+  fantasies (Lehmiller; Bivona & Critelli), leather history, stigma/disclosure (Bezreh 2012), kink clinical guidelines
+  (2023), motives, pain; practices (pup play — Wignall & McCormack, CNC, erotic hypnosis, age-role rules, service, protocol,
+  primal, fetish, exhibition, orgasm control, electro, medical, humiliation); relationships (non-monogamy, connected-toy
+  privacy — We-Vibe 2017 settlement, running events — NCSF consent response, dungeon monitors, first 90 days, later
+  life, switching).
+- **Owner decisions applied**: PR #8 merged; rope note fixed; private-write prompt ON (skipped in demos/examples).
+- **Tree rebuilt** with 12 roots; **10 journeys** walked end-to-end by `journeys_smoke.py`; **16-chapter tutorial**.
+- **Critique this round**: nav now 12 entries (group it); tree dense on phones; classic resources still unverified;
+  journeys are single-device stories — real two-device negotiation still needs E2EE design.
+
+## 8. Not built (on purpose)
 No scores, readiness "verdicts", red-flag counts or compatibility. No accounts, sync, AI scene generation or
 dating features. No medical dosing. Not legal advice.

@@ -239,7 +239,7 @@ export const SAFETY_NOTES = {
   CHK_033: 'Face slapping needs explicit agreement, an open palm, cheeks only, never ears or jaw.',
   CHK_036: 'Use low-temperature candles and test on your own arm first; keep away from face and hair.',
   CHK_038: 'Restrained tickling can make breathing hard — stop at the first signal.',
-  CHK_040: 'Rope: safety shears nearby, check nerves and hands, avoid the inside of the upper arm.',
+  CHK_040: 'Rope: safety shears nearby, check hands and movement often, keep load off the outer/back upper arm (radial nerve) and the inside of the elbow.',
   CHK_041: 'Decorative rope still compresses nerves; check circulation often.',
   CHK_042: 'Tape or wrap: never around the neck or over nose/mouth; cut free fast.',
   CHK_043: 'Suspension needs training and a rated hard point; not something to improvise.',

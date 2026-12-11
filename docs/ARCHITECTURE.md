@@ -154,7 +154,7 @@ when the screen changes.
       cards: { TL_x: { fields, updated_at } },          // signals, health, aftercare, agreement, safe call, flags
       logs: { TL_x: [ { id, at, fields } ] },           // plans (id plan_…), readiness, drop, debrief, repair, who-for
       bodyMap: { zones: { Z_x: 'ok'|'ask'|'no'|'injury' }, note }, kit: { source, checked }, skills: { CHK_x: [step] },
-      reviewed: { CHK_x: iso }, lastReview, myLines
+      reviewed: { CHK_x: iso }, lastReview, myLines, rootJournal: { ROOT_x: text }   // 0.9.0 root notes
     }
   }
 }

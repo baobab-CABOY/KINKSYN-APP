@@ -4,7 +4,7 @@
 # Full logs stay in /tmp/kink-test-<suite>.log — open one only if it failed.
 cd "$(dirname "$0")/.." || exit 1
 SUITES=("$@")
-[ ${#SUITES[@]} -eq 0 ] && SUITES=(smoke beta_smoke beta_views_smoke archetypes_smoke hardening_smoke demo_views_smoke negotiation_smoke toolkit_smoke)
+[ ${#SUITES[@]} -eq 0 ] && SUITES=(smoke beta_smoke beta_views_smoke archetypes_smoke hardening_smoke demo_views_smoke negotiation_smoke toolkit_smoke journeys_smoke)
 fail=0
 for f in js/*.js js/*/*.js js/*/*/*.js; do node --check "$f" 2>/dev/null || { echo "SYNTAX  $f"; fail=1; }; done
 node --test tests/*.test.mjs > /tmp/kink-test-unit.log 2>&1 || fail=1

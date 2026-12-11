@@ -9,7 +9,7 @@ import { graphVisible, hubWarmth, WARMTH_STEPS, MAX_WARMTH } from '../intensity.
 import { betaMapActions } from './map-actions.js';
 import { betaBrainView } from './brain-view.js';
 
-export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
+export const BETA_VIEW_MODES = [['graph', '2D graph'], ['brain', '3D brain'], ['tree', 'Tree'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Reference']];
 
 export const betaMapView = {
   ...betaMapDetailView,
@@ -83,7 +83,7 @@ export const betaMapView = {
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-teal-300">Neural Node Map · beta</div>
-          <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, seven ways to look at them</h2>
+          <h2 class="text-lg sm:text-xl font-semibold text-white">Your answers, eight ways to look at them</h2>
           <p class="text-[11px] sm:text-xs text-zinc-400 max-w-2xl">A curated map of 11 areas and 36 concepts — a visual metaphor, not a brain model or a score. Lines show which area a concept belongs to; on the 2D graph and 3D brain, brighter and thicker = warmer words you picked (never a score). Grey = not answered.</p>
         </div>
         ${!answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the Snapshot</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
@@ -111,6 +111,7 @@ export const betaMapView = {
     if (this.betaExportUi && this.betaExportUi.kind !== mode) this.betaExportUi = null; // leaving a view drops its pending image
     if (mode === 'list') return `<div id="betaMapList" class="p-3 sm:p-4 max-h-[70vh] overflow-y-auto">${this.renderBetaMapList()}</div>`;
     if (mode === 'brain') return this.renderBeta3D();
+    if (mode === 'tree') return this.renderBetaTree();
     if (mode === 'wheel') return this.renderBetaWheel();
     if (mode === 'radar') return this.renderBetaRadar();
     if (mode === 'grid') return this.renderBetaGrid();

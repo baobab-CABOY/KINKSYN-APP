@@ -1,14 +1,20 @@
 // Toolkit + library registry: the connective tissue between tools, articles, concepts and checklist acts.
 // PURE (no DOM, no app). `content` = indexed beta content (content.js): conceptById, checklistById, checklist.items.
-import { LIBRARY, LIBRARY_AREAS } from '../../data/library-v1.js';
+import { LIBRARY as LIB_V1, LIBRARY_AREAS as AREAS_V1 } from '../../data/library-v1.js';
+import { LIBRARY_V2, LIBRARY_AREAS_V2 } from '../../data/library-v2.js';
+
+// One library: v1 (0.8.0, 24 articles) + v2 (0.9.0, research & practices). Order = reading order.
+export const LIBRARY = [...LIB_V1, ...LIBRARY_V2];
+export const LIBRARY_AREAS = [...AREAS_V1.slice(0, 1), ...LIBRARY_AREAS_V2, ...AREAS_V1.slice(1)];
 import { TOOLS, PHASES, KIT_ITEMS, RISK_NOTES, ITEM_RISK_NOTES, SCRIPTS, EMERGENCY } from '../../data/toolkit-v1.js';
 import { SAFETY_NOTES } from '../../data/negotiation-v1.js';
+import { ROOTS } from '../../data/roots-v1.js';
 
 export const articleById = Object.fromEntries(LIBRARY.map(a => [a.id, a]));
 export const toolById = Object.fromEntries(TOOLS.map(t => [t.id, t]));
 export const phaseById = Object.fromEntries(PHASES.map(p => [p.id, p]));
 export const toolsInPhase = (phaseId) => TOOLS.filter(t => t.phase === phaseId);
-export { LIBRARY, LIBRARY_AREAS, TOOLS, PHASES, SCRIPTS, EMERGENCY };
+export { TOOLS, PHASES, SCRIPTS, EMERGENCY };
 
 // ---- integrity (unit-tested) ------------------------------------------------
 export function validateRegistry(content = null) {
@@ -162,6 +168,7 @@ export function searchAll(query, content, { limit = 40 } = {}) {
   for (const i of content.checklist.items) if (hit(i.label)) out.push({ kind: 'item', id: i.id, label: i.label, sub: `Checklist${i.risk !== 'standard' ? ` · ${i.risk} risk` : ''}` });
   for (const s of SCRIPTS) for (const l of s.lines) if (hit(l)) out.push({ kind: 'script', id: s.id, label: l, sub: `Words to say · ${s.label}` });
   for (const e of EMERGENCY) if (hit(e.title, e.steps.join(' '))) out.push({ kind: 'emergency', id: e.id, label: e.title, sub: 'Something\'s wrong' });
+  for (const r of ROOTS) if (hit(r.label, r.line, r.examples.join(' '))) out.push({ kind: 'root', id: r.id, label: r.label, sub: 'Why root (Tree view)' });
   return out.slice(0, limit);
 }
 

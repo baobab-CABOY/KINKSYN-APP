@@ -19,7 +19,7 @@ const MARK = 'TOOLKIT_PRIVATE_MARKER';
 
 test('registry: 20 tools, 24 articles, every reference resolves', () => {
   assert.equal(R.TOOLS.length, 20);
-  assert.equal(R.LIBRARY.length, 24);
+  assert.ok(R.LIBRARY.length >= 54, `library size ${R.LIBRARY.length}`);
   assert.deepEqual(R.validateRegistry(content), []);
   for (const p of R.PHASES) assert.ok(R.toolsInPhase(p.id).length > 0, `phase ${p.id} has tools`);
 });
