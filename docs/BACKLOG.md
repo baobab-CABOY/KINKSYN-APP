@@ -14,12 +14,13 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 ## Toolkit + Library (0.8.0) — see docs/TOOLKIT.md §6
 - **[content]** Toolkit + library wording, facts, sources, kit rules, risk notes, scripts and emergency steps are
   provisional → owner + educator review (readable copies in `docs/questionnaires/{library,toolkit}-v1.md`).
-- **[content][safety]** `SAFETY_NOTES.CHK_040` says "avoid the inside of the upper arm"; the radial nerve is on the
-  back/outer upper arm. Owner to approve a rewording.
-- **[privacy]** Turn `PRIVATE_WRITE_PROMPT` on? Health card / repair / drop logs are plaintext without a passphrase.
+- **[content]** 0.9.0 additions also provisional: 31 articles, 12 roots, 10 journeys, 16 tutorial chapters
+  (`docs/questionnaires/{library,tutorial-journeys-roots}.md`). Age-role article kept deliberately short.
+- **[content]** Classic insight-panel resources may be invented — replace with library links.
 - **[ux]** Tools hub is long on phones; consider collapsing phases. Body map figure is schematic.
 - **[ux]** Two-device tools (shared plan, partner's body map) need the E2EE design first.
-- **[tech]** Tree view (planned 0.8.0 on 2026-12-01) was never pushed; rebuild if still wanted.
+- **[ux]** Tree: leaf labels only on selection; dense on phones (List view stays the accessible alternative).
+- **[ux]** Nav bar has 12 entries; consider grouping (Learn / Together / Views / Help).
 
 ## Bugs
 - **[bug]** `loadSavedPartner` / presets don't persist which partner is active across reloads.

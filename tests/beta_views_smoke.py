@@ -11,6 +11,8 @@ KEY = 'synapse_v4_vault'
 # Tests run without the Tailwind CDN: give the SVGs the size Tailwind would.
 SIZE_CSS = "#beta3dSvg,#betaSvg{display:block;width:100%;height:480px}"
 
+NO_PROMPT = "Object.defineProperty(window, 'app', { configurable: true, get() { return this.__app; }, set(v) { if (v && v.privatePromptEnabled === undefined) v.privatePromptEnabled = false; this.__app = v; } })"  # these suites test flows, not the encryption prompt (hardening_smoke does)
+
 
 def btn(scope, label):
     """Button by label whether or not it is currently selected (selected labels get a ✓ prefix)."""
@@ -37,6 +39,7 @@ def main():
         browser = p.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
+        page.add_init_script(NO_PROMPT)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
@@ -300,6 +303,7 @@ def main():
         # ---------- Mobile 3D tap ----------
         mctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
         m = mctx.new_page()
+        m.add_init_script(NO_PROMPT)
         m.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         m.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
         m.goto(f"http://127.0.0.1:{PORT}/index.html"); m.wait_for_function("window.app && app.view")

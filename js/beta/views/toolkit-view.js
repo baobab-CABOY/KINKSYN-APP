@@ -65,7 +65,7 @@ export const betaToolkitView = {
       </div>
       ${sectionTitle('', `${t.icon} ${t.title}`, t.blurb)}
       ${arts.length ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-[11px] text-zinc-500">Read:</span>${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div>` : ''}
-      ${SENSITIVE.has(t.id) && !this.vaultPassphrase ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-[12px] text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
+      ${SENSITIVE.has(t.id) && !this.vaultPassphrase && !this.betaDemo ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-[12px] text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
       ${next ? `<div class="text-[11px] text-zinc-500">Next in the cycle: ${linkBtn(next.title, `app.tkOpen('${next.id}')`)}</div>` : ''}
     </div>`;
   },

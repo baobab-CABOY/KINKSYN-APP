@@ -3,12 +3,14 @@
 import { esc, card, button, sectionTitle } from './ui-kit.js';
 import { linkBtn } from './toolkit-view.js';
 import { LIBRARY, LIBRARY_AREAS, articleById, toolsForArticle, articleBacklinks, articlesForConcept } from '../toolkit/registry.js';
+import { ROOTS } from '../../data/roots-v1.js';
 
 const inputCls = 'w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-purple-400';
 
 export const betaLibraryView = {
   renderBetaLibrary() {
     const s = this.libState();
+    if (s.root) { const r = ROOTS.find(x => x.id === s.root); if (r) return this.renderLibRoot(r); }
     const a = s.article ? articleById[s.article] : null;
     return a ? this.renderLibArticle(a) : this.renderLibIndex();
   },
@@ -18,7 +20,7 @@ export const betaLibraryView = {
     const q = s.search.trim().toLowerCase();
     const list = LIBRARY.filter(a => (!s.area || a.area === s.area) && (!q || `${a.title} ${a.summary} ${a.points.join(' ')}`.toLowerCase().includes(q)));
     return `
-      ${sectionTitle('Library · 24 articles', 'Know before you go', 'Short, sourced articles on consent, safety, feelings, relationships, community and the law. Each one links to the tools and to the parts of your map it concerns.')}
+      ${sectionTitle(`Library · ${LIBRARY.length} articles`, 'Know before you go', 'Short, sourced articles on consent, safety, feelings, research, practices, relationships, community and the law. Each one links to the tools and to the parts of your map it concerns.')}
       ${card(`<div class="space-y-3">
         <input id="libSearch" type="search" value="${esc(s.search)}" oninput="app.libSearch(this.value)" placeholder="Search the library" aria-label="Search the library" class="${inputCls}" />
         <div class="flex flex-wrap gap-1.5">${LIBRARY_AREAS.map(ar => `<button type="button" onclick="app.libArea('${ar.id}')" aria-pressed="${s.area === ar.id}" class="px-2.5 py-1.5 rounded-lg border text-xs min-h-[36px] ${s.area === ar.id ? 'border-teal-400/70 bg-teal-500/20 text-white' : 'border-white/10 bg-black/40 text-zinc-300'}">${esc(ar.label)}</button>`).join('')}</div>
@@ -27,6 +29,8 @@ export const betaLibraryView = {
         <span class="block font-mono text-[10px] uppercase tracking-wider text-teal-300">${esc(LIBRARY_AREAS.find(x => x.id === a.area).label)} · ${a.minutes} min</span>
         <span class="block text-sm font-medium text-white mt-0.5">${esc(a.title)}</span>
         <span class="block text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(a.summary)}</span></button>`).join('')}</div>
+      ${q || s.area ? '' : card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">The 12 "why" roots</h3><p class="text-xs text-zinc-400">Common motives behind kink, as drawn under the Tree view. Read them, and keep private notes on the ones that speak to you.</p>
+        <div class="flex flex-wrap gap-1.5">${ROOTS.map(r => `<button type="button" onclick="app.libOpenRoot('${r.id}')" class="px-2.5 py-1.5 rounded-lg border border-amber-400/30 bg-amber-500/[0.07] text-[11px] text-amber-100 min-h-[34px]">${esc(r.label)}</button>`).join('')}</div></div>`)}
       ${list.length ? '' : '<p class="text-xs text-zinc-400">No article matches. Try the toolkit search for checklist acts and tools.</p>'}
       <p class="text-[11px] text-zinc-500 font-mono">Library v1 · provisional, written for this app · general information, not medical or legal advice · sources open in your browser.</p>`;
   },
@@ -64,5 +68,29 @@ betaLibraryView.renderLibConceptLinks = function renderLibConceptLinks(conceptId
     <div class="text-[11px] text-zinc-400">Learn & tools</div>
     <div class="flex flex-col items-start">${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}
       ${firstRisky ? linkBtn('Risk lens for its acts', `app.tkOpenRisk('${firstRisky.id}')`) : ''}</div>
+  </div>`;
+};
+
+// Root ("why") page: examples, research, reading links, the leaves it feeds, and a PRIVATE journal
+// (betaPrivate.toolkit.rootJournal — shown only here, never on the tree or any map view).
+betaLibraryView.renderLibRoot = function renderLibRoot(r) {
+  const c = this.betaContent;
+  const note = this.tk().rootJournal?.[r.id] || '';
+  const arts = r.articles.map(id => articleById[id]).filter(Boolean);
+  return `<div class="space-y-4" data-lib-root="${r.id}">
+    <div class="flex flex-wrap gap-2">${button('← Library', 'app.libOpen(null)', 'ghost')}${button('Tree view', "app.betaMapSetMode('tree'); app.betaGo('map')", 'ghost')}</div>
+    ${sectionTitle('Why root', r.label, r.line)}
+    ${card(`<div class="space-y-3">
+      <div><h3 class="text-sm font-semibold text-white mb-1">How it can show up</h3><ul class="list-disc pl-5 text-sm text-zinc-200 space-y-0.5">${r.examples.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h3 class="text-sm font-semibold text-white mb-1">What research says</h3><p class="text-sm text-zinc-300">${esc(r.research)}</p></div>
+      <div class="flex flex-col items-start"><span class="text-[11px] text-zinc-500">Read:</span>${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div>
+      <div class="flex flex-wrap gap-x-3"><span class="text-[11px] text-zinc-500">Search studies:</span>${r.reading.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-300 underline underline-offset-2">Google Scholar search ${i + 1}</a>`).join('')}</div>
+    </div>`)}
+    ${card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">Leaves it often feeds</h3>
+      <div class="flex flex-wrap gap-1.5">${r.concepts.map(id => c.conceptById[id]).filter(Boolean).map(k => `<button type="button" onclick="app.betaMap.treeSel='${k.id}'; app.betaMapSetMode('tree'); app.betaGo('map')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-indigo-200 min-h-[34px]">${esc(k.label)}</button>`).join('')}</div>
+      <p class="text-[11px] text-zinc-500">A common link, not a statement about you. Your own "why" can be different.</p></div>`)}
+    ${card(`<label class="block space-y-1" for="libRootNote"><span class="text-sm font-semibold text-white">My private notes on this root</span>
+      <span class="block text-[11px] text-zinc-500">Private: stays on this device, never on the tree, map, share links or images.</span>
+      <textarea id="libRootNote" rows="4" maxlength="2000" onchange="app.libRootJournal('${r.id}', this)" placeholder="Does this speak to you? When did you notice it?" class="${inputCls}">${esc(note)}</textarea></label>`)}
   </div>`;
 };

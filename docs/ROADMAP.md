@@ -20,8 +20,9 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 | Content | Reviewed definitions for all 36 concepts; owner review of provisional option lists | next |
 | Privacy | Prompt for a vault passphrase before writing private notes | next |
 | Toolkit | **Scene cycle toolkit** — 20 private tools from meeting to aftercare, all cross-linked (`docs/TOOLKIT.md`) | beta (0.8.0) — content needs review |
-| Learn | **Library** — 24 sourced articles linked to tools, concepts and acts | beta (0.8.0) — needs educator review |
-| Views | Tree view (trunk = desire, roots = whys) — built 2026-12-01, never pushed, lost | next (rebuild) |
+| Learn | **Library** — 55 sourced articles (research, practices, safety, community) | beta (0.8.0 / 0.9.0) — needs educator review |
+| Views | **Tree view** (trunk = desire, 12 why-roots) — rebuilt | beta (0.9.0) |
+| Learn | **Example journeys** (10 fictional people) + **Tutorial** (16 chapters) | beta (0.9.0) |
 
 ---
 
