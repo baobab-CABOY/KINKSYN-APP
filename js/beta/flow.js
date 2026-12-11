@@ -13,6 +13,8 @@ const SNAP_NEXT = {
   'Learn vocabulary': { route: 'map', mode: 'reference', toast: 'Snapshot saved — here is the vocabulary reference' },
   'Complete the Deep Map': { route: 'deep', toast: 'Snapshot saved — continue with the Deep Map' },
   'Reflect privately': { route: 'deep', module: 'DEEP_H', toast: 'Snapshot saved — your private notebook is below' },
+  'Prepare a conversation': { route: 'toolkit', phase: 'talk', toast: 'Snapshot saved — here are the tools for talking it through' },
+  'Explore community': { route: 'library', article: 'LIB_COMMUNITY', toast: 'Snapshot saved — a first read on community and events' },
   'Stop here for now': { route: 'home', toast: 'Snapshot saved — come back any time' },
   default: { route: 'map', toast: 'Snapshot saved — here is your map' }
 };
@@ -160,6 +162,8 @@ export const betaFlowMethods = {
     if (next.mode) this.betaMap.mode = next.mode;
     this.showToast(next.toast);
     if (next.route === 'deep') this.betaGo('deep', next.module || null);
+    else if (next.route === 'toolkit') this.tkHome(next.phase);
+    else if (next.route === 'library') this.libOpen(next.article);
     else this.betaGo(next.route);
   },
 

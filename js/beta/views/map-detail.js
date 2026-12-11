@@ -53,7 +53,8 @@ export const betaMapDetailView = {
         ${row('Conditions', n.conditions.map(x => labelFrom(CONDITION_OPTIONS, x)).join(', '))}
         ${row('Your note', note || '')}
         ${this.renderBetaChecklistSummary(id)}
-        ${this.renderBetaArchetypeBadges ? this.renderBetaArchetypeBadges(id) : ''}`}
+        ${this.renderBetaArchetypeBadges ? this.renderBetaArchetypeBadges(id) : ''}
+        ${this.renderLibConceptLinks ? this.renderLibConceptLinks(id) : ''}`}
       <div class="flex flex-wrap gap-2">${button(this.betaMap.editing ? 'Done' : n.answer_status === 'answered' ? 'Edit answer' : 'Answer this', `app.betaMapEdit(${!this.betaMap.editing})`, this.betaMap.editing ? 'primary' : 'ghost')}</div>
     </div>`;
   },

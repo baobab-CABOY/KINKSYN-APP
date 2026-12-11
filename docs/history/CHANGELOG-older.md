@@ -2,6 +2,16 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.7.2-beta — 2026-11-29 (Negotiate flash cards; first built as 0.5.1-beta)
+- **Flash cards** in Negotiate: one short pocket card per person — stop signal, Never / not today, Careful, Loves,
+  Aftercare (max 6 lines each, "+N more"). Built live from the answers: open them on any step with "Flash cards",
+  they're on the summary, and **Scene mode** shows one card full screen (switch person, large text) to keep during
+  play. "Copy cards" copies them as text. A person's own words come first; something the partner refused is never
+  listed under their Loves; limits already covering an item aren't repeated.
+- New question in both versions: **Remember this** — one or two things you love, in your own words (goes on your card).
+- The three demos now include these, so each demo shows both cards.
+- Tests: +1 unit test, +14 browser checks (50 in `negotiation_smoke.py`).
+
 ## 0.7.1-beta — 2026-11-29 (lighter + more private)
 - **No third-party requests any more**: styling is a prebuilt CSS file and the fonts (Inter, JetBrains Mono,
   SIL Open Font License) are part of the app. The Tailwind CDN script and Google Fonts are gone, so nothing

@@ -3,6 +3,7 @@ import { esc, card, button, sectionTitle } from './ui-kit.js';
 import { attachMapController } from '../map-controller.js';
 import { attachBrain3D } from '../brain3d.js';
 import { DEMO_KINDS } from '../demo-profiles.js';
+import { toolkitCount } from '../toolkit/store.js';
 
 export const betaShellView = {
   renderBetaView() {
@@ -15,11 +16,13 @@ export const betaShellView = {
       : r === 'checklist' ? this.renderBetaChecklist()
       : r === 'archetypes' ? this.renderBetaArchetypes()
       : r === 'negotiate' ? this.renderBetaNegotiate()
+      : r === 'toolkit' ? this.renderBetaToolkit()
+      : r === 'library' ? this.renderBetaLibrary()
       : r === 'data' ? this.renderBetaData()
       : this.renderBetaHome();
     const wide = r === 'map';
     // Animate only when the screen changes, not on every answer tap (avoids flicker).
-    const key = `${r}|${this.betaDeepModule}|${this.beta.snapshot.step}|${this.nego ? this.nego.step : '-'}`;
+    const key = `${r}|${this.betaDeepModule}|${this.beta.snapshot.step}|${this.nego ? this.nego.step : '-'}|${this.tkUi?.tool || '-'}|${this.libUi?.article || '-'}`;
     const animate = this.betaAnimKey !== key;
     this.betaAnimKey = key;
     return `
@@ -39,7 +42,7 @@ export const betaShellView = {
   },
 
   renderBetaNav() {
-    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['map', 'Views'], ['data', 'Your data']];
+    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['toolkit', 'Toolkit'], ['library', 'Library'], ['map', 'Views'], ['data', 'Your data']];
     return `<nav aria-label="Beta sections" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
       ${items.map(([id, label]) => `<button type="button" onclick="app.betaGo('${id}')" aria-current="${this.betaRoute === id ? 'page' : 'false'}"
         class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
@@ -126,6 +129,10 @@ export const betaShellView = {
           `${Object.keys(this.beta.checklist).length}/${c.checklist.items.length} items`, "app.betaGo('checklist')", 'Open checklist', 'border-amber-500/30')}
         ${tile('Negotiate together', 'Two people, one screen: short or long question flow that sorts what you want into fun, grey and danger zones, with play examples. Uses your checklists if you have them. Three demos.',
           `${(this.betaPrivate.negotiations || []).length} saved`, "app.betaGo('negotiate')", this.nego ? 'Continue negotiation' : 'Start negotiating', 'border-rose-500/30')}
+        ${tile('Toolkit: the scene cycle', '20 tools from first meeting to aftercare: signals card, body map, scene plan, safety kit, readiness check, drop watch, debrief, risk lens, emergency steps and more. All private.',
+          `${toolkitCount(this.betaPrivate.toolkit)} entries`, "app.tkHome()", 'Open toolkit', 'border-teal-500/30')}
+        ${tile('Library: know before you go', '24 short, sourced articles: consent frameworks, negotiation, drop, rope and impact safety, breath play, kink vs abuse, Canadian law, first aid, community and more.',
+          '24 articles', "app.libOpen(null)", 'Open library', 'border-teal-500/30')}
         ${tile('Views: map, 3D brain, wheel & more', '2D graph, rotating 3D brain, wheel, grid, list and a reference glossary. Your answers decorate them; unanswered stays neutral.',
           `${conceptCount} concepts answered`, "app.betaGo('map')", 'Open views', 'border-indigo-500/30')}
         ${tile('Archetypes: find yours', 'Community words like rigger, switch or service submissive: what they mean, common myths, safety notes. Keep the ones that feel right; suggestions are optional.',
@@ -180,21 +187,21 @@ export const betaShellView = {
         <p>${this.betaStorageText()}</p>
         <p>${this.betaThirdPartyText()}</p>
         <p>The beta is not included in classic share links, Dyad, or the PNG one-pager. It is stored in the same local vault as the classic profile, journal and snapshots.</p>
-        <p class="text-xs text-zinc-500">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${Object.values(this.beta.archetypes || {}).filter(a => a.choice !== 'not_me').length} archetype choices · ${privateCount} private boundary entries (incl. checklist hard limits) · ${negoCount} saved negotiations (private).</p>
+        <p class="text-xs text-zinc-500">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${Object.values(this.beta.archetypes || {}).filter(a => a.choice !== 'not_me').length} archetype choices · ${privateCount} private boundary entries (incl. checklist hard limits) · ${negoCount} saved negotiations (private) · ${toolkitCount(this.betaPrivate.toolkit)} toolkit entries (private).</p>
         <div class="pt-1">${button(this.vaultPassphrase ? 'Change vault passphrase' : 'Encrypt with a passphrase', 'app.openVaultModal()', 'teal')}</div>
       </div>`)}
       ${card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Export (JSON)</h3>
         <p class="text-xs text-zinc-400">The export file is <strong class="text-zinc-200">not encrypted</strong>. Private boundaries are left out unless you tick the box.</p>
         <label class="flex items-start gap-2 text-xs text-zinc-300"><input id="betaExportPrivate" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-500" />
-          Include my private boundaries notebook, boundary notes, checklist hard limits and saved negotiations (highly sensitive)</label>
+          Include my private boundaries notebook, boundary notes, checklist hard limits, saved negotiations and toolkit entries (highly sensitive)</label>
         <div class="flex flex-wrap gap-2">${button('Download JSON', 'app.betaDownloadExport()', 'ghost')}${button('Show JSON to copy', 'app.betaShowExport()', 'ghost')}</div>
         <textarea id="betaExportText" readonly rows="8" class="hidden w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-[11px] text-zinc-300"></textarea>
       </div>`)}
       ${importCard}
       ${card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Delete beta answers</h3>
-        <p class="text-xs text-zinc-400">Removes all beta answers, checklist answers, private boundary notes and saved negotiations from this device. The classic profile, journal and snapshots are kept. To delete everything, use “Wipe Local Data” in the Vault.</p>
+        <p class="text-xs text-zinc-400">Removes all beta answers, checklist answers, private boundary notes, saved negotiations and toolkit entries from this device. The classic profile, journal and snapshots are kept. To delete everything, use “Wipe Local Data” in the Vault.</p>
         ${this.betaConfirmDelete
           ? `<div class="flex flex-wrap items-center gap-2"><span class="text-xs text-rose-300">This cannot be undone.</span>${button('Yes, delete beta answers', 'app.betaDeleteAll()', 'danger')}${button('Cancel', "app.betaConfirmDelete=false; app.renderBeta()")}</div>`
           : button('Delete beta answers…', 'app.betaDeleteAll()', 'ghost')}

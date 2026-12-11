@@ -105,3 +105,34 @@ for (const d of betaContent.domains) {
 }
 writeFileSync(`${OUT}/beta-v1.md`, bq);
 console.log(`wrote ${OUT}/beta-v1.md`);
+
+// ---- Toolkit + library (0.8.0): readable copies for owner / educator review ----
+const { LIBRARY, LIBRARY_AREAS } = await import('../js/data/library-v1.js');
+const { TOOLS, PHASES, KIT_ITEMS, SCRIPTS, EMERGENCY } = await import('../js/data/toolkit-v1.js');
+let lib = `# Library v1 (provisional)\n\n<!-- Generated from js/data/library-v1.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n${LIBRARY.length} articles. Review wording, facts and sources before production claims.\n`;
+for (const ar of LIBRARY_AREAS) {
+  lib += `\n## ${ar.label}\n`;
+  for (const a of LIBRARY.filter(x => x.area === ar.id)) {
+    lib += `\n### ${a.title} \`${a.id}\`\n\n${a.summary}\n\n${a.points.map(p => `- ${p}`).join('\n')}\n`;
+    if (a.myths.length) lib += `\n${a.myths.map(m => `- Myth: ${m.myth} — ${m.fact}`).join('\n')}\n`;
+    lib += `\nSources: ${a.sources.map(s => `[${s.t}](${s.u})`).join(' · ')}\n`;
+  }
+}
+writeFileSync(`${OUT}/library-v1.md`, lib);
+let tkd = `# Toolkit v1 (provisional)\n\n<!-- Generated from js/data/toolkit-v1.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n20 tools on the scene cycle. Options marked ⚠ show a "things to consider" note when picked.\n`;
+for (const p of PHASES) {
+  tkd += `\n## ${p.label}\n\n${p.blurb}\n`;
+  for (const t of TOOLS.filter(x => x.phase === p.id)) {
+    tkd += `\n### ${t.title} \`${t.id}\` (${t.kind})\n\n${t.blurb}\n`;
+    for (const f of t.fields || []) {
+      tkd += `\n- **${f.label}** (${f.type})${f.options ? ': ' + f.options.map(o => o.note ? `${o.label} ⚠ _${o.note}_` : o.label).join(' · ') : ''}`;
+    }
+    if (t.steps) tkd += `\n- Steps: ${t.steps.map(s => s.label).join(' · ')}`;
+    tkd += '\n';
+  }
+}
+tkd += `\n## Safety kit rules\n\n${KIT_ITEMS.map(k => `- ${k.label}${k.always ? ' (always)' : ` — ${[...(k.concepts || []), ...(k.items || [])].join(', ')}`}`).join('\n')}\n`;
+tkd += `\n## Words to say\n${SCRIPTS.map(s => `\n### ${s.label}\n\n${s.lines.map(l => `- ${l}`).join('\n')}`).join('\n')}\n`;
+tkd += `\n## Something's wrong\n${EMERGENCY.map(e => `\n### ${e.title}\n\n${e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`).join('\n')}\n`;
+writeFileSync(`${OUT}/toolkit-v1.md`, tkd);
+console.log(`wrote ${OUT}/library-v1.md, ${OUT}/toolkit-v1.md`);

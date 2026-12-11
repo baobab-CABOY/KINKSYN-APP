@@ -7,6 +7,7 @@
 //                 share links, PNG export or Dyad. Only the private editor and an explicit export read it.
 
 import { STATE_CONFLICTS, BOUNDARY_CONFLICTS } from './field-options.js';
+import { defaultToolkit, normalizeToolkit, toolkitCount } from './toolkit/store.js';
 
 export const BETA_SCHEMA_VERSION = 1;
 export const BETA_ITEM_VERSION = '1.0';
@@ -31,7 +32,7 @@ export function defaultBeta() {
 }
 
 export function defaultBetaPrivate() {
-  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, checklistLimits: {}, negotiations: [], updatedAt: null };
+  return { schema_version: BETA_SCHEMA_VERSION, notebook: {}, conceptBoundaries: {}, checklistLimits: {}, negotiations: [], toolkit: defaultToolkit(), updatedAt: null };
 }
 
 // Vault migration: accepts anything (undefined for pre-beta vaults). Keeps unknown fields; never discards data.
@@ -68,7 +69,8 @@ export function normalizeBetaPrivate(raw) {
     notebook: isObj(raw.notebook) ? raw.notebook : {},
     conceptBoundaries: isObj(raw.conceptBoundaries) ? raw.conceptBoundaries : {},
     checklistLimits: isObj(raw.checklistLimits) ? raw.checklistLimits : {},
-    negotiations: Array.isArray(raw.negotiations) ? raw.negotiations.filter(isObj) : []
+    negotiations: Array.isArray(raw.negotiations) ? raw.negotiations.filter(isObj) : [],
+    toolkit: normalizeToolkit(raw.toolkit) // 0.8.0: private toolkit entries (scene plans, health card, logs…)
   };
 }
 
@@ -160,6 +162,7 @@ export function hasBetaData(beta, priv) {
     || Object.keys(beta.archetypes || {}).length > 0
     || beta.archetypeSettings?.suggest === true
     || Object.keys(priv?.checklistLimits || {}).length > 0
+    || toolkitCount(priv?.toolkit) > 0
     || Object.keys(beta.snapshot?.answers || {}).length > 0
     || Object.keys(beta.deep?.answers || {}).length > 0
     || Object.keys(priv?.notebook || {}).length > 0
