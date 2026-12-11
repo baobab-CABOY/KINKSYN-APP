@@ -107,7 +107,7 @@ export const betaNegotiationView = {
         <h3 class="text-sm font-semibold text-white">Saved on this device (private)</h3>
         ${saved.map(s => `<div class="flex flex-wrap items-center gap-2 justify-between p-2 rounded-xl bg-black/40 border border-white/10">
           <span class="text-xs text-zinc-200">${esc(s.names?.a)} &amp; ${esc(s.names?.b)} · ${esc(s.version)} · ${esc(new Date(s.savedAt).toLocaleDateString())}</span>
-          <span class="flex gap-2">${button('Open', `app.negoOpenSaved('${esc(s.id)}')`)}${button('Delete', `app.negoDeleteSaved('${esc(s.id)}')`, 'danger')}</span></div>`).join('')}
+          <span class="flex gap-2">${button('Open', `app.negoOpenSaved('${esc(s.id)}')`)}${button('Plan scene', `app.tkPlanFromNegotiation('${esc(s.id)}')`, 'teal')}${button('Delete', `app.negoDeleteSaved('${esc(s.id)}')`, 'danger')}</span></div>`).join('')}
       </div>`) : ''}`;
   },
 
@@ -243,6 +243,7 @@ export const betaNegotiationView = {
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">${s.agreements.map(a => `<div class="p-2 rounded-xl bg-black/40 border border-white/10"><dt class="text-[11px] text-zinc-500">${esc(a.title)}</dt><dd class="text-xs text-zinc-200">${esc(a.text)}</dd></div>`).join('')}</dl></div>`) : ''}
       ${card(`<div class="space-y-3">
         <div class="flex flex-wrap gap-2">${button('← Edit answers', 'app.negoStep(-1)')}${button('Copy as text', 'app.negoCopy()', 'ghost')}${button('New negotiation', 'app.negoExit()', 'ghost')}</div>
+        <div class="flex flex-wrap gap-2" data-nego-next>${button('Plan this scene →', 'app.tkPlanFromNegotiation()', 'primary')}${button('Signals card', "app.tkOpen('TL_SIGNALS')", 'ghost')}${button('Aftercare plan', "app.tkOpen('TL_AFTERCARE')", 'ghost')}</div>
         ${n.demoId ? '<p class="text-[11px] text-zinc-500">Demo — not saved.</p>' : `<div class="space-y-2 pt-1 border-t border-white/10">
           <label class="flex items-start gap-2 text-xs text-zinc-300 pt-2"><input id="negoSaveConsent" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-500" />
             We both agree to save this negotiation on this device (stored with private boundaries${this.vaultPassphrase ? ', encrypted' : ', <strong class="text-amber-200">not encrypted</strong>'}; imported checklists are not kept).</label>

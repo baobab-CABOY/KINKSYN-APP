@@ -4,6 +4,7 @@
 // Private boundaries are returned separately and applied only when the caller explicitly opts in.
 import { questionOptions, deepQuestionById } from './content.js';
 import { defaultBeta, defaultBetaPrivate, normalizeBeta, normalizeBetaPrivate, emptyRecord, isRecordEmpty } from './store.js';
+import { normalizeToolkit, mergeToolkit, defaultToolkit, toolkitCount } from './toolkit/store.js';
 import {
   TIME_CONTEXT_OPTIONS, EXPERIENCE_OPTIONS, ENJOYMENT_OPTIONS, CONDITION_OPTIONS, BOUNDARY_STATUS_OPTIONS
 } from './field-options.js';
@@ -131,6 +132,10 @@ function sanitizePrivate(content, deepById, raw, counter) {
       else counter.dropped++;
     }
   }
+  // 0.8.0: toolkit entries — normalizeToolkit drops unknown tools/fields/values and caps texts.
+  if (isObj(raw.toolkit)) {
+    priv.toolkit = normalizeToolkit(raw.toolkit);
+  }
   priv.updatedAt = isoDate(raw.updatedAt);
   return priv;
 }
@@ -138,7 +143,7 @@ function sanitizePrivate(content, deepById, raw, counter) {
 export function privateCount(priv) {
   if (!priv) return 0;
   return Object.keys(priv.notebook || {}).length + Object.keys(priv.conceptBoundaries || {}).length
-    + Object.keys(priv.checklistLimits || {}).length;
+    + Object.keys(priv.checklistLimits || {}).length + toolkitCount(priv.toolkit);
 }
 
 // text | object → { ok:true, data:{beta parts}, private|null, counts, dropped, truncated } | { ok:false, error }
@@ -247,12 +252,13 @@ export function applyBetaImport(beta, priv, parsed, { mode = 'merge', includePri
   if (includePrivate && parsed.private) {
     const p = parsed.private;
     nextPriv = mode === 'replace'
-      ? { ...defaultBetaPrivate(), notebook: { ...p.notebook }, conceptBoundaries: { ...p.conceptBoundaries }, checklistLimits: { ...p.checklistLimits } }
+      ? { ...defaultBetaPrivate(), notebook: { ...p.notebook }, conceptBoundaries: { ...p.conceptBoundaries }, checklistLimits: { ...p.checklistLimits }, toolkit: p.toolkit || defaultToolkit() }
       : {
         ...priv,
         notebook: { ...priv.notebook, ...p.notebook },
         conceptBoundaries: { ...priv.conceptBoundaries, ...p.conceptBoundaries },
-        checklistLimits: { ...(priv.checklistLimits || {}), ...p.checklistLimits }
+        checklistLimits: { ...(priv.checklistLimits || {}), ...p.checklistLimits },
+        toolkit: mergeToolkit(priv.toolkit, p.toolkit)
       };
     nextPriv.updatedAt = new Date().toISOString();
   }

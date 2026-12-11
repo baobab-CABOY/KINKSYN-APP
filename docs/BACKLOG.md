@@ -11,6 +11,16 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[content]** Resource lists (books, guides, videos) need fact-checking before release. Several titles/authors look
   invented or misattributed (e.g. some "Loving BDSM", "OMGYes", "Evie Lupine" items, "The Heart of Dominance").
 
+## Toolkit + Library (0.8.0) — see docs/TOOLKIT.md §6
+- **[content]** Toolkit + library wording, facts, sources, kit rules, risk notes, scripts and emergency steps are
+  provisional → owner + educator review (readable copies in `docs/questionnaires/{library,toolkit}-v1.md`).
+- **[content][safety]** `SAFETY_NOTES.CHK_040` says "avoid the inside of the upper arm"; the radial nerve is on the
+  back/outer upper arm. Owner to approve a rewording.
+- **[privacy]** Turn `PRIVATE_WRITE_PROMPT` on? Health card / repair / drop logs are plaintext without a passphrase.
+- **[ux]** Tools hub is long on phones; consider collapsing phases. Body map figure is schematic.
+- **[ux]** Two-device tools (shared plan, partner's body map) need the E2EE design first.
+- **[tech]** Tree view (planned 0.8.0 on 2026-12-01) was never pushed; rebuild if still wanted.
+
 ## Bugs
 - **[bug]** `loadSavedPartner` / presets don't persist which partner is active across reloads.
 - **[bug]** Unlocking the vault replaces a classic result computed while locked, without asking (review #12).
@@ -76,8 +86,8 @@ Still open:
 - [ ] [privacy] Map screenshots/exports: no beta map image export exists; if added, warn about sensitive content (spec §8).
 - [ ] [ux] Usability-test question wording, the multi-state legend, graph comprehension and phone interaction.
 - [ ] [graph] Legend doesn't yet explain glow/path strength; detail panel "Collapse area" overlaps with Areas first.
-- [x] [ux] Snapshot SNAP_08 ("what next") routes the finish button (night build). "Prepare a conversation" and
-  "Explore community" have no destination yet and go to the map.
+- [x] [ux] Snapshot SNAP_08 ("what next") routes the finish button; since 0.8.0 "Prepare a conversation" → Toolkit
+  (talk phase) and "Explore community" → Library community article.
 - [x] [ux] JSON import (restore an export) — night build. Whole-vault file backup (classic + beta) still open.
 - [ ] [ux] Map: refit on window resize; labels at far zoom are hidden for unanswered concepts only.
 - [ ] [tech] Classic quiz while the vault is locked now shows "unlock to save" instead of overwriting the vault — the

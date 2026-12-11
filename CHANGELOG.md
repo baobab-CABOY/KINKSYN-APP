@@ -2,6 +2,17 @@
 
 Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 
+## 0.8.0-beta — 2026-12-10 (Toolkit + Library: the scene cycle)
+- **Toolkit**: 20 private tools on one cycle (learn → meet → talk → prepare → play → care → reflect): search everything,
+  risk lens, skill path, who-is-it-for, green & red flags, safe call, signals card (full screen), body map, health card,
+  words to say, dynamic agreement, scene plan (+ kit, risks), ready-to-play check, safety kit, "something's wrong",
+  aftercare plan, drop watch, debrief, limits review, repair log. Data in `betaPrivate.toolkit`; no scores.
+- **Library**: 24 short sourced articles (consent frameworks, drop research, rope/impact/breath safety, kink vs abuse,
+  consent violations, Canadian law, first aid, community, privacy, disability…), linked to tools, concepts and acts.
+- Connected: checklist "learn" → risk lens; map detail → articles; Negotiate → "Plan this scene"; SNAP_08 "Prepare a
+  conversation" / "Explore community" now have destinations. Import/export/delete include the toolkit.
+- Research + gap analysis: `docs/TOOLKIT.md`. Tests: +16 unit, new `toolkit_smoke.py` (38 checks).
+
 ## 0.7.4-beta — 2026-11-30 (2D graph + 3D brain review)
 - **Areas first**: the graph and brain open on the 11 areas only; tap one to open its branches (tap again to close),
   the map glides there (and zooms out just enough on a phone). Fewer than 10 branches visible → all shown. "All branches" button to see everything.
@@ -18,12 +29,3 @@ Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
   stray `tests/hardening_smoke.py.patch` and `tools/.shot.css`. Older changelog moved to `docs/history/`.
 - `CLAUDE.md`: one preview link, "small" vs "feature" finish, backup notes.
 
-## 0.7.2-beta — 2026-11-29 (Negotiate flash cards; first built as 0.5.1-beta)
-- **Flash cards** in Negotiate: one short pocket card per person — stop signal, Never / not today, Careful, Loves,
-  Aftercare (max 6 lines each, "+N more"). Built live from the answers: open them on any step with "Flash cards",
-  they're on the summary, and **Scene mode** shows one card full screen (switch person, large text) to keep during
-  play. "Copy cards" copies them as text. A person's own words come first; something the partner refused is never
-  listed under their Loves; limits already covering an item aren't repeated.
-- New question in both versions: **Remember this** — one or two things you love, in your own words (goes on your card).
-- The three demos now include these, so each demo shows both cards.
-- Tests: +1 unit test, +14 browser checks (50 in `negotiation_smoke.py`).

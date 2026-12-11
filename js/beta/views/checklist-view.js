@@ -95,7 +95,8 @@ export const betaChecklistView = {
     return `<div class="p-3 rounded-xl border ${a.interest || a.roles?.length || a.experience || a.note ? 'border-purple-400/30 bg-purple-500/[0.05]' : 'border-white/[0.08] bg-black/40'} space-y-2" data-check-item="${it.id}">
       <div class="flex items-start justify-between gap-2">
         <span id="${lid}" class="text-sm text-zinc-100">${esc(it.label)}</span>
-        ${it.risk !== 'standard' ? `<span class="shrink-0 font-mono text-[10px] ${it.risk === 'high' ? 'text-rose-300' : 'text-amber-300'}" title="${esc(riskNote)}">${it.risk === 'high' ? '▲▲ higher risk' : '▲ needs care'}</span>` : ''}
+        <span class="shrink-0 flex items-center gap-2">${it.risk !== 'standard' ? `<span class="font-mono text-[10px] ${it.risk === 'high' ? 'text-rose-300' : 'text-amber-300'}" title="${esc(riskNote)}">${it.risk === 'high' ? '▲▲ higher risk' : '▲ needs care'}</span>` : ''}
+          <button type="button" onclick="app.tkOpenRisk('${it.id}')" data-risk-lens="${it.id}" class="font-mono text-[10px] text-teal-300 underline underline-offset-2 min-h-[28px]" aria-label="Risks and learning: ${esc(it.label)}">learn</button></span>
       </div>
       ${it.risk === 'high' ? `<p class="text-[11px] text-rose-200/80">${esc(riskNote)}</p>` : ''}
       <div class="flex flex-wrap gap-1" role="group" aria-label="Interest">${cl.interest_options.map(o => mini(o.label, a.interest === o.id, `app.betaChecklistChoice('${it.id}','interest','${o.id}')`, 'purple', fk('interest', o.id))).join('')}</div>

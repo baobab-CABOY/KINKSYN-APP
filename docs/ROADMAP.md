@@ -19,6 +19,9 @@ Small fixes live in [`BACKLOG.md`](BACKLOG.md); history in [`../CHANGELOG.md`](.
 | Sharing | Partner comparison for the beta model — only after a separate consent + privacy design (Negotiate is the first, in-person, consent-gated use: see ARCHITECTURE) | later |
 | Content | Reviewed definitions for all 36 concepts; owner review of provisional option lists | next |
 | Privacy | Prompt for a vault passphrase before writing private notes | next |
+| Toolkit | **Scene cycle toolkit** — 20 private tools from meeting to aftercare, all cross-linked (`docs/TOOLKIT.md`) | beta (0.8.0) — content needs review |
+| Learn | **Library** — 24 sourced articles linked to tools, concepts and acts | beta (0.8.0) — needs educator review |
+| Views | Tree view (trunk = desire, roots = whys) — built 2026-12-01, never pushed, lost | next (rebuild) |
 
 ---
 

@@ -80,6 +80,15 @@
 | `js/beta/demo-profiles.js` | Pure (tiers L/Y/E/M/F/N/U per concept; ~3 "love it" each so maps are half lit): `DEMO_KINDS`, `buildDemoProfile(content, kind)` → fully answered `{beta, betaPrivate}` for sub / dom / switch. Loaded via `betaOpenDemo/betaLoadDemo/betaExitDemo` (flow.js); real answers wait in `app.betaDemo.stash` and `vault.js` writes the stash, never the demo |
 | `tests/demo.test.mjs` / `tests/demo_views_smoke.py` | Demos complete + valid + never saved; questionnaire radar, checklist grid, wheel lighting, radial 2D graph, SNAP_03 labels, landing copy — 31 checks |
 | `tests/hardening.test.mjs` | Node: import validation (hostile JSON), chunked base64 + >200 KB crypto round trip, checklist conflicts |
+| `js/data/library-v1.js` | PROVISIONAL 24 articles `LIB_*` (area, summary, points, myths, tools, concepts, items, related, https sources). Readable copy `docs/questionnaires/library-v1.md` |
+| `js/data/toolkit-v1.js` | PROVISIONAL `PHASES` (7, scene cycle, incl. existing pages), `TOOLS` (20 `TL_*`: kind card/log/custom, typed `fields`, option `note`s), `KIT_ITEMS`, `RISK_NOTES` (per concept), `SCRIPTS`, `EMERGENCY`, `BODY_ZONES`, `ZONE_STATES`. Readable copy `docs/questionnaires/toolkit-v1.md` |
+| `js/beta/toolkit/store.js` | Pure: `defaultToolkit`, `normalizeToolkit` (migration + import sanitiser), `cleanValue`, `setCardField`, `applyField` (drafts), `saveLogEntry`/`deleteLogEntry`, `cycleZone`, `toggleSkillStep`, `markReviewed`, `mergeToolkit`, `toolkitCount` |
+| `js/beta/toolkit/registry.js` | Pure cross-links: `validateRegistry`, `articlesForConcept/Item/Tool`, `toolsForArticle`, `articleBacklinks`, `notesFor`, `suggestedItems`, `negotiationItems`, `planItems`, `kitFor`, `riskFor`, `skillItems`, `limitsReview`, `searchAll`, `recordText` |
+| `js/beta/toolkit/actions.js` | Mixin: `tkOpen/tkHome/tkOpenRisk/tkPlanFromNegotiation`, card writes `tkPick/tkText` (via `tkWrite` → `betaEnsurePrivateOk`), log drafts `tkDraft*`/`tkSaveEntry`/`tkEditEntry`/`tkDeleteEntry`, custom `tkZone/tkKit*/tkSkill/tkReviewed/tkSearch`, copy `tkCopy*`, library `libOpen/libArea/libSearch`. UI state `app.tkUi`, `app.libUi` |
+| `js/beta/views/toolkit-view.js` | Route `toolkit`: `renderTkHub` (phases), `renderTkHeader`, generic `renderTkField`/`renderTkCard`/`renderTkLog`/`renderTkEntry`, plan extras (kit + risks), signals full screen, encryption nudge on sensitive tools; exports `pill`, `linkBtn` |
+| `js/beta/views/toolkit-custom.js` | Custom tools: search, risk lens, skill path, body map (SVG + list), words to say, kit, emergency, limits review |
+| `js/beta/views/library-view.js` | Route `library`: index (areas, search), article page (tools, map concepts, acts, related, sources); `renderLibConceptLinks` (map detail) |
+| `tests/toolkit.test.mjs` / `tests/toolkit_smoke.py` | Registry integrity, store/normalize, privacy, import, search, plan/limits (16) / browser: all 20 tools, flows, cross-links, privacy, reload, delete, SNAP_08, demo, mobile (38) |
 | `tests/hardening_smoke.py` | Playwright: delete race, demo guard, modals, viewport, vault modal, share links, focus, private-write prompt, import, SNAP_08 |
 
 
@@ -98,5 +107,6 @@
 - **Confirm something** → `await this.askInPage({ title, text, buttons:[{id,label,variant}] })`, never `window.confirm`.
 - **Write to `betaPrivate`** → first `if (!this.betaEnsurePrivateOk(() => retry())) return;`.
 - **Negotiation question** → add to `NEGOTIATION_QUESTIONS` (`versions`, `who`, `type`, optional `when.concepts` / option `flag`+`flagText` with `{name}`). It renders automatically; add it to `agreementLines` in `engine.js` if it should appear under "What you agreed". Zone rules live in `classifyItem` / `sceneFlags`. Run `node --test tests/*.test.mjs`.
+- **Toolkit tool** → add to `TOOLS` in `js/data/toolkit-v1.js` (card/log tools render from `fields`; a custom one needs a branch in `toolkit-custom.js renderTkCustom`). Articles: `LIBRARY` in `library-v1.js`. Run `node tools/gen-questionnaires.mjs` + `node --test tests/toolkit.test.mjs` (`validateRegistry` checks every link).
 - **Beta privacy rule** → anything from `app.betaPrivate` must never reach `buildBetaGraphModel`, map/list DOM, share links, PNG or Dyad. `beta_smoke.py` checks this with marker strings.
 

@@ -15,6 +15,10 @@ import { betaArchetypesView } from './beta/views/archetypes-view.js';
 import { betaNegotiationView } from './beta/views/negotiation-view.js';
 import { negotiationMethods } from './beta/negotiation/actions.js';
 import { betaNegotiationCardsView } from './beta/views/negotiation-cards.js';
+import { toolkitActionMethods } from './beta/toolkit/actions.js';
+import { betaToolkitView } from './beta/views/toolkit-view.js';
+import { betaToolkitCustomView } from './beta/views/toolkit-custom.js';
+import { betaLibraryView } from './beta/views/library-view.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -52,7 +56,7 @@ export const app = {
   beta: defaultBeta(),
   betaPrivate: defaultBetaPrivate(), // boundaries: isolated from map, exports, share links, Dyad
   betaContent: null,
-  betaRoute: 'home', // gate | home | snapshot | deep | map | data
+  betaRoute: 'home', // gate | home | snapshot | deep | map | checklist | archetypes | negotiate | toolkit | library | data
   betaDeepModule: null,
   betaOpenConcept: null, // concept expanded in Deep Map B
   betaNotebookOpen: false, // session-only reveal of the private notebook
@@ -66,6 +70,8 @@ export const app = {
   negoDraft: null,
   negoCardsOpen: false, // flash-card panel on question steps
   negoCardFullWho: null, // 'a' | 'b' while a card is shown full screen (scene mode)
+  tkUi: null, // toolkit UI (session only): open tool, log draft, searches — data itself is betaPrivate.toolkit
+  libUi: null, // library UI: open article, area filter, search
 };
 
 Object.assign(
@@ -93,5 +99,9 @@ Object.assign(
   betaArchetypesView,
   betaNegotiationView,
   negotiationMethods,
-  betaNegotiationCardsView
+  betaNegotiationCardsView,
+  toolkitActionMethods,
+  betaToolkitView,
+  betaToolkitCustomView,
+  betaLibraryView
 );

@@ -149,7 +149,13 @@ when the screen changes.
   },
   betaPrivate: {                                        // HIGHLY SENSITIVE — isolated
     notebook: { DEEP_H1: { values }, DEEP_H2: { text } },
-    conceptBoundaries: { ACT_X: { status, details, shareable: false, updated_at } }
+    conceptBoundaries: { ACT_X: { status, details, shareable: false, updated_at } },
+    toolkit: {                                          // 0.8.0 — js/beta/toolkit/store.js (normalizeToolkit = migration + import sanitiser)
+      cards: { TL_x: { fields, updated_at } },          // signals, health, aftercare, agreement, safe call, flags
+      logs: { TL_x: [ { id, at, fields } ] },           // plans (id plan_…), readiness, drop, debrief, repair, who-for
+      bodyMap: { zones: { Z_x: 'ok'|'ask'|'no'|'injury' }, note }, kit: { source, checked }, skills: { CHK_x: [step] },
+      reviewed: { CHK_x: iso }, lastReview, myLines
+    }
   }
 }
 ```
