@@ -169,7 +169,7 @@ def main():
         page.evaluate("app.loadDemoProfile()")  # legacy flow still works alongside beta
         share = page.evaluate("atob(app.encodeProfile(app.profile, 'full'))")
         ok("legacy share link carries no beta data", all(m not in share for m in [MARK_BOUNDARY, MARK_NOTEBOOK, "ACT_", "DOM_"]))
-        page.evaluate("app.openPngExportModal(); app.closeModal('pngModal')")
+        page.evaluate("app.openPngExportModal(); app.setLimitChoice('png','yes'); app.closeModal('pngModal')")
         ok("legacy PNG still renders", page.evaluate("(app.lastPosterDataUrl||'').startsWith('data:image/png')"))
         s = stored(page)
         ok("vault schema v2 stores beta + legacy together", s["data"]["schemaVersion"] == 2 and s["data"]["profile"] and s["data"]["beta"]["responses"])

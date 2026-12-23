@@ -47,6 +47,7 @@ export const app = {
   vaultStatus: 'empty', // 'empty' | 'unlocked' | 'locked'
   quizMode: 'full', // 'quick' (10 questions) | 'full' (24 questions)
   shareScope: 'full', // 'full' | 'vibe'
+  limitChoice: {}, // { share, png }: 'yes' | 'no' | null — include hard limits? asked every time
   drawerTab: 'guide', // 'guide' | 'refine' | 'journal'
   filterMode: 'all',
   polarityView: 'overlay',

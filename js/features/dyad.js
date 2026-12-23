@@ -7,11 +7,28 @@ export const dyadMethods = {
   // =========================================================================
   // DYAD SYNTHESIS STUDIO & SCOPED SHARING
   // =========================================================================
+  // 'yes' | 'no' for each window ('share' | 'png'); null = not answered yet, so nothing can leave.
+  setLimitChoice(where, choice) {
+    this.limitChoice = { ...this.limitChoice, [where]: choice };
+    this.paintLimitChoice(where);
+    if (where === 'share') this.setShareScope(this.shareScope || 'full');
+    else this.renderOnePagerCanvas();
+  },
+
+  paintLimitChoice(where) {
+    const choice = this.limitChoice?.[where] || null;
+    ['yes', 'no'].forEach(c => document.getElementById(`${where}Limits-${c}`)?.setAttribute('aria-pressed', String(choice === c)));
+    const out = document.getElementById(`${where}Output`);
+    if (out) out.classList.toggle('hidden', !choice);
+  },
+
   setShareScope(scope) {
     this.shareScope = scope;
     const input = document.getElementById('shareCodeInput');
-    if (input && this.profile) {
-      const code = this.encodeProfile(this.profile, scope);
+    const choice = this.limitChoice?.share || null;
+    if (input && !choice) input.value = '';
+    if (input && this.profile && choice) {
+      const code = this.encodeProfile(this.profile, scope, choice === 'yes');
       const baseUrl = window.location.href.split('#')[0];
       input.value = `${baseUrl}#synapse=${code}`;
     }
@@ -25,9 +42,18 @@ export const dyadMethods = {
     });
   },
 
+  limitsWithheldNotice(partner) {
+    return partner?.limitsWithheld ? `
+      <div role="note" class="limits-withheld p-3 rounded-xl border border-amber-400/40 bg-amber-500/[0.06] text-xs text-amber-100 leading-relaxed">
+        <strong>Limits were not included.</strong> Some answers were left out of this link and may be hard limits. Ask before you play.
+      </div>` : '';
+  },
+
   openShareModal() {
     const modal = document.getElementById('shareModal');
     if (!modal || !this.profile) return;
+    this.limitChoice = { ...this.limitChoice, share: null }; // asked every time
+    this.paintLimitChoice('share');
     this.setShareScope(this.shareScope || 'full');
     this.updatePartnerModalUI();
     modal.classList.remove('hidden');
@@ -40,7 +66,7 @@ export const dyadMethods = {
 
   copyShareLink() {
     const input = document.getElementById('shareCodeInput');
-    if (!input) return;
+    if (!input || !input.value) return;
     const okMsg = this.shareScope === 'vibe' ? 'Copied First-Date Vibe Card link' : 'Copied Full 18-Node link';
     const fallback = () => {
       input.select();
@@ -250,10 +276,11 @@ export const dyadMethods = {
             <div class="text-sm sm:text-base font-semibold text-white">You × ${escapeHtml(this.partnerProfile.name || 'Linked Partner')}</div>
           </div>
           <div class="font-mono text-[11px] text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-lg self-start sm:self-auto">
-            ${greenPathways.length} High-Synergy Matches · ${respectedLimits.length} Hard Limits Filtered
+            ${greenPathways.length} High-Synergy Matches · ${this.partnerProfile.limitsWithheld ? 'Their limits: not included' : `${respectedLimits.length} Hard Limits Filtered`}
           </div>
         </div>
 
+        ${this.limitsWithheldNotice(this.partnerProfile)}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <div class="p-3.5 rounded-xl bg-black/50 border border-white/[0.08] space-y-2.5">
             <div class="font-mono text-[11px] uppercase tracking-wider text-purple-300">A // Common Psychological Drivers</div>
@@ -287,7 +314,7 @@ export const dyadMethods = {
               </div>
             `).join('')}
             <div class="pt-1 text-[11px] text-rose-300/90 font-mono">
-              Respected Hard Limits (Auto-Excluded): ${respectedLimits.length ? respectedLimits.join(', ') : 'None'}
+              Respected Hard Limits (Auto-Excluded): ${respectedLimits.length ? respectedLimits.join(', ') : this.partnerProfile.limitsWithheld ? 'none of yours; theirs were not included' : 'None'}
             </div>
           </div>
         </div>

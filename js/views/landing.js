@@ -21,6 +21,7 @@ export const landingView = {
           <div role="status" class="text-left glass-panel rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.06] space-y-2">
             <div class="text-sm font-semibold text-amber-100">A shared partner map was opened</div>
             <p class="text-xs text-zinc-300 leading-relaxed">It is not saved and it is not your profile. Take a quiz to compare it with your own map (it becomes the partner overlay), or just preview it.</p>
+            ${this.limitsWithheldNotice(this.sharedPartnerPending)}
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="app.startQuiz('quick')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-mono">Take the quiz to compare</button>
               <button type="button" onclick="app.previewSharedPartner()" class="px-3 py-2 rounded-xl border border-white/15 hover:bg-white/10 text-zinc-100 text-xs font-mono">Preview their map</button>
@@ -98,7 +99,7 @@ export const landingView = {
             </div>
             <div class="glass-panel rounded-xl p-4 border border-white/[0.07]">
               <div class="text-sm font-semibold text-rose-300 mb-1">Keep limits private</div>
-              <div class="text-xs text-zinc-400 leading-relaxed">Hard limits and notes stay on your device.</div>
+              <div class="text-xs text-zinc-400 leading-relaxed">Nothing is sent anywhere. If you share, you choose whether your limits go with it.</div>
             </div>
             <div class="glass-panel rounded-xl p-4 border border-white/[0.07]">
               <div class="text-sm font-semibold text-amber-300 mb-1">Talk with a partner</div>

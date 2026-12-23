@@ -2,6 +2,11 @@
 
 Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 
+## 0.9.1-beta — 2026-12-23 (Honest sharing)
+- Links and the one-pager image now ask "Include my hard limits?" every time; nothing is made before you answer.
+- Left out = the link holds no limits and no zero answers, and the other person reads "Limits were not included. Ask before you play."
+- Home page and image wording corrected ("Hard limits stay on your device", "ZERO-KNOWLEDGE" were not true). Old links still open.
+
 ## 0.9.0-beta — 2026-12-11 (Examples, tutorial, tree, 31 more articles)
 - **Example journeys**: 10 fictional people (newcomer, rope pair, D/s couple, brat, organiser, older sensual top,
   wheelchair-using pup, CNC-as-fantasy…) to follow step by step; each step opens the real page with their data. Never saved.
@@ -21,4 +26,3 @@ Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 - Connected: checklist "learn" → risk lens; map detail → articles; Negotiate → "Plan this scene"; SNAP_08 "Prepare a
   conversation" / "Explore community" now have destinations. Import/export/delete include the toolkit.
 - Research + gap analysis: `docs/TOOLKIT.md`. Tests: +16 unit, new `toolkit_smoke.py` (38 checks).
-

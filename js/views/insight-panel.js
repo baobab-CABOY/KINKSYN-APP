@@ -169,6 +169,8 @@ export const insightPanelView = {
               </div>
             ` : ''}
 
+            ${this.limitsWithheldNotice(this.profile)}
+            ${partnerStats ? this.limitsWithheldNotice(this.partnerProfile) : ''}
             ${partnerStats ? `
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs space-y-1">
                 <div class="flex items-center justify-between">

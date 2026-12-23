@@ -139,7 +139,16 @@
         </button>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 my-3 shrink-0">
+      <div class="my-3 shrink-0"><fieldset class="space-y-1.5">
+              <legend class="text-sm text-white font-semibold">Include my hard limits?</legend>
+              <p class="text-xs text-zinc-300 leading-relaxed">Anyone who gets the image can read what is in it. If you leave them out, it says so and asks the other person to talk with you first.</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" id="pngLimits-yes" aria-pressed="false" onclick="app.setLimitChoice('png','yes')" class="limit-choice">Yes, include them</button>
+                <button type="button" id="pngLimits-no" aria-pressed="false" onclick="app.setLimitChoice('png','no')" class="limit-choice">No, leave them out</button>
+              </div>
+            </fieldset></div>
+      <div id="pngOutput" class="hidden overflow-y-auto">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-3 shrink-0">
         <input id="posterNameInput" type="text" maxlength="28" placeholder="Optional Name / Alias on Poster (e.g., Maya)" oninput="app.renderOnePagerCanvas()" class="flex-1 bg-black/60 border border-white/10 rounded-xl px-3.5 py-2 font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-purple-500/50" />
         <button type="button" onclick="app.downloadOnePagerPng()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-mono font-semibold shadow-lg transition flex items-center justify-center gap-2 shrink-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -148,11 +157,12 @@
       </div>
 
       <p class="text-[11px] font-mono text-zinc-400 mb-2.5 shrink-0">
-        Includes all 3 neural lenses (Overlay, Receiving, Giving), ranked drivers & pathways with definitions, nervous-system baseline, and boundaries.
+        Includes all 3 neural lenses (Overlay, Receiving, Giving), ranked drivers & pathways with definitions, and nervous-system baseline.
       </p>
 
       <div class="flex-1 overflow-y-auto rounded-xl border border-white/10 bg-black/70 p-2 flex justify-center items-start">
         <img id="pngPreviewImg" alt="KINKSYS One-Pager Desire Blueprint" class="max-w-full h-auto rounded-lg shadow-2xl" />
+      </div>
       </div>
     </div>
   </div>
@@ -188,12 +198,21 @@
               </button>
               <button type="button" id="scopeBtn-vibe" onclick="app.setShareScope('vibe')" class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-[11px] font-mono text-zinc-400 text-left transition">
                 <div class="font-semibold">First-Date Vibe Card</div>
-                <div class="text-[9px] opacity-80">Top 3 Drivers + Hard Limits</div>
+                <div class="text-[9px] opacity-80">Top 3 drivers only</div>
               </button>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="shareCodeInput" type="text" readonly class="flex-1 bg-black/70 border border-white/10 rounded-xl px-3 py-2 font-mono text-[11px] text-purple-300 focus:outline-none" />
+            <fieldset class="space-y-1.5">
+              <legend class="text-sm text-white font-semibold">Include my hard limits?</legend>
+              <p class="text-xs text-zinc-300 leading-relaxed">Anyone who gets the link can read what is in it. If you leave them out, it says so and asks the other person to talk with you first.</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" id="shareLimits-yes" aria-pressed="false" onclick="app.setLimitChoice('share','yes')" class="limit-choice">Yes, include them</button>
+                <button type="button" id="shareLimits-no" aria-pressed="false" onclick="app.setLimitChoice('share','no')" class="limit-choice">No, leave them out</button>
+              </div>
+            </fieldset>
+
+            <div id="shareOutput" class="hidden flex flex-col sm:flex-row gap-2">
+              <input id="shareCodeInput" aria-label="Your share link" type="text" readonly class="flex-1 bg-black/70 border border-white/10 rounded-xl px-3 py-2 font-mono text-[11px] text-purple-300 focus:outline-none" />
               <button type="button" onclick="app.copyShareLink()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-mono font-medium transition shrink-0">
                 Copy Link
               </button>
