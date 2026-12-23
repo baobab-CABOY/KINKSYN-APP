@@ -4,6 +4,16 @@ Local-first adult web app "KINKSYS · Map your kinks". No backend, no build, no 
 Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, Dyad share links) and **beta**
 (`js/beta/`: Snapshot, Deep Map, checklist, 7 views, archetypes, Negotiate, Toolkit (20 tools), Library (55 articles), Tree view, 10 example journeys, tutorial, demos — never feeds classic scoring/Dyad).
 
+## The COUNCIL (use on every job)
+Work through these hats; full roles in the claude.ai Project doc `claude/council.md`, work order in `claude/build-plan.md`.
+- **Small fix:** Builder, UX/UI, Reviewer. **Feature:** + Mastermind, Safety, Privacy, User Advocate + any hat it touches.
+- **Content:** Kink, Safety, Psychology, Researcher, Editor, Reviewer. **Sharing, money, accounts, community:** Privacy, Legal,
+  Ethics, Safety, Marketing, Community, Devil's Advocate. **Review / roadmap:** all, closed by the Chair (Product Steward).
+- **STOP hats** (Safety, Psychology, Kink, Ethics, Privacy, Legal) can pause a change: name the risk, who is hurt, the smallest
+  fix; the owner decides. Order when hats disagree: safety + consent > privacy + law > wellbeing + ethics > coherence > ease > growth > speed.
+- The Builder never approves its own work: the Reviewer checks the real screen. Hats are not professionals: never call
+  content "reviewed" before a real person has. End the reply with one line: `Council: hats · what they changed · any STOP`.
+
 ## Token rules
 - This file is the only thing to read up front. For a file's details: `grep -n "<name>" docs/CODEMAP.md`.
   Then `grep -n` the code and `Read` with offset/limit. Never read whole `js/data/*`.
