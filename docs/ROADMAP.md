@@ -79,3 +79,37 @@ renders outside the library, no percentages anywhere, nothing read from `betaPri
 1. Final archetype list and wording (community review?).
 2. Should suggestions be on by default, or opt-in ("Suggest archetypes from my answers")?
 3. Show archetypes on the classic graph too, or keep them beta-only?
+
+---
+
+## Borrowed from competitors (review 2026-12-17)
+
+Source: competitor review of 47 tools — details in [`research/COMPETITORS.md`](research/COMPETITORS.md), live tracker
+sheet https://claude.ai/artifact/79QDG8YxAPRQf7adHWS7EZ (tab *Features to borrow*). Each idea is rewritten to keep the
+fixed rules: no scores, %, points or streak counts; `betaPrivate` never shared; honest storage wording; one device until
+an E2EE design exists.
+
+| Area | Item (borrowed from) | KINKSYS way | Effort | Status |
+|---|---|---|---|---|
+| Together | **In-person QR reveal** (Kinkly, KinkCheck, KIT, Desires) | Each phone shows a QR, the other scans; mutual answers computed on the phone; hard limits + private notes never in the QR; warn that a QR holds answers | M | next |
+| Dynamic | **Ritual & agreement tracker** (Obedience, Kneel, SubTasks, UNION) | Rituals come from *Dynamic agreement*; private tick log + notes; Pause and Fresh start; no points, streak counts or auto-punishments | M | next |
+| Dynamic | **Agreement versions + "we both read it"** (Kneel contracts) | Versions of *Dynamic agreement*, show changes, "read together on <date>" (not a legal signature) | S | next |
+| Together | **Partner cards** (SceneSync partner profiles) | Private per-partner record (pronouns, their limits, safewords, aftercare, notes) that pre-fills *Scene plan* | M | next |
+| Reflect | **Mood check-ins at 4 moments** (SceneSync, Kneel, UNION) | In *Scene debrief*: during, aftercare, next day, now — words, no 1–10 rating | S | next |
+| Care | **Calendar reminders (.ics)** (Kneel next-day check-in) | Download .ics for next-day check-in, drop watch, limits review, agreement review | S | next |
+| Privacy | **Encrypted backup file** (KinkCheck) | Export vault as a passphrase-encrypted file; import on another device | S | next |
+| Privacy | **Quick hide + auto-lock** (Kneel, Kinkly) | One tap to a neutral screen; lock vault after idle | S | next |
+| Questionnaires | **Quick start < 5 min** (KinkCheck, Secret Desires, Comparekink) | Short first pass, then suggest Deep Map modules; map shows at once | M | next |
+| Checklist | **Card mode** (Kneel Kink Match, Secret Desires, Spicer) | Same 122 acts and states, one card at a time, by deck | S | next |
+| Learn | **A–Z glossary** (KinkCodex, Kinktionary, Cuffplay) | Built from 36 concepts, 122 acts and the library, with related terms + safety notes | S | next |
+| Sharing | **Playbook card** (KinkBase, KinkCheck share card) | Pick fields; readable-link warning; never private items | M | later |
+| Sharing | **Profile writer** (Cuffplay) | Template text from your answers, you edit; nothing sent | S | later |
+| Learn | **Try-it ladder** (kinkSyncAI tiers, KNKI sensate focus) | Small steps talk → fantasy → light try per act, tied to Skill path + Risk lens | M | later |
+| Prepare | **Scene plan versions** (SceneSync) | Keep earlier versions with their debrief link | S | later |
+| Learn | **Prompt of the week** (Whyzper, Lovewick, Paired) | One reflection prompt a week from the library; no streaks | S | later |
+| Learn | **Red-flag scenarios** (KinkMatch.app) | Short scenarios + explanations linked to *Green & red flags*; no score | S | later |
+| App | **French version** (Kinkly ships 10 languages) | UI first, content after review | L | later |
+| Together | Optional AI feedback (SceneSync, kinkSyncAI) | Only off by default, bring-your-own-key, clear wording | L | idea |
+
+**Not doing:** silent "in the mood" signal (needs a server: LoveSync, Couplewink); points, photo proof, punishments,
+scores or compatibility % (Obedience, UNION, BDSMtest, kinkSyncAI).
