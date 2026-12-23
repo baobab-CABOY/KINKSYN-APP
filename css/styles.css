@@ -94,3 +94,9 @@ html, body {
 #betaWheel [data-wheel-id], #betaWheel [data-check-id], #betaRadar [data-radar-id] { transition: filter .15s ease, opacity .15s ease; }
 #betaWheel [data-wheel-id]:hover, #betaWheel [data-check-id]:hover, #betaRadar [data-radar-id]:hover { filter: brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.35)); }
 #betaRadar [data-selected="1"], #betaRadar [data-selected="1"] path { stroke: #fff; stroke-width: 2.5; }
+
+/* "Include my hard limits?" yes/no buttons (share window, one-pager) */
+.limit-choice{min-height:44px;padding:.5rem .75rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#e4e4e7;font-size:.8125rem;text-align:left}
+.limit-choice[aria-pressed=true]{border-color:#2dd4bf;background:rgba(20,184,166,.2);color:#ccfbf1}
+.limit-choice[aria-pressed=true]::before{content:"✓ "}
+#shareOutput.hidden,#pngOutput.hidden{display:none}

@@ -11,11 +11,14 @@ export const exportPngMethods = {
     if (!modal) return;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-    this.renderOnePagerCanvas();
+    this.limitChoice = { ...this.limitChoice, png: null }; // asked every time; nothing is drawn before the answer
+    this.lastPosterDataUrl = null;
+    this.paintLimitChoice('png');
   },
 
   renderOnePagerCanvas() {
-    if (!this.profile) return;
+    if (!this.profile || !this.limitChoice?.png) return;
+    const showLimits = this.limitChoice.png === 'yes';
     const nameInput = document.getElementById('posterNameInput');
     const customName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Personal Neural Blueprint';
 
@@ -69,7 +72,7 @@ export const exportPngMethods = {
     ctx.font = '500 15px "JetBrains Mono", monospace';
     ctx.fillText(`MAPPED: ${dateStr.toUpperCase()}`, W - 68, 86);
     ctx.fillStyle = '#2dd4bf';
-    ctx.fillText('ZERO-KNOWLEDGE · LOCAL VAULT', W - 68, 114);
+    ctx.fillText('PERSONAL · SHARE WITH CARE', W - 68, 114);
     ctx.textAlign = 'left';
 
     const lenses = [
@@ -278,13 +281,13 @@ export const exportPngMethods = {
     ctx.fillStyle = '#fecdd3';
     ctx.font = '400 13.5px "Inter", sans-serif';
     ctx.fillText(
-      this.truncateText(ctx, hardLimits.length ? hardLimits.join('  ·  ') : 'None specified in current pass', colW - 36),
+      this.truncateText(ctx, !showLimits ? 'Not included in this image.' : hardLimits.length ? hardLimits.join('  ·  ') : 'None marked in this map', colW - 36),
       rightX + 18,
       rightY + 58
     );
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '400 12px "Inter", sans-serif';
-    ctx.fillText('Respected automatically in Dyad Synthesis matching.', rightX + 18, rightY + 86);
+    ctx.fillText(showLimits ? 'Ask again each time. Limits can change.' : 'I may have limits. Ask me before we play.', rightX + 18, rightY + 86);
 
     ctx.fillStyle = '#71717a';
     ctx.font = '500 13px "JetBrains Mono", monospace';
@@ -422,6 +425,7 @@ export const exportPngMethods = {
 
   downloadOnePagerPng() {
     if (!this.lastPosterDataUrl) this.renderOnePagerCanvas();
+    if (!this.lastPosterDataUrl) return; // limits question not answered yet
     const link = document.createElement('a');
     link.download = `KINKSYS-Desire-Blueprint-${Date.now()}.png`;
     link.href = this.lastPosterDataUrl;

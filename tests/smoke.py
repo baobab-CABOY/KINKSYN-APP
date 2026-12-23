@@ -81,6 +81,11 @@ def main():
         for open_fn, mid in [("openVaultModal", "vaultModal"), ("openEthicsModal", "ethicsModal"),
                              ("openPngExportModal", "pngModal"), ("openShareModal", "shareModal")]:
             page.evaluate(f"app.{open_fn}()")
+            if mid == "pngModal":
+                ok("png waits for the limits question", page.evaluate("!app.lastPosterDataUrl && document.getElementById('pngOutput').classList.contains('hidden')"))
+                page.evaluate("app.setLimitChoice('png','no')")
+            if mid == "shareModal":
+                ok("no link before the limits question", page.evaluate("document.getElementById('shareCodeInput').value === ''"))
             shown = page.evaluate(f"!document.getElementById('{mid}').classList.contains('hidden')")
             page.evaluate(f"app.closeModal('{mid}')")
             hidden = page.evaluate(f"document.getElementById('{mid}').classList.contains('hidden')")
@@ -89,13 +94,30 @@ def main():
 
         # Share encode/decode round trip + partner presets
         rt = page.evaluate("""(() => {
-            const code = app.encodeProfile(app.profile, 'full');
+            const code = app.encodeProfile(app.profile, 'full', true);
             const d = app.decodeProfile('#synapse=' + code);
             return d.nodes.surrender.score === app.profile.nodes.surrender.score
                 && d.nodes.restraint.statusTag === 'Hard Limit';
         })()""")
         ok("share link round trip", rt)
         vibe = page.evaluate("Object.keys(JSON.parse(atob(app.encodeProfile(app.profile,'vibe')))).length")
+        withheld = page.evaluate("""(() => {
+            app.openShareModal();
+            const read = () => JSON.parse(atob(document.getElementById('shareCodeInput').value.split('#synapse=')[1]));
+            app.setLimitChoice('share', 'no');
+            const no = {}; for (const s of ['full', 'vibe']) { app.setShareScope(s); no[s] = read(); }
+            app.setLimitChoice('share', 'yes'); app.setShareScope('full'); const yes = read();
+            const d = app.decodeProfile(btoa(JSON.stringify(no.full)));
+            app.closeShareModal(); app.openShareModal();
+            const askedAgain = document.getElementById('shareCodeInput').value === '';
+            app.closeShareModal();
+            const old = app.decodeProfile(btoa(JSON.stringify({ restraint: [0, 0, 2, 0, 0, 1] })));
+            return { noLimit: ['full', 'vibe'].every(s => !('restraint' in no[s]) && !Object.values(no[s]).some(v => Array.isArray(v) && (v[5] === 1 || v[0] === 0))),
+                     yes: yes.restraint[5] === 1 && !('_lim' in yes), flag: d.limitsWithheld === true && /Ask before you play/.test(app.limitsWithheldNotice(d)),
+                     relay: JSON.parse(atob(app.encodeProfile(d, 'full', true)))._lim === 0, askedAgain,
+                     old: old.nodes.restraint.statusTag === 'Hard Limit' && !old.limitsWithheld };
+        })()""")
+        ok("limits left out: none in the link, partner is told, asked every time, old links open", all(withheld.values()))
         ok("vibe scope is smaller", 0 < vibe < 17)
         page.evaluate("app.openShareModal(); app.loadPartnerPreset('river')")
         ok("dyad report renders", page.locator("text=Dyad Synthesis Report").count() > 0)

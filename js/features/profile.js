@@ -226,17 +226,21 @@ export const profileMethods = {
     return `${polTag} ${top2[0]} × ${top2[1]} Blueprint`;
   },
 
-  encodeProfile(prof, scope = 'full') {
+  // includeLimits must be an explicit yes. Without it, hard limits AND zero answers are both left out, so the
+  // gap never shows which one was a limit, and `_lim: 0` tells the other person to ask.
+  encodeProfile(prof, scope = 'full', includeLimits = false) {
     if (!prof) return '';
-    const compact = {};
+    if (prof.limitsWithheld) includeLimits = false; // a map we received without limits stays marked that way
+    const compact = includeLimits === true ? {} : { _lim: 0 };
     const sortedDrivers = Object.keys(DRIVERS).sort((a, b) => (prof.nodes[b]?.score || 0) - (prof.nodes[a]?.score || 0));
     const top3Drivers = new Set(sortedDrivers.slice(0, 3));
 
     Object.entries(prof.nodes).forEach(([k, v]) => {
       if (k === 'core') return;
       const isLimit = v.statusTag === 'Hard Limit';
+      if (includeLimits !== true && (isLimit || !v.score)) return;
       if (scope === 'vibe' && !top3Drivers.has(k) && !isLimit) {
-        return; // First-Date Vibe Card shares only Top 3 Drivers + Hard Limits
+        return; // First-Date Vibe Card: top 3 drivers (+ hard limits only when included)
       }
       const polCode = v.polarity.startsWith('Receive') ? 0 : v.polarity.startsWith('Give') ? 1 : 2;
       const statusCode = isLimit ? 1 : 0;
@@ -312,6 +316,7 @@ export const profileMethods = {
       return {
         nodes,
         name: 'Linked Partner',
+        limitsWithheld: parsed._lim === 0,
         baselineSummary: {
           cognitiveRest: 'Shared Signature',
           sensoryFocus: 'Shared Signature',
