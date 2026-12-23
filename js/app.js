@@ -19,6 +19,9 @@ import { toolkitActionMethods } from './beta/toolkit/actions.js';
 import { betaToolkitView } from './beta/views/toolkit-view.js';
 import { betaToolkitCustomView } from './beta/views/toolkit-custom.js';
 import { betaLibraryView } from './beta/views/library-view.js';
+import { betaTreeView } from './beta/views/tree-view.js';
+import { betaJourneysView } from './beta/views/journeys-view.js';
+import { betaTutorialView } from './beta/views/tutorial-view.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
 import { vaultMethods } from './features/vault.js';
@@ -72,6 +75,8 @@ export const app = {
   negoCardFullWho: null, // 'a' | 'b' while a card is shown full screen (scene mode)
   tkUi: null, // toolkit UI (session only): open tool, log draft, searches — data itself is betaPrivate.toolkit
   libUi: null, // library UI: open article, area filter, search
+  journeyUi: null, // example journeys page: { open } (data loads through betaDemo, never saved)
+  tutorialUi: null, // tutorial: { chapter } (progress itself is beta.tutorial, non-sensitive)
 };
 
 Object.assign(
@@ -103,5 +108,8 @@ Object.assign(
   toolkitActionMethods,
   betaToolkitView,
   betaToolkitCustomView,
-  betaLibraryView
+  betaLibraryView,
+  betaTreeView,
+  betaJourneysView,
+  betaTutorialView
 );

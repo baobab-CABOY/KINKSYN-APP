@@ -131,6 +131,7 @@ export const toolkitActionMethods = {
     else if (kind === 'item') this.tkOpenRisk(id);
     else if (kind === 'script') this.tkOpen('TL_SCRIPTS');
     else if (kind === 'emergency') this.tkOpen('TL_EMERGENCY');
+    else if (kind === 'root') this.libOpenRoot(id);
     else if (kind === 'concept') { this.betaMap.selected = id; this.betaGo('map'); }
   },
   tkOpenChecklistItem(itemId) {
@@ -171,7 +172,12 @@ export const toolkitActionMethods = {
     if (!this.libUi) this.libUi = { article: null, area: null, search: '' };
     return this.libUi;
   },
-  libOpen(id = null) { this.libState().article = id; this.betaGo('library'); },
+  libOpen(id = null) { const s = this.libState(); s.article = id; s.root = null; this.betaGo('library'); },
+  libOpenRoot(id) { const s = this.libState(); s.root = id; s.article = null; this.betaGo('library'); },
+  libRootJournal(rootId, el) {
+    const v = typeof el === 'string' ? el : el?.value || '';
+    this.tkWrite(tk => { if (v.trim()) tk.rootJournal[rootId] = v.slice(0, 2000); else delete tk.rootJournal[rootId]; }, () => this.libRootJournal(rootId, v));
+  },
   libArea(area) { const s = this.libState(); s.area = s.area === area ? null : area; this.renderBeta(); },
   libSearch(v) { this.libState().search = String(v || '').slice(0, 80); this.renderBeta(); }
 };

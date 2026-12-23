@@ -10,7 +10,9 @@
 //   skills: { CHK_x: [stepId, …] }
 //   reviewed: { CHK_x: ISO date }  lastReview: ISO date | null
 //   myLines: string                                                          — own phrases (Words to say)
+//   rootJournal: { ROOT_x: string }                                          — private notes on a "why" root (Tree view)
 import { TOOLS, ZONE_STATES, BODY_ZONES, KIT_ITEMS } from '../../data/toolkit-v1.js';
+import { ROOTS } from '../../data/roots-v1.js';
 
 export const TOOLKIT_SCHEMA = 1;
 export const MAX_TEXT = 2000;
@@ -24,9 +26,10 @@ const ZONE_IDS = new Set(BODY_ZONES.map(z => z.id));
 const STATE_IDS = new Set(ZONE_STATES.map(s => s.id));
 const KIT_IDS = new Set(KIT_ITEMS.map(k => k.id));
 const SKILL_STEPS = new Set(TOOL.TL_SKILL.steps.map(s => s.id));
+const ROOT_IDS = new Set(ROOTS.map(r => r.id));
 
 export function defaultToolkit() {
-  return { schema: TOOLKIT_SCHEMA, cards: {}, logs: {}, bodyMap: { zones: {}, note: '', updated_at: null }, kit: { source: null, checked: {} }, skills: {}, reviewed: {}, lastReview: null, myLines: '' };
+  return { schema: TOOLKIT_SCHEMA, cards: {}, logs: {}, bodyMap: { zones: {}, note: '', updated_at: null }, kit: { source: null, checked: {} }, skills: {}, reviewed: {}, lastReview: null, myLines: '', rootJournal: {} };
 }
 
 const cap = (s) => (typeof s === 'string' ? s.slice(0, MAX_TEXT) : '');
@@ -99,6 +102,7 @@ export function normalizeToolkit(raw) {
   if (isObj(raw.reviewed)) for (const [id, d] of Object.entries(raw.reviewed)) if (CHK_RE.test(id) && iso(d)) base.reviewed[id] = d;
   base.lastReview = iso(raw.lastReview);
   base.myLines = cap(raw.myLines);
+  if (isObj(raw.rootJournal)) for (const [id, t] of Object.entries(raw.rootJournal)) if (ROOT_IDS.has(id) && typeof t === 'string' && t.trim()) base.rootJournal[id] = cap(t);
   return base;
 }
 
@@ -191,7 +195,8 @@ export function toolkitCount(tk) {
   return Object.keys(tk.cards || {}).length
     + Object.values(tk.logs || {}).reduce((n, l) => n + l.length, 0)
     + (Object.keys(tk.bodyMap?.zones || {}).length ? 1 : 0)
-    + Object.keys(tk.skills || {}).length;
+    + Object.keys(tk.skills || {}).length
+    + Object.keys(tk.rootJournal || {}).length;
 }
 
 // Import "merge": the file wins for the same card / zone / skill; log entries are united by id.
@@ -214,6 +219,7 @@ export function mergeToolkit(cur, incoming) {
     skills: { ...a.skills, ...b.skills },
     reviewed: { ...a.reviewed, ...b.reviewed },
     lastReview: b.lastReview || a.lastReview,
-    myLines: b.myLines || a.myLines
+    myLines: b.myLines || a.myLines,
+    rootJournal: { ...a.rootJournal, ...b.rootJournal }
   };
 }

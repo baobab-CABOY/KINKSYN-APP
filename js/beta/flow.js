@@ -73,6 +73,7 @@ export const betaFlowMethods = {
   betaLoadDemo(kind) {
     if (!DEMO_KINDS.some(k => k.id === kind) || !this.betaContent) return;
     if (!this.betaDemo) this.betaDemo = { kind, stash: { beta: this.beta, betaPrivate: this.betaPrivate } };
+    this.betaDemo.journey = null; // switching from an example journey to a demo keeps the same stash
     const { beta, betaPrivate } = buildDemoProfile(this.betaContent, kind);
     this.betaDemo.kind = kind;
     this.beta = beta;
@@ -181,7 +182,8 @@ export const betaFlowMethods = {
   // `next` runs after the user continues without encryption, or after they save with a passphrase.
   betaEnsurePrivateOk(next) {
     const promptOn = this.privatePromptEnabled ?? PRIVATE_WRITE_PROMPT; // tests can turn it on per page
-    if (!promptOn || this.vaultPassphrase || this.betaPrivateOkSession) return true;
+    // Demos and example journeys are never saved, so there is nothing to encrypt.
+    if (!promptOn || this.vaultPassphrase || this.betaPrivateOkSession || this.betaDemo) return true;
     this.askInPage({
       title: 'Encrypt your private notes first?',
       text: 'Private boundaries and the notebook are the most sensitive part of this beta. Right now this vault is saved in this browser without encryption. Set a passphrase so they are stored encrypted (it cannot be recovered if forgotten), or continue without encryption for this session.',

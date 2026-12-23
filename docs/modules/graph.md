@@ -13,6 +13,7 @@ All graph code is in these files — grep them, don't read neighbours.
 | `js/beta/views/brain-view.js` | `renderBeta3D`, `betaBrain(action)` |
 | `js/beta/views/map-actions.js` | `betaSelectNode` (tap area = open/close in areas-first + glide), filters, `betaMapAllBranches`, `betaMapWarmth`, search |
 | `js/beta/views/map-detail.js` | Detail panel + legend |
+| `js/beta/tree.js`, `views/tree-view.js` | Tree view (separate SVG, no pan/zoom): leaves = warmth, roots from `js/data/roots-v1.js`, lit by selection only |
 
 State (view only, never saved): `app.betaMap.{view, rot, minWarmth, expanded[], allBranches, collapsed[], selected}`.
 Rules: warmth is emphasis only — words on the slider, never a number, never stored/exported. betaPrivate never read.

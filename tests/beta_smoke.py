@@ -12,6 +12,8 @@ MARK_NOTEBOOK = 'SYNTH_NOTEBOOK_7731'
 MARK_BOUNDARY = 'SYNTH_BOUNDARY_4417'
 MARK_NOTE = 'SYNTH_NOTE_2290'
 
+NO_PROMPT = "Object.defineProperty(window, 'app', { configurable: true, get() { return this.__app; }, set(v) { if (v && v.privatePromptEnabled === undefined) v.privatePromptEnabled = false; this.__app = v; } })"  # these suites test flows, not the encryption prompt (hardening_smoke does)
+
 
 def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
@@ -33,6 +35,7 @@ def main():
     def new_page(browser, **ctx):
         context = browser.new_context(**ctx)
         page = context.new_page()
+        page.add_init_script(NO_PROMPT)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text
                 and errors.append(f"console: {m.text}"))

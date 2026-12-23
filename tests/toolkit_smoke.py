@@ -10,6 +10,8 @@ PORT = int(os.environ.get("KINK_PORT", "8772"))
 KEY = 'synapse_v4_vault'
 MARK = 'TK_SMOKE_PRIVATE_MARKER'
 
+NO_PROMPT = "Object.defineProperty(window, 'app', { configurable: true, get() { return this.__app; }, set(v) { if (v && v.privatePromptEnabled === undefined) v.privatePromptEnabled = false; this.__app = v; } })"  # these suites test flows, not the encryption prompt (hardening_smoke does)
+
 
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -41,6 +43,7 @@ def main():
         browser = p.chromium.launch()
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
+        page.add_init_script(NO_PROMPT)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         open_beta(page)
@@ -112,9 +115,10 @@ def main():
 
         # Library index, area filter, search.
         page.evaluate("app.libOpen(null)")
-        ok("library lists 24 articles", page.get_attribute("[data-lib-count]", "data-lib-count") == "24")
+        n_lib = page.evaluate("import('./js/beta/toolkit/registry.js').then(m => m.LIBRARY.length)")
+        ok("library lists every article", page.get_attribute("[data-lib-count]", "data-lib-count") == str(n_lib) and n_lib >= 54)
         page.get_by_role("button", name="Body safety", exact=True).click()
-        ok("area filter narrows", int(page.get_attribute("[data-lib-count]", "data-lib-count")) < 24)
+        ok("area filter narrows", int(page.get_attribute("[data-lib-count]", "data-lib-count")) < n_lib)
 
         # Cross-links from the rest of the app.
         page.evaluate("app.betaGo('checklist')")
@@ -173,6 +177,7 @@ def main():
 
         # Mobile: no overflow on hub, plan, body map, library article.
         m = browser.new_context(viewport={"width": 375, "height": 800}, has_touch=True, is_mobile=True).new_page()
+        m.add_init_script(NO_PROMPT)
         m.on("pageerror", lambda e: errors.append(f"mobile pageerror: {e}"))
         open_beta(m)
         over = []

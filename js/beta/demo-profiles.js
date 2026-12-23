@@ -26,7 +26,7 @@ const TIERS = {
 };
 const KIND_INDEX = { sub: 0, dom: 1, switch: 2 };
 
-const TIER_RECORD = {
+export const TIER_RECORD = {
   L: { relationship_states: ['appealing', 'currently_practice', 'enjoy_or_would_choose_again'], time_context: 'current_and_future', experience: 'a_lot', enjoyment: 'enjoyed', conditions: ['trusted_person'] },
   Y: { relationship_states: ['appealing', 'tried_before'], time_context: 'current', experience: 'some', enjoyment: 'enjoyed', conditions: ['trusted_person', 'talk_first'] },
   E: { relationship_states: ['curious', 'want_to_explore'], time_context: 'future', experience: 'none', enjoyment: null, conditions: ['start_gently', 'more_knowledge'] },
@@ -35,7 +35,7 @@ const TIER_RECORD = {
   N: { relationship_states: ['not_interested'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] },
   U: { relationship_states: ['unfamiliar', 'unsure'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] }
 };
-const TIER_INTEREST = { L: 'appealing', Y: 'appealing', E: 'curious', F: 'fantasy_only', M: 'curious', N: 'not_interested', U: 'unfamiliar' };
+export const TIER_INTEREST = { L: 'appealing', Y: 'appealing', E: 'curious', F: 'fantasy_only', M: 'curious', N: 'not_interested', U: 'unfamiliar' };
 const TIER_EXPERIENCE = { L: 'regularly', Y: 'tried', E: 'never', F: 'never', M: 'tried', N: 'never', U: 'never' };
 const STEP_DOWN = { appealing: 'curious', curious: 'fantasy_only', fantasy_only: 'fantasy_only', not_interested: 'not_interested', unfamiliar: 'unfamiliar' };
 

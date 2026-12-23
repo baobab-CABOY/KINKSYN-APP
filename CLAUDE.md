@@ -2,7 +2,7 @@
 
 Local-first adult web app "KINKSYS · Map your kinks". No backend, no build, no npm deps for the app.
 Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, Dyad share links) and **beta**
-(`js/beta/`: Snapshot, Deep Map, checklist, 7 views, archetypes, Negotiate, Toolkit (20 tools), Library (24 articles), demos — never feeds classic scoring/Dyad).
+(`js/beta/`: Snapshot, Deep Map, checklist, 7 views, archetypes, Negotiate, Toolkit (20 tools), Library (55 articles), Tree view, 10 example journeys, tutorial, demos — never feeds classic scoring/Dyad).
 
 ## Token rules
 - This file is the only thing to read up front. For a file's details: `grep -n "<name>" docs/CODEMAP.md`.
@@ -32,7 +32,8 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 | **2D graph / 3D brain** | **Read `docs/modules/graph.md` first** (9 files, one line each): `js/beta/{intensity,model,map-svg,map-controller,brain3d}.js`, `views/{map-view,brain-view,map-actions,map-detail}.js` |
 | Beta content (owner's) | `js/data/{questionnaire-beta-v1,checklist-beta-v1,archetypes-beta-v1}.json`, `js/data/negotiation-v1.js` |
 | **Toolkit + Library** | Data `js/data/{toolkit,library}-v1.js`; `js/beta/toolkit/{store,registry,actions}.js`; views `toolkit-view.js`, `toolkit-custom.js`, `library-view.js`. Research + plan: `docs/TOOLKIT.md` |
-| Demos | `js/beta/demo-profiles.js` (sub/dom/switch), `js/beta/negotiation/demos.js` |
+| Examples + tutorial | `js/data/{journeys,tutorial,roots}-v1.js`; `js/beta/journeys.js`; views `journeys-view.js`, `tutorial-view.js`, `tree-view.js` |
+| Demos | `js/beta/demo-profiles.js` (sub/dom/switch), `js/beta/negotiation/demos.js` (journeys load the same way: never saved) |
 | Tests | `tests/*.test.mjs` (node), `tests/*_smoke.py` (Playwright) |
 | Generated docs | `node tools/gen-questionnaires.mjs` → `docs/questionnaires/*` (CI fails if stale) |
 
@@ -48,7 +49,8 @@ Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, 
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
   Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
 - Beta states are multi-select, non-ordinal (except the owner-approved graph warmth order in `intensity.js`); unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
-- Honest storage wording: plaintext unless a passphrase is set; share links are readable base64.
+- Honest storage wording: plaintext unless a passphrase is set; share links are readable base64. Private writes ask
+  to encrypt first (`PRIVATE_WRITE_PROMPT` on; skipped in demos/examples; flow tests set `privatePromptEnabled=false`).
 - Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.
 - Owner content changes only when he asks; otherwise flag it.
 

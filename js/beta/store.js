@@ -50,6 +50,8 @@ export function normalizeBeta(raw) {
   if (isObj(raw.archetypes)) {
     for (const [id, v] of Object.entries(raw.archetypes)) if (isObj(v) && ['me', 'maybe', 'not_me'].includes(v.choice)) out.archetypes[id] = v;
   }
+  // 0.9.0: tutorial progress (chapter ids only — non-sensitive).
+  out.tutorial = { done: isObj(raw.tutorial) && Array.isArray(raw.tutorial.done) ? raw.tutorial.done.filter(x => typeof x === 'string' && /^T_[A-Z]+$/.test(x)) : [] };
   out.archetypeSettings = { ...(isObj(raw.archetypeSettings) ? raw.archetypeSettings : {}), suggest: raw.archetypeSettings?.suggest === true };
   out.responses = {};
   if (isObj(raw.responses)) {

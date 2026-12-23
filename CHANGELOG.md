@@ -2,6 +2,15 @@
 
 Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 
+## 0.9.0-beta — 2026-12-11 (Examples, tutorial, tree, 31 more articles)
+- **Example journeys**: 10 fictional people (newcomer, rope pair, D/s couple, brat, organiser, older sensual top,
+  wheelchair-using pup, CNC-as-fantasy…) to follow step by step; each step opens the real page with their data. Never saved.
+- **Tutorial**: 16 chapters with "try it" buttons and examples; progress kept (non-sensitive). Home nudge.
+- **Tree view** rebuilt: trunk, 11 branches, 36 leaves (your words), 12 "why" roots lit by selection only; root pages with
+  research, study searches and a private note. **Library**: 55 articles (+ research & history, practices in depth).
+- Owner decisions: PR #8 merged; rope safety note fixed (radial nerve); encryption prompt ON (not in demos/examples).
+- Tests: +3 unit files, new `journeys_smoke.py` (all 10 journeys, tutorial, tree, prompt).
+
 ## 0.8.0-beta — 2026-12-10 (Toolkit + Library: the scene cycle)
 - **Toolkit**: 20 private tools on one cycle (learn → meet → talk → prepare → play → care → reflect): search everything,
   risk lens, skill path, who-is-it-for, green & red flags, safe call, signals card (full screen), body map, health card,
@@ -12,20 +21,4 @@ Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 - Connected: checklist "learn" → risk lens; map detail → articles; Negotiate → "Plan this scene"; SNAP_08 "Prepare a
   conversation" / "Explore community" now have destinations. Import/export/delete include the toolkit.
 - Research + gap analysis: `docs/TOOLKIT.md`. Tests: +16 unit, new `toolkit_smoke.py` (38 checks).
-
-## 0.7.4-beta — 2026-11-30 (2D graph + 3D brain review)
-- **Areas first**: the graph and brain open on the 11 areas only; tap one to open its branches (tap again to close),
-  the map glides there (and zooms out just enough on a phone). Fewer than 10 branches visible → all shown. "All branches" button to see everything.
-- **Show slider** (words, no numbers): Everything → Any interest → Want to try and up → Clear yes → Love it only.
-  Order confirmed by the owner: Love it > Yes / Do it now > Want to try > Curious / Fantasy / Maybe / Tried.
-- **Stronger difference** between warm and cool answers: glow size/brightness and path width follow the words picked.
-- **Smoother**: no more jump after a pinch, proportional wheel/trackpad zoom, one redraw per frame, cheaper glow.
-- Demos are now **Sub / Dom / Switch** (leaning, not "very"): ~3 "Love it" each, so maps are about half lit.
-- Graph code split into its own files + `docs/modules/graph.md` (one card to read for graph questions).
-
-## 0.7.3-beta — 2026-11-30 (repo cleanup, no app change)
-- Backup branch `archive/backups`: main at 0.7.2 + the 5 old branches' tips (nothing lost).
-- Removed from `main` (kept on the backup branch): `archive/` (v0.1 prototype, old reviews), `docs/beta/HANDOFF.md`,
-  stray `tests/hardening_smoke.py.patch` and `tools/.shot.css`. Older changelog moved to `docs/history/`.
-- `CLAUDE.md`: one preview link, "small" vs "feature" finish, backup notes.
 

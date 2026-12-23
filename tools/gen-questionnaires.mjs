@@ -107,9 +107,9 @@ writeFileSync(`${OUT}/beta-v1.md`, bq);
 console.log(`wrote ${OUT}/beta-v1.md`);
 
 // ---- Toolkit + library (0.8.0): readable copies for owner / educator review ----
-const { LIBRARY, LIBRARY_AREAS } = await import('../js/data/library-v1.js');
+const { LIBRARY, LIBRARY_AREAS } = await import('../js/beta/toolkit/registry.js');
 const { TOOLS, PHASES, KIT_ITEMS, SCRIPTS, EMERGENCY } = await import('../js/data/toolkit-v1.js');
-let lib = `# Library v1 (provisional)\n\n<!-- Generated from js/data/library-v1.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n${LIBRARY.length} articles. Review wording, facts and sources before production claims.\n`;
+let lib = `# Library (provisional)\n\n<!-- Generated from js/data/library-v1.js + library-v2.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n${LIBRARY.length} articles. Review wording, facts and sources before production claims.\n`;
 for (const ar of LIBRARY_AREAS) {
   lib += `\n## ${ar.label}\n`;
   for (const a of LIBRARY.filter(x => x.area === ar.id)) {
@@ -118,7 +118,7 @@ for (const ar of LIBRARY_AREAS) {
     lib += `\nSources: ${a.sources.map(s => `[${s.t}](${s.u})`).join(' · ')}\n`;
   }
 }
-writeFileSync(`${OUT}/library-v1.md`, lib);
+writeFileSync(`${OUT}/library.md`, lib);
 let tkd = `# Toolkit v1 (provisional)\n\n<!-- Generated from js/data/toolkit-v1.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n20 tools on the scene cycle. Options marked ⚠ show a "things to consider" note when picked.\n`;
 for (const p of PHASES) {
   tkd += `\n## ${p.label}\n\n${p.blurb}\n`;
@@ -135,4 +135,16 @@ tkd += `\n## Safety kit rules\n\n${KIT_ITEMS.map(k => `- ${k.label}${k.always ? 
 tkd += `\n## Words to say\n${SCRIPTS.map(s => `\n### ${s.label}\n\n${s.lines.map(l => `- ${l}`).join('\n')}`).join('\n')}\n`;
 tkd += `\n## Something's wrong\n${EMERGENCY.map(e => `\n### ${e.title}\n\n${e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`).join('\n')}\n`;
 writeFileSync(`${OUT}/toolkit-v1.md`, tkd);
-console.log(`wrote ${OUT}/library-v1.md, ${OUT}/toolkit-v1.md`);
+console.log(`wrote ${OUT}/library.md, ${OUT}/toolkit-v1.md`);
+
+// ---- Tutorial + example journeys + roots (0.9.0) ----
+const { TUTORIAL } = await import('../js/data/tutorial-v1.js');
+const { JOURNEYS } = await import('../js/data/journeys-v1.js');
+const { ROOTS } = await import('../js/data/roots-v1.js');
+let tj = `# Tutorial, example journeys and why-roots (provisional)\n\n<!-- Generated from js/data/{tutorial,journeys,roots}-v1.js by tools/gen-questionnaires.mjs — do not edit by hand. -->\n\n## Tutorial (${TUTORIAL.length} chapters)\n`;
+TUTORIAL.forEach((c, i) => { tj += `\n### ${i + 1}. ${c.title} (${c.minutes} min)\n\n${c.body.map(p => `- ${p}`).join('\n')}\n`; });
+tj += `\n## Example journeys (fictional, ${JOURNEYS.length})\n`;
+for (const j of JOURNEYS) tj += `\n### ${j.name} (${j.pronouns}, ${j.age}) — ${j.tagline}\n\n${j.story.map((s, i) => `${i + 1}. **${s.title}** — ${s.text}`).join('\n')}\n`;
+tj += `\n## Why-roots (Tree view, ${ROOTS.length})\n\n${ROOTS.map(r => `- **${r.label}** — ${r.line} _${r.research}_`).join('\n')}\n`;
+writeFileSync(`${OUT}/tutorial-journeys-roots.md`, tj);
+console.log(`wrote ${OUT}/tutorial-journeys-roots.md`);
