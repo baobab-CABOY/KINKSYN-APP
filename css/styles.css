@@ -112,3 +112,12 @@ html, body {
 #helpModal{z-index:70}
 #headerControls button{white-space:nowrap}
 @media (max-width:430px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}
+
+/* Plain action buttons / inputs (backup, front door, hide) */
+.act-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#f4f4f5;font-size:.875rem;font-weight:600}
+.act-btn:hover{background:rgba(255,255,255,.12)}
+.act-main{background:#0d9488;border-color:#14b8a6;color:#fff}
+.act-main:hover{background:#0f766e}
+.act-input{display:block;width:100%;min-height:44px;padding:0 .875rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.6);color:#fff;font-size:1rem}
+#backupSection summary::before{content:"+";margin-right:.5rem;font-weight:700}
+#backupSection details[open] summary::before{content:"–"}

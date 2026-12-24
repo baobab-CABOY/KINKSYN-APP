@@ -88,10 +88,9 @@ export const vaultMethods = {
     return this.ephemeralProfile ? this.ephemeralProfile.stash : this.profile;
   },
 
-  async writeVaultNow(customPassphrase = undefined) {
-    const generation = this.vaultGeneration || 0;
-    const passToUse = customPassphrase !== undefined ? customPassphrase : this.vaultPassphrase;
-    const payload = {
+  // Everything that belongs on disk (also the content of a backup file, see backup.js).
+  vaultPayload() {
+    return {
       ...(this.vaultExtras || {}),
       schemaVersion: VAULT_SCHEMA_VERSION,
       beta: this.betaDemo ? this.betaDemo.stash.beta : this.beta, // a demo is never written
@@ -102,6 +101,12 @@ export const vaultMethods = {
       savedPartners: this.savedPartners,
       updatedAt: Date.now()
     };
+  },
+
+  async writeVaultNow(customPassphrase = undefined) {
+    const generation = this.vaultGeneration || 0;
+    const passToUse = customPassphrase !== undefined ? customPassphrase : this.vaultPassphrase;
+    const payload = this.vaultPayload();
 
     try {
       if (passToUse && passToUse.trim().length > 0 && window.crypto?.subtle) {
@@ -116,6 +121,7 @@ export const vaultMethods = {
         this.vaultPassphrase = null;
         this.vaultStatus = 'unlocked';
       }
+      this.protectStorage?.();
       this.renderHeader();
     } catch (err) {
       console.error('Vault save error:', err);
@@ -125,11 +131,13 @@ export const vaultMethods = {
 
   async unlockVaultWithPassphrase(passphrase) {
     let data;
+    let oldKey = false;
     try {
       const raw = localStorage.getItem(VAULT_STORAGE_KEY);
       if (!raw) return false;
       const envelope = JSON.parse(raw);
       data = await vaultCrypto.decryptPayload(envelope, String(passphrase || '').trim());
+      oldKey = envelope.iter === undefined;
     } catch (e) {
       this.showToast('Incorrect passphrase — decryption failed');
       return false;
@@ -152,6 +160,7 @@ export const vaultMethods = {
     this.pendingViewAfterUnlock = null;
     this.render();
     this.showToast('Encrypted local vault unlocked');
+    if (oldKey) this.persistVault(); // re-save with the stronger key settings
     return true;
   },
 
@@ -187,6 +196,7 @@ export const vaultMethods = {
     // Order matters: clear memory, invalidate in-flight writes, remove, wait for them, remove again.
     localStorage.removeItem(VAULT_STORAGE_KEY);
     this.vaultPassphrase = null;
+    vaultCrypto.forgetKey();
     this.vaultStatus = 'empty';
     // Clear in-memory copies too, so a later edit can't silently re-save wiped data.
     this.ephemeralProfile = null;
@@ -292,9 +302,10 @@ export const vaultMethods = {
           </div>
           <div class="pt-2 border-t border-white/[0.06] flex justify-between items-center">
             <span class="text-[11px] text-zinc-500">Forgot passphrase? It cannot be recovered; the data can only be reset.</span>
-            <button type="button" onclick="app.wipeLocalVault()" class="text-[11px] font-mono text-rose-400 hover:underline">Reset Vault</button>
+            <button type="button" onclick="app.askWipe()" class="text-[11px] font-mono text-rose-400 hover:underline">Reset Vault</button>
           </div>
         </div>
+        ${this.renderBackupSection()}
       `;
       return;
     }
@@ -320,6 +331,8 @@ export const vaultMethods = {
         </div>
         ${encrypted ? `<div class="text-right"><button type="button" onclick="app.vaultRemoveEncryption()" class="text-[11px] font-mono text-amber-300 hover:underline">Remove encryption…</button></div>` : ''}
       </div>
+
+      ${this.renderBackupSection()}
 
       <!-- Time-Lapse Evolution Snapshots -->
       <div class="p-3.5 rounded-xl bg-black/45 border border-white/[0.08] space-y-3">
@@ -359,7 +372,7 @@ export const vaultMethods = {
       <!-- Wipe Option -->
       <div class="flex items-center justify-between pt-1 text-[11px] font-mono text-zinc-500">
         <span>Journal Entries Stored: ${this.journalEntries.length} · Saved Partners: ${this.savedPartners.length}</span>
-        <button type="button" onclick="app.wipeLocalVault()" class="text-rose-400 hover:underline">Wipe Local Data</button>
+        <button type="button" onclick="app.askWipe()" class="text-rose-400 hover:underline">Wipe Local Data</button>
       </div>
     `;
   },
