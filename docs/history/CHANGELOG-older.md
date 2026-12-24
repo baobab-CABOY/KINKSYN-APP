@@ -2,6 +2,17 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.8.0-beta — 2026-12-10 (Toolkit + Library: the scene cycle)
+- **Toolkit**: 20 private tools on one cycle (learn → meet → talk → prepare → play → care → reflect): search everything,
+  risk lens, skill path, who-is-it-for, green & red flags, safe call, signals card (full screen), body map, health card,
+  words to say, dynamic agreement, scene plan (+ kit, risks), ready-to-play check, safety kit, "something's wrong",
+  aftercare plan, drop watch, debrief, limits review, repair log. Data in `betaPrivate.toolkit`; no scores.
+- **Library**: 24 short sourced articles (consent frameworks, drop research, rope/impact/breath safety, kink vs abuse,
+  consent violations, Canadian law, first aid, community, privacy, disability…), linked to tools, concepts and acts.
+- Connected: checklist "learn" → risk lens; map detail → articles; Negotiate → "Plan this scene"; SNAP_08 "Prepare a
+  conversation" / "Explore community" now have destinations. Import/export/delete include the toolkit.
+- Research + gap analysis: `docs/TOOLKIT.md`. Tests: +16 unit, new `toolkit_smoke.py` (38 checks).
+
 ## 0.7.4-beta — 2026-11-30 (2D graph + 3D brain review)
 - **Areas first**: the graph and brain open on the 11 areas only; tap one to open its branches (tap again to close),
   the map glides there (and zooms out just enough on a phone). Fewer than 10 branches visible → all shown. "All branches" button to see everything.

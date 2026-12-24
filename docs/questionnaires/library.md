@@ -486,11 +486,12 @@ Pressure on the neck or restricting breathing is the activity medical researcher
 - Brain-imaging research found differences in brain activity in young women who had been choked often and recently.
 - Many people were choked without being asked first. Consent to sex is not consent to choking.
 - In Canada, activity that leads to unconsciousness cannot be consented to in advance (R v JA).
-- Safer ways to explore the same feelings (surrender, intensity, being held): hand resting on the collarbone without pressure, holding wrists, breath-holding games where the person controls their own breath, verbal dominance.
+- After any neck pressure: a changed voice, trouble swallowing, neck pain, a lasting headache, vision changes, confusion or vomiting means emergency care. Signs can start hours or days later, with no marks. Someone should stay with the person for 24 hours.
+- Lower-risk ways to explore the same feelings (surrender, intensity, being held): hand resting on the collarbone without pressure, holding wrists, breath-holding games where the person controls their own breath, verbal dominance.
 
 - Myth: Pressing on the sides of the neck instead of the windpipe is safe. — That is the blood-flow route to the brain; it is not a safe alternative.
 
-Sources: [Herbenick et al.: choking/strangulation during sex (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9333342) · [Huibregtse et al. (2022) Sexual choking and fMRI working memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC9201570) · [Herbenick et al.: young women's experiences with choking during sex](https://pmc.ncbi.nlm.nih.gov/articles/PMC8579901)
+Sources: [Herbenick et al.: choking/strangulation during sex (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9333342) · [Huibregtse et al. (2022) Sexual choking and fMRI working memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC9201570) · [Herbenick et al.: young women's experiences with choking during sex](https://pmc.ncbi.nlm.nih.gov/articles/PMC8579901) · [Training Institute on Strangulation Prevention: Assessment card](https://nurturing-nonviolence-rccf.sydney.edu.au/wp-content/uploads/2022/04/Strangulation-Assessment-Card-v10.12.18.pdf)
 
 ### Edge play: what makes it "edge" and how people learn it `LIB_EDGE`
 
@@ -529,9 +530,9 @@ Sources: [SexInfo Online (UCSB): A guide to safe BDSM practices](https://sexinfo
 Most scene problems are small. A few are emergencies. Knowing which is which, and having taken a real first-aid course, is part of being prepared.
 
 - Emergency number: 911 in Canada and the US, 112 in the EU. Know the address where you are playing.
-- Fainting or feeling faint: stop, release restraints, lie the person down with legs raised if comfortable, give water once fully alert. If they do not wake quickly, call emergency services.
+- Fainting or feeling faint: stop, release restraints, lie the person flat, loosen tight clothing, give water only once fully alert. If they do not wake quickly, call emergency services.
 - Unresponsive but breathing: call emergency services, keep checking breathing; first-aid courses teach the recovery position (guidance has changed over the years, so learn the current version).
-- Not breathing normally: call emergency services and start CPR if trained.
+- Not breathing normally: call emergency services and start CPR. Untrained people can give chest compressions only; the operator guides you.
 - Numbness, tingling or weakness after rope: release immediately, do not re-tie that limb that day, see a doctor if it does not resolve within hours.
 - Burns (wax, fire): cool running water for about 20 minutes, no ice, no butter.
 - Panic or flashbacks: stop the scene, drop the role, lower stimulation, use the person's name, ask what they need.
@@ -539,7 +540,7 @@ Most scene problems are small. A few are emergencies. Knowing which is which, an
 
 - Myth: Put ice on a burn. — Cool running water is the current advice; ice can damage the skin more.
 
-Sources: [American Red Cross: Fainting](https://redcross.org/take-a-class/resources/learn-first-aid/fainting) · [NHS: Recovery position](https://www.nhs.uk/conditions/first-aid/recovery-position/) · [Canadian Red Cross: First aid facts over myths](https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/first-aid-safety/facts-over-myths)
+Sources: [American Red Cross: Fainting](https://redcross.org/take-a-class/resources/learn-first-aid/fainting) · [Canadian Red Cross: Compression-only CPR](https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/compression-only-cpr) · [NHS: Recovery position](https://www.nhs.uk/conditions/first-aid/recovery-position/) · [Canadian Red Cross: First aid facts over myths](https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/first-aid-safety/facts-over-myths)
 
 ## Mind & feelings
 
