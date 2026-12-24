@@ -177,7 +177,7 @@ html, body {
 .orbit-tail { fill: none; stroke: #c4b5fd; stroke-width: .5; stroke-linecap: round; opacity: .55; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 .is-still .orbit-light { animation-play-state: paused; }
-.home-brain { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.home-brain { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .home-brain canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .home-brain img { width: 60%; opacity: .8; }
 .moon-btn { position: absolute; width: 31cqw; margin-top: -6.6cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; transition: filter .3s; border-radius: 1rem; }
