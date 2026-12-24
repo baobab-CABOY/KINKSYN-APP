@@ -1,0 +1,87 @@
+"""Trust suite: Help everywhere (more added per step). Run: python3 tests/trust_smoke.py   Synthetic data only."""
+import functools, os, http.server, socketserver, sys, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+PORT = int(os.environ.get("KINK_PORT", "8779"))
+KEY = 'synapse_v4_vault'
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def main():
+    socketserver.TCPServer.allow_reuse_address = True
+    httpd = socketserver.TCPServer(("127.0.0.1", PORT), functools.partial(QuietHandler, directory=str(ROOT)))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{PORT}/index.html"
+    errors, steps = [], []
+
+    def ok(name, cond):
+        steps.append(("PASS" if cond else "FAIL", name))
+
+    def open_page(browser, hash_part="", ctx=None):
+        context = ctx or browser.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True)
+        page = context.new_page()
+        page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(("http://127.0.0.1", "blob:", "data:")) else r.abort())
+        page.goto(url + hash_part)
+        page.wait_for_function("window.app && app.view")
+        return page
+
+    def enter(page, route="home"):
+        page.evaluate(f"app.openBeta('{route}')")
+        page.wait_for_function("app.view === 'beta'")
+        if page.locator("#betaAgeCheck").count():
+            page.check("#betaAgeCheck")
+            page.evaluate("app.betaConfirmAge()")
+
+    def help_check(page, name):
+        page.locator("#helpBtn").click()
+        page.wait_for_timeout(60)
+        good = page.locator("#helpModal").is_visible() and page.locator('#helpModal a[href="tel:911"]').is_visible()
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(60)
+        ok(f"help in one tap: {name}", good and not page.locator("#helpModal").is_visible())
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = open_page(browser)
+
+        # ---- Help everywhere ------------------------------------------------
+        help_check(page, "first screen, before any 18+ check")
+        page.locator("#helpBtn").click()
+        page.evaluate("app.helpGo('body')")
+        ok("help shows all emergency cards", page.locator("#helpModal [data-emergency]").count() >= 14)
+        page.evaluate("app.helpGo('distress')")
+        ok("distress: 9-8-8 by call and text, other countries", page.locator('#helpModal a[href="tel:988"]').count() == 1
+           and page.locator('#helpModal a[href="sms:988"]').count() == 1 and page.locator('#helpModal a[href="https://findahelpline.com"]').count() == 1)
+        page.evaluate("app.helpGo('unsafe')")
+        ok("not safe with someone: lines + phone warning", page.locator('#helpModal a[href="tel:18003639010"]').count() == 1
+           and "check your phone" in page.locator("#helpModal").inner_text())
+        ok("opening help stores nothing", page.evaluate(f"localStorage.getItem('{KEY}')") is None)
+        page.keyboard.press("Escape")
+        enter(page)
+        for r in ["home", "snapshot", "deep", "checklist", "archetypes", "negotiate", "toolkit", "library", "journeys", "tutorial", "map", "data"]:
+            page.evaluate(f"app.betaGo('{r}')")
+            help_check(page, r)
+        ok("no sideways scroll at 320 px", (page.set_viewport_size({"width": 320, "height": 640}), page.evaluate("app.goHome()"),
+           page.evaluate("document.documentElement.scrollWidth <= innerWidth"))[-1])
+
+        browser.close()
+    httpd.shutdown()
+    for s, n in steps:
+        if s == "FAIL":
+            print("FAIL", n)
+    for e in errors:
+        print("ERROR", e)
+    bad = [s for s in steps if s[0] == "FAIL"]
+    print(f"RESULT: {'OK' if not bad and not errors else 'FAIL'} ({len(steps)} checks, {len(errors)} errors)")
+    sys.exit(1 if bad or errors else 0)
+
+
+if __name__ == "__main__":
+    main()

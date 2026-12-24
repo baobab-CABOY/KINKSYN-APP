@@ -30,3 +30,4 @@ jobs:
           python3 tests/negotiation_smoke.py
           python3 tests/toolkit_smoke.py
           python3 tests/journeys_smoke.py
+          python3 tests/trust_smoke.py

@@ -17,14 +17,15 @@
       <button type="button" onclick="app.goHome()" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
         <img src="assets/logo.png" alt="" class="w-8 h-8 drop-shadow-[0_0_8px_rgba(168,85,247,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(168,85,247,0.8)] transition" />
         <div class="flex items-baseline">
-          <span class="font-mono font-semibold tracking-wider text-sm text-zinc-100">KINKSYS</span>
+          <span class="brand-name font-mono font-semibold tracking-wider text-sm text-zinc-100">KINKSYS</span>
           <span class="hidden sm:inline font-mono text-[10px] text-teal-400 ml-1.5 px-1.5 py-0.5 rounded bg-teal-500/10 border border-teal-500/25">map your kinks</span>
         </div>
       </button>
 
-      <div id="headerControls" class="flex items-center gap-1.5 sm:gap-2">
+      <div id="headerControls" class="ml-auto flex items-center gap-1.5 sm:gap-2">
         <!-- Populated dynamically -->
       </div>
+      <button type="button" id="helpBtn" onclick="app.openHelp()" class="help-btn">Help</button>
     </div>
   </header>
 
@@ -37,6 +38,17 @@
 
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col items-center sm:items-end gap-2 pointer-events-none"></div>
+
+  <!-- Help: every screen, before the 18+ check, also with a locked vault (js/features/help.js) -->
+  <div id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-white/10 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-white/[0.08]">
+        <h3 id="helpModalTitle" class="text-lg font-semibold text-white">Help</h3>
+        <button type="button" onclick="app.closeModal('helpModal')" aria-label="Close help" class="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition"><svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div id="helpModalBody" class="space-y-3 mt-4"></div>
+    </div>
+  </div>
 
   <!-- Local-First Encrypted Vault & Time-Lapse Snapshots Modal -->
   <div id="vaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">

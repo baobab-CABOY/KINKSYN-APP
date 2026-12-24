@@ -57,7 +57,7 @@ export const betaNegotiationCardsView = {
       <div class="max-w-3xl mx-auto space-y-3">
         <div class="flex flex-wrap gap-2 justify-between items-center">
           <span class="font-mono text-[11px] text-zinc-400">About ${esc(card.name)} — for ${esc(card.partner)}</span>
-          <span class="flex gap-2">${button(`Show ${other.name}'s card`, `app.negoCardFull('${other.who}')`)}${button('Close', 'app.negoCardFull(null)', 'primary')}</span>
+          <span class="flex gap-2">${button(`Show ${other.name}'s card`, `app.negoCardFull('${other.who}')`)}${button('Close', 'app.negoCardFull(null)', 'primary')}<button type="button" onclick="app.openHelp()" class="help-btn">Help</button></span>
         </div>
         ${renderCard(card, { big: true })}
         <p class="text-center text-xs text-zinc-500">Anyone can stop at any time. The card is a reminder, not permission.</p>
