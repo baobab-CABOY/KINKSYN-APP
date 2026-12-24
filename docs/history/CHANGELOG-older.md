@@ -2,6 +2,11 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.1-beta — 2026-12-23 (Honest sharing)
+- Links and the one-pager image now ask "Include my hard limits?" every time; nothing is made before you answer.
+- Left out = the link holds no limits and no zero answers, and the other person reads "Limits were not included. Ask before you play."
+- Home page and image wording corrected ("Hard limits stay on your device", "ZERO-KNOWLEDGE" were not true). Old links still open.
+
 ## 0.9.0-beta — 2026-12-11 (Examples, tutorial, tree, 31 more articles)
 - **Example journeys**: 10 fictional people (newcomer, rope pair, D/s couple, brat, organiser, older sensual top,
   wheelchair-using pup, CNC-as-fantasy…) to follow step by step; each step opens the real page with their data. Never saved.

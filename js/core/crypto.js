@@ -20,8 +20,24 @@ export function base64ToBytes(b64) {
   return out;
 }
 
+// Rounds of PBKDF2-SHA-256 for new saves (OWASP advice, 2023+). The number is stored with the data, so vaults and
+// files made with the old 100,000 (no `iter` field) still open and are upgraded on their next save.
+export const KDF_ITERATIONS = 600000;
+export const KDF_LEGACY = 100000;
+const kdfRounds = envelope => {
+  if (envelope.iter === undefined) return KDF_LEGACY;
+  const n = Number(envelope.iter);
+  if (!Number.isInteger(n) || n < KDF_LEGACY || n > 5000000) throw new Error('Unsupported key settings');
+  return n;
+};
+// 600,000 rounds take a moment on phones, and the app saves after every tap. The key (not extractable) and its salt
+// are kept in memory while the passphrase stays the same; every save still gets a fresh random IV.
+let session = null; // { pass, salt, key }
+
 export const vaultCrypto = {
-  async deriveKey(passphrase, saltBytes) {
+  forgetKey() { session = null; },
+
+  async deriveKey(passphrase, saltBytes, iterations = KDF_ITERATIONS) {
     const enc = new TextEncoder();
     const keyMaterial = await subtle().importKey(
       'raw',
@@ -34,7 +50,7 @@ export const vaultCrypto = {
       {
         name: 'PBKDF2',
         salt: saltBytes,
-        iterations: 100000,
+        iterations,
         hash: 'SHA-256'
       },
       keyMaterial,
@@ -45,9 +61,12 @@ export const vaultCrypto = {
   },
 
   async encryptPayload(plainObj, passphrase) {
-    const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
+    if (!session || session.pass !== passphrase) {
+      const fresh = globalThis.crypto.getRandomValues(new Uint8Array(16));
+      session = { pass: passphrase, salt: fresh, key: await this.deriveKey(passphrase, fresh) };
+    }
+    const { salt, key } = session;
     const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
-    const key = await this.deriveKey(passphrase, salt);
     const enc = new TextEncoder();
     const cipherBuf = await subtle().encrypt(
       { name: 'AES-GCM', iv },
@@ -56,6 +75,7 @@ export const vaultCrypto = {
     );
     return {
       encrypted: true,
+      iter: KDF_ITERATIONS,
       salt: bytesToBase64(salt),
       iv: bytesToBase64(iv),
       cipher: bytesToBase64(new Uint8Array(cipherBuf))
@@ -66,7 +86,7 @@ export const vaultCrypto = {
     const salt = base64ToBytes(envelope.salt);
     const iv = base64ToBytes(envelope.iv);
     const cipher = base64ToBytes(envelope.cipher);
-    const key = await this.deriveKey(passphrase, salt);
+    const key = await this.deriveKey(passphrase, salt, kdfRounds(envelope));
     const plainBuf = await subtle().decrypt(
       { name: 'AES-GCM', iv },
       key,

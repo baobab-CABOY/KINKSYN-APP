@@ -71,6 +71,67 @@ def main():
         ok("no sideways scroll at 320 px", (page.set_viewport_size({"width": 320, "height": 640}), page.evaluate("app.goHome()"),
            page.evaluate("document.documentElement.scrollWidth <= innerWidth"))[-1])
 
+        # ---- Backup and restore ---------------------------------------------
+        page = open_page(browser)
+        page.evaluate("app.privatePromptEnabled = false")
+        enter(page)
+        page.evaluate('''() => { const ids = app.betaContent.checklistItems ? app.betaContent.checklistItems.slice(0, 3).map(i => i.id) : Object.keys(app.betaContent.checklistById).slice(0, 3);
+            ids.forEach(id => { app.beta.checklist[id] = { interest: 'yes', roles: [], updated_at: '2026-01-01T00:00:00.000Z' }; });
+            app.betaPrivate.notebook = { ...(app.betaPrivate.notebook || {}) }; app.betaPrivate.conceptBoundaries.ACT_IMPACT_PLAY = { status: 'not_disclosed', details: 'synthetic limit', shareable: false, updated_at: '2026-01-01T00:00:00.000Z' };
+            app.beta.tutorial = app.beta.tutorial || { done: [] }; // loading always adds this empty default
+            app.betaSave(); }''')
+        page.wait_for_function(f"localStorage.getItem('{KEY}')")
+        page.evaluate("app.goHome()")
+        ok("home suggests a backup when there is data and none was made", page.locator("[data-backup-nudge]").count() == 1)
+        page.evaluate("app.openVaultModal()")
+        page.fill("#backupPass", "short")
+        page.evaluate("app.backupSave('short')")
+        page.wait_for_timeout(100)
+        ok("short passphrase refused", page.evaluate("!localStorage.getItem('ks_device_prefs')"))
+        with page.expect_download() as dl:
+            page.evaluate("app.backupSave('synthetic-backup-pass')")
+        path = dl.value.path()
+        raw = Path(path).read_text()
+        ok("backup file is unreadable and has a neutral name", "synthetic limit" not in raw and "checklist" not in raw and dl.value.suggested_filename.startswith("synapses-backup-"))
+        before = page.evaluate("(() => { const p = JSON.parse(JSON.stringify(app.vaultPayload())); delete p.updatedAt; return JSON.stringify(p); })()")
+        page.evaluate("() => { app.askWipe(); }")
+        page.wait_for_selector('#inpageDialog [data-choice="cancel"]')
+        page.click('#inpageDialog [data-choice="cancel"]')
+        ok("wipe asks first", page.evaluate(f"localStorage.getItem('{KEY}') !== null"))
+        page.evaluate("() => { app.askWipe(); }")
+        page.click('#inpageDialog [data-choice="wipe"]')
+        page.wait_for_timeout(300)
+        ok("wipe then removes everything", page.evaluate(f"localStorage.getItem('{KEY}') === null && localStorage.getItem('ks_device_prefs') === null"))
+        page.evaluate("app.openVaultModal(); document.querySelectorAll('#backupSection details').forEach(d => d.open = true)")
+        page.set_input_files("#restoreFile", path)
+        page.fill("#restorePass", "wrong-passphrase")
+        page.evaluate("() => { app.backupCheck(); }")
+        page.wait_for_function("/Wrong passphrase/.test(document.getElementById('restoreMsg').textContent)")
+        ok("wrong passphrase changes nothing", page.evaluate(f"localStorage.getItem('{KEY}') === null"))
+        page.fill("#restorePass", "synthetic-backup-pass")
+        page.evaluate("() => { app.backupCheck(); }")
+        page.wait_for_selector('#inpageDialog [data-choice="go"]')
+        page.click('#inpageDialog [data-choice="go"]')
+        page.wait_for_function(f"localStorage.getItem('{KEY}') && app.view === 'landing' && app.vaultPassphrase")
+        after = page.evaluate("(() => { const p = JSON.parse(JSON.stringify(app.vaultPayload())); delete p.updatedAt; return JSON.stringify(p); })()")
+        ok("backup, erase, restore gives identical data", before == after)
+        ok("restored vault is encrypted with 600,000 rounds", page.evaluate(f"(e => e.encrypted && e.iter === 600000)(JSON.parse(localStorage.getItem('{KEY}')))"))
+
+        # Vault written by 0.9.x (100,000 rounds, no iter field) opens and is upgraded.
+        page.evaluate('''async () => { const { vaultCrypto, bytesToBase64 } = await import('./js/core/crypto.js');
+            const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await vaultCrypto.deriveKey('old-pass', salt, 100000);
+            const c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(app.vaultPayload())));
+            localStorage.setItem('%s', JSON.stringify({ encrypted: true, salt: bytesToBase64(salt), iv: bytesToBase64(iv), cipher: bytesToBase64(new Uint8Array(c)) })); }''' % KEY)
+        page.reload()
+        page.wait_for_function("window.app && app.vaultStatus === 'locked'")
+        with page.expect_download() as dl:
+            page.evaluate("app.backupSave()")
+        ok("a locked vault can be backed up as it is", '"envelope"' in Path(dl.value.path()).read_text())
+        page.evaluate("app.unlockVaultWithPassphrase('old-pass')")
+        page.wait_for_function(f"JSON.parse(localStorage.getItem('{KEY}')).iter === 600000")
+        ok("old vault opens and is upgraded", page.evaluate("Object.keys(app.beta.checklist).length === 3"))
+
         browser.close()
     httpd.shutdown()
     for s, n in steps:

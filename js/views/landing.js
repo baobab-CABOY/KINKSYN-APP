@@ -17,6 +17,8 @@ export const landingView = {
             </p>
           </div>
 
+          ${this.renderBackupNudge()}
+
           ${this.sharedPartnerPending ? `
           <div role="status" class="text-left glass-panel rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.06] space-y-2">
             <div class="text-sm font-semibold text-amber-100">A shared partner map was opened</div>
