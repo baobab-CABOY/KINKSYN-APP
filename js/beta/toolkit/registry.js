@@ -6,7 +6,7 @@ import { LIBRARY_V2, LIBRARY_AREAS_V2 } from '../../data/library-v2.js';
 // One library: v1 (0.8.0, 24 articles) + v2 (0.9.0, research & practices). Order = reading order.
 export const LIBRARY = [...LIB_V1, ...LIBRARY_V2];
 export const LIBRARY_AREAS = [...AREAS_V1.slice(0, 1), ...LIBRARY_AREAS_V2, ...AREAS_V1.slice(1)];
-import { TOOLS, PHASES, KIT_ITEMS, RISK_NOTES, ITEM_RISK_NOTES, SCRIPTS, EMERGENCY } from '../../data/toolkit-v1.js';
+import { TOOLS, PHASES, KIT_ITEMS, RISK_NOTES, ITEM_RISK_NOTES, SCRIPTS, EMERGENCY, EMERGENCY_CHECKED, EMERGENCY_STATUS } from '../../data/toolkit-v1.js';
 import { SAFETY_NOTES } from '../../data/negotiation-v1.js';
 import { ROOTS } from '../../data/roots-v1.js';
 
@@ -14,7 +14,7 @@ export const articleById = Object.fromEntries(LIBRARY.map(a => [a.id, a]));
 export const toolById = Object.fromEntries(TOOLS.map(t => [t.id, t]));
 export const phaseById = Object.fromEntries(PHASES.map(p => [p.id, p]));
 export const toolsInPhase = (phaseId) => TOOLS.filter(t => t.phase === phaseId);
-export { TOOLS, PHASES, SCRIPTS, EMERGENCY };
+export { TOOLS, PHASES, SCRIPTS, EMERGENCY, EMERGENCY_CHECKED, EMERGENCY_STATUS };
 
 // ---- integrity (unit-tested) ------------------------------------------------
 export function validateRegistry(content = null) {

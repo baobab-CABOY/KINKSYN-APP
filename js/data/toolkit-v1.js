@@ -420,51 +420,7 @@ export const SCRIPTS = [
   ] }
 ];
 
-export const EMERGENCY = [
-  { id: 'E_CALL', title: 'Not responding, or not breathing normally', urgent: true, steps: [
-    'Call 911 (Canada / US) or 112 (EU) now. Say where you are.',
-    'Release everything: cut rope, unlock, remove gags and hoods.',
-    'Check breathing. If not breathing normally and you are trained, start CPR.',
-    'If breathing: stay with them, keep checking, keep them warm.'
-  ] },
-  { id: 'E_FAINT', title: 'Fainted or feels faint', steps: [
-    'Stop the scene and release restraints.',
-    'Lie them down; raise the legs if comfortable.',
-    'When fully alert: water and something sweet. No standing up fast.',
-    'Does not wake within a minute, hit their head, or faints again → call emergency services.'
-  ] },
-  { id: 'E_NERVE', title: 'Numbness, tingling or weakness (rope, cuffs)', steps: [
-    'Release that limb now; don\'t finish the tie.',
-    'Test: spread fingers, make a fist, bend the wrist back.',
-    'No more restraint on that limb today.',
-    'Not back to normal within a few hours, or weakness → see a doctor.'
-  ] },
-  { id: 'E_PANIC', title: 'Panic, crying, flashback, frozen', steps: [
-    'Stop. Drop the role. Use their real name.',
-    'Lower stimulation: lights up, gag and blindfold off, space if they want it.',
-    'Ask simple questions: "Do you want me close or a bit back?"',
-    'Stay until they are back; talk about it later, not now.'
-  ] },
-  { id: 'E_BREATH', title: 'Trouble breathing', steps: [
-    'Remove anything on or near the face, neck or chest at once.',
-    'Sit them up. Use their inhaler if they have one.',
-    'Not improving fast → call emergency services.'
-  ] },
-  { id: 'E_BURN', title: 'Burn (wax, fire, friction)', steps: [
-    'Cool running water for about 20 minutes. No ice, no butter.',
-    'Cover loosely with clean non-stick dressing.',
-    'Large, deep, blistered or on face / genitals → medical care.'
-  ] },
-  { id: 'E_BLEED', title: 'Bleeding', steps: [
-    'Gloves on. Firm pressure with clean gauze.',
-    'Keep pressure; raise the area if possible.',
-    'Won\'t stop after 10 minutes, or deep → medical care.'
-  ] },
-  { id: 'E_STUCK', title: 'Can\'t release a lock or knot', steps: [
-    'Cut with safety shears; don\'t struggle with knots.',
-    'No key and a locked device → stay calm, call a locksmith or emergency services; don\'t force it.'
-  ] }
-];
+export { EMERGENCY, EMERGENCY_CHECKED, EMERGENCY_STATUS } from './emergency-v1.js';
 
 // Body map zones (front / back). `care` = commonly avoided for impact or pressure (shown as a hint, not a rule).
 export const BODY_ZONES = [

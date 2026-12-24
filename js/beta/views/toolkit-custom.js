@@ -2,7 +2,7 @@
 // Reads static content + this.beta (checklist answers) + betaPrivate.toolkit. Writes only through toolkit actions.
 import { esc, card, button } from './ui-kit.js';
 import { pill, linkBtn } from './toolkit-view.js';
-import { searchAll, riskFor, skillItems, kitFor, planItems, limitsReview, suggestedItems, toolById, SCRIPTS, EMERGENCY } from '../toolkit/registry.js';
+import { searchAll, riskFor, skillItems, kitFor, planItems, limitsReview, suggestedItems, toolById, SCRIPTS, EMERGENCY, EMERGENCY_CHECKED, EMERGENCY_STATUS } from '../toolkit/registry.js';
 import { BODY_ZONES, ZONE_STATES } from '../../data/toolkit-v1.js';
 
 const inputCls = 'w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-purple-400';
@@ -148,14 +148,21 @@ export const betaToolkitCustomView = {
       <div class="flex flex-wrap items-center gap-x-3 px-1"><span class="text-[11px] text-zinc-500">Connected:</span>${linkBtn('First aid basics', "app.libOpen('LIB_FIRSTAID')")}${linkBtn('Something\'s wrong', "app.tkOpen('TL_EMERGENCY')")}</div>`;
   },
 
+  // Shared with the Help window (js/features/help.js).
+  renderEmergencyCards() {
+    return EMERGENCY.map(e => card(`<details data-emergency="${e.id}"><summary class="cursor-pointer text-sm font-semibold ${e.urgent ? 'text-rose-200' : 'text-white'} min-h-[44px] flex items-center gap-2"><span aria-hidden="true">${e.urgent ? '!' : '›'}</span>${esc(e.title)}</summary>
+        <ol class="list-decimal pl-5 mt-2 space-y-1.5 text-sm text-zinc-100 leading-relaxed">${e.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        ${e.sources.length ? `<p class="mt-3 text-xs text-zinc-400">Sources, opened ${EMERGENCY_CHECKED}: ${e.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" class="underline">${esc(s.t)}</a>`).join(' · ')}</p>` : '<p class="mt-3 text-xs text-zinc-400">Practical advice, no medical source.</p>'}</details>`)).join('')
+      + `<p class="text-xs text-zinc-400 px-1">${esc(EMERGENCY_STATUS)}</p>`;
+  },
+
   renderTkEmergency() {
     const health = this.tk().cards.TL_HEALTH?.fields || {};
     return `<div class="space-y-3" data-tk-emergency>
       ${card(`<p class="text-sm text-rose-100 font-semibold">Emergency: call 911 (Canada / US) or 112 (EU). Say the address.</p>
         <p class="text-xs text-zinc-400 mt-1">These steps are reminders, not training. A certified first-aid & CPR course is the real preparation.</p>
         ${health.contact ? `<p class="text-xs text-zinc-200 mt-2">Emergency contact from your health card: ${esc(health.contact)}</p>` : ''}`, 'border-rose-400/50')}
-      ${EMERGENCY.map(e => card(`<details ${e.urgent ? 'open' : ''}><summary class="cursor-pointer text-sm font-semibold ${e.urgent ? 'text-rose-200' : 'text-white'} min-h-[32px]">${esc(e.title)}</summary>
-        <ol class="list-decimal pl-5 mt-2 space-y-1 text-sm text-zinc-200">${e.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>`)).join('')}
+      ${this.renderEmergencyCards()}
       <div class="flex flex-wrap items-center gap-x-3 px-1"><span class="text-[11px] text-zinc-500">Connected:</span>${linkBtn('First aid for play', "app.libOpen('LIB_FIRSTAID')")}${linkBtn('Health card', "app.tkOpen('TL_HEALTH')")}${linkBtn('Signals card', "app.tkOpen('TL_SIGNALS')")}</div>
     </div>`;
   },

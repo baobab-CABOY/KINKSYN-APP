@@ -300,51 +300,130 @@ Private record when something went wrong: what happened, how you feel, what you 
 
 ### Not responding, or not breathing normally
 
-1. Call 911 (Canada / US) or 112 (EU) now. Say where you are.
-2. Release everything: cut rope, unlock, remove gags and hoods.
-3. Check breathing. If not breathing normally and you are trained, start CPR.
-4. If breathing: stay with them, keep checking, keep them warm.
+1. Call 911 (Canada / US) or 112 (EU) now. Put the phone on speaker and say where you are.
+2. Get everything off that stops them breathing: gag, hood, anything on the neck or chest. Cut the rest free.
+3. Not breathing normally: start CPR, even if you were never trained. Push hard and fast in the centre of the chest, about 100 times a minute. The operator will guide you.
+4. If you are trained, add rescue breaths. They matter most when breathing was blocked.
+5. Breathing but not waking: roll them on their side, stay, and keep checking their breathing.
+
+Sources: [Canadian Red Cross: Compression-only CPR](https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/compression-only-cpr) · [American Red Cross: Fainting](https://redcross.org/take-a-class/resources/learn-first-aid/fainting)
+
+### After pressure on the neck (choking, rope, arm, collar)
+
+1. Stop. They do not get neck pressure again, even if they feel fine.
+2. Call 911 now if they passed out, lost bladder or bowel control, had a seizure, or have trouble breathing, speaking, walking or moving one side.
+3. Go to emergency for: a hoarse or changed voice, trouble swallowing, neck pain or swelling, a bad or lasting headache, blurred vision, vomiting, confusion, memory gaps, red dots on the skin or eyes. If pregnant, go in any case.
+4. Injury can be there with no marks, and signs can start hours or days later.
+5. Someone they trust stays with them for the first 24 hours and watches for these signs.
+6. Tell the staff "there was pressure on the neck". They need to know to look for it.
+
+Sources: [Training Institute on Strangulation Prevention: Assessment card](https://nurturing-nonviolence-rccf.sydney.edu.au/wp-content/uploads/2022/04/Strangulation-Assessment-Card-v10.12.18.pdf) · [NYC: Medical care after strangulation](https://www.nyc.gov/assets/endgbv/downloads/pdf/understanding_strangulation_choking.pdf)
+
+### Trouble breathing
+
+1. Take away anything on or near the face, neck or chest at once.
+2. Help them sit up in the position that feels easiest. Use their own inhaler if they have one.
+3. Call emergency services. Don't wait to see, unless it is their usual asthma and the inhaler is clearly helping.
+
+Sources: [MedlinePlus: Breathing difficulties, first aid](https://medlineplus.gov/ency/article/000007.htm) · [British Red Cross: Asthma attack](https://www.redcross.org.uk/first-aid/learn-first-aid/asthma-attack)
+
+### Allergic reaction (latex, food, bites)
+
+1. Swelling of face or throat, trouble breathing, widespread hives, vomiting or feeling faint after contact: treat it as severe.
+2. Use their epinephrine auto-injector right away, then call 911 or your local number.
+3. No better after 5 minutes: give a second dose if there is one.
+4. They go to hospital even if they feel better. It can come back.
+5. Remove the cause, such as latex gloves or condoms.
+
+Sources: [HealthLink BC: Severe allergic reaction](https://www.healthlinkbc.ca/health-library/health-features/severe-allergic-reaction-anaphylaxis) · [Food Allergy Canada: Giving epinephrine](https://foodallergycanada.ca/giving-epinephrine-you-can-do-it)
+
+### Too much alcohol or drugs
+
+1. Can't be woken, slow or stopped breathing, snoring or gurgling, blue or grey lips: call 911 now. Say what they took if you know.
+2. Give naloxone if you have it and opioids are possible. If you aren't sure, give it. No change after 2 to 3 minutes: give another.
+3. Not breathing normally: start CPR.
+4. Breathing: roll them on their side so they can't choke. Never leave them to "sleep it off".
+5. In Canada, the Good Samaritan Drug Overdose Act can protect people who call from simple possession charges.
+
+Sources: [Ontario: 5 steps to respond to an opioid overdose](https://www.ontario.ca/files/2026-02/moh-naloxone-5-step-insert-en-2026-01-26.pdf) · [Canadian Red Cross: Naloxone 101](https://www.redcross.ca/training-and-certification/first-aid-tips-and-resources/first-aid-tips/wellness-and-injury-prevention/naloxone-101-what-it-is-and-how-it-works) · [MyHealth Alberta: Alcohol poisoning](https://myhealth.alberta.ca/Alberta/Pages/alcohol-poisoning.aspx)
+
+### Fall, or a suspension that came down
+
+1. Ask them not to move and to answer out loud. Keep them as you found them, unless they can't breathe there or need CPR.
+2. Call 911 for: pain in head, neck or back; weakness, tingling or numbness; confusion; vomiting; a seizure; blood or fluid from nose or ears; or a fall from higher than their own height.
+3. Loosen or cut only what presses on breathing or blood flow, without bending the neck or back.
+4. Keep them warm and keep talking. No painkillers before a professional has seen them.
+
+Sources: [American Red Cross: Head, neck and spinal injury](https://www.redcross.org/take-a-class/resources/learn-first-aid/head-neck-spinal-injury)
 
 ### Fainted or feels faint
 
-1. Stop the scene and release restraints.
-2. Lie them down; raise the legs if comfortable.
-3. When fully alert: water and something sweet. No standing up fast.
-4. Does not wake within a minute, hit their head, or faints again → call emergency services.
+1. Stop the scene. Bring them down with support and release restraints.
+2. Lay them flat on their back. Loosen tight clothing. If awake, have them cross their legs and tense the muscles.
+3. No standing up fast. Food and water only once fully alert.
+4. Call 911 if they don't wake within a minute, aren't better in 1 to 2 minutes, hit their head, or faint again.
+
+Sources: [American Red Cross: Fainting](https://redcross.org/take-a-class/resources/learn-first-aid/fainting)
 
 ### Numbness, tingling or weakness (rope, cuffs)
 
-1. Release that limb now; don't finish the tie.
+1. Release that limb now. Don't finish the tie.
 2. Test: spread fingers, make a fist, bend the wrist back.
 3. No more restraint on that limb today.
-4. Not back to normal within a few hours, or weakness → see a doctor.
+4. Can't lift the wrist or fingers, or not back to normal within a few hours: see a doctor. Recovery can take months.
+
+Sources: [Cureus 2023: Radial nerve injury in rope bondage](https://pmc.ncbi.nlm.nih.gov/articles/PMC10294117)
+
+### Bleeding
+
+1. Press firmly and steadily on the wound with clean gauze or cloth. Gloves if they are right there.
+2. Blood that spurts, flows without stopping, or fills about half a soda can: call 911.
+3. Keep pressing until it stops or help arrives. Don't lift to look.
+4. Deep, gaping, or from genitals or anus and not stopping: medical care today.
+
+Sources: [American Red Cross: Life-threatening bleeding](https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external)
+
+### Burn (wax, fire, friction, electricity)
+
+1. Cool running water for 20 minutes. No ice, butter or cream.
+2. Take off clothing and jewellery nearby, but nothing that is stuck.
+3. Once cool, lay cling film loosely over it. Don't burst blisters.
+4. Large or deep, on face, genitals or bottom, or from electricity or chemicals: emergency care.
+
+Sources: [NHS: Burns and scalds](https://www.nhs.uk/conditions/burns-and-scalds/)
+
+### Ring that won't come off, or an erection that won't stop
+
+1. A ring that is stuck with swelling, pain, numbness or colour change: go to emergency now. They can cut it.
+2. An erection that lasts more than 2 hours, or more than 1 hour and painful with sickle cell disease: go to emergency.
+3. No ice, no alcohol, no more sex. Don't drive yourself.
+4. They see this often. Waiting is what causes lasting damage.
+
+Sources: [NHS: Priapism](https://www.nhs.uk/conditions/priapism-painful-erections/) · [NHS 111 Wales: Priapism](https://111.wales.nhs.uk/encyclopaedia/p/article/priapism/)
+
+### Something stuck inside
+
+1. Stop trying to pull it out. Digging or tools can push it further or cause injury. No laxatives.
+2. You can't get it out: go to emergency today, and say what it is and when.
+3. Belly pain, bleeding or fever, or it is sharp or broken: go now.
+4. Staff have seen it before. You don't have to explain more than that.
+
+Sources: [CommonSpirit: Object in the rectum](https://www.commonspirit.org/conditions-treatments/object-in-the-rectum)
+
+### Can't release a lock or knot
+
+1. Cut with safety shears. Don't struggle with knots.
+2. No key: stay with them and call a locksmith.
+3. Pain, numbness, swelling or trouble breathing: call emergency services instead.
+
+Sources: practical advice, no medical source
 
 ### Panic, crying, flashback, frozen
 
 1. Stop. Drop the role. Use their real name.
-2. Lower stimulation: lights up, gag and blindfold off, space if they want it.
-3. Ask simple questions: "Do you want me close or a bit back?"
-4. Stay until they are back; talk about it later, not now.
+2. Lower everything: lights up, gag and blindfold off, space if they want it.
+3. Stay calm and ask simple questions: "Do you want me close or a bit back?"
+4. Help them notice the room: something they can feel, see or hear.
+5. Stay until they are back. Talk about it later, not now. New chest pain or trouble breathing: call emergency services.
 
-### Trouble breathing
-
-1. Remove anything on or near the face, neck or chest at once.
-2. Sit them up. Use their inhaler if they have one.
-3. Not improving fast → call emergency services.
-
-### Burn (wax, fire, friction)
-
-1. Cool running water for about 20 minutes. No ice, no butter.
-2. Cover loosely with clean non-stick dressing.
-3. Large, deep, blistered or on face / genitals → medical care.
-
-### Bleeding
-
-1. Gloves on. Firm pressure with clean gauze.
-2. Keep pressure; raise the area if possible.
-3. Won't stop after 10 minutes, or deep → medical care.
-
-### Can't release a lock or knot
-
-1. Cut with safety shears; don't struggle with knots.
-2. No key and a locked device → stay calm, call a locksmith or emergency services; don't force it.
+Sources: [Mind: Panic attacks](https://www.mind.org.uk/panic-attacks)

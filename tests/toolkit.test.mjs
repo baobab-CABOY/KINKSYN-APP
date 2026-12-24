@@ -204,3 +204,19 @@ test('copy text: plain labels, no ids', () => {
   assert.match(t, /Drop the object in my hand, Three taps/);
   assert.ok(!/TL_|CHK_/.test(t));
 });
+
+test('emergency cards: sourced, short, and the lines that save lives are there', async () => {
+  const { EMERGENCY, EMERGENCY_CHECKED, EMERGENCY_STATUS } = await import('../js/data/emergency-v1.js');
+  assert.match(EMERGENCY_CHECKED, /^\d{4}-\d\d-\d\d$/);
+  assert.match(EMERGENCY_STATUS, /clinician review/);
+  const by = Object.fromEntries(EMERGENCY.map(e => [e.id, e.steps.join(' ')]));
+  for (const id of ['E_CALL', 'E_NECK', 'E_ALLERGY', 'E_SUBSTANCE', 'E_FALL', 'E_RING', 'E_OBJECT', 'E_NERVE', 'E_FAINT', 'E_PANIC', 'E_BREATH', 'E_BURN', 'E_BLEED', 'E_STUCK']) assert.ok(by[id], id);
+  for (const e of EMERGENCY) {
+    assert.ok(e.steps.length <= 6, e.id);
+    if (e.id !== 'E_STUCK') assert.ok(e.sources.length, `${e.id} needs a source`);
+    e.sources.forEach(s => assert.match(s.u, /^https:\/\//));
+  }
+  assert.match(by.E_CALL, /even if you were never trained/);
+  assert.match(by.E_NECK, /24 hours/);
+  assert.ok(!/raise the legs/.test(by.E_FAINT));
+});

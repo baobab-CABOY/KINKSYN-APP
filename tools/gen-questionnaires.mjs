@@ -133,7 +133,7 @@ for (const p of PHASES) {
 }
 tkd += `\n## Safety kit rules\n\n${KIT_ITEMS.map(k => `- ${k.label}${k.always ? ' (always)' : ` — ${[...(k.concepts || []), ...(k.items || [])].join(', ')}`}`).join('\n')}\n`;
 tkd += `\n## Words to say\n${SCRIPTS.map(s => `\n### ${s.label}\n\n${s.lines.map(l => `- ${l}`).join('\n')}`).join('\n')}\n`;
-tkd += `\n## Something's wrong\n${EMERGENCY.map(e => `\n### ${e.title}\n\n${e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`).join('\n')}\n`;
+tkd += `\n## Something's wrong\n${EMERGENCY.map(e => `\n### ${e.title}\n\n${e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\nSources: ${e.sources.map(x => `[${x.t}](${x.u})`).join(' · ') || 'practical advice, no medical source'}`).join('\n')}\n`;
 writeFileSync(`${OUT}/toolkit-v1.md`, tkd);
 console.log(`wrote ${OUT}/library.md, ${OUT}/toolkit-v1.md`);
 
