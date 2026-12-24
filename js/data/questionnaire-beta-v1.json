@@ -492,7 +492,7 @@
   "questionnaires": {
     "snapshot": {
       "id": "KQ_SNAPSHOT_V1",
-      "title": "KINKSYN Snapshot",
+      "title": "Snapshot",
       "estimated_minutes": 5,
       "questions": [
         {
@@ -624,7 +624,7 @@
     },
     "deep_map": {
       "id": "KQ_DEEP_V1",
-      "title": "KINKSYN Deep Map",
+      "title": "Deep Map",
       "estimated_minutes": 20,
       "modular": true,
       "modules": [

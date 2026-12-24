@@ -106,10 +106,10 @@ test('image export: strips ids/data/handlers/titles, neutral drops branding, add
   assert.ok(clean.includes('YOUR WHEEL'));
   const out = buildExportSvg(svg, { title: 'Wheel', size: 800 });
   assert.match(out.svg, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
-  assert.ok(out.svg.includes('fill="#09090e"') && out.svg.includes('KINKSYS BETA'));
+  assert.ok(out.svg.includes('fill="#09090e"') && out.svg.includes('KINKY SYNAPSES'));
   assert.ok(out.height > out.width, 'footer band adds height');
   const neutral = buildExportSvg(svg, { title: 'Wheel', neutral: true, size: 800 });
-  assert.ok(!/YOUR WHEEL|kinksys|KINKSYS/i.test(neutral.svg), 'neutral: no branding or title');
+  assert.ok(!/YOUR WHEEL|kinksys|Kinky Synapses/i.test(neutral.svg), 'neutral: no branding or title');
   assert.ok(neutral.svg.includes('ROLE-PLAY'), 'content labels stay');
   assert.equal(neutral.width, 800); assert.equal(neutral.height, 800);
   assert.equal(exportFileName('radar', true, new Date('2026-11-29T10:00:00Z')), 'image-2026-11-29.png');

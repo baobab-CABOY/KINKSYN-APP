@@ -44,6 +44,7 @@ def main():
         return page
 
     def boot(page):
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(f"http://127.0.0.1:{PORT}/index.html")
         page.wait_for_function("window.app && app.view")
         if EXTRA_CSS:
@@ -54,8 +55,7 @@ def main():
         page = new_page(browser, viewport={"width": 1280, "height": 900})
         boot(page)
         page.evaluate("app.openBeta('archetypes')"); page.wait_for_function("app.view === 'beta'")
-        ok("18+ gate shown first", page.evaluate("app.betaRoute") == "gate")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
         ok("Archetypes route opens after the gate", page.evaluate("app.betaRoute") == "archetypes")
         ok("nav has an Archetypes tab", page.get_by_role("navigation", name="Beta sections").get_by_role("button", name="Archetypes").count() == 1)
         n_lib = page.evaluate("app.betaContent.archetypes.archetypes.length")
@@ -168,7 +168,7 @@ def main():
         m = new_page(browser, viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
         boot(m)
         m.evaluate("app.openBeta('archetypes')"); m.wait_for_function("app.view === 'beta'")
-        m.check("#betaAgeCheck"); m.evaluate("app.betaConfirmAge()")
+        pass
         btn(m.locator('[data-arc="ARC_DOMINANT"]'), "This is me").tap()
         ok("mobile tap stores a choice", m.evaluate("app.beta.archetypes.ARC_DOMINANT.choice") == "me")
         m.evaluate("app.betaArchetypeOpen('ARC_DOMINANT')")

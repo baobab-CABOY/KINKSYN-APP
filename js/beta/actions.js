@@ -85,7 +85,7 @@ export const betaActionMethods = {
       const blob = new Blob([text], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `kinksyn-beta-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `synapses-answers-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -117,7 +117,7 @@ export const betaActionMethods = {
     const done = this.cancelPendingVaultWrites();
     const legacyLeft = this.vaultProfile() || this.journalEntries.length || this.snapshots.length || this.savedPartners.length;
     this.showToast('Beta answers and private notes deleted from this device');
-    this.betaGo('gate');
+    this.betaGo('home');
     if (this.vaultStatus === 'locked') return; // nothing of ours on disk to rewrite while locked
     if (!legacyLeft) {
       localStorage.removeItem(VAULT_STORAGE_KEY);

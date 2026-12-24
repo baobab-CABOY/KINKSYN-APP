@@ -55,7 +55,7 @@ export const exportPngMethods = {
 
     ctx.fillStyle = '#c084fc';
     ctx.font = '600 16px "JetBrains Mono", monospace';
-    ctx.fillText('KINKSYS · MAP YOUR KINKS', 68, 86);
+    ctx.fillText('KINKY SYNAPSES · MAP YOUR KINKS', 68, 86);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 38px "Inter", sans-serif';
@@ -291,7 +291,7 @@ export const exportPngMethods = {
 
     ctx.fillStyle = '#71717a';
     ctx.font = '500 13px "JetBrains Mono", monospace';
-    ctx.fillText('KINKSYS — Enthusiastic Consent · Nervous-System Safety · Self-Knowledge', 68, H - 48);
+    ctx.fillText('Kinky Synapses — Enthusiastic Consent · Nervous-System Safety · Self-Knowledge', 68, H - 48);
 
     this.lastPosterDataUrl = offCanvas.toDataURL('image/png');
     const previewImg = document.getElementById('pngPreviewImg');
@@ -427,7 +427,7 @@ export const exportPngMethods = {
     if (!this.lastPosterDataUrl) this.renderOnePagerCanvas();
     if (!this.lastPosterDataUrl) return; // limits question not answered yet
     const link = document.createElement('a');
-    link.download = `KINKSYS-Desire-Blueprint-${Date.now()}.png`;
+    link.download = `Kinky-Synapses-Desire-Blueprint-${Date.now()}.png`;
     link.href = this.lastPosterDataUrl;
     document.body.appendChild(link);
     link.click();

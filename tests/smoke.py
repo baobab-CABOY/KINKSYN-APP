@@ -36,6 +36,7 @@ def main():
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
         page.add_init_script("window.tailwind = window.tailwind || {};")
 
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(url)
         page.wait_for_function("window.app && app.view === 'landing'")
         ok("landing renders", page.locator("text=Quick Pulse").count() > 0)

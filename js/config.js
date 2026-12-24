@@ -1,6 +1,6 @@
 // App-wide constants.
 export const VAULT_STORAGE_KEY = 'synapse_v4_vault';
-export const APP_VERSION = '0.9.4-beta';
+export const APP_VERSION = '0.9.5-beta';
 
 // Ask "set a passphrase?" before the first private note / boundary / hard limit.
 // Owner decision 2026-12-10: ON (toolkit holds health, repair and drop notes). Asked once per session;

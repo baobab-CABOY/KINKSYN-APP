@@ -43,11 +43,12 @@ def main():
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(f"http://127.0.0.1:{PORT}/index.html")
         page.wait_for_function("window.app && app.view")
         page.add_style_tag(content=SIZE_CSS)
         page.evaluate("app.openBeta('checklist')"); page.wait_for_function("app.view === 'beta'")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
 
         # ---------- Checklist ----------
         ok("checklist route opens", page.evaluate("app.betaRoute") == "checklist")
@@ -306,10 +307,11 @@ def main():
         m.add_init_script(NO_PROMPT)
         m.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         m.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        m.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         m.goto(f"http://127.0.0.1:{PORT}/index.html"); m.wait_for_function("window.app && app.view")
         m.add_style_tag(content=SIZE_CSS)
         m.evaluate("app.openBeta('map')"); m.wait_for_function("app.view === 'beta'")
-        m.check("#betaAgeCheck"); m.evaluate("app.betaConfirmAge()")
+        pass
         m.evaluate("app.betaMapSetMode('brain'); app.betaMap.rot.auto = false; app.betaBrain('reset')")
         m.wait_for_timeout(300)
         m.locator('#beta3dSvg .beta-node[data-id="DOM_POWER_EXCHANGE"]').tap()

@@ -3,6 +3,7 @@
 import { VAULT_STORAGE_KEY } from '../config.js';
 import { vaultCrypto } from '../core/crypto.js';
 import { escapeHtml } from '../core/utils.js';
+import { hasBetaData } from '../beta/store.js';
 
 export const BACKUP_KIND = 'vault-backup';
 export const BACKUP_MAX_BYTES = 20 * 1024 * 1024;
@@ -56,7 +57,9 @@ export const backupMethods = {
   },
 
   vaultHasData() {
-    return this.vaultStatus === 'locked' || Boolean(this.vaultProfile() || this.betaHasData?.());
+    if (this.vaultStatus === 'locked') return true;
+    const b = this.betaDemo ? this.betaDemo.stash.beta : this.beta, p = this.betaDemo ? this.betaDemo.stash.betaPrivate : this.betaPrivate;
+    return Boolean(this.vaultProfile() || hasBetaData({ ...b, ageConfirmedAt: null }, p)); // the 18+ date alone is not data
   },
 
   // Ask the browser not to clear our storage on its own. It may say no; nothing is promised in the UI.

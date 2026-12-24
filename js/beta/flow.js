@@ -1,5 +1,6 @@
-// Beta flow: entry (locked-vault + 18+ gate), routing, Snapshot + Deep Map answer handlers.
+// Beta flow: entry (locked-vault), routing, Snapshot + Deep Map answer handlers.
 // Answers never touch legacy app.profile / computeProfile / Dyad.
+import { readPrefs } from '../features/backup.js';
 import { loadBetaContent, questionOptions, deepQuestionById } from './content.js';
 import { PRIVATE_WRITE_PROMPT } from '../config.js';
 import { buildDemoProfile, DEMO_KINDS } from './demo-profiles.js';
@@ -57,8 +58,9 @@ export const betaFlowMethods = {
     this.beta.content_version = this.betaContent.schema_version;
     this.destroyGraph();
     this.view = 'beta';
-    this.betaRoute = this.beta.ageConfirmedAt ? route : 'gate';
-    this.betaPendingRoute = route;
+    // The 18+ screen is app-wide (front-door.js); the date is kept with the answers as before.
+    if (!this.beta.ageConfirmedAt && this.adultConfirmed()) this.beta.ageConfirmedAt = new Date(readPrefs().adultAt || Date.now()).toISOString();
+    this.betaRoute = route;
     this.render();
   },
 
@@ -66,7 +68,6 @@ export const betaFlowMethods = {
   async betaOpenDemo(kind) {
     if (this.view !== 'beta' || !this.betaContent) await this.openBeta('map');
     if (this.view !== 'beta') return; // locked vault or load error
-    if (!this.beta.ageConfirmedAt && !this.betaDemo) { this.betaPendingDemo = kind; return; }
     this.betaLoadDemo(kind);
   },
 
@@ -79,7 +80,7 @@ export const betaFlowMethods = {
     this.beta = beta;
     this.betaPrivate = betaPrivate;
     this.betaMap.selected = null;
-    if (this.betaRoute === 'gate' || this.betaRoute === 'home' || this.betaRoute === 'data') this.betaRoute = 'map';
+    if (this.betaRoute === 'home' || this.betaRoute === 'data') this.betaRoute = 'map';
     this.render();
     this.showToast(`Demo: ${DEMO_KINDS.find(k => k.id === kind).label} — not saved`);
   },
@@ -94,20 +95,7 @@ export const betaFlowMethods = {
     this.showToast('Back to your own answers');
   },
 
-  betaConfirmAge() {
-    const box = document.getElementById('betaAgeCheck');
-    if (!box || !box.checked) {
-      this.showToast('Please confirm you are 18 or older');
-      return;
-    }
-    this.beta.ageConfirmedAt = new Date().toISOString();
-    this.betaSave();
-    if (this.betaPendingDemo) { const k = this.betaPendingDemo; this.betaPendingDemo = null; this.betaLoadDemo(k); return; }
-    this.betaGo(this.betaPendingRoute && this.betaPendingRoute !== 'gate' ? this.betaPendingRoute : 'home');
-  },
-
   betaGo(route, moduleId = null) {
-    if (!this.beta.ageConfirmedAt) route = 'gate';
     this.betaRoute = route;
     if (route === 'deep') {
       this.betaDeepModule = moduleId;

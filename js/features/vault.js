@@ -291,7 +291,7 @@ export const vaultMethods = {
         <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-3">
           <div class="font-mono text-xs text-amber-300 uppercase">Vault Locked (AES-256-GCM Encrypted)</div>
           <p class="text-xs text-zinc-300 leading-relaxed">
-            An encrypted KINKSYS profile, experience journal, and snapshot history is stored locally on this device. Enter your passphrase to decrypt it in memory.
+            An encrypted Kinky Synapses profile, experience journal, and snapshot history is stored locally on this device. Enter your passphrase to decrypt it in memory.
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <label for="unlockVaultInput" class="sr-only">Vault passphrase</label>

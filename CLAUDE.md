@@ -1,6 +1,6 @@
-# KINKSYS — context for Claude (keep ≤ 8 KB)
+# Kinky Synapses — context for Claude (keep ≤ 8 KB)
 
-Local-first adult web app "KINKSYS · Map your kinks". No backend, no build, no npm deps for the app.
+Local-first adult web app "Kinky Synapses · Map your kinks" (older names: KINKSYS, KINKSYN). No backend, no build, no npm deps for the app.
 Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, Dyad share links) and **beta**
 (`js/beta/`: Snapshot, Deep Map, checklist, 7 views, archetypes, Negotiate, Toolkit (20 tools), Library (55 articles), Tree view, 10 example journeys, tutorial, demos — never feeds classic scoring/Dyad).
 
