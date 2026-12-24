@@ -7,6 +7,7 @@
 | File | What lives there |
 |---|---|
 | `css/tailwind.css` (generated) | Prebuilt Tailwind (from `css/tailwind.in.css` + `tools/tailwind.config.js`, fonts `@font-face` → `assets/fonts/*.woff2`, OFL). Rebuild: `tools/build-css.sh` |
+| `tools/stamp.mjs` | Version stamps in index.html (import map + `?v=`); `--strip` prints the page without them (for the preview) |
 | `tools/test-all.sh` / `tools/shot.py` / `tools/build-css.sh` | Quiet parallel test runner / styled screenshots / CSS build (pinned tailwindcss 3.4.19) |
 | `index.html` (264) | Head, Tailwind config, header shell, 4 static modals (vault, ethics/charter, PNG, share/dyad) |
 | `assets/` | `logo.png` (512px, transparent, light lavender for dark UI), `favicon.png` |
