@@ -42,6 +42,7 @@ export const betaHomeView = {
           <button type="button" onclick="${main[1]}" class="moon-main w-full" data-home-main>${main[0]}</button>
           <button type="button" onclick="app.homeGuideGo(0)" class="moon-ghost w-full" data-home-guide>Show me around</button>
           <div class="flex justify-center gap-5 text-sm"><button type="button" onclick="app.journeyOpen(null)" class="moon-link">Examples</button><button type="button" onclick="app.betaGo('data')" class="moon-link">Your data</button>${pause}</div>
+          ${this.voiceVisible() ? '<button type="button" onclick="app.voiceOpen()" class="moon-link text-sm" data-open-voice>Feedback, ideas, polls</button>' : ''}
         </div>`;
     return `<div class="home">
       <h1 class="sr-only">Home: six spaces around your map</h1>
@@ -86,6 +87,7 @@ export const betaHomeView = {
   betaCurrentSpace() {
     if (this.betaRoute === 'space') return this.betaSpace;
     if (this.betaRoute === 'toolkit') return spaceOfTool(this.tkUi?.tool);
+    if (this.betaRoute === 'map' && this.betaMap.mode === 'reference') return 'learn';
     return SPACE_OF_ROUTE[this.betaRoute] || null;
   },
   spaceOfPhase(phase) { return SPACE_OF_PHASE[phase] || 'play'; },

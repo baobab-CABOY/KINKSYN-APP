@@ -1,8 +1,7 @@
 # Kinky Synapses — context for Claude (keep ≤ 8 KB)
 
-Local-first adult web app "Kinky Synapses · Map your kinks" (older names: KINKSYS, KINKSYN). No backend, no build, no npm deps for the app.
-Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, Dyad share links) and **beta**
-(`js/beta/`: the app; classic is retired, old maps open from Your data. Never feeds classic scoring/Dyad).
+Local-first adult web app "Kinky Synapses". No backend, no build, no npm deps for the app.
+The app is `js/beta/`. The first version (scored quiz) is gone since 0.13.0: its saved data stays readable, words only (`older-map.js`).
 
 ## The COUNCIL (use on every job)
 Work through these hats; full roles in the claude.ai Project doc `claude/council.md`, work order in `claude/build-plan.md`.
@@ -29,14 +28,16 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 - One global `app` (`js/app.js`): state fields + mixins via `Object.assign`; methods use `this`.
   Inline handlers call `app.x()`. Views return HTML strings (innerHTML).
 - `app.render()` redraws the view; beta pages use `app.renderBeta()` (keeps focus).
-- Persist with `this.persistVault()` (classic) / `this.betaSave()` (beta). Confirm with `await this.askInPage({...})`.
-- Files < ~500 lines; split by feature. New feature module → `js/features/x.js` or `js/beta/...`, add to `app.js`.
+- Persist with `this.betaSave()`. Confirm with `await this.askInPage({...})`.
+- Files < ~500 lines. New feature module → `js/features/x.js` or `js/beta/...`, add to `app.js`.
 
 ## Where things are
 | Area | Files |
 |---|---|
 | Boot, shell, header, modals | `index.html`, `js/main.js`, `js/app.js` (state), `js/ui/shell.js`, `js/config.js` (version, flags) |
-| Classic | `js/features/{quiz,profile,journal,dyad,export-png}.js`, `js/views/*`, `js/graph/engine.js`, data `js/data/{nodes,questions,presets}.js` |
+| Older maps (read-only) | `js/features/older-map.js`; fixture `tests/fixtures/old-vault.json` |
+| **Demo tour**, tiers | `js/beta/tour.js`, `js/beta/views/tiers-view.js` |
+| **Feedback, ideas, polls, desk** | `docs/FEEDBACK.md` first: `js/features/voice*.js`, `desk.html`, `supabase/`; never reads answers |
 | Vault (localStorage, optional AES-GCM) | `js/features/vault.js`, `js/core/crypto.js` |
 | Trust layer (0.9.1–0.9.6) | `js/features/{help,backup,front-door,quick-hide}.js`, `js/data/emergency-v1.js`, `privacy.html`, `terms.html`; tests `trust_smoke.py`, `backup.test.mjs` |
 | Beta flow / actions / store | `js/beta/{flow,actions,store,content,import,conflicts}.js` |
@@ -58,13 +59,14 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 
 ## Rules (fixed)
 - `betaPrivate` (notebook, boundaries, checklist hard limits, saved negotiations, `toolkit`) never reaches graph models,
-  views, share links, URLs, PNG, Dyad, archetypes or default exports. `buildBetaGraphModel` takes no private arg.
+  views, URLs, images, feedback, archetypes or default exports. `buildBetaGraphModel` takes no private arg.
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
   Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
 - One main answer per kink (7, `js/beta/answers.js`); experience is separate. Old clashing answers: ask, never pick. Only order = `intensity.js` warmth. Unanswered ≠ "Not for me".
-- Honest storage wording: plaintext unless a passphrase is set; share links are readable base64, and hard limits go in only after an explicit yes each time. Private writes ask
+- Honest storage wording: plaintext unless a passphrase is set. Private writes ask
   to encrypt first (`PRIVATE_WRITE_PROMPT` on; skipped in demos/examples; flow tests set `privatePromptEnabled=false`).
-- Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.
+- Tiers rank own interests only: own words, no numbers, never people or consent; No and Fantasy stay outside. Text ≥ 12 px, buttons ≥ 44 px (tested).
+- Never break saved vaults (schema v2, migrate in `normalize*`) or old share links (open read-only, never saved). Demos are never saved.
 - Owner content changes only when he asks; otherwise flag it.
 
 ## Repo & release
@@ -75,7 +77,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 - Preview = ONE claude.ai artifact, slug `fa725d93-869f-400d-8ef1-6ba9de43c37a` (https://claude.ai/artifact/XviqpoQ5B2m27467vGqSe5):
   republish it with `publish_files` from the PR branch (or `main` when no PR is open).
 - Sandbox can't push tags or delete remote branches → backups are branches; the owner deletes merged branches on GitHub.
-  `archive/backups` holds old branch tips, the v0.1 prototype and old reviews (`git show archive/backups:<path>`).
+  `archive/backups` holds old branch tips and reviews.
 
 ## Finish (pick one)
 - **small** (fix/wording, no file added/moved/renamed): version bump, 1–2 CHANGELOG lines, `tools/test-all.sh`,

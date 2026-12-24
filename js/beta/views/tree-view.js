@@ -58,7 +58,7 @@ export const betaTreeView = {
         <text x="${r.x.toFixed(1)}" y="${(r.y + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="${on ? '#fef3c7' : '#a8a29e'}">${esc(label)}</text></g>`;
     }).join('');
     return `<div id="betaTree" class="space-y-0">
-      <p class="px-3 py-2 text-[11px] text-zinc-400 border-b border-white/10">Tap a leaf or a branch to light the roots it often grows from.</p>
+      <p class="px-3 py-2 text-xs text-zinc-400 border-b border-white/10">Tap a leaf or a branch to light the roots it often grows from.</p>
       <svg id="betaTreeSvg" viewBox="0 0 ${TREE.w} ${TREE.h}" class="w-full h-auto block" role="group" aria-label="Tree view of your map">
         <rect x="0" y="${groundY}" width="${TREE.w}" height="${TREE.h - groundY}" fill="rgba(120,85,60,0.08)"/>
         <line x1="0" y1="${groundY}" x2="${TREE.w}" y2="${groundY}" stroke="#78553c" stroke-opacity="0.6" stroke-width="2"/>
@@ -74,23 +74,23 @@ export const betaTreeView = {
   renderBetaTreePanel(sel, lit) {
     const c = this.betaContent;
     if (!sel) return '<div class="p-3 text-xs text-zinc-400 border-t border-white/10">Tap a leaf (concept) or an area name. Unanswered leaves stay hollow — that is not the same as "Not for me".</div>';
-    const rootBtns = [...lit].map(id => ROOTS.find(r => r.id === id)).map(r => `<button type="button" onclick="app.libOpenRoot('${r.id}')" class="px-2.5 py-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 text-[11px] text-amber-100 min-h-[34px]">${esc(r.label)} →</button>`).join('');
+    const rootBtns = [...lit].map(id => ROOTS.find(r => r.id === id)).map(r => `<button type="button" onclick="app.libOpenRoot('${r.id}')" class="px-2.5 py-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 text-xs text-amber-100 min-h-[44px]">${esc(r.label)} →</button>`).join('');
     if (c.domainById[sel]) {
       const ks = c.concepts.filter(k => k.domain_ids[0] === sel);
       return `<div class="p-3 space-y-2 border-t border-white/10" data-tree-panel="${sel}"><div class="text-sm font-semibold text-white">${esc(c.domainById[sel].label)}</div>
-        <div class="flex flex-wrap gap-1.5">${ks.map(k => `<button type="button" onclick="app.betaTreeSelect('${k.id}')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-zinc-200 min-h-[34px]">${esc(k.label)}</button>`).join('')}</div>
-        <div class="text-[11px] text-zinc-400">Roots this area often grows from:</div><div class="flex flex-wrap gap-1.5">${rootBtns}</div></div>`;
+        <div class="flex flex-wrap gap-1.5">${ks.map(k => `<button type="button" onclick="app.betaTreeSelect('${k.id}')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-xs text-zinc-200 min-h-[44px]">${esc(k.label)}</button>`).join('')}</div>
+        <div class="text-xs text-zinc-400">Roots this area often grows from:</div><div class="flex flex-wrap gap-1.5">${rootBtns}</div></div>`;
     }
     const k = c.conceptById[sel];
     const words = (this.beta.responses[sel]?.relationship_states || []).map(s => c.stateById[s]?.label).filter(Boolean);
     return `<div class="p-3 space-y-2 border-t border-white/10" data-tree-panel="${sel}">
       <div class="text-sm font-semibold text-white">${esc(k.label)}</div>
       <p class="text-xs text-zinc-400">${esc(k.description)}</p>
-      <div class="text-[11px] text-zinc-300">Your words: ${words.length ? esc(words.join(', ')) : '<span class="text-zinc-500">not answered</span>'}</div>
-      <div class="text-[11px] text-zinc-400">Often grows from (${rootsForConcept(sel).length}) — common motives, not a verdict about you:</div>
+      <div class="text-xs text-zinc-300">Your words: ${words.length ? esc(words.join(', ')) : '<span class="text-zinc-400">not answered</span>'}</div>
+      <div class="text-xs text-zinc-400">Often grows from (${rootsForConcept(sel).length}) — common motives, not a verdict about you:</div>
       <div class="flex flex-wrap gap-1.5">${rootBtns}</div>
       <div class="flex flex-wrap gap-2 pt-1">
-        <button type="button" onclick="app.betaMap.selected='${sel}'; app.betaMapSetMode('graph')" class="text-xs text-teal-300 underline underline-offset-2 min-h-[32px]">Open in 2D graph</button>
+        <button type="button" onclick="app.betaMap.selected='${sel}'; app.betaMapSetMode('graph')" class="text-xs text-teal-300 underline underline-offset-2 min-h-[44px]">Open in 2D graph</button>
         ${this.renderLibConceptLinks ? this.renderLibConceptLinks(sel) : ''}
       </div>
     </div>`;

@@ -9,8 +9,8 @@ import {
 
 const select = (id, label, options, value, onchange) => `
   <label class="block space-y-1">
-    <span class="text-[11px] text-zinc-400">${esc(label)}</span>
-    <select id="${id}" onchange="${onchange}" class="w-full min-h-[42px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400">
+    <span class="text-xs text-zinc-400">${esc(label)}</span>
+    <select id="${id}" onchange="${onchange}" class="w-full min-h-[44px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400">
       ${options.map(o => `<option value="${esc(o.id)}" ${o.id === value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
     </select>
   </label>`;
@@ -63,16 +63,16 @@ export const betaConceptEditorView = {
           </label>
         </div>
       </details>` : ''}
-      ${context === 'map' ? `<p class="text-[11px] text-zinc-500">Private boundary notes are kept off the map. Add or edit them in the longer questionnaire.</p>` : `
+      ${context === 'map' ? `<p class="text-xs text-zinc-400">Private boundary notes are kept off the map. Add or edit them in the longer questionnaire.</p>` : `
       <details class="rounded-xl border border-rose-500/25 bg-rose-950/10" ${boundary ? 'open' : ''}>
-        <summary class="cursor-pointer p-2.5 text-xs text-rose-200 min-h-[40px] flex items-center">Private boundary note (optional · highly sensitive)</summary>
+        <summary class="cursor-pointer p-2.5 text-xs text-rose-200 min-h-[44px] flex items-center">Private boundary note (optional · highly sensitive)</summary>
         <div class="p-2.5 pt-0 space-y-2">
-          <p class="text-[11px] text-zinc-400">Kept separately. Never on the map or list, never shared, excluded from exports unless you choose. Not consent and not a judgement.</p>
+          <p class="text-xs text-zinc-400">Kept separately. Never on the map or list, never shared, excluded from exports unless you choose. Not consent and not a judgement.</p>
           ${select(`bb-${cid}`, 'Boundary', BOUNDARY_STATUS_OPTIONS, boundary?.status || 'not_disclosed', `app.betaBoundarySet('${cid}', this)`)}
           <textarea rows="2" maxlength="600" onchange="app.betaBoundaryDetails('${cid}', this)" placeholder="Details for yourself (optional)" class="w-full bg-black/60 border border-white/10 rounded-xl p-2.5 text-sm text-zinc-100 focus:outline-none focus:border-rose-400">${esc(boundary?.details || '')}</textarea>
         </div>
       </details>`}
-      ${this.beta.responses[cid] ? `<button type="button" onclick="app.betaConceptClear('${cid}')" class="text-[11px] font-mono text-zinc-500 hover:text-rose-300 underline">Clear my answer (back to unanswered)</button>` : ''}
+      ${this.beta.responses[cid] ? `<button type="button" onclick="app.betaConceptClear('${cid}')" class="text-xs font-mono text-zinc-400 hover:text-rose-300 underline">Clear my answer (back to unanswered)</button>` : ''}
     </div>`;
   }
 };

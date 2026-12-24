@@ -25,6 +25,7 @@ export function defaultBeta() {
     domainResponses: {},
     deep: { answers: {}, lastModule: null },
     responses: {},
+    tierOrder: [],
     checklist: {}, // { CHK_xxx: { interest, roles[], experience, note?, updated_at } } — traditional checklist
     archetypes: {}, // { ARC_xxx: { choice: 'me'|'maybe'|'not_me', updated_at } } — self-chosen labels
     archetypeSettings: { suggest: false }, // opt-in rule-based suggestions
@@ -57,6 +58,8 @@ export function normalizeBeta(raw) {
   // 0.9.0: tutorial progress (chapter ids only — non-sensitive).
   out.tutorial = { done: isObj(raw.tutorial) && Array.isArray(raw.tutorial.done) ? raw.tutorial.done.filter(x => typeof x === 'string' && /^T_[A-Z]+$/.test(x)) : [] };
   out.archetypeSettings = { ...(isObj(raw.archetypeSettings) ? raw.archetypeSettings : {}), suggest: raw.archetypeSettings?.suggest === true };
+  // 0.13.0: "Put first" order in My tiers (concept ids only).
+  out.tierOrder = Array.isArray(raw.tierOrder) ? [...new Set(raw.tierOrder.filter(x => typeof x === 'string' && /^[A-Z]+_[A-Z0-9_]{1,40}$/.test(x)))].slice(0, 300) : [];
   out.responses = {};
   if (isObj(raw.responses)) {
     for (const [id, rec] of Object.entries(raw.responses)) {

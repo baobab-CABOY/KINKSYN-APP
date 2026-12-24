@@ -35,16 +35,16 @@ export const betaArchetypesView = {
           <h3 class="text-sm font-semibold text-white">Library</h3>
           <label class="sr-only" for="betaArchSearch">Search archetypes</label>
           <input id="betaArchSearch" type="search" value="${esc(ui.search)}" oninput="app.betaArchetypeSearch(this)" placeholder="Search a word, e.g. rope, service, switch"
-            class="w-full min-h-[42px] bg-black/50 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 placeholder:text-zinc-500" />
+            class="w-full min-h-[44px] bg-black/50 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 placeholder:text-zinc-400" />
           <div class="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filter by area">
             ${chip('All areas', !ui.area, "app.betaArchetypeArea('')")}
             ${areas.map(d => chip(d.label, ui.area === d.id, `app.betaArchetypeArea('${safeId(d.id)}')`)).join('')}
           </div>
         </div>
         <ul class="grid grid-cols-1 gap-3">
-          ${list.map(a => `<li>${this.renderBetaArchetypeCard(a)}</li>`).join('') || '<li class="text-xs text-zinc-500">No archetype matches this search.</li>'}
+          ${list.map(a => `<li>${this.renderBetaArchetypeCard(a)}</li>`).join('') || '<li class="text-xs text-zinc-400">No archetype matches this search.</li>'}
         </ul>
-        <p class="text-[11px] text-zinc-500">${esc(lib.provenance)}</p>
+        <p class="text-xs text-zinc-400">${esc(lib.provenance)}</p>
       </section>`;
   },
 
@@ -53,16 +53,16 @@ export const betaArchetypesView = {
     const chosen = chosenArchetypes(this.beta);
     const group = choice => c.archetypes.archetypes.filter(a => chosen[a.id]?.choice === choice);
     const pills = items => items.map(a => `<button type="button" onclick="app.betaArchetypeShow('${safeId(a.id)}')"
-      class="px-2.5 py-1.5 rounded-lg border border-purple-400/40 bg-purple-500/10 text-xs text-purple-100 min-h-[36px]">${esc(a.label)}</button>`).join('');
+      class="px-2.5 py-1.5 rounded-lg border border-purple-400/40 bg-purple-500/10 text-xs text-purple-100 min-h-[44px]">${esc(a.label)}</button>`).join('');
     const me = group('me');
     const maybe = group('maybe');
     return card(`<div id="betaArchSummary" class="space-y-2">
       <h3 class="text-sm font-semibold text-white">Your archetypes</h3>
       ${!me.length && !maybe.length
         ? '<p class="text-xs text-zinc-400">None chosen yet. Mark any card below as “This is me” or “Maybe”. You can pick several, change them any time, or use none.</p>'
-        : `${me.length ? `<div><div class="text-[11px] text-zinc-400 mb-1">This is me</div><div class="flex flex-wrap gap-1.5">${pills(me)}</div></div>` : ''}
-           ${maybe.length ? `<div><div class="text-[11px] text-zinc-400 mb-1">Maybe</div><div class="flex flex-wrap gap-1.5">${pills(maybe)}</div></div>` : ''}`}
-      <p class="text-[11px] text-zinc-500">Self-description only: not a score, not a type, not consent, and not used for matching.</p>
+        : `${me.length ? `<div><div class="text-xs text-zinc-400 mb-1">This is me</div><div class="flex flex-wrap gap-1.5">${pills(me)}</div></div>` : ''}
+           ${maybe.length ? `<div><div class="text-xs text-zinc-400 mb-1">Maybe</div><div class="flex flex-wrap gap-1.5">${pills(maybe)}</div></div>` : ''}`}
+      <p class="text-xs text-zinc-400">Self-description only: not a score, not a type, not consent, and not used for matching.</p>
     </div>`);
   },
 
@@ -83,12 +83,12 @@ export const betaArchetypesView = {
         return `<li data-arc-suggest="${esc(s.id)}" class="p-3 rounded-xl border border-teal-500/30 bg-black/40 space-y-2">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="text-sm font-semibold text-white">${esc(a.label)}</span>
-            <button type="button" aria-expanded="${open}" onclick="app.betaArchetypeWhy('${safeId(s.id)}')" class="text-xs underline text-teal-200 min-h-[32px]">Why?</button>
+            <button type="button" aria-expanded="${open}" onclick="app.betaArchetypeWhy('${safeId(s.id)}')" class="text-xs underline text-teal-200 min-h-[44px]">Why?</button>
           </div>
-          ${open ? '' : `<p class="text-xs text-zinc-300">${esc(s.reasons[0])}${s.reasons.length > 1 ? ' <span class="text-zinc-500">(and more, see Why?)</span>' : ''}</p>`}
-          ${open ? `<div class="space-y-1"><div class="text-[11px] text-zinc-400">All answers behind this suggestion:</div>
+          ${open ? '' : `<p class="text-xs text-zinc-300">${esc(s.reasons[0])}${s.reasons.length > 1 ? ' <span class="text-zinc-400">(and more, see Why?)</span>' : ''}</p>`}
+          ${open ? `<div class="space-y-1"><div class="text-xs text-zinc-400">All answers behind this suggestion:</div>
             <ul class="list-disc pl-5 space-y-0.5">${s.reasons.map(r => `<li class="text-xs text-zinc-300">${esc(r)}</li>`).join('')}</ul>
-            <p class="text-[11px] text-zinc-500">${esc(a.definition)}</p></div>` : ''}
+            <p class="text-xs text-zinc-400">${esc(a.definition)}</p></div>` : ''}
           <div class="flex flex-wrap gap-1.5">${this.renderBetaArchetypeChoices(a.id)}${button('See card', `app.betaArchetypeShow('${safeId(s.id)}')`, 'ghost')}</div>
         </li>`;
       }).join('')}</ul>` : '<p class="text-xs text-zinc-400">No suggestions from your current answers. That says nothing about you; the rules are simple and only cover a few answers.</p>';
@@ -97,7 +97,7 @@ export const betaArchetypesView = {
       <h3 class="text-sm font-semibold text-white">Suggested for you</h3>
       ${toggle}
       ${body}
-      ${on ? '<p class="text-[11px] text-zinc-500">Suggestions are listed in library order, not by how well they “fit”. Choosing one hides it here.</p>' : ''}
+      ${on ? '<p class="text-xs text-zinc-400">Suggestions are listed in library order, not by how well they “fit”. Choosing one hides it here.</p>' : ''}
     </div>`);
   },
 
@@ -110,25 +110,25 @@ export const betaArchetypesView = {
     const c = this.betaContent;
     const ui = this.betaArchUi();
     const open = ui.open.includes(a.id);
-    const list = (title, items) => items?.length ? `<div><div class="text-[11px] text-zinc-400 mb-1">${esc(title)}</div>
+    const list = (title, items) => items?.length ? `<div><div class="text-xs text-zinc-400 mb-1">${esc(title)}</div>
       <ul class="list-disc pl-5 space-y-0.5">${items.map(s => `<li class="text-xs text-zinc-300">${esc(s)}</li>`).join('')}</ul></div>` : '';
     const concepts = a.often_involves.filter(id => c.conceptById[id]).map(id => `<button type="button" onclick="app.betaArchetypeOpenConcept('${safeId(id)}')"
-      class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-teal-200 min-h-[36px] text-left">${esc(c.conceptById[id].label)}</button>`).join('');
+      class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-xs text-teal-200 min-h-[44px] text-left">${esc(c.conceptById[id].label)}</button>`).join('');
     const pairs = a.pairs_with.filter(id => c.archetypeById[id]).map(id => `<button type="button" onclick="app.betaArchetypeShow('${safeId(id)}')"
-      class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-zinc-200 min-h-[36px]">${esc(c.archetypeById[id].label)}</button>`).join('');
+      class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-xs text-zinc-200 min-h-[44px]">${esc(c.archetypeById[id].label)}</button>`).join('');
     const resources = (a.resources || []).map(r => `${r.title}${r.author ? ` — ${r.author}` : ''}${r.type ? ` (${r.type})` : ''}`);
     return `<article id="arc-${esc(a.id)}" data-arc="${esc(a.id)}" class="glass-panel rounded-2xl border border-white/10 p-4 space-y-3">
       <div>
-        <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Archetype · draft wording</div>
+        <div class="font-mono text-xs uppercase tracking-wider text-zinc-400">Archetype · draft wording</div>
         <h4 class="text-base font-semibold text-white">${esc(a.label)}</h4>
-        ${a.aka?.length ? `<p class="text-[11px] text-zinc-400">Also: ${esc(a.aka.join(', '))}</p>` : ''}
+        ${a.aka?.length ? `<p class="text-xs text-zinc-400">Also: ${esc(a.aka.join(', '))}</p>` : ''}
         <p class="text-xs sm:text-sm text-zinc-300 mt-1 leading-relaxed">${esc(a.definition)}</p>
       </div>
       <div class="flex flex-wrap gap-1.5" role="group" aria-label="Does ${esc(a.label)} fit you?">${this.renderBetaArchetypeChoices(a.id)}</div>
-      <button type="button" aria-expanded="${open}" onclick="app.betaArchetypeOpen('${safeId(a.id)}')" class="text-xs underline text-zinc-300 min-h-[32px]">${open ? 'Hide details' : 'Details: often involves, pairings, safety'}</button>
+      <button type="button" aria-expanded="${open}" onclick="app.betaArchetypeOpen('${safeId(a.id)}')" class="text-xs underline text-zinc-300 min-h-[44px]">${open ? 'Hide details' : 'Details: often involves, pairings, safety'}</button>
       ${open ? `<div class="space-y-3">
-        <div><div class="text-[11px] text-zinc-400 mb-1">Often involves (opens on the map)</div><div class="flex flex-wrap gap-1.5">${concepts}</div></div>
-        ${pairs ? `<div><div class="text-[11px] text-zinc-400 mb-1">Often pairs with</div><div class="flex flex-wrap gap-1.5">${pairs}</div></div>` : ''}
+        <div><div class="text-xs text-zinc-400 mb-1">Often involves (opens on the map)</div><div class="flex flex-wrap gap-1.5">${concepts}</div></div>
+        ${pairs ? `<div><div class="text-xs text-zinc-400 mb-1">Often pairs with</div><div class="flex flex-wrap gap-1.5">${pairs}</div></div>` : ''}
         ${list('Common misconceptions', a.misconceptions)}
         ${list('Consent and safety notes', a.safety_notes)}
         ${list('To read (listed elsewhere in the app; still being checked)', resources)}
@@ -143,9 +143,9 @@ export const betaArchetypesView = {
     const chosen = chosenArchetypes(this.beta);
     const hits = c.archetypes.archetypes.filter(a => chosen[a.id] && a.often_involves.includes(conceptId));
     if (!hits.length) return '';
-    return `<div data-arc-badges><div class="text-[11px] text-zinc-500">Your archetypes linked to this concept</div>
+    return `<div data-arc-badges><div class="text-xs text-zinc-400">Your archetypes linked to this concept</div>
       <div class="flex flex-wrap gap-1.5 mt-1">${hits.map(a => `<button type="button" onclick="app.betaArchetypeShow('${safeId(a.id)}')"
-        class="px-2 py-1 rounded-lg border border-purple-400/40 bg-purple-500/10 text-[11px] text-purple-100 min-h-[32px]">${esc(a.label)} · ${esc(CHOICE_LABELS[chosen[a.id].choice])}</button>`).join('')}</div></div>`;
+        class="px-2 py-1 rounded-lg border border-purple-400/40 bg-purple-500/10 text-xs text-purple-100 min-h-[44px]">${esc(a.label)} · ${esc(CHOICE_LABELS[chosen[a.id].choice])}</button>`).join('')}</div></div>`;
   },
 
   // ---- Actions ---------------------------------------------------------------

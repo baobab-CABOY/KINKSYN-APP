@@ -58,13 +58,13 @@ export const negotiationMethods = {
     this.betaGo('negotiate');
   },
 
-  negoLoadDemo(id) {
+  negoLoadDemo(id, quiet = false) { // quiet: the tour draws the screen itself
     const demo = NEGOTIATION_DEMOS.find(x => x.id === id);
     if (!demo) return;
     this.nego = demo.build();
     this.nego.demoId = id;
     this.nego.step = buildSteps(this.nego, this.betaContent).length - 1;
-    this.betaGo('negotiate');
+    if (!quiet) this.betaGo('negotiate');
   },
 
   negoExit() {

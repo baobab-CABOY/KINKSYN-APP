@@ -7,7 +7,7 @@ import { toolkitCount } from '../toolkit/store.js';
 
 export const betaShellView = {
   renderBetaView() {
-    if (!this.betaContent) return '<div class="p-6 text-center font-mono text-xs text-zinc-500">Loading…</div>';
+    if (!this.betaContent) return '<div class="p-6 text-center font-mono text-xs text-zinc-400">Loading…</div>';
     const r = this.betaRoute;
     const body = r === 'snapshot' ? this.renderBetaSnapshot()
       : r === 'deep' ? this.renderBetaDeep()
@@ -20,6 +20,7 @@ export const betaShellView = {
       : r === 'journeys' ? this.renderBetaJourneys()
       : r === 'tutorial' ? this.renderBetaTutorial()
       : r === 'data' ? this.renderBetaData()
+      : r === 'voice' ? this.renderVoice()
       : r === 'space' ? this.renderBetaSpace()
       : this.renderBetaHome();
     const wide = r === 'map';
@@ -28,17 +29,19 @@ export const betaShellView = {
     const animate = this.betaAnimKey !== key;
     this.betaAnimKey = key;
     return `
-      <div class="flex-1 ${r === 'home' || r === 'space' ? 'night' : 'bg-grid-pattern'} px-3 sm:px-6 py-4 sm:py-6">
+      <div class="flex-1 ${['home', 'space', 'voice'].includes(r) ? 'night' : 'bg-grid-pattern'} px-3 sm:px-6 py-4 sm:py-6">
         <div class="${wide ? 'max-w-7xl' : 'max-w-3xl'} mx-auto space-y-4 ${animate ? 'animate-enter' : ''}">
           ${this.renderBetaNav()}
           ${this.renderBetaDemoBar()}
           ${body}
         </div>
+        ${this.renderTourCard()}
       </div>`;
   },
 
   afterBetaRender() {
     if (this.view !== 'beta') return;
+    this.afterTourRender();
     if (this.betaRoute === 'home') this.afterHomeRender();
     if (this.betaRoute !== 'map') return;
     if (this.betaMap.mode === 'graph') attachMapController(this);
@@ -53,7 +56,8 @@ export const betaShellView = {
       <span class="text-xs text-amber-100 font-medium mr-1">Demo</span>
       ${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaLoadDemo('${k.id}')" aria-pressed="${this.betaDemo.kind === k.id}"
         class="px-2.5 py-1 rounded-lg border text-xs font-mono ${this.betaDemo.kind === k.id ? 'border-amber-300 bg-amber-400/25 text-white' : 'border-white/15 text-zinc-300 hover:text-white'}">${k.label}</button>`).join('')}
-      <button type="button" onclick="app.betaExitDemo()" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10" aria-label="Exit demo">Exit</button>
+      ${this.demoTour === null ? '<button type="button" onclick="app.tourGo(0)" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs text-zinc-200 hover:bg-white/10">Tour</button>' : ''}
+      <button type="button" onclick="app.betaExitDemo()" class="${this.demoTour === null ? '' : 'ml-auto'} px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10" aria-label="Exit demo">Exit</button>
     </div>`;
   },
 
@@ -66,7 +70,7 @@ export const betaShellView = {
 
   // Honest wording: since 0.7.1 the page loads no third-party code or fonts (prebuilt CSS, self-hosted fonts).
   betaThirdPartyText() {
-    return 'This app sends your answers nowhere: no account, server, sync or analytics. Styles and fonts are part of the app itself, so the page loads nothing from other websites. Your host (GitHub Pages) still sees that you opened the app, like any website.';
+    return 'This app sends your answers nowhere: no account, sync or analytics. Styles and fonts are part of the app itself, so the page loads nothing from other websites. Your host (GitHub Pages) still sees that you opened the app, like any website.';
   },
 
   renderBetaData() {
@@ -80,7 +84,7 @@ export const betaShellView = {
           <label class="text-xs text-zinc-300">Choose file <input id="betaImportFileInput" type="file" accept="application/json,.json" onchange="app.betaImportFile(this)" class="ml-1 text-xs text-zinc-300" /></label>
         </div>
         <label for="betaImportPaste" class="block text-xs text-zinc-400">…or paste the JSON</label>
-        <textarea id="betaImportPaste" rows="3" class="w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-[11px] text-zinc-300"></textarea>
+        <textarea id="betaImportPaste" rows="3" class="w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-xs text-zinc-300"></textarea>
         <div>${button('Check pasted JSON', "app.betaImportText(document.getElementById('betaImportPaste').value)", 'ghost')}</div>
         ${this.betaImportError ? `<p id="betaImportErrorMsg" role="alert" class="text-xs text-rose-300">${esc(this.betaImportError)}</p>` : ''}
         ${pv ? `<div id="betaImportPreview" class="p-3 rounded-xl bg-black/40 border border-teal-500/30 space-y-2 text-xs text-zinc-300">
@@ -92,7 +96,7 @@ export const betaShellView = {
             ${pv.dropped ? `<li class="text-amber-200">${pv.dropped} unknown or invalid items will be left out</li>` : ''}
             ${pv.truncated ? `<li class="text-amber-200">${pv.truncated} long texts will be shortened</li>` : ''}
           </ul>
-          ${pv.exportedAt ? `<div class="text-zinc-500">Exported ${esc(pv.exportedAt.slice(0, 10))}${pv.contentVersion ? ` · content v${esc(pv.contentVersion)}` : ''}</div>` : ''}
+          ${pv.exportedAt ? `<div class="text-zinc-400">Exported ${esc(pv.exportedAt.slice(0, 10))}${pv.contentVersion ? ` · content v${esc(pv.contentVersion)}` : ''}</div>` : ''}
           <fieldset class="space-y-1"><legend class="text-zinc-400">How to apply</legend>
             <label class="flex items-start gap-2"><input type="radio" name="betaImportMode" value="merge" checked class="mt-0.5" /> Merge — answers in the file replace mine for the same items; my other answers stay</label>
             <label class="flex items-start gap-2"><input type="radio" name="betaImportMode" value="replace" class="mt-0.5" /> Replace — my answers become exactly the file's</label>
@@ -107,8 +111,8 @@ export const betaShellView = {
       ${card(`<div class="space-y-2 text-sm text-zinc-300 leading-relaxed">
         <p>${this.betaStorageText()}</p>
         <p>${this.betaThirdPartyText()}</p>
-        <p>The beta is not included in classic share links, Dyad, or the PNG one-pager. It is stored in the same local vault as the classic profile, journal and snapshots.</p>
-        <p class="text-xs text-zinc-500">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${Object.values(this.beta.archetypes || {}).filter(a => a.choice !== 'not_me').length} archetype choices · ${privateCount} private boundary entries (incl. checklist hard limits) · ${negoCount} saved negotiations (private) · ${toolkitCount(this.betaPrivate.toolkit)} toolkit entries (private).</p>
+        
+        <p class="text-xs text-zinc-400">Stored now: ${answered} concept answers · ${Object.keys(this.beta.domainResponses).length} area answers · ${Object.keys(this.beta.checklist).length} checklist answers · ${Object.values(this.beta.archetypes || {}).filter(a => a.choice !== 'not_me').length} archetype choices · ${privateCount} private boundary entries (incl. checklist hard limits) · ${negoCount} saved negotiations (private) · ${toolkitCount(this.betaPrivate.toolkit)} toolkit entries (private).</p>
         <div class="pt-1">${button(this.vaultPassphrase ? 'Change vault passphrase' : 'Encrypt with a passphrase', 'app.openVaultModal()', 'teal')}</div>
       </div>`)}
       ${card(`<div class="space-y-3">
@@ -117,16 +121,16 @@ export const betaShellView = {
         <label class="flex items-start gap-2 text-xs text-zinc-300"><input id="betaExportPrivate" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-500" />
           Include my private boundaries notebook, boundary notes, checklist hard limits, saved negotiations and toolkit entries (highly sensitive)</label>
         <div class="flex flex-wrap gap-2">${button('Download JSON', 'app.betaDownloadExport()', 'ghost')}${button('Show JSON to copy', 'app.betaShowExport()', 'ghost')}</div>
-        <textarea id="betaExportText" readonly rows="8" class="hidden w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-[11px] text-zinc-300"></textarea>
+        <textarea id="betaExportText" readonly rows="8" class="hidden w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-xs text-zinc-300"></textarea>
       </div>`)}
       ${importCard}
-      ${this.vaultProfile() ? card(`<div class="space-y-3">
+      ${this.hasOlderData() ? card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Your older map</h3>
         <p class="text-xs text-zinc-400">From the first version of the app. It is still saved and you can still open it.</p>
-        ${button('Open my older map', "app.view = 'graph'; app.render()", 'ghost')}</div>`) : ''}
+        ${button('Open my older map', "app.openOlderMap()", 'ghost')}</div>`) : ''}
       ${card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Delete my answers</h3>
-        <p class="text-xs text-zinc-400">Removes all questionnaire answers, checklist answers, private boundary notes, saved negotiations and toolkit entries from this device. The classic profile, journal and snapshots are kept. To delete everything, use “Wipe Local Data” in the Vault.</p>
+        <p class="text-xs text-zinc-400">Removes all questionnaire answers, checklist answers, private boundary notes, saved negotiations and toolkit entries from this device. An older map, if you have one, is kept. To delete everything, use “Wipe Local Data” in the Vault.</p>
         ${this.betaConfirmDelete
           ? `<div class="flex flex-wrap items-center gap-2"><span class="text-xs text-rose-300">This cannot be undone.</span>${button('Yes, delete my answers', 'app.betaDeleteAll()', 'danger')}${button('Cancel', "app.betaConfirmDelete=false; app.renderBeta()")}</div>`
           : button('Delete my answers…', 'app.betaDeleteAll()', 'ghost')}

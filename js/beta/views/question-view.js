@@ -5,7 +5,7 @@ import { questionOptions } from '../content.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']);
 
-const textBox = (qid, text, label) => `<label class="block space-y-1"><span class="text-[11px] text-zinc-400">${label}</span>
+const textBox = (qid, text, label) => `<label class="block space-y-1"><span class="text-xs text-zinc-400">${label}</span>
   <textarea rows="3" maxlength="600" onchange="app.betaSetText('${qid}', this)" class="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400">${esc(text || '')}</textarea></label>`;
 
 export const betaQuestionView = {
@@ -42,10 +42,10 @@ export const betaQuestionView = {
       const otherPicked = (a.values || []).some(v => /other|own words|write below/i.test(v));
       body = `<div class="flex flex-wrap gap-2">${opts.map((o, i) => (o.retired && !(a.values || []).includes(o.value) ? '' : chip(o.label, (a.values || []).includes(o.value), `app.betaToggleOption('${q.id}', ${i})`))).join('')}</div>
         ${q.allow_text && (otherPicked || a.text) ? textBox(q.id, a.text, 'Your own words (saved when you leave the box)') : ''}
-        <p class="text-[11px] text-zinc-500">Choose any that fit, or none.</p>`;
+        <p class="text-xs text-zinc-400">Choose any that fit, or none.</p>`;
     } else if (q.type === 'single_select') {
       body = `<div class="flex flex-wrap gap-2" role="radiogroup">${opts.map((o, i) => chip(o.label, a.value === o.value, `app.betaPickOption('${q.id}', ${i})`, { tone: 'teal' })).join('')}</div>
-        <p class="text-[11px] text-zinc-500">Tap again to unselect.</p>`;
+        <p class="text-xs text-zinc-400">Tap again to unselect.</p>`;
     } else if (q.type === 'optional_text') {
       const writeOwn = opts.find(o => /own/i.test(o.label));
       const showText = !opts.length || a.text || (writeOwn && a.value === writeOwn.value);
@@ -58,11 +58,11 @@ export const betaQuestionView = {
         const cur = this.beta.domainResponses[dId]?.relationship_states || [];
         return `<div class="p-3 rounded-xl bg-black/40 border border-white/[0.08] space-y-2">
           <div class="text-sm font-medium text-white">${esc(d?.label || dId)}</div>
-          <div class="text-[11px] text-zinc-500">${esc(d?.description || '')}</div>
+          <div class="text-xs text-zinc-400">${esc(d?.description || '')}</div>
           ${needsChoice(this.beta.domainResponses[dId]) ? this.renderEarlierAnswers(this.beta.domainResponses[dId]) : ''}
           ${answerChips(c, cur[0], s => `app.betaToggleDomainState('${dId}', '${s}')`, d?.label)}
         </div>`;
-      }).join('') + '<p class="text-[11px] text-zinc-500">None of these is better or worse. Tap again to clear.</p>'
+      }).join('') + '<p class="text-xs text-zinc-400">None of these is better or worse. Tap again to clear.</p>'
         : `<p class="text-sm text-zinc-400">No areas picked in the previous step. Go back to pick some, or skip.</p>`;
     } else if (q.type === 'review') {
       body = this.renderBetaReview();
@@ -72,7 +72,7 @@ export const betaQuestionView = {
       <h3 id="q-${q.id}" class="text-base sm:text-lg font-medium text-white leading-snug">${esc(q.prompt)}</h3>
       ${q.help ? `<p class="text-xs text-zinc-400 -mt-1">${esc(q.help)}</p>` : ''}
       ${body}
-      ${answered && q.type !== 'per_selected_domain_states' ? `<button type="button" onclick="app.betaClearAnswer('${q.id}')" class="text-[11px] font-mono text-zinc-500 hover:text-rose-300 underline">Clear this answer</button>` : ''}
+      ${answered && q.type !== 'per_selected_domain_states' ? `<button type="button" onclick="app.betaClearAnswer('${q.id}')" class="text-xs font-mono text-zinc-400 hover:text-rose-300 underline">Clear this answer</button>` : ''}
     </section>`;
   },
 
@@ -88,7 +88,7 @@ export const betaQuestionView = {
       const s = this.betaAnswerSummary(q);
       return `<div class="p-3 rounded-xl bg-black/40 border border-white/[0.08] flex items-start justify-between gap-3">
         <div class="min-w-0"><div class="text-xs text-zinc-400">${esc(q.prompt)}</div>
-          <div class="text-sm ${s ? 'text-zinc-100' : 'text-zinc-600 italic'} mt-0.5">${s ? s.map(esc).join('<br>') : 'Skipped'}</div></div>
+          <div class="text-sm ${s ? 'text-zinc-100' : 'text-zinc-400 italic'} mt-0.5">${s ? s.map(esc).join('<br>') : 'Skipped'}</div></div>
         <button type="button" onclick="app.betaSnapGo(${i})" class="shrink-0 text-xs font-mono text-purple-300 underline">Edit</button>
       </div>`;
     }).join('')}</div>`;
@@ -106,7 +106,7 @@ export const betaQuestionView = {
       <div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="${qs.length}" aria-valuenow="${step + 1}">
         <div class="h-full bg-gradient-to-r from-teal-400 to-purple-500" style="width:${pct}%"></div></div>
       <div class="flex flex-wrap gap-1">${qs.map((x, i) => `<button type="button" onclick="app.betaSnapGo(${i})" aria-label="Go to step ${i + 1}"
-        class="w-7 h-7 rounded-lg text-[10px] font-mono border ${i === step ? 'border-purple-400 bg-purple-500/30 text-white' : this.betaAnswerSummary(x) ? 'border-teal-500/40 bg-teal-500/10 text-teal-200' : 'border-white/10 text-zinc-500'}">${i + 1}</button>`).join('')}</div>
+        class="w-7 h-7 rounded-lg text-xs font-mono border ${i === step ? 'border-purple-400 bg-purple-500/30 text-white' : this.betaAnswerSummary(x) ? 'border-teal-500/40 bg-teal-500/10 text-teal-200' : 'border-white/10 text-zinc-400'}">${i + 1}</button>`).join('')}</div>
       ${card(this.renderBetaQuestion(q))}
       <div class="flex items-center justify-between gap-2">
         ${button('← Back', step ? `app.betaSnapGo(${step - 1})` : "app.betaGo('home')")}
@@ -136,9 +136,9 @@ export const betaQuestionView = {
           <button type="button" onclick="app.betaGo('deep', '${x.id}')" class="text-left glass-panel rounded-2xl border ${PRIVATE_MODULES.has(x.id) ? 'border-rose-500/30' : 'border-white/10'} p-4 hover:bg-white/[0.04] transition min-h-[72px]">
             <div class="flex items-start justify-between gap-2">
               <span class="text-sm font-medium text-white">${i + 1}. ${esc(x.title)}</span>
-              ${PRIVATE_MODULES.has(x.id) ? '<span class="font-mono text-[10px] text-rose-300 shrink-0">private</span>' : ''}
+              ${PRIVATE_MODULES.has(x.id) ? '<span class="font-mono text-xs text-rose-300 shrink-0">private</span>' : ''}
             </div>
-            <div class="font-mono text-[11px] text-zinc-500 mt-1">${PRIVATE_MODULES.has(x.id) ? 'Only visible here · never on the map' : this.betaModuleProgress(x)}</div>
+            <div class="font-mono text-xs text-zinc-400 mt-1">${PRIVATE_MODULES.has(x.id) ? 'Only visible here · never on the map' : this.betaModuleProgress(x)}</div>
           </button>`).join('')}</div>`;
     }
     const idx = mods.indexOf(m);
@@ -148,7 +148,7 @@ export const betaQuestionView = {
     else inner = `${m.id === 'DEEP_D' ? this.renderBetaSnapContext('SNAP_06', 'You said earlier') : ''}
       ${m.id === 'DEEP_E' ? this.renderBetaSnapContext('SNAP_07', 'You said earlier') : ''}
       ${(m.questions || []).map(q => card(this.renderBetaQuestion(q))).join('')}
-      ${PRIVATE_MODULES.has(m.id) ? '<p class="text-[11px] text-rose-300/80">Stored separately from your other answers. Never shown on the map, in share links, Dyad or the PNG, and left out of exports unless you choose to include it.</p>' : ''}`;
+      ${PRIVATE_MODULES.has(m.id) ? '<p class="text-xs text-rose-300/80">Stored separately from your other answers. Never shown on the map, in images or the PNG, and left out of exports unless you choose to include it.</p>' : ''}`;
     return `
       ${sectionTitle(`Longer questionnaire · part ${idx + 1} of ${mods.length}`, m.title, m.description || '')}
       ${inner}
@@ -170,11 +170,11 @@ export const betaQuestionView = {
 
   renderBetaNotebookGate(m) {
     return card(`<div class="space-y-3">
-      <div class="font-mono text-[11px] uppercase tracking-wider text-rose-300">Highly sensitive · private by default</div>
+      <div class="font-mono text-xs uppercase tracking-wider text-rose-300">Highly sensitive · private by default</div>
       <p class="text-sm text-zinc-300 leading-relaxed">This optional notebook is for noting boundaries for your own reference. It is:</p>
       <ul class="text-xs sm:text-sm text-zinc-400 list-disc pl-5 space-y-1">
         <li>stored apart from your other answers and never shown on the node map or list;</li>
-        <li>never put in share links, Dyad, the PNG one-pager or URLs;</li>
+        <li>never put in images, links or addresses;</li>
         <li>left out of the JSON export unless you tick “include” there;</li>
         <li>not a statement of consent or of anyone else's limits.</li>
       </ul>
@@ -193,19 +193,19 @@ export const betaQuestionView = {
       const answered = concepts.filter(k => this.beta.responses[k.id]).length;
       return `<details class="glass-panel rounded-2xl border border-white/10 group" ${picked.includes(d.id) || concepts.some(k => k.id === this.betaOpenConcept) ? 'open' : ''}>
         <summary class="cursor-pointer list-none p-4 flex items-center justify-between gap-3 min-h-[56px]">
-          <span class="text-sm font-medium text-white">${esc(d.label)} ${picked.includes(d.id) ? '<span class="ml-1 font-mono text-[10px] text-teal-300">on your map</span>' : ''}</span>
-          <span class="font-mono text-[11px] text-zinc-500 shrink-0">${answered}/${concepts.length} ▾</span>
+          <span class="text-sm font-medium text-white">${esc(d.label)} ${picked.includes(d.id) ? '<span class="ml-1 font-mono text-xs text-teal-300">on your map</span>' : ''}</span>
+          <span class="font-mono text-xs text-zinc-400 shrink-0">${answered}/${concepts.length} ▾</span>
         </summary>
         <div class="px-4 pb-4 space-y-2">
-          <div class="text-[11px] text-zinc-500">${esc(d.description)}</div>
+          <div class="text-xs text-zinc-400">${esc(d.description)}</div>
           <div class="p-2.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
-            <div class="text-[11px] text-zinc-400">This area overall</div>
+            <div class="text-xs text-zinc-400">This area overall</div>
             ${answerChips(c, dStates[0], s => `app.betaToggleDomainState('${d.id}', '${s}')`, d.label)}
           </div>
           ${concepts.map(k => this.renderBetaConceptRow(k)).join('')}
         </div>
       </details>`;
-    }).join('') + '<p class="text-[11px] text-zinc-500">Concepts that belong to several areas are listed once, under their first area; the map shows all their links.</p>';
+    }).join('') + '<p class="text-xs text-zinc-400">Concepts that belong to several areas are listed once, under their first area; the map shows all their links.</p>';
   },
 
   renderBetaConceptRow(k) {
@@ -216,9 +216,9 @@ export const betaQuestionView = {
     return `<div class="rounded-xl border ${open ? 'border-purple-400/50 bg-purple-500/[0.06]' : 'border-white/[0.08] bg-black/40'}">
       <button type="button" onclick="app.betaExpandConcept('${k.id}')" aria-expanded="${open}" class="w-full text-left p-3 flex items-start justify-between gap-3 min-h-[52px]">
         <span class="min-w-0"><span class="block text-sm text-zinc-100">${esc(k.label)}</span>
-          ${others.length ? `<span class="block text-[10px] text-zinc-500">also: ${others.map(esc).join(', ')}</span>` : ''}
-          <span class="block text-[11px] mt-0.5 ${r ? 'text-purple-200' : 'text-zinc-600'}">${r ? r.relationship_states.map(s => esc(c.stateById[s]?.label || s)).join(' · ') || (needsChoice(r) ? 'Pick one answer' : 'details only') : 'Not answered'}</span></span>
-        <span class="font-mono text-[11px] text-zinc-400 shrink-0">${open ? 'Close' : r ? 'Edit' : 'Answer'}</span>
+          ${others.length ? `<span class="block text-xs text-zinc-400">also: ${others.map(esc).join(', ')}</span>` : ''}
+          <span class="block text-xs mt-0.5 ${r ? 'text-purple-200' : 'text-zinc-400'}">${r ? r.relationship_states.map(s => esc(c.stateById[s]?.label || s)).join(' · ') || (needsChoice(r) ? 'Pick one answer' : 'details only') : 'Not answered'}</span></span>
+        <span class="font-mono text-xs text-zinc-400 shrink-0">${open ? 'Close' : r ? 'Edit' : 'Answer'}</span>
       </button>
       ${open ? `<div class="px-3 pb-3">${this.renderBetaConceptEditor(k.id)}</div>` : ''}
     </div>`;

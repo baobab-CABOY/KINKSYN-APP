@@ -4,6 +4,7 @@ import { readPrefs } from '../features/backup.js';
 import { loadBetaContent, questionOptions, deepQuestionById } from './content.js';
 import { PRIVATE_WRITE_PROMPT } from '../config.js';
 import { buildDemoProfile, DEMO_KINDS } from './demo-profiles.js';
+import { demoToolkit } from './journeys.js';
 import { toggleDomainState } from './store.js';
 import { toggleExclusive } from './answers.js';
 
@@ -12,7 +13,7 @@ const PRIVATE_MODULES = new Set(['DEEP_H']); // also flagged in JSON via private
 // SNAP_08 option → where the Snapshot finish button goes. Unmapped options fall back to the map.
 const SNAP_NEXT = {
   'Explore my map': { route: 'map', toast: 'Saved — here is your map' },
-  'Learn vocabulary': { route: 'map', mode: 'reference', toast: 'Saved — here is the vocabulary reference' },
+  'Learn vocabulary': { route: 'words', toast: 'Saved — here is the vocabulary reference' },
   'Complete the Deep Map': { route: 'deep', toast: 'Saved — here is the longer questionnaire' },
   'Reflect privately': { route: 'deep', module: 'DEEP_H', toast: 'Saved — your private notebook is below' },
   'Prepare a conversation': { route: 'toolkit', phase: 'talk', toast: 'Saved — here are the tools for talking it through' },
@@ -57,7 +58,6 @@ export const betaFlowMethods = {
       return;
     }
     this.beta.content_version = this.betaContent.schema_version;
-    this.destroyGraph();
     this.view = 'beta';
     // The 18+ screen is app-wide (front-door.js); the date is kept with the answers as before.
     if (!this.beta.ageConfirmedAt && this.adultConfirmed()) this.beta.ageConfirmedAt = new Date(readPrefs().adultAt || Date.now()).toISOString();
@@ -68,8 +68,9 @@ export const betaFlowMethods = {
   // ---- Demo profiles (never saved: the real answers wait in betaDemo.stash; see vault.js) ----
   async betaOpenDemo(kind) {
     if (this.view !== 'beta' || !this.betaContent) {
+      const skip = this.skipScreen;
       this.skipScreen = true; // Back from a demo goes to where the person was, not through an empty map
-      try { await this.openBeta('map'); } finally { this.skipScreen = false; }
+      try { await this.openBeta('map'); } finally { this.skipScreen = skip; }
     }
     if (this.view !== 'beta') return; // locked vault or load error
     this.betaLoadDemo(kind);
@@ -83,7 +84,7 @@ export const betaFlowMethods = {
     const { beta, betaPrivate } = buildDemoProfile(this.betaContent, kind);
     this.betaDemo.kind = kind;
     this.beta = beta;
-    this.betaPrivate = betaPrivate;
+    this.betaPrivate = { ...betaPrivate, toolkit: demoToolkit(kind) }; // so every tool has something to look at
     this.betaMap.selected = null;
     if (fresh) { // a demo starts on its map, with nothing filtered away
       Object.assign(this.betaMap, { domains: null, states: null, showUnanswered: true, collapsed: [], expanded: [], minWarmth: 0, search: '', view: null, initialized: true });
@@ -94,6 +95,8 @@ export const betaFlowMethods = {
 
   betaExitDemo(quiet = false) {
     if (!this.betaDemo) return;
+    this.demoTour = null;
+    this.tourDropNego();
     this.beta = this.betaDemo.stash.beta;
     this.betaPrivate = this.betaDemo.stash.betaPrivate;
     const { map } = this.betaDemo;
@@ -104,7 +107,12 @@ export const betaFlowMethods = {
     if (!quiet) this.showToast('Back to your own answers');
   },
 
+  // Every kink explained (Learn). Not one of the map's tabs, so any other way to the map leaves it.
+  betaWords() { this.betaGo('map'); this.betaMap.mode = 'reference'; this.render(); },
+
   betaGo(route, moduleId = null) {
+    if (this.betaMap.mode === 'reference') Object.assign(this.betaMap, { mode: 'graph', search: '' });
+    this.demoTour = null; // walking off on your own closes the tour
     this.betaRoute = route;
     if (route === 'deep') {
       this.betaDeepModule = moduleId;
@@ -158,9 +166,9 @@ export const betaFlowMethods = {
     this.beta.snapshot.completedAt = new Date().toISOString();
     this.betaSave();
     const next = SNAP_NEXT[this.beta.snapshot.answers.SNAP_08?.value] || SNAP_NEXT.default;
-    if (next.mode) this.betaMap.mode = next.mode;
     this.showToast(next.toast);
-    if (next.route === 'deep') this.betaGo('deep', next.module || null);
+    if (next.route === 'words') this.betaWords();
+    else if (next.route === 'deep') this.betaGo('deep', next.module || null);
     else if (next.route === 'toolkit') this.tkHome(next.phase);
     else if (next.route === 'library') this.libOpen(next.article);
     else this.betaGo(next.route);
@@ -184,7 +192,7 @@ export const betaFlowMethods = {
     if (!promptOn || this.vaultPassphrase || this.betaPrivateOkSession || this.betaDemo) return true;
     this.askInPage({
       title: 'Encrypt your private notes first?',
-      text: 'Private boundaries and the notebook are the most sensitive part of this beta. Right now this vault is saved in this browser without encryption. Set a passphrase so they are stored encrypted (it cannot be recovered if forgotten), or continue without encryption for this session.',
+      text: 'Private boundaries and the notebook are the most sensitive part. Right now everything is saved in this browser without encryption. Set a passphrase so they are stored encrypted (it cannot be recovered if forgotten), or continue without encryption for this session.',
       buttons: [
         { id: 'pass', label: 'Set a passphrase (recommended)', variant: 'teal' },
         { id: 'plain', label: 'Continue without encryption' }

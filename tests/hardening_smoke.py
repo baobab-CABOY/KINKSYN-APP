@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("KINK_PORT", "8767"))  # override to run suites in parallel
 KEY = 'synapse_v4_vault'
+OLD = json.loads((ROOT / "tests/fixtures/old-vault.json").read_text())
+LOAD_OLD = f"(() => {{ const o = {json.dumps(OLD)}; app.profile = o.profile; app.journalEntries = o.journalEntries; app.persistVault(); }})()"
 PASS = 'synthetic-pass-"><img src=x onerror=window.__pwned=1>'
 XSS = '<img src=x onerror="window.__pwned=1">'
 
@@ -67,8 +69,7 @@ def main():
 
         # ---------- 1. Delete race: wipe / beta delete during an encrypted save ----------
         page = new_page(browser, **D)
-        page.evaluate("app.loadDemoProfile()")  # nothing saved yet -> no confirm needed
-        page.evaluate("app.ephemeralProfile = null")  # adopt the demo as a real profile for this test
+        page.evaluate(LOAD_OLD)
         page.evaluate("app.persistVault('race-pass')")
         page.wait_for_function(f"JSON.parse(localStorage.getItem('{KEY}')||'{{}}').encrypted === true")
         res = page.evaluate("""async () => {
@@ -98,7 +99,7 @@ def main():
 
         # beta delete with classic data left: rewrite keeps classic, drops beta, even mid-save
         page = new_page(browser, **D)
-        page.evaluate("app.loadDemoProfile(); app.ephemeralProfile = null")
+        page.evaluate(LOAD_OLD)
         enter_beta(page)
         page.evaluate("app.betaToggleDomainState('DOM_POWER_EXCHANGE', 'curious')")
         page.evaluate("app.persistVault('race-pass')")
@@ -118,31 +119,6 @@ def main():
         ok("beta delete resets map view state", res[2] is None)
         page.close()
 
-        # ---------- 2. Demo guard ----------
-        page = new_page(browser, **D)
-        page.evaluate("app.startQuiz('quick')")
-        page.evaluate("""() => { app.getActiveQuestions().forEach(q => app.answers[q.id] = { resonance: 'curious', polarity: 1 }); app.finishEarlyAndViewMap(); }""")
-        page.wait_for_timeout(300)
-        before = stored(page)
-        ok("own quick profile saved", before and before['data']['profile']['trackMode'] == 'quick')
-        page.evaluate("app.goHome()")
-        page.evaluate("app.loadDemoProfile()")
-        ok("demo with a saved profile asks in-page first", page.locator("#inpageDialog[role=dialog]").is_visible()
-           and page.evaluate("app.view") == 'landing')
-        page.get_by_role("button", name="Cancel").click()
-        ok("cancel keeps own profile", page.evaluate("app.profile.trackMode") == 'quick' and not page.locator("#inpageDialog").is_visible())
-        page.evaluate("app.loadDemoProfile()")
-        page.get_by_role("button", name="Show the demo (not saved)").click()
-        page.wait_for_timeout(300)
-        ok("demo shows the demo map", page.evaluate("app.view") == 'graph' and page.evaluate("app.profile.trackMode") == 'full')
-        ok("demo banner says not saved", page.locator("text=Demo map — not saved").count() >= 1)
-        page.evaluate("app.updateLiveNodeState && app.persistVault()")
-        page.wait_for_timeout(300)
-        ok("saved profile unchanged by demo", stored(page)['data']['profile']['trackMode'] == 'quick')
-        page.evaluate("app.goHome()")
-        ok("leaving the demo restores own profile", page.evaluate("app.profile.trackMode") == 'quick')
-        page.close()
-
         # ---------- 3. Viewport + Charter on mobile ----------
         page = new_page(browser, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         vp = page.evaluate("document.querySelector('meta[name=viewport]').content")
@@ -152,7 +128,7 @@ def main():
 
         # ---------- 4. Modals: dialog semantics, Escape, backdrop, focus return ----------
         page = new_page(browser, **D)
-        for mid in ['vaultModal', 'ethicsModal', 'pngModal', 'shareModal']:
+        for mid in ['vaultModal', 'ethicsModal', 'helpModal']:
             attrs = page.evaluate(f"(() => {{ const m = document.getElementById('{mid}'); const l = document.getElementById(m.getAttribute('aria-labelledby')); return [m.getAttribute('role'), m.getAttribute('aria-modal'), Boolean(l && l.textContent.trim())]; }})()")
             ok(f"{mid} has dialog role, aria-modal, label", attrs == ['dialog', 'true', True])
         page.locator("#appRoot button", has_text="Our charter").focus()
@@ -171,7 +147,7 @@ def main():
 
         # ---------- 5. Vault modal: passphrase never in HTML, explicit encryption removal, honest header ----------
         page = new_page(browser, **D)
-        page.evaluate("app.loadDemoProfile(); app.ephemeralProfile = null")
+        page.evaluate(LOAD_OLD)
         page.evaluate(f"app.persistVault({json.dumps(PASS)})")
         page.wait_for_function(f"JSON.parse(localStorage.getItem('{KEY}')||'{{}}').encrypted === true")
         page.evaluate("app.openVaultModal()")
@@ -196,10 +172,9 @@ def main():
         crafted = base64.b64encode(json.dumps({"surrender": [1e9, -5, 7, "x", 1e9, 1], "control": [55, 10, 1]}).encode()).decode()
         page = new_page(browser, hash_part=f"#synapse={crafted}", **D)
         page.wait_for_timeout(300)
-        ok("shared link with no profile is not adopted as own", page.evaluate("app.vaultProfile()") is None)
-        ok("shared link loaded as partner", page.evaluate("Boolean(app.partnerProfile || app.sharedPartnerPending)"))
+        ok("shared link with no profile is not adopted as own", page.evaluate("app.vaultProfile()") is None and page.evaluate("Boolean(app.sharedOld)"))
         ok("hash cleared after loading", "synapse" not in page.evaluate("location.href"))
-        node = page.evaluate("(app.partnerProfile || app.sharedPartnerPending).nodes.surrender")
+        node = page.evaluate("app.sharedOld.nodes.surrender")
         ok("decoded score clamped to 0-100", node['score'] == 100 and node['givingScore'] == 100 and node['receivingScore'] == 0)
         ok("decoded fantasy ratio clamped", node['fantasyRatio'] == 0)
         ok("garbage link rejected", page.evaluate("app.decodeProfile('#synapse=@@@notbase64')") is None
@@ -209,10 +184,10 @@ def main():
         ok("nothing saved from a shared link", stored(page) is None)
         page.reload()
         page.wait_for_function("window.app && app.view")
-        ok("reload does not re-import", page.evaluate("app.partnerProfile") is None and page.evaluate("app.sharedPartnerPending || null") is None)
+        ok("reload does not re-import", page.evaluate("app.sharedOld") is None)
         page.close()
 
-        # ---------- 7. Focus kept after a chip tap; quiz Back on Q1 ----------
+        # ---------- 7. Focus kept after a chip tap ----------
         page = new_page(browser, **D)
         enter_beta(page, 'snapshot')
         page.evaluate("app.betaSnapGo(3)")
@@ -226,11 +201,6 @@ def main():
         page.wait_for_timeout(100)
         ok("second keypress toggles same chip", page.evaluate("document.activeElement.getAttribute('aria-pressed')") == 'false')
         ok("chips carry a focus key", page.evaluate("document.activeElement.dataset.focusKey || ''").startswith("app.betaToggleOption("))
-        page.evaluate("app.goHome(); app.startQuiz('quick'); app.selectAnswer('curious')")
-        page.evaluate("app.prevQuestion()")
-        ok("quiz Back on Q1 asks before discarding", page.evaluate("app.view") == 'quiz' and page.locator("#inpageDialog").is_visible())
-        page.get_by_role("button", name="Keep answering").click()
-        ok("keep answering keeps answers", page.evaluate("Object.keys(app.answers).length") == 1)
         page.close()
 
         # ---------- 8. Passphrase prompt before first private write ----------

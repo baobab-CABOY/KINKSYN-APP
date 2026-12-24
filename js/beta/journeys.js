@@ -40,6 +40,16 @@ export function buildJourneyProfile(content, id) {
   return { beta, betaPrivate };
 }
 
+// A demo (Sub, Dom, Switch) borrows example entries from three of these people, so its tools are not empty.
+const CARDS = { sub: ['jules', 'lou'], dom: ['theo', 'ines'], switch: ['lou', 'jules'] };
+export function demoToolkit(kind) {
+  const [first, second] = CARDS[kind].map(id => journeyById[id].toolkit);
+  const t = structuredClone(first);
+  t.cards = { ...structuredClone(second.cards), ...t.cards };
+  delete t.skills;
+  return normalizeToolkit(t);
+}
+
 // Story steps → app actions. Returned as an onclick-safe JS string (ids only, never user text).
 export function stepAction(go, journeyId) {
   const load = `app.journeyLoad('${journeyId}', true)`;

@@ -61,23 +61,23 @@ export const betaRadarView = {
     const sourceSwitch = `<div class="flex items-center justify-center" role="group" aria-label="Radargram source">
         <div class="flex rounded-xl border border-white/10 overflow-hidden">
           ${[['answers', 'Kinks'], ['checklist', 'Acts (checklist)']].map(([id, l]) => `<button type="button" id="betaRadarSrc-${id}" onclick="app.betaMap.radarSource='${id}'; app.renderBeta()" aria-pressed="${source === id}"
-            class="min-h-[40px] px-3 text-xs font-mono ${source === id ? 'bg-purple-500/30 text-white' : 'bg-black/40 text-zinc-400'}">${l}</button>`).join('')}
+            class="min-h-[44px] px-3 text-xs font-mono ${source === id ? 'bg-purple-500/30 text-white' : 'bg-black/40 text-zinc-400'}">${l}</button>`).join('')}
         </div></div>`;
     const areaNav = areaMode ? `<div class="flex items-center justify-center gap-2" role="group" aria-label="Radargram area">
         <button type="button" id="betaRadarPrev" onclick="app.betaRadarArea('${areas[(ai - 1 + areas.length) % areas.length].id}')" aria-label="Previous area" class="min-w-[44px] min-h-[44px] rounded-xl border border-white/15 bg-black/40 text-zinc-100">‹</button>
         <span id="betaRadarAreaLabel" class="text-xs text-white text-center min-w-[140px]" aria-live="polite">${esc(area.label)}</span>
         <button type="button" id="betaRadarNext" onclick="app.betaRadarArea('${areas[(ai + 1) % areas.length].id}')" aria-label="Next area" class="min-w-[44px] min-h-[44px] rounded-xl border border-white/15 bg-black/40 text-zinc-100">›</button>
       </div>` : '';
-    const controls = `<div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-300">
+    const controls = `<div class="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-300">
       <label class="flex items-center gap-1.5"><input type="checkbox" class="w-4 h-4 accent-purple-500" ${showAll ? 'checked' : ''} onchange="app.betaMap.radarAll=this.checked; app.renderBeta()"/>Show unanswered ${fromChecklist ? 'items' : 'concepts'}</label>
       <label class="flex items-center gap-1.5"><input id="betaRadarSplit" type="checkbox" class="w-4 h-4 accent-purple-500" ${split ? 'checked' : ''} onchange="app.betaMap.radarSplit=this.checked; app.renderBeta()"/>Split giving / receiving</label>
       <button type="button" id="betaRadarAreasToggle" onclick="app.betaRadarArea('${areaMode ? '__all' : (areas[0]?.id || '__all')}')" aria-pressed="${!areaMode}"
-        class="min-h-[36px] px-3 rounded-lg border border-white/15 bg-black/40 font-mono text-zinc-200">${areaMode ? 'All areas' : 'One area at a time'}</button>
+        class="min-h-[44px] px-3 rounded-lg border border-white/15 bg-black/40 font-mono text-zinc-200">${areaMode ? 'All areas' : 'One area at a time'}</button>
       ${this.renderBetaExportButton('radar')}</div>`;
     if (!items.length) {
       return `<div class="p-6 text-center space-y-3">${this.renderBetaExportPanel('radar')}${sourceSwitch}${areaNav}<p class="text-sm text-zinc-400">${this.betaFiltered() ? 'Nothing matches these filters.' : area ? `No answered ${fromChecklist ? 'checklist items' : 'concepts'} in this area yet.` : fromChecklist ? 'This radargram draws one spoke per checklist item you answer.' : 'This radargram draws one spoke per concept you answer.'}</p>
-        ${fromChecklist ? `<button type="button" onclick="app.betaGo('checklist')" class="min-h-[42px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Open the checklist</button>`
-          : `<button type="button" onclick="app.betaGo('deep','DEEP_B')" class="min-h-[42px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Answer concepts</button>`}${controls}</div>`;
+        ${fromChecklist ? `<button type="button" onclick="app.betaGo('checklist')" class="min-h-[44px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Open the checklist</button>`
+          : `<button type="button" onclick="app.betaGo('deep','DEEP_B')" class="min-h-[44px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Answer concepts</button>`}${controls}</div>`;
     }
     const R = areaMode ? 210 : 300, R0 = areaMode ? 84 : 120, RMAYBE = R0 + (R - R0) * 0.6, RNO = areaMode ? 32 : 46;
     const step = (Math.PI * 2) / items.length;
@@ -117,12 +117,12 @@ export const betaRadarView = {
     const colorOf = id => DOMAIN_COLORS[id] || '#a855f7';
     const bandSvg = bands.map(b => `<path d="${arc(R + 6, R + 14, b.a0, b.a1)}" fill-rule="evenodd" fill="${colorOf(b.d.id)}"><title>${esc(b.d.label)}</title></path>`).join('');
     const legend = [...new Map(bands.map(b => [b.d.id, b.d])).values()].map(d => `<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background:${colorOf(d.id)}"></span>${esc(d.label)}</span>`).join('');
-    const splitLegend = split ? `<div id="betaRadarSplitLegend" class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-300">
+    const splitLegend = split ? `<div id="betaRadarSplitLegend" class="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-300">
         <span class="flex items-start gap-1.5 max-w-xl"><svg class="shrink-0" width="34" height="18" viewBox="-2 -17 34 18" aria-hidden="true"><path d="M0 0 L14 -15 L16 -15 L16 0 Z" fill="#a855f7"/><path d="M16 0 L16 -15 L18 -15 L32 0 Z" fill="#a855f7" fill-opacity="0.85"/><path d="M16 0 L16 -15 L18 -15 L32 0 Z" fill="url(#lgDots)"/><defs><pattern id="lgDots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#0b0b10"/></pattern></defs></svg>
           <span>Split spokes: <strong class="text-zinc-100">solid half</strong> = giving or watching · <strong class="text-zinc-100">dotted half</strong> = receiving or being watched · dashed outline = that side not picked</span></span>
-        <span class="text-zinc-500">${fromChecklist ? 'Items with no role picked' : 'Concepts with no side picked'} keep a whole spoke. Both halves always have the same length.</span></div>` : '';
+        <span class="text-zinc-400">${fromChecklist ? 'Items with no role picked' : 'Concepts with no side picked'} keep a whole spoke. Both halves always have the same length.</span></div>` : '';
     const list = areaMode ? `<ul id="betaRadarList" class="max-w-xl mx-auto space-y-1 text-xs" aria-label="${esc(`Items in ${area.label}`)}">${items.map(({ label, k, detail }) =>
-      `<li><button type="button" onclick="app.betaSelectNode('${k.id}')" class="w-full flex justify-between gap-2 text-left px-2 py-1.5 rounded-lg bg-black/40 border border-white/[0.06] min-h-[40px]">
+      `<li><button type="button" onclick="app.betaSelectNode('${k.id}')" class="w-full flex justify-between gap-2 text-left px-2 py-1.5 rounded-lg bg-black/40 border border-white/[0.06] min-h-[44px]">
         <span class="text-zinc-100">${esc(label)}</span><span class="text-purple-200 text-right shrink-0">${esc(detail)}</span></button></li>`).join('')}</ul>` : '';
     const vb = areaMode ? 'viewBox="-460 -460 920 920"' : 'viewBox="-520 -520 1040 1040"';
     return `<div class="p-2 sm:p-4 space-y-2">
@@ -148,8 +148,8 @@ export const betaRadarView = {
       ${controls}
       ${splitLegend}
       ${list}
-      ${areaMode ? '' : `<div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-300">${legend}</div>`}
-      <p class="text-[11px] text-zinc-500 text-center max-w-2xl mx-auto">${fromChecklist
+      ${areaMode ? '' : `<div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-zinc-300">${legend}</div>`}
+      <p class="text-xs text-zinc-400 text-center max-w-2xl mx-auto">${fromChecklist
         ? 'One spoke per checklist item, in checklist order. Yes reaches the outer ring, Maybe and Fantasy only (striped violet) the middle, No points inward (hatched), Don\'t know shows as a small diamond.'
         : 'One spoke per concept, from your questionnaire. Love it and Yes reach the outer ring; Want to try and Maybe the middle; fantasy only is striped violet; not for me points inward; not sure or skipped is a small diamond.'} Nothing is added up or scored, and hard limits never appear.</p>
     </div>`;

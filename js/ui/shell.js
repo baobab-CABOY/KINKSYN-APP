@@ -1,6 +1,4 @@
-// Boot, routing/render, header, modals, toasts, graph lens/filter controls.
-import { DRIVERS } from '../data/nodes.js';
-import { NeuralGraphEngine } from '../graph/engine.js';
+// Boot, routing/render, header, modals, toasts.
 
 export const shellMethods = {
   init() {
@@ -17,18 +15,9 @@ export const shellMethods = {
         const decoded = this.decodeProfile(hash);
         if (!decoded) {
           this.showToast('That shared map link could not be read');
-        } else if (this.profile) {
-          this.partnerProfile = decoded;
-          this.view = 'graph';
-          this.render();
-          this.showToast('Loaded shared partner map into active overlay');
-          return;
-        } else {
-          // No own profile (or the vault is locked): never adopt someone else's map as yours.
-          this.sharedPartnerPending = decoded;
-          this.view = 'landing';
-          this.render();
-          this.showToast('Shared partner map opened — not saved, not your profile');
+        } else { // never adopted as your own map, never saved
+          this.sharedOld = decoded;
+          this.openOlderMap(true);
           return;
         }
       }
@@ -36,44 +25,7 @@ export const shellMethods = {
       console.warn('Hash parse skipped:', err);
     }
 
-    if (this.vaultStatus === 'unlocked' && this.profile) {
-      this.view = 'graph';
-    } else {
-      this.view = 'landing';
-    }
-    this.render();
-  },
-
-  // ---- Temporary profiles (demo, shared-map preview): shown, never saved -----
-  // While active, `this.profile` is the temporary map and the real one waits in `ephemeralProfile.stash`;
-  // vault writes always use the stash (vault.js vaultProfile()).
-  enterEphemeralProfile(kind, profile = null) {
-    if (!this.ephemeralProfile) this.ephemeralProfile = { kind, stash: this.profile, stashPartner: this.partnerProfile };
-    else this.ephemeralProfile.kind = kind;
-    if (profile) this.profile = profile;
-  },
-
-  exitEphemeralProfile() {
-    const e = this.ephemeralProfile;
-    if (!e) return;
-    this.ephemeralProfile = null;
-    this.profile = e.stash;
-    this.partnerProfile = e.stashPartner || null;
-  },
-
-  previewSharedPartner() {
-    const shared = this.sharedPartnerPending;
-    if (!shared) return;
-    this.enterEphemeralProfile('preview', JSON.parse(JSON.stringify(shared)));
-    this.partnerProfile = null;
-    const sorted = Object.keys(DRIVERS).sort((a, b) => (shared.nodes[b]?.score || 0) - (shared.nodes[a]?.score || 0));
-    this.selectedNodeId = sorted[0] || 'surrender';
-    this.view = 'graph';
-    this.render();
-  },
-
-  dismissSharedPartner() {
-    this.sharedPartnerPending = null;
+    this.view = 'landing';
     this.render();
   },
 
@@ -88,9 +40,7 @@ export const shellMethods = {
   },
 
   goHome() {
-    this.exitEphemeralProfile();
     if (this.betaDemo) this.betaExitDemo(true); // the start page always leads to your own answers
-    this.destroyGraph();
     this.view = 'landing';
     this.render();
   },
@@ -99,7 +49,7 @@ export const shellMethods = {
   initModalA11y() {
     if (this.modalA11yReady) return;
     this.modalA11yReady = true;
-    const ids = ['vaultModal', 'ethicsModal', 'pngModal', 'shareModal', 'helpModal'];
+    const ids = ['vaultModal', 'ethicsModal', 'helpModal'];
     ids.forEach(id => {
       const m = document.getElementById(id);
       if (!m) return;
@@ -143,7 +93,7 @@ export const shellMethods = {
   topDialog() {
     const inpage = document.getElementById('inpageDialog');
     if (inpage && !inpage.classList.contains('hidden')) return inpage;
-    return ['helpModal', 'shareModal', 'pngModal', 'ethicsModal', 'vaultModal']
+    return ['helpModal', 'ethicsModal', 'vaultModal']
       .map(id => document.getElementById(id))
       .find(m => m && !m.classList.contains('hidden')) || null;
   },
@@ -222,7 +172,7 @@ export const shellMethods = {
       el.type = 'button';
       el.textContent = b.label;
       el.dataset.choice = b.id;
-      el.className = `min-h-[42px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 ${tones[b.variant || 'ghost']}`;
+      el.className = `min-h-[44px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-300 ${tones[b.variant || 'ghost']}`;
       el.addEventListener('click', () => this.closeInPage(b.id));
       row.appendChild(el);
     });
@@ -246,50 +196,6 @@ export const shellMethods = {
     if (resolve) resolve(choice);
   },
 
-  setDrawerTab(tab) {
-    this.drawerTab = tab;
-    this.renderInsightPanel();
-  },
-
-  setFilterMode(mode) {
-    this.filterMode = mode;
-    if (this.graphEngine) {
-      this.graphEngine.setFilterMode(mode);
-    }
-    document.querySelectorAll('[data-filter-btn]').forEach(btn => {
-      const isMatch = btn.getAttribute('data-filter-btn') === mode;
-      btn.className = isMatch
-        ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium bg-purple-500/25 text-purple-200 border border-purple-500/40 transition'
-        : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono text-zinc-400 hover:text-zinc-200 hover:bg-white/5 border border-transparent transition';
-    });
-  },
-
-  setPolarityView(mode) {
-    this.polarityView = mode;
-    if (this.graphEngine) {
-      this.graphEngine.setPolarityView(mode);
-    }
-    document.querySelectorAll('[data-polarity-btn]').forEach(btn => {
-      const btnMode = btn.getAttribute('data-polarity-btn');
-      const isActive = btnMode === mode;
-      if (!isActive) {
-        btn.className = 'flex-1 sm:flex-initial justify-center px-3.5 sm:px-5 py-2 rounded-xl text-xs font-mono text-zinc-400 hover:text-zinc-200 transition flex items-center gap-1.5 sm:gap-2 border border-transparent';
-      } else if (mode === 'receiving') {
-        btn.className = 'flex-1 sm:flex-initial justify-center px-3.5 sm:px-5 py-2 rounded-xl text-xs font-mono font-semibold bg-indigo-500/25 text-indigo-200 border border-indigo-400/60 shadow-[0_0_18px_rgba(129,140,248,0.32)] transition flex items-center gap-1.5 sm:gap-2';
-      } else if (mode === 'giving') {
-        btn.className = 'flex-1 sm:flex-initial justify-center px-3.5 sm:px-5 py-2 rounded-xl text-xs font-mono font-semibold bg-rose-500/25 text-rose-200 border border-rose-400/60 shadow-[0_0_18px_rgba(244,63,94,0.32)] transition flex items-center gap-1.5 sm:gap-2';
-      } else {
-        btn.className = 'flex-1 sm:flex-initial justify-center px-3.5 sm:px-5 py-2 rounded-xl text-xs font-mono font-semibold bg-gradient-to-r from-indigo-500/25 via-fuchsia-500/25 to-rose-500/25 text-white border border-fuchsia-400/60 shadow-[0_0_20px_rgba(232,121,249,0.3)] transition flex items-center gap-1.5 sm:gap-2';
-      }
-    });
-    this.renderInsightPanel();
-  },
-
-  selectGraphNode(nodeId) {
-    this.selectedNodeId = nodeId;
-    this.renderInsightPanel();
-  },
-
   showToast(msg) {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -304,13 +210,6 @@ export const shellMethods = {
     }, 2400);
   },
 
-  destroyGraph() {
-    if (this.graphEngine) {
-      this.graphEngine.destroy();
-      this.graphEngine = null;
-    }
-  },
-
   renderHeader() {
     const header = document.getElementById('headerControls');
     if (!header) return;
@@ -323,46 +222,10 @@ export const shellMethods = {
       : 'Vault';
 
     const vaultBtnClass = this.vaultStatus === 'locked'
-      ? 'px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-[11px] font-mono text-amber-200 transition'
-      : 'px-2.5 py-1.5 rounded-lg border border-teal-500/35 bg-teal-500/10 hover:bg-teal-500/20 text-[11px] font-mono text-teal-200 transition';
+      ? 'px-2.5 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-xs font-mono text-amber-200 transition'
+      : 'px-2.5 py-1.5 rounded-lg border border-teal-500/35 bg-teal-500/10 hover:bg-teal-500/20 text-xs font-mono text-teal-200 transition';
 
-    if (this.view === 'beta') {
-      header.innerHTML = `
-        <button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">
-          ${vaultBadgeText}
-        </button>
-      `;
-      return;
-    }
-
-    if (this.view === 'landing') {
-      header.innerHTML = `
-        <button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">
-          ${vaultBadgeText}
-        </button>
-      `;
-    } else if (this.view === 'quiz') {
-      header.innerHTML = `
-        <button type="button" onclick="app.finishEarlyAndViewMap()" class="px-2.5 py-1.5 rounded-lg border border-purple-500/35 bg-purple-500/15 hover:bg-purple-500/25 text-[11px] font-mono text-purple-200 transition">
-          View Map Now
-        </button>
-        <button type="button" onclick="app.quitQuiz()" class="px-2 py-1.5 rounded-lg text-xs font-mono text-zinc-400 hover:text-white transition">
-          Exit
-        </button>
-      `;
-    } else if (this.view === 'graph') {
-      header.innerHTML = `
-        <button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">
-          ${vaultBadgeText}
-        </button>
-        <button type="button" onclick="app.openPngExportModal()" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] text-[11px] font-mono text-zinc-100 transition">
-          1-Pager
-        </button>
-        <button type="button" onclick="app.openShareModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-mono font-medium shadow-[0_0_16px_rgba(168,85,247,0.35)] transition">
-          Dyad
-        </button>
-      `;
-    }
+    header.innerHTML = `<button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">${vaultBadgeText}</button>`;
   },
 
   render() {
@@ -376,12 +239,8 @@ export const shellMethods = {
     }
     if (this.view === 'landing') {
       root.innerHTML = this.renderLandingView();
-    } else if (this.view === 'quiz') {
-      root.innerHTML = this.renderQuizView();
-    } else if (this.view === 'graph') {
-      root.innerHTML = this.renderGraphView();
-      this.renderInsightPanel();
-      requestAnimationFrame(() => this.initGraphCanvas());
+    } else if (this.view === 'older') {
+      root.innerHTML = this.renderOlderMap();
     } else if (this.view === 'beta') {
       if (!this.betaContent) {
         this.openBeta(this.betaRoute || 'home');
@@ -393,16 +252,5 @@ export const shellMethods = {
     this.rememberScreen();
     clearTimeout(this.backupTimer);
     this.backupTimer = setTimeout(() => this.maybeBackupPopup(), 1200);
-  },
-
-  initGraphCanvas() {
-    this.destroyGraph();
-    const canvas = document.getElementById('neuralCanvas');
-    if (!canvas || !this.profile) return;
-    this.graphEngine = new NeuralGraphEngine(canvas, this.profile, this.partnerProfile, (nodeId) => {
-      this.selectGraphNode(nodeId);
-    });
-    this.graphEngine.setPolarityView(this.polarityView);
-    this.graphEngine.setFilterMode(this.filterMode);
   },
 };

@@ -9,7 +9,7 @@
 | `css/tailwind.css` (generated) | Prebuilt Tailwind (from `css/tailwind.in.css` + `tools/tailwind.config.js`, fonts `@font-face` → `assets/fonts/*.woff2`, OFL). Rebuild: `tools/build-css.sh` |
 | `tools/stamp.mjs` | Version stamps in index.html (import map + `?v=`); `--strip` prints the page without them (for the preview) |
 | `tools/test-all.sh` / `tools/shot.py` / `tools/build-css.sh` | Quiet parallel test runner / styled screenshots / CSS build (pinned tailwindcss 3.4.19) |
-| `index.html` (264) | Head, Tailwind config, header shell, 4 static modals (vault, ethics/charter, PNG, share/dyad) |
+| `index.html` (264) | Head, Tailwind config, header shell, 3 static modals (vault, charter, help) |
 | `assets/` | `logo.png` (512px, transparent, light lavender for dark UI), `favicon.png` |
 | `css/styles.css` (70) | Scrollbars, glass panel, grid bg, animations, canvas cursor |
 | `js/main.js` (23) | Sets `window.app`, boots `app.init()` |
@@ -17,22 +17,18 @@
 | `js/config.js` | `VAULT_STORAGE_KEY`, `APP_VERSION`, `PRIVATE_WRITE_PROMPT` (false = no passphrase prompt before private writes; tests set `app.privatePromptEnabled = true` to exercise it) |
 | `js/core/crypto.js` (~75) | `vaultCrypto`: PBKDF2 (100k) → AES-256-GCM encrypt/decrypt; chunked `bytesToBase64`/`base64ToBytes` |
 | `js/core/utils.js` | `escapeHtml` |
-| `js/data/nodes.js` (437) | `CORE_NODE`, `DRIVERS` (7), `ACTIVITIES` (10, each lists `drivers`), `ALL_NODES_MAP`. Each node: label, color, definition, possibleDrivers, scenes{starter,deeper,aftercare}, resources[3] |
-| `js/data/questions.js` (308) | `CHAPTERS` (4), `QUICK_PULSE_IDS` (10), `QUESTIONS` (24: chapter, scenario, prompt, hasPolarity, polarityLabels, `weights{nodeId:factor}`), `RESONANCE_OPTIONS` (core/curious/fantasy/neutral/limit) |
-| `js/data/presets.js` (72) | `PARTNER_PRESETS` alex / sam / river (full node maps) |
 | `js/ui/shell.js` (~400) | `init` (vault boot + `#synapse=` hash, cleared; no-profile links → `sharedPartnerPending`), `enterEphemeralProfile`/`exitEphemeralProfile` (demo/preview, never saved), `initModalA11y` (dialog focus/Escape/backdrop), `askInPage` (in-page confirm → Promise), `goHome`, `closeModal`, `openEthicsModal`, `setDrawerTab`, `setFilterMode`, `setPolarityView`, `selectGraphNode`, `showToast`, `destroyGraph`, `renderHeader`, `render`, `initGraphCanvas` |
-| `js/features/quiz.js` (140) | `getActiveQuestions`, `startQuiz`, `jumpToChapter`, `finishEarlyAndViewMap`, `loadDemoProfile` (demo answers inline), `selectAnswer`, `selectPolarity`, `prevQuestion`, `nextQuestion` |
-| `js/features/profile.js` (319) | `computeProfile` (answers → `app.profile`), `updateLiveNodeState` (Refine Live tab), `getArchetypeTitle`, `encodeProfile`/`decodeProfile` (share links) |
 | `js/features/vault.js` (~330) | `checkLocalVaultOnBoot`, `hydrateVaultData`, `persistVault` (+ `vaultGeneration` guard, `cancelPendingVaultWrites`, `vaultProfile`), `vaultSaveFromModal`, `vaultRemoveEncryption`, `unlockVaultWithPassphrase`, `wipeLocalVault`, `captureSnapshot`, `restoreSnapshot`, `openVaultModal`, `renderVaultModal` |
-| `js/features/journal.js` (36) | `addJournalEntry`, `deleteJournalEntry` |
-| `js/features/export-png.js` (433) | `openPngExportModal`, `renderOnePagerCanvas` (1200×1860 poster), `drawMiniNeuralGraph`, `drawRoundRect`, `truncateText`, `downloadOnePagerPng` |
-| `js/features/dyad.js` (339) | `setShareScope`, `openShareModal`, `copyShareLink`, `applyPartnerCode`, `loadSavedPartner`, `loadPartnerPreset`, `clearPartnerProfile`, `updatePartnerModalUI`, `renderDyadSynthesisHTML` (matching rules) |
-| `js/views/landing.js` (95) | `renderLandingView` |
-| `js/views/quiz-view.js` (140) | `renderQuizView` |
-| `js/views/graph-view.js` (68) | `renderGraphView` (canvas wrapper, filter pills, lens switcher, empty drawer) |
-| `js/views/insight-panel.js` (365) | `renderInsightPanel`: Guide & Scenes / Refine Live / Journal tabs |
-| `js/graph/engine.js` (527) | `class NeuralGraphEngine`: layout, physics float, pan/zoom/drag, hitTest, draw (edges, pulses, glows, partner rings, "mutual gold") |
-| `tests/smoke.py` | Playwright smoke test of every main flow |
+| `js/views/landing.js` | Start page: demos (`demoStart`), questionnaires |
+| `js/features/older-map.js` | First-version data, read-only: `OLD_LABELS`, `oldWord`, `renderOlderMap`, `deleteOlderData`, `decodeProfile` (old links) |
+| `js/beta/tour.js` | Demo tour: `TOUR` steps (`go` sets the screen, `target` is lit), `tourGo/tourApply/tourEnd`, `renderTourCard`. Demo tools filled by `journeys.js demoToolkit` |
+| `js/beta/views/tiers-view.js` | My tiers: `tierGroups`, `tiersSvg` (picture), `renderBetaTiers`, `beta.tierOrder` |
+| `js/features/voice.js`, `js/features/voice-api.js` | Your voice (feedback, ideas, polls); the api file is the only sender. `docs/FEEDBACK.md` |
+| `desk.html`, `js/desk.js` | Owner review desk |
+| `supabase/migrations/*`, `tools/test-feedback-db.mjs` | Feedback database + its access tests (local Postgres) |
+| `js/data/books-v1.js` | 12 checked books (`renderLibBooks` in library-view) |
+| `docs/RESEARCH.md` | Sources behind the questionnaire |
+| `tests/smoke.py` | Start page, tour, tiers, older maps, voice, desk, books, reading size + 44 px on 42 pages |
 | `tools/gen-questionnaires.mjs` | Writes `docs/questionnaires/quick-pulse.md`, `full-deep-dive.md`, `checklist-beta-v1.md`, `beta-v1.md` from the data (generated, don't hand-edit) |
 | **Beta (separate model)** | Everything below is `js/beta/`. Never feeds legacy `computeProfile`, archetypes or Dyad. |
 | `js/data/checklist-beta-v1.json` | PROVISIONAL traditional checklist (122 acts → concept ids, risk standard/elevated/high, interest/role/experience options). Readable copy generated to `docs/questionnaires/checklist-beta-v1.md` |
@@ -111,10 +107,6 @@
 
 
 ## Recipes (full)
-- **Add/edit a question** → `js/data/questions.js` (`weights` keys must be node ids). Quick track? add id to `QUICK_PULSE_IDS`. Update demo answers in `quiz.js` if needed. Then `node tools/gen-questionnaires.mjs` (CI fails if `docs/questionnaires/` is stale).
-- **Add a node** → `js/data/nodes.js` (driver in `DRIVERS` or activity in `ACTIVITIES` with `drivers`), give it weight in ≥1 question, add it to each preset in `presets.js`. Graph layout is automatic (rings); check `engine.js buildGraphData` + `export-png.js drawMiniNeuralGraph` spacing.
-- **Change scoring** → `profile.js computeProfile` (+ `updateLiveNodeState` mapping). Hard Limit rules there.
-- **Change matching** → `dyad.js renderDyadSynthesisHTML` and the mutual-gold thresholds in `engine.js draw`.
 - **New persisted field** → add to `app.js` state, `vault.js persistVault` payload + `hydrateVaultData`.
 - **New modal** → static markup in `index.html`, open/close via `classList` hidden/flex, close with `app.closeModal(id)`.
 - **New feature module** → `js/features/x.js` exporting `xMethods = {…}`, import + add to `Object.assign` in `app.js`, add a row above.

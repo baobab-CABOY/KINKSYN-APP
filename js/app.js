@@ -21,45 +21,30 @@ import { betaToolkitCustomView } from './beta/views/toolkit-custom.js';
 import { betaLibraryView } from './beta/views/library-view.js';
 import { betaTreeView } from './beta/views/tree-view.js';
 import { betaJourneysView } from './beta/views/journeys-view.js';
+import { betaTiersView } from './beta/views/tiers-view.js';
+import { tourMethods } from './beta/tour.js';
 import { betaHomeView } from './beta/views/home-view.js';
 import { backButtonMethods } from './features/back-button.js';
 import { betaTutorialView } from './beta/views/tutorial-view.js';
-import { quizMethods } from './features/quiz.js';
-import { profileMethods } from './features/profile.js';
+import { olderMapMethods } from './features/older-map.js';
 import { vaultMethods } from './features/vault.js';
-import { journalMethods } from './features/journal.js';
-import { exportPngMethods } from './features/export-png.js';
-import { dyadMethods } from './features/dyad.js';
 import { backupMethods } from './features/backup.js';
 import { frontDoorMethods } from './features/front-door.js';
 import { quickHideMethods } from './features/quick-hide.js';
+import { voiceMethods } from './features/voice.js';
 import { helpMethods } from './features/help.js';
 import { landingView } from './views/landing.js';
-import { quizView } from './views/quiz-view.js';
-import { graphView } from './views/graph-view.js';
-import { insightPanelView } from './views/insight-panel.js';
 
 export const app = {
   view: 'landing',
-  currentQIndex: 0,
-  answers: {},
+  // First version of the app (retired): kept in the vault and readable (features/older-map.js)
   profile: null,
-  partnerProfile: null,
-  activePresetKey: null,
   savedPartners: [],
   snapshots: [],
   journalEntries: [],
+  sharedOld: null, // a first-version link that was opened: shown, never saved
   vaultPassphrase: null,
   vaultStatus: 'empty', // 'empty' | 'unlocked' | 'locked'
-  quizMode: 'full', // 'quick' (10 questions) | 'full' (24 questions)
-  shareScope: 'full', // 'full' | 'vibe'
-  limitChoice: {}, // { share, png }: 'yes' | 'no' | null — include hard limits? asked every time
-  drawerTab: 'guide', // 'guide' | 'refine' | 'journal'
-  filterMode: 'all',
-  polarityView: 'overlay',
-  selectedNodeId: 'surrender',
-  graphEngine: null,
-  lastPosterDataUrl: null,
   vaultExtras: {},
   pendingViewAfterUnlock: null,
   // Beta (separate model — never fed into legacy scoring, archetypes or Dyad)
@@ -90,20 +75,14 @@ export const app = {
 Object.assign(
   app,
   shellMethods,
-  quizMethods,
-  profileMethods,
+  olderMapMethods,
   vaultMethods,
-  journalMethods,
-  exportPngMethods,
-  dyadMethods,
   helpMethods,
+  voiceMethods,
   backupMethods,
   frontDoorMethods,
   quickHideMethods,
   landingView,
-  quizView,
-  graphView,
-  insightPanelView,
   betaFlowMethods,
   betaActionMethods,
   betaShellView,
@@ -125,5 +104,7 @@ Object.assign(
   betaJourneysView,
   betaTutorialView,
   betaHomeView,
+  betaTiersView,
+  tourMethods,
   backButtonMethods
 );
