@@ -44,7 +44,7 @@ def main():
         # ---------- landing copy ----------
         body = page.inner_text("body")
         ok("landing: old tagline gone", "DESIRE & POLARITY" not in body.upper() and "AES-256 Local Vault" not in body)
-        ok("landing: new headline and value props", "Map your kinks" in body and "Keep limits private" in body and "Find your role" in body)
+        ok("landing: new headline and value props", "From first spark" in body and "kink toolkit" in body and "kink map" in body and "Short questionnaire" in body and "Longer questionnaire" in body and "beta" not in body.lower())
         ok("landing: demo buttons for sub / dom / switch", all(page.get_by_role("button", name=n, exact=True).count() == 1 for n in ["Sub", "Dom", "Switch"]))
         ok("page title rephrased", "Polarity" not in page.title())
 
@@ -66,19 +66,20 @@ def main():
         page.get_by_role("button", name="Brat", exact=True).click()
         a = page.evaluate("app.beta.snapshot.answers.SNAP_03")
         ok("SNAP_03 keeps text when toggling more labels", a["text"] == "rope-curious sub" and "Brat" in a["values"] and "Submissive" in a["values"])
-        ok("simple yes state label exists", "Yes, I'm into it" in page.evaluate("app.betaContent.relationship_state_options.map(s => s.label).join('|')"))
+        ok("simple yes state label exists", "|Yes|" in page.evaluate("app.betaContent.relationship_state_options.map(s => s.label).join('|')"))
         ok("concept definitions are real (no placeholder)", page.evaluate("app.betaContent.concepts.every(k => !/Neutral beta label/.test(k.description))"))
         page.wait_for_timeout(400)
         saved_before = page.evaluate(f"localStorage.getItem('{KEY}')")
 
         # ---------- demo profiles ----------
-        page.evaluate("app.betaGo('home')")
-        page.get_by_role("button", name="Dom — Leans toward leading, setting rules and tying.").click()
+        page.evaluate("app.goHome()")
+        page.get_by_role("button", name="Dom", exact=True).click()
+        page.wait_for_function("app.betaDemo")
         ok("demo bar shows", page.locator("#betaDemoBar").is_visible())
         ok("dom demo: every concept answered", page.evaluate("Object.keys(app.beta.responses).length") == 36)
         ok("dom demo: every checklist item answered", page.evaluate("Object.keys(app.beta.checklist).length") == page.evaluate("app.betaContent.checklist.items.length"))
         ok("dom demo: dominant is 'into it', submissive is 'not for me'",
-           "appealing" in page.evaluate("app.beta.responses.ACT_DOMINANCE.relationship_states")
+           "enjoy_or_would_choose_again" in page.evaluate("app.beta.responses.ACT_DOMINANCE.relationship_states")
            and page.evaluate("app.beta.responses.ACT_SUBMISSION.relationship_states") == ["not_interested"])
         page.locator("#betaDemoBar").get_by_role("button", name="Sub", exact=True).click()
         ok("switching demo: sub", page.evaluate("app.betaDemo.kind") == "sub"
@@ -91,6 +92,26 @@ def main():
         ok("demo is never written to the vault", stored["beta"]["responses"].get("ACT_TICKLING") and "ACT_DOMINANCE" not in stored["beta"]["responses"]
            and not stored["beta"].get("demo") and not stored["betaPrivate"]["checklistLimits"])
         ok("vault unchanged by demo", json.loads(saved_before)["data"]["beta"]["responses"] == stored["beta"]["responses"])
+
+        # ---------- one filter on every view ----------
+        page.evaluate("app.betaGo('map')")
+        page.evaluate("app.betaMap.filtersOpen = false")
+        shown = {"graph": "[...document.querySelectorAll('#betaSvg .beta-node')].map(n => n.dataset.id)", "brain": "[...document.querySelectorAll('#beta3dSvg .beta-node')].map(n => n.dataset.id)",
+                 "tree": "[...document.querySelectorAll('[data-leaf]')].filter(n => n.getAttribute('opacity') === '1').map(n => n.dataset.leaf)",
+                 "wheel": "[...document.querySelectorAll('#betaWheel [data-shown=\"1\"]')].map(n => n.dataset.wheelId)", "radar": "[...document.querySelectorAll('#betaRadar [data-radar-id]')].map(n => n.dataset.radarId)",
+                 "grid": "[...document.querySelectorAll('#betaGrid [data-grid-id]')].map(n => n.dataset.gridId)", "list": "[...document.querySelectorAll('[data-list-id]')].map(n => n.dataset.listId)",
+                 "reference": "[...document.querySelectorAll('#betaReference button[onclick*=betaSelectNode]')].map(n => n.getAttribute('onclick').match(/ACT_\\w+/)[0])"}
+        for want, setup in [("L", "app.betaMap.states = null; app.betaMap.minWarmth = 4"), ("N", "app.betaMap.minWarmth = 0; app.betaMap.states = ['not_interested']")]:
+            state = {"L": "enjoy_or_would_choose_again", "N": "not_interested"}[want]
+            expect = page.evaluate(f"Object.values(app.beta.responses).filter(r => r.relationship_states[0] === '{state}').map(r => r.concept_id).sort()")
+            for mode, js in shown.items():
+                page.evaluate(f"{setup}; app.betaMap.radarSource = 'answers'; app.betaMap.gridSource = 'answers'; app.betaMapSetMode('{mode}')")
+                got = sorted({x for x in page.evaluate(js) if x.startswith("ACT_")})
+                ok(f"filter '{state}' on {mode}: exactly those kinks, slider + Filters present", got == expect and page.locator("#betaWarmth").count() == 1 and page.get_by_role("button", name="Filters").count() == 1)
+        page.evaluate("app.betaMapClearFilters()")
+        page.evaluate("app.beta.responses.ACT_TICKLING = { ...app.beta.responses.ACT_TICKLING, relationship_states: [], earlier_states: ['appealing', 'not_interested'] }; app.betaGo('deep', 'DEEP_B'); app.betaExpandConcept('ACT_TICKLING')")
+        ok("old yes + no: the app asks, nothing is pre-picked", page.locator("[data-needs-choice]").count() == 1 and page.locator('[data-concept-editor="ACT_TICKLING"] .answer-chip[aria-pressed="true"]').count() == 0)
+        page.evaluate("app.betaLoadDemo('switch')")
 
         # ---------- views with the switch demo ----------
         page.evaluate("app.betaGo('map'); app.betaMapSetMode('graph')")

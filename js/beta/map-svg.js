@@ -37,7 +37,7 @@ export function stateMarkers(states, r) {
 
 export function baseCircle(states, answered, r, color) {
   const has = s => states.includes(s);
-  const fill = !answered ? NEUTRAL_FILL : has('appealing') ? color : '#14141c';
+  const fill = !answered ? NEUTRAL_FILL : has('appealing') || has('enjoy_or_would_choose_again') ? color : '#14141c';
   let stroke = answered ? color : NEUTRAL_STROKE;
   let width = answered ? 1.6 : 1;
   if (has('not_interested')) { stroke = '#71717a'; width = 1.4; }

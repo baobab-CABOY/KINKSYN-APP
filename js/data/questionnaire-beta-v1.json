@@ -4,52 +4,57 @@
   "disclaimer": "Adults 18+. Self-reflection only; not validated, diagnostic, a consent signal, or a compatibility score.",
   "relationship_state_options": [
     {
-      "id": "curious",
-      "label": "Curious"
-    },
-    {
-      "id": "fantasy_only",
-      "label": "Fantasy only"
+      "id": "enjoy_or_would_choose_again",
+      "label": "Love it"
     },
     {
       "id": "appealing",
-      "label": "Yes, I'm into it"
+      "label": "Yes"
     },
     {
       "id": "want_to_explore",
       "label": "Want to try"
     },
     {
-      "id": "open_under_conditions",
-      "label": "Maybe, under conditions"
+      "id": "curious",
+      "label": "Maybe"
     },
     {
-      "id": "tried_before",
-      "label": "Tried it"
-    },
-    {
-      "id": "currently_practice",
-      "label": "Do it now"
-    },
-    {
-      "id": "enjoy_or_would_choose_again",
-      "label": "Love it"
+      "id": "fantasy_only",
+      "label": "Fantasy only"
     },
     {
       "id": "not_interested",
       "label": "Not for me"
     },
     {
-      "id": "unfamiliar",
-      "label": "Don't know what it is"
-    },
-    {
       "id": "unsure",
       "label": "Not sure"
     },
     {
+      "id": "open_under_conditions",
+      "label": "Maybe, under conditions",
+      "retired": true
+    },
+    {
+      "id": "tried_before",
+      "label": "Tried it",
+      "retired": true
+    },
+    {
+      "id": "currently_practice",
+      "label": "Do it now",
+      "retired": true
+    },
+    {
+      "id": "unfamiliar",
+      "label": "Don't know what it is",
+      "retired": true
+    },
+    {
       "id": "prefer_not_to_answer",
-      "label": "Skip / private"
+      "label": "Skip / private",
+      "retired": true
     }
   ],
   "direction_options": [
@@ -79,7 +84,8 @@
     },
     {
       "id": "not_sure",
-      "label": "Not sure"
+      "label": "Not sure",
+      "retired": true
     }
   ],
   "domains": [
@@ -492,7 +498,7 @@
   "questionnaires": {
     "snapshot": {
       "id": "KQ_SNAPSHOT_V1",
-      "title": "Snapshot",
+      "title": "Short questionnaire",
       "estimated_minutes": 5,
       "questions": [
         {
@@ -569,9 +575,8 @@
           "type": "per_selected_domain_states",
           "prompt": "How do you feel about each area?",
           "source": "relationship_state_options",
-          "multi_select": true,
           "required": false,
-          "help": "Pick as many as are true. “Yes, I'm into it” is the simple yes."
+          "help": "Pick one answer per area. You can change it any time."
         },
         {
           "id": "SNAP_06",
@@ -624,7 +629,7 @@
     },
     "deep_map": {
       "id": "KQ_DEEP_V1",
-      "title": "Deep Map",
+      "title": "Longer questionnaire",
       "estimated_minutes": 20,
       "modular": true,
       "modules": [
@@ -667,7 +672,7 @@
         {
           "id": "DEEP_B",
           "title": "Activity and concept map",
-          "description": "Answer only the concepts you want. Each concept can have multiple relationship states.",
+          "description": "One answer per kink. Answer only the ones you want.",
           "question_template": {
             "id": "DEEP_ACTIVITY_TEMPLATE",
             "type": "concept_response",

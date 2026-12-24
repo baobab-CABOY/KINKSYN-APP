@@ -145,6 +145,7 @@ def main():
         ok("grid lists all 36 concepts", page.locator("#betaGrid [data-grid-id]").count() == 36)
         page.evaluate("app.betaMapSetMode('reference')")
         ok("reference lists all checklist items", all(page.locator("#betaReference", has_text=t).count() == 1 for t in ["Spanking with a hand", "Safewords", "Suspension"]))
+        page.evaluate("app.betaMap.filtersOpen || app.betaMapToggleFilters()")
         page.fill("#betaMapSearch", "safeword")
         page.dispatch_event("#betaMapSearch", "input")
         ok("reference search filters + keeps focus", page.locator("#betaReference", has_text="Suspension").count() == 0

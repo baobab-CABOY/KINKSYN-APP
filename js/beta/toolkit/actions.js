@@ -41,9 +41,8 @@ export const toolkitActionMethods = {
   },
   tkHome(phase = null) {
     const ui = this.tkState();
-    ui.tool = null; ui.phase = phase;
-    this.betaGo('toolkit');
-    if (phase) setTimeout(() => document.getElementById(`tk-phase-${phase}`)?.scrollIntoView({ block: 'start' }), 0);
+    ui.tool = null;
+    this.spaceOpen(this.spaceOfPhase(phase));
   },
   tkOpenRisk(itemId) { this.tkOpen('TL_RISK', { riskItem: itemId }); },
   // From a negotiation in progress or saved: start a Scene plan with its agreed activities.

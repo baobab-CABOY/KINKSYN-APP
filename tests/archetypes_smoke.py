@@ -57,18 +57,17 @@ def main():
         page.evaluate("app.openBeta('archetypes')"); page.wait_for_function("app.view === 'beta'")
         pass
         ok("Archetypes route opens after the gate", page.evaluate("app.betaRoute") == "archetypes")
-        ok("nav has an Archetypes tab", page.get_by_role("navigation", name="Beta sections").get_by_role("button", name="Archetypes").count() == 1)
+        ok("Archetypes sit in the Map space", page.locator('.moon-nav [aria-current="page"]').get_attribute("aria-label") == "Map")
         n_lib = page.evaluate("app.betaContent.archetypes.archetypes.length")
         ok("library renders every archetype card", page.locator("[data-arc]").count() == n_lib and n_lib >= 22)
         ok("suggestions are off by default", page.evaluate("app.beta.archetypeSettings.suggest") is False
            and page.locator('[role="switch"][aria-checked="false"]').count() == 1
            and page.locator("[data-arc-suggest]").count() == 0)
 
-        # Home tile
-        page.evaluate("app.betaGo('home')")
-        ok("beta home has an Archetypes tile", page.get_by_role("button", name="Open archetypes").count() == 1)
-        page.get_by_role("button", name="Open archetypes").click()
-        ok("home tile opens Archetypes", page.evaluate("app.betaRoute") == "archetypes")
+        # Map space
+        page.evaluate("app.spaceOpen('map')")
+        page.locator(".space-row", has_text="Archetypes").click()
+        ok("the Map space opens Archetypes", page.evaluate("app.betaRoute") == "archetypes")
 
         # Choices
         card = lambda i: page.locator(f'[data-arc="{i}"]')

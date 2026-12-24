@@ -53,6 +53,11 @@ export const betaMapActions = {
     this.renderBeta();
   },
 
+  betaMapClearFilters() {
+    Object.assign(this.betaMap, { domains: null, states: null, showUnanswered: true, collapsed: [], minWarmth: 0, search: '', view: null });
+    this.renderBeta();
+  },
+
   betaMapToggleUnanswered() {
     this.betaMap.showUnanswered = !this.betaMap.showUnanswered;
     this.renderBeta();

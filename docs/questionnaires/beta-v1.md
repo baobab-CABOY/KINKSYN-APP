@@ -6,10 +6,10 @@
 
 ## Answer options
 
-- **How you relate** (pick any): Curious · Fantasy only · Yes, I'm into it · Want to try · Maybe, under conditions · Tried it · Do it now · Love it · Not for me · Don't know what it is · Not sure · Skip / private
+- **How you relate** (pick any): Love it · Yes · Want to try · Maybe · Fantasy only · Not for me · Not sure · Maybe, under conditions · Tried it · Do it now · Don't know what it is · Skip / private
 - **Which side** (pick any): Giving / doing · Receiving · Watching · Being watched · Together, equally · Either / switch · Not sure
 
-## Snapshot (~5 min)
+## Short questionnaire (~5 min)
 
 1. **What brings you here today?** _(pick any)_ `SNAP_01`
    - Understand myself · Find words for what I like · Explore a curiosity · Prepare to talk with a partner · Learn about the community · Just looking
@@ -21,8 +21,8 @@
 4. **Which areas do you want on your map?** _(pick any)_ `SNAP_04`
    - Power, authority & exchange · Sensation & impact · Bondage & restriction · Role-play & persona · Fetish & sensory focus · Observation & performance · Psychological & emotional experience · Erotic & intimate activities · Lifestyle & relationship structures · Community & social participation · Communication, negotiation & care
 5. **How do you feel about each area?** _(pick any, per area)_ `SNAP_05`
-   - Pick as many as are true. “Yes, I'm into it” is the simple yes.
-   - Curious · Fantasy only · Yes, I'm into it · Want to try · Maybe, under conditions · Tried it · Do it now · Love it · Not for me · Don't know what it is · Not sure · Skip / private
+   - Pick one answer per area. You can change it any time.
+   - Love it · Yes · Want to try · Maybe · Fantasy only · Not for me · Not sure · Maybe, under conditions · Tried it · Do it now · Don't know what it is · Skip / private
 6. **Which side do you usually enjoy?** _(pick any)_ `SNAP_06`
    - Giving / doing · Receiving · Watching · Being watched · Together, equally · Either / switch · Not sure
 7. **What makes it good for you?** _(pick any)_ `SNAP_07`
@@ -31,7 +31,7 @@
    - Explore my map · Learn vocabulary · Complete the Deep Map · Reflect privately · Prepare a conversation · Explore community · Stop here for now
 9. **Review your answers. Change or skip anything.** _(review)_ `SNAP_09`
 
-## Deep Map (~20 min, modules in any order)
+## Longer questionnaire (~20 min, modules in any order)
 
 ### A — Self-description and meaning
 
@@ -42,7 +42,7 @@
 
 ### B — Activity and concept map
 
-Answer only the concepts you want. Each concept can have multiple relationship states.
+One answer per kink. Answer only the ones you want.
 
 For each concept below: how you relate, which side, when, experience, how it was, conditions.
 

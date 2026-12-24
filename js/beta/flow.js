@@ -5,19 +5,20 @@ import { loadBetaContent, questionOptions, deepQuestionById } from './content.js
 import { PRIVATE_WRITE_PROMPT } from '../config.js';
 import { buildDemoProfile, DEMO_KINDS } from './demo-profiles.js';
 import { toggleDomainState } from './store.js';
+import { toggleExclusive } from './answers.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']); // also flagged in JSON via private_by_default
 
 // SNAP_08 option → where the Snapshot finish button goes. Unmapped options fall back to the map.
 const SNAP_NEXT = {
-  'Explore my map': { route: 'map', toast: 'Snapshot saved — here is your map' },
-  'Learn vocabulary': { route: 'map', mode: 'reference', toast: 'Snapshot saved — here is the vocabulary reference' },
-  'Complete the Deep Map': { route: 'deep', toast: 'Snapshot saved — continue with the Deep Map' },
-  'Reflect privately': { route: 'deep', module: 'DEEP_H', toast: 'Snapshot saved — your private notebook is below' },
-  'Prepare a conversation': { route: 'toolkit', phase: 'talk', toast: 'Snapshot saved — here are the tools for talking it through' },
-  'Explore community': { route: 'library', article: 'LIB_COMMUNITY', toast: 'Snapshot saved — a first read on community and events' },
-  'Stop here for now': { route: 'home', toast: 'Snapshot saved — come back any time' },
-  default: { route: 'map', toast: 'Snapshot saved — here is your map' }
+  'Explore my map': { route: 'map', toast: 'Saved — here is your map' },
+  'Learn vocabulary': { route: 'map', mode: 'reference', toast: 'Saved — here is the vocabulary reference' },
+  'Complete the Deep Map': { route: 'deep', toast: 'Saved — here is the longer questionnaire' },
+  'Reflect privately': { route: 'deep', module: 'DEEP_H', toast: 'Saved — your private notebook is below' },
+  'Prepare a conversation': { route: 'toolkit', phase: 'talk', toast: 'Saved — here are the tools for talking it through' },
+  'Explore community': { route: 'library', article: 'LIB_COMMUNITY', toast: 'Saved — a first read on community and events' },
+  'Stop here for now': { route: 'home', toast: 'Saved — come back any time' },
+  default: { route: 'map', toast: 'Saved — here is your map' }
 };
 
 // ---- Focus restore helpers (renderBeta) ------------------------------------
@@ -45,14 +46,14 @@ export const betaFlowMethods = {
       // Saving now would overwrite the encrypted vault; unlock first.
       this.pendingViewAfterUnlock = 'beta';
       this.openVaultModal();
-      this.showToast('Unlock your vault first so beta answers are saved with it');
+      this.showToast('Unlock your vault first so your answers are saved with it');
       return;
     }
     try {
       this.betaContent = await loadBetaContent();
     } catch (err) {
       console.error(err);
-      this.showToast('Could not load beta content');
+      this.showToast('Could not load the questions. Check your connection.');
       return;
     }
     this.beta.content_version = this.betaContent.schema_version;
@@ -66,33 +67,41 @@ export const betaFlowMethods = {
 
   // ---- Demo profiles (never saved: the real answers wait in betaDemo.stash; see vault.js) ----
   async betaOpenDemo(kind) {
-    if (this.view !== 'beta' || !this.betaContent) await this.openBeta('map');
+    if (this.view !== 'beta' || !this.betaContent) {
+      this.skipScreen = true; // Back from a demo goes to where the person was, not through an empty map
+      try { await this.openBeta('map'); } finally { this.skipScreen = false; }
+    }
     if (this.view !== 'beta') return; // locked vault or load error
     this.betaLoadDemo(kind);
   },
 
   betaLoadDemo(kind) {
     if (!DEMO_KINDS.some(k => k.id === kind) || !this.betaContent) return;
-    if (!this.betaDemo) this.betaDemo = { kind, stash: { beta: this.beta, betaPrivate: this.betaPrivate } };
+    const fresh = !this.betaDemo;
+    if (fresh) this.betaDemo = { kind, map: { ...this.betaMap }, stash: { beta: this.beta, betaPrivate: this.betaPrivate } };
     this.betaDemo.journey = null; // switching from an example journey to a demo keeps the same stash
     const { beta, betaPrivate } = buildDemoProfile(this.betaContent, kind);
     this.betaDemo.kind = kind;
     this.beta = beta;
     this.betaPrivate = betaPrivate;
     this.betaMap.selected = null;
-    if (this.betaRoute === 'home' || this.betaRoute === 'data') this.betaRoute = 'map';
+    if (fresh) { // a demo starts on its map, with nothing filtered away
+      Object.assign(this.betaMap, { domains: null, states: null, showUnanswered: true, collapsed: [], expanded: [], minWarmth: 0, search: '', view: null, initialized: true });
+      this.betaRoute = 'map';
+    }
     this.render();
-    this.showToast(`Demo: ${DEMO_KINDS.find(k => k.id === kind).label} — not saved`);
   },
 
-  betaExitDemo() {
+  betaExitDemo(quiet = false) {
     if (!this.betaDemo) return;
     this.beta = this.betaDemo.stash.beta;
     this.betaPrivate = this.betaDemo.stash.betaPrivate;
+    const { map } = this.betaDemo;
+    if (map) this.betaMap = map;
     this.betaDemo = null;
     this.betaMap.selected = null;
     this.render();
-    this.showToast('Back to your own answers');
+    if (!quiet) this.showToast('Back to your own answers');
   },
 
   betaGo(route, moduleId = null) {
@@ -119,6 +128,7 @@ export const betaFlowMethods = {
     const caret = ref && typeof active.selectionStart === 'number' ? active.selectionStart : null;
     if (root) root.innerHTML = this.renderBetaView();
     this.afterBetaRender();
+    this.rememberScreen();
     window.scrollTo(0, y);
     if (ref) {
       const el = findFocusRef(ref, root);
@@ -222,8 +232,7 @@ export const betaFlowMethods = {
     const opt = questionOptions(this.betaContent, q)[idx];
     if (!opt) return;
     const store = this.betaAnswerStore(qid);
-    const vals = new Set(store[qid]?.values || []);
-    vals.has(opt.value) ? vals.delete(opt.value) : vals.add(opt.value);
+    const vals = new Set(toggleExclusive(store[qid]?.values || [], opt.value));
     const text = store[qid]?.text;
     if (vals.size || text) store[qid] = { ...(vals.size ? { values: [...vals] } : {}), ...(text ? { text } : {}), item_version: '1.0' };
     else delete store[qid];

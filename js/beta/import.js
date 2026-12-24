@@ -1,4 +1,5 @@
 // Beta JSON import / restore. PURE (no DOM, no app): parse → validate/sanitize → merge.
+import { settleRecord, settleArea } from './answers.js';
 // Never trusts the file: only known concept / area / checklist / question ids are kept, only known option
 // values survive, strings are length-capped, dates must parse. Unknown things are dropped and counted.
 // Private boundaries are returned separately and applied only when the caller explicitly opts in.
@@ -87,9 +88,10 @@ function sanitizeConceptRecord(content, raw, counter) {
   rec.experience = pickOne(raw.experience, ids(EXPERIENCE_OPTIONS), 'not_answered', counter);
   rec.enjoyment = pickOne(raw.enjoyment, ids(ENJOYMENT_OPTIONS), null, counter);
   rec.note = text(raw.note, counter);
+  if (Array.isArray(raw.earlier_states) && raw.earlier_states.length) rec.earlier_states = pickList(raw.earlier_states, ids(content.relationship_state_options), counter);
   rec.updated_at = isoDate(raw.updated_at);
   // `boundary` stays the non-disclosing stub: real boundaries only come from private_boundaries.
-  return isRecordEmpty(rec) ? null : rec;
+  return isRecordEmpty(rec) ? null : settleRecord(rec);
 }
 
 function sanitizeChecklist(content, raw, counter) {
@@ -171,7 +173,8 @@ export function parseBetaImport(input, content) {
     for (const [did, r] of Object.entries(raw.domain_responses)) {
       if (!has(content.domainById, did) || !isObj(r)) { counter.dropped++; continue; }
       const list = pickList(r.relationship_states, states, counter);
-      if (list.length) domainResponses[did] = { relationship_states: list, updated_at: isoDate(r.updated_at) };
+      const earlier = Array.isArray(r.earlier_states) ? pickList(r.earlier_states, states, counter) : [];
+      if (list.length || earlier.length) domainResponses[did] = settleArea({ relationship_states: list, ...(earlier.length ? { earlier_states: earlier } : {}), updated_at: isoDate(r.updated_at) });
     }
   }
 

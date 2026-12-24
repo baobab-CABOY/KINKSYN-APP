@@ -7,6 +7,7 @@
 | File | What lives there |
 |---|---|
 | `css/tailwind.css` (generated) | Prebuilt Tailwind (from `css/tailwind.in.css` + `tools/tailwind.config.js`, fonts `@font-face` → `assets/fonts/*.woff2`, OFL). Rebuild: `tools/build-css.sh` |
+| `tools/stamp.mjs` | Version stamps in index.html (import map + `?v=`); `--strip` prints the page without them (for the preview) |
 | `tools/test-all.sh` / `tools/shot.py` / `tools/build-css.sh` | Quiet parallel test runner / styled screenshots / CSS build (pinned tailwindcss 3.4.19) |
 | `index.html` (264) | Head, Tailwind config, header shell, 4 static modals (vault, ethics/charter, PNG, share/dyad) |
 | `assets/` | `logo.png` (512px, transparent, light lavender for dark UI), `favicon.png` |
@@ -37,6 +38,11 @@
 | `js/data/checklist-beta-v1.json` | PROVISIONAL traditional checklist (122 acts → concept ids, risk standard/elevated/high, interest/role/experience options). Readable copy generated to `docs/questionnaires/checklist-beta-v1.md` |
 | `js/data/questionnaire-beta-v1.json` (963) | **Owner's content source of truth**: 11 domains, 36 concepts, 12 states, 7 directions, Snapshot (9 q), Deep Map (9 modules). Don't edit for UI reasons |
 | `js/beta/content.js` (82) | `loadBetaContent` (fetch+validate+index, cached), `validateBetaContent`, `indexBetaContent`, `questionOptions`, `deepQuestionById` |
+| `js/data/spaces-v1.js` | `SPACES`: the six moons, their tools, guide text; `spaceOfTool`, `SPACE_OF_ROUTE`, `SPACE_OF_PHASE` |
+| `js/beta/views/home-view.js` | `renderBetaHome`, guide (`homeGuideGo`), `renderBetaSpace`, `renderBetaNav`, `moonSvg` |
+| `js/beta/brain-gl.js` | Home brain in plain WebGL: `brainTints` (pure), `mountBrain`, `toggleBrain` |
+| `js/features/back-button.js` | Back/Forward inside the app (`rememberScreen`, `initBackButton`); screens stay in memory only |
+| `js/beta/answers.js` | The 7 main answers (`MAIN_ANSWERS`, `ANSWER_LOOK` colours/signs), safe settling of old multi-answers (`settleStates`), `needsChoice`, `toggleExclusive` |
 | `js/beta/field-options.js` (91) | PROVISIONAL option lists (time/experience/enjoyment/conditions/boundary status), `DOMAIN_COLORS`, `STATE_CUES`, conflict rules |
 | `js/beta/store.js` (168) | Pure: `defaultBeta/defaultBetaPrivate`, `normalizeBeta*` (vault migration), `toggleListValue`, `setRecordField`, `clearRecord`, `toggleDomainState`, `findStateConflicts`, `hasBetaData`, `buildBetaExport`, checklist setters incl. `setChecklistNote` |
 | `js/beta/model.js` (~205) | Pure: `buildBetaGraphModel(content, beta)` (no private arg by design), `visibleNodeIds`, `searchMatches`, `computeLayout` (2D radial: areas inner ring, concepts outer ring, `RADIAL`), `compute3DLayout` + `project3D` (3D brain) |
@@ -55,7 +61,7 @@
 | `js/beta/views/concept-editor.js` | `renderBetaConceptEditor(cid, {context})` — `context:'map'` shows no boundary controls |
 | `js/beta/views/map-detail.js` (~90) | `renderBetaMapDetail`, `renderBetaChecklistSummary`, `renderBetaLegend` (spread into `betaMapView`) |
 | `js/beta/views/map-view.js` (~230) | "Views" page: `BETA_VIEW_MODES` switcher (graph/brain/wheel/radar/grid/list/reference), `renderBetaMapMain`, `betaGraphModel`, `renderBetaGraphControls` (Show slider + Areas first), filters, 2D SVG, list, detail panel (+ `renderBetaChecklistSummary`), legend, `betaZoom` |
-| `js/beta/views/data-views.js` (~110) | `renderBetaGrid` (+ `renderBetaChecklistGrid`, `betaMap.gridSource`), `renderBetaReference` (re-exports `wheelKind`) |
+| `js/beta/views/data-views.js` | `renderBetaGrid` (tiles; kinks or acts via `betaMap.gridSource`), `renderBetaReference` |
 | `js/beta/views/wheel-radar.js` | Shim: assembles `betaWheelRadarView` from `wheel-view.js` (wheel) + `radar-view.js` (radargram) + export-image; re-exports pure helpers from `wheel-radar-shared.js` (geometry, `wheelKind`, `radarLength`, `conceptRadarAnswer`, `directionRoles`, `splitWedges`, `roleSides`, `radarAreaMode`). Old row: | `renderBetaWheel` (two-ring "feeling wheel" style, optional checklist ring, area zoom `betaWheelZoom`), `renderBetaRadar` (source `betaMap.radarSource` 'answers' = one spoke per concept via `conceptRadarAnswer`, or 'checklist' = one per act; `radarSplit` half-wedges; `radarArea` one area at a time + `betaRadarArea`), pure `wheelKind`, `radarLength`, `splitWedges`, `roleSides`, `radarAreaMode`. Spreads in `betaExportImageMethods` |
 | `js/beta/export-image.js` | Wheel/radar PNG export: warning step (`betaExportUi`), pure `sanitizeSvgMarkup` / `buildExportSvg` / `exportFileName`, canvas rasterise, download or in-page "Open image" |
 | `js/beta/checklist-text.js` | Pure: `buildChecklistCopyText` (Yes/Maybe/Fantasy lists), `buildChecklistPrintModel`; take an `exclude` list of hard-limit ids |
@@ -91,7 +97,7 @@
 | `js/features/front-door.js` | App-wide 18+ screen (`adultConfirmed`, `confirmAdult`, `renderFrontDoor`); date in `ks_device_prefs.adultAt` |
 | `privacy.html`, `terms.html` | Legal drafts, open before 18+. "to complete" parts need the owner and a lawyer |
 | `js/features/quick-hide.js` | `quickHide`, `quickHideBack`, `idleCheck` / `lockDue` (auto-lock), curtain in background; flag `ks_hidden` (sessionStorage) |
-| `js/features/backup.js` | Backup file (`backupSave`, `backupCheck`, `parseBackup`), reminder (`backupDue`, dates in `ks_device_prefs`), `askWipe`, `protectStorage` |
+| `js/features/backup.js` | Backup file (`backupSave`, `backupCheck`, `parseBackup`), reminder pop-up (`maybeBackupPopup`, `backupDue`, dates in `ks_device_prefs`), `askWipe`, `protectStorage` |
 | `js/features/help.js` | Help window (`openHelp`, `HELP_LINES`, `HELP_CHECKED`): no personal data, works before 18+ and when locked |
 | `js/data/emergency-v1.js` | `EMERGENCY` cards (steps + sources), `EMERGENCY_CHECKED` date, `EMERGENCY_STATUS`. Re-open the source and update the date when a step changes |
 | `js/beta/toolkit/store.js` | Pure: `defaultToolkit`, `normalizeToolkit` (migration + import sanitiser), `cleanValue`, `setCardField`, `applyField` (drafts), `saveLogEntry`/`deleteLogEntry`, `cycleZone`, `toggleSkillStep`, `markReviewed`, `mergeToolkit`, `toolkitCount` |

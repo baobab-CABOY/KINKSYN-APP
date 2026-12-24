@@ -47,11 +47,14 @@ def main():
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         open_beta(page)
         ok("toolkit route behind the 18+ gate", page.evaluate("app.betaRoute") == "toolkit")
-        ok("hub shows 7 phases and 20 tools", page.locator("[id^=tk-phase-]").count() == 7 and page.locator("[data-tool]").count() == 20)
-        ok("nav has Toolkit and Library", page.get_by_role("button", name="Toolkit").count() >= 1 and page.get_by_role("button", name="Library").count() >= 1)
+        seen = []
+        for s in page.evaluate("import('./js/data/spaces-v1.js').then(m => m.SPACES.map(s => s.id))"):
+            page.evaluate(f"app.spaceOpen('{s}')")
+            seen += page.evaluate("[...document.querySelectorAll('[data-tool]')].map(b => b.dataset.tool)")
+        ok("six spaces hold all 20 tools, each exactly once", len(seen) == 20 and len(set(seen)) == 20)
 
         # Every tool opens without errors.
-        ids = page.evaluate("app.betaPrivate && Array.from(document.querySelectorAll('[data-tool]')).map(b => b.dataset.tool)")
+        ids = seen
         bad = []
         for tid in ids:
             page.evaluate(f"app.tkOpen('{tid}')")
@@ -130,8 +133,6 @@ def main():
         ok("risk lens shows the act", page.locator("[data-tk-risk=CHK_040]").count() == 1)
         page.evaluate("app.betaMap.selected='ACT_IMPACT_PLAY'; app.betaMap.mode='list'; app.betaGo('map')")
         ok("map detail links to articles", page.locator("[data-lib-links=ACT_IMPACT_PLAY]").count() == 1)
-        page.evaluate("app.betaGo('home')")
-        ok("beta home has toolkit + library tiles", "The scene cycle" in page.inner_text("#appRoot") or "Toolkit: the scene cycle" in page.inner_text("#appRoot"))
 
         # Negotiation → plan.
         page.evaluate("app.betaGo('negotiate')")
@@ -165,7 +166,7 @@ def main():
         page.evaluate("app.beta.snapshot.answers.SNAP_08 = { value: 'Explore community' }; app.betaSnapFinish()")
         ok("SNAP_08 'Explore community' opens the community article", page.evaluate("app.betaRoute") == "library" and page.evaluate("app.libUi.article") == "LIB_COMMUNITY")
         page.evaluate("app.beta.snapshot.answers.SNAP_08 = { value: 'Prepare a conversation' }; app.betaSnapFinish()")
-        ok("SNAP_08 'Prepare a conversation' opens the toolkit", page.evaluate("app.betaRoute") == "toolkit")
+        ok("SNAP_08 'Prepare a conversation' opens the Negotiate space", page.evaluate("app.betaRoute + app.betaSpace") == "spacenegotiate")
 
         # Demo: tool writes are not saved.
         page.evaluate("app.betaLoadDemo('sub')"); page.wait_for_timeout(300)

@@ -9,7 +9,7 @@ export const TUTORIAL = [
       'It is a private notebook and a set of tools, not a test. There are no scores, no "your type is…", no compatibility ratings, and nothing here is consent to anything.',
       'Everything is optional. Skip anything, change answers any time, stop whenever you want. 18+ only.'
     ],
-    try: [['Beta home', "app.betaGo('home')"]] },
+    try: [['Home', "app.betaGo('home')"]] },
   { id: 'T_PRIVACY', title: 'Your data stays here — set a passphrase', minutes: 2,
     body: [
       'Answers live only in this browser on this device. There is no account, no server, no analytics.',
@@ -18,18 +18,18 @@ export const TUTORIAL = [
       'Exports are files you control; share links are readable by anyone who has them.'
     ],
     try: [['Your data', "app.betaGo('data')"], ['Set a passphrase', 'app.openVaultModal()']] },
-  { id: 'T_SNAPSHOT', title: 'Snapshot: a five-minute first pass', minutes: 2,
+  { id: 'T_SNAPSHOT', title: 'Short questionnaire: a five-minute first pass', minutes: 2,
     body: [
       'Nine short questions: why you are here, which areas you want on your map, and how you relate to them.',
       'The last question picks where you go next — your map, the vocabulary, the toolkit for talking, or the community article.'
     ],
-    try: [['Open Snapshot', "app.betaGo('snapshot')"]] },
-  { id: 'T_DEEP', title: 'Deep Map: concept by concept', minutes: 2,
+    try: [['Open the short questionnaire', "app.betaGo('snapshot')"]] },
+  { id: 'T_DEEP', title: 'Longer questionnaire: kink by kink', minutes: 2,
     body: [
       'Optional modules in any order. For each of the 36 concepts you can pick several words (curious, fantasy only, want to try, love it…), which side you like, when, experience and conditions.',
       '"Unanswered" is not "not for me". Module H is a private notebook for boundaries.'
     ],
-    try: [['Open Deep Map', "app.betaGo('deep')"]] },
+    try: [['Open the longer questionnaire', "app.betaGo('deep')"]] },
   { id: 'T_CHECKLIST', title: 'Checklist: 122 specific acts', minutes: 3,
     body: [
       'The classic yes / maybe / fantasy / no list, with giving, receiving, watching and being watched, and your experience.',
@@ -57,13 +57,13 @@ export const TUTORIAL = [
       'The 12 "why" roots live here too, each with examples, research, study searches and a private notes box.'
     ],
     try: [['Open library', 'app.libOpen(null)'], ['Your first 90 days', "app.libOpen('LIB_NEWCOMER')"]] },
-  { id: 'T_CYCLE', title: 'The toolkit and the scene cycle', minutes: 2,
+  { id: 'T_CYCLE', title: 'Six moons: how the app fits together', minutes: 2,
     body: [
-      'Twenty tools, placed on one cycle: learn → meet → talk → prepare → play → care → reflect, and round again.',
+      'Home is one cycle of six spaces: Map → Learn → Negotiate → Play → Care and After → Reflect, and round again. Each holds the tools you need at that moment.',
       'Every tool links to its articles and to the next step. Everything you type in a tool is private.',
-      'The red "Something\'s wrong" button is always at the top of the toolkit.'
+      'Help, at the top of every screen, has the emergency steps. The brain in the middle takes colour from your own answers.'
     ],
-    try: [['Open toolkit', 'app.tkHome()']] },
+    try: [['Open home', "app.betaGo('home')"], ['Show me around', 'app.homeGuideGo(0)']] },
   { id: 'T_MEET', title: 'Before meeting someone new', minutes: 2,
     body: [
       'Green & red flags: notice how someone talks about limits, safewords, speed and their exes. Private notes, never a score.',
@@ -115,5 +115,5 @@ export const TUTORIAL = [
       '7 The person leading keeps watching, safeword or not. 8 Plan aftercare for everyone, and check in the next day.',
       '9 Debrief and update your limits. 10 If something went wrong, write it down early and get support — it is never your fault to be harmed.'
     ],
-    try: [['Back to beta home', "app.betaGo('home')"]] }
+    try: [['Back to home', "app.betaGo('home')"]] }
 ];

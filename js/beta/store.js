@@ -7,6 +7,7 @@
 //                 share links, PNG export or Dyad. Only the private editor and an explicit export read it.
 
 import { STATE_CONFLICTS, BOUNDARY_CONFLICTS } from './field-options.js';
+import { settleRecord, settleArea, toggleExclusive } from './answers.js';
 import { defaultToolkit, normalizeToolkit, toolkitCount } from './toolkit/store.js';
 
 export const BETA_SCHEMA_VERSION = 1;
@@ -44,7 +45,10 @@ export function normalizeBeta(raw) {
   if (!isObj(out.snapshot.answers)) out.snapshot.answers = {};
   out.deep = { ...base.deep, ...(isObj(raw.deep) ? raw.deep : {}) };
   if (!isObj(out.deep.answers)) out.deep.answers = {};
-  out.domainResponses = isObj(raw.domainResponses) ? raw.domainResponses : {};
+  out.domainResponses = {};
+  for (const [id, rec] of Object.entries(isObj(raw.domainResponses) ? raw.domainResponses : {})) {
+    out.domainResponses[id] = isObj(rec) && Array.isArray(rec.relationship_states) ? settleArea(rec) : rec;
+  }
   out.checklist = isObj(raw.checklist) ? raw.checklist : {};
   out.archetypes = {};
   if (isObj(raw.archetypes)) {
@@ -56,7 +60,7 @@ export function normalizeBeta(raw) {
   out.responses = {};
   if (isObj(raw.responses)) {
     for (const [id, rec] of Object.entries(raw.responses)) {
-      if (isObj(rec)) out.responses[id] = { ...emptyRecord(id), ...rec, concept_id: id };
+      if (isObj(rec)) out.responses[id] = settleRecord({ ...emptyRecord(id), ...rec, concept_id: id });
     }
   }
   return out;
@@ -101,6 +105,7 @@ export function isRecordEmpty(r) {
     && (r.time_context || 'unspecified') === 'unspecified'
     && (r.experience || 'not_answered') === 'not_answered'
     && r.enjoyment == null
+    && !r.earlier_states?.length
     && !(r.note && String(r.note).trim());
 }
 
@@ -115,9 +120,10 @@ function commit(beta, conceptId, rec) {
 export function toggleListValue(beta, conceptId, field, value) {
   if (!LIST_FIELDS.includes(field)) throw new Error(`not a list field: ${field}`);
   const rec = { ...emptyRecord(conceptId), ...(beta.responses[conceptId] || {}) };
-  const list = new Set(rec[field] || []);
-  list.has(value) ? list.delete(value) : list.add(value);
-  rec[field] = [...list];
+  if (field === 'relationship_states') { // one main answer: a new pick replaces the old one, the same pick clears it
+    rec[field] = (rec[field] || []).includes(value) ? [] : [value];
+    delete rec.earlier_states;
+  } else rec[field] = toggleExclusive(rec[field] || [], value);
   return commit(beta, conceptId, rec);
 }
 
@@ -134,9 +140,8 @@ export function clearRecord(beta, conceptId) {
 }
 
 export function toggleDomainState(beta, domainId, stateId) {
-  const cur = new Set(beta.domainResponses[domainId]?.relationship_states || []);
-  cur.has(stateId) ? cur.delete(stateId) : cur.add(stateId);
-  if (cur.size) beta.domainResponses[domainId] = { relationship_states: [...cur], updated_at: now() };
+  const had = (beta.domainResponses[domainId]?.relationship_states || []).includes(stateId);
+  if (!had) beta.domainResponses[domainId] = { relationship_states: [stateId], updated_at: now() };
   else delete beta.domainResponses[domainId];
   beta.updatedAt = now();
 }

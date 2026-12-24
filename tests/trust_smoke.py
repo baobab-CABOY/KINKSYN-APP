@@ -54,6 +54,16 @@ def main():
         # ---- Help everywhere ------------------------------------------------
         help_check(page, "first screen, before any 18+ check")
 
+        # ---- One version at a time: every script and stylesheet is asked for with the version of this page
+        asked = []
+        fresh = browser.new_context().new_page()
+        fresh.on("request", lambda r: asked.append(r.url))
+        fresh.goto(url); fresh.wait_for_function("window.app && app.view")
+        version = fresh.evaluate("async () => (await import('./js/config.js')).APP_VERSION")
+        code_files = [u for u in asked if u.split("?")[0].endswith((".js", ".css"))]
+        ok("every js/css file carries this version", len(code_files) > 60 and all(u.endswith(f"?v={version}") for u in code_files))
+        ok("the Notes page is hidden even without our stylesheet", fresh.evaluate("document.getElementById('hideCover').hidden"))
+
         # ---- Front door -------------------------------------------------------
         door = lambda pg: pg.locator("[data-front-door]").count() == 1 and pg.locator("#headerControls button").count() == 0
         ok("front door first", door(page))
@@ -101,7 +111,12 @@ def main():
             app.betaSave(); }''')
         page.wait_for_function(f"localStorage.getItem('{KEY}')")
         page.evaluate("app.goHome()")
-        ok("home suggests a backup when there is data and none was made", page.locator("[data-backup-nudge]").count() == 1)
+        page.wait_for_function("document.getElementById('inpageDialog') && !document.getElementById('inpageDialog').classList.contains('hidden')", timeout=6000)
+        ok("a pop-up suggests a backup when there is data and none was made", "Keep your map safe" in page.inner_text("#inpageDialog") and "Keep your map safe" not in page.inner_text("#appRoot"))
+        page.get_by_role("button", name="Later", exact=True).click()
+        page.evaluate("app.render()"); page.wait_for_timeout(1500)
+        ok("'Later' is respected", not page.locator("#inpageDialog").is_visible())
+        ok("the start page offers to continue the map", page.locator("[data-continue]").count() == 1)
         page.evaluate("app.openVaultModal()")
         page.fill("#backupPass", "short")
         page.evaluate("app.backupSave('short')")

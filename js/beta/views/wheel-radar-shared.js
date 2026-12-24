@@ -80,9 +80,14 @@ export const textArc = (r, a0, a1) => {
 };
 export const HATCH = id => `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#16161c"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6b6b75" stroke-width="2.4"/></pattern>`;
 
-export function segStyle(kind, color) {
+export const FANTASY = id => `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#2e1065"/><line x1="0" y1="0" x2="0" y2="8" stroke="#a78bfa" stroke-width="3"/></pattern>`;
+
+// Brightness follows the person's own word (Love it > Yes > Want to try > Maybe). View only, never a number.
+const LIT = [0.95, 0.4, 0.62, 0.82, 1];
+export function segStyle(kind, color, warmth = 0, edge = true) {
   return {
-    interest: `fill="${color}" fill-opacity="0.95"`,
+    interest: `fill="${color}" fill-opacity="${LIT[warmth]}"${warmth === 4 && edge ? ' stroke="#fff" stroke-width="2"' : ''}`,
+    fantasy: 'fill="url(#wFant)"',
     lit: `fill="${color}" fill-opacity="0.55"`,
     no: 'fill="url(#wHatch)"',
     unsure: `fill="${color}" fill-opacity="0.16" stroke="#e4e4e7" stroke-width="1.3" stroke-dasharray="3 3"`,
@@ -90,14 +95,21 @@ export function segStyle(kind, color) {
   }[kind];
 }
 
-export function radialLabel(text, angle, r, { size = 12, max = 28, fill = '#e4e4e7', weight = 500 } = {}) {
+export function radialLabel(text, angle, r, { size = 12, max = 28, fill = '#e4e4e7', weight = 500, wrap = false } = {}) {
   let deg = (angle * 180) / Math.PI;
   const left = Math.cos(angle) < 0;
   if (left) deg += 180;
-  const t = text.length > max ? `${text.slice(0, max - 1)}…` : text;
+  const cut = x => (x.length > max ? `${x.slice(0, max - 1)}…` : x);
+  let lines = [cut(text)];
+  if (wrap && text.length > max) { // two lines instead of cutting the words
+    const words = text.split(' ');
+    let a = words.shift();
+    while (words.length && `${a} ${words[0]}`.length <= max) a += ` ${words.shift()}`;
+    lines = words.length ? [a, cut(words.join(' '))] : [cut(a)];
+  }
   const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"
     text-anchor="${left ? 'end' : 'start'}" dominant-baseline="middle" font-size="${size}" font-weight="${weight}" fill="${fill}"
-    font-family="Inter, sans-serif" pointer-events="none">${esc(t)}</text>`;
+    font-family="Inter, sans-serif" pointer-events="none">${lines.length === 1 ? esc(lines[0]) : lines.map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? size * 1.05 : -size * 0.5}">${esc(l)}</tspan>`).join('')}</text>`;
 }
 

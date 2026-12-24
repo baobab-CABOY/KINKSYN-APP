@@ -21,7 +21,7 @@ test('content: integrity and expected sizes', () => {
   assert.equal(raw.relationship_state_options.length, 12);
   assert.equal(raw.graph.global_score, false);
   assert.equal(raw.graph.boundary_data_in_graph, false);
-  raw.relationship_state_options.forEach(s => assert.ok(STATE_CUES[s.id], `visual cue for ${s.id}`));
+  raw.relationship_state_options.filter(s => !s.retired).forEach(s => assert.ok(STATE_CUES[s.id], `visual cue for ${s.id}`));
 });
 
 test('content: validation catches broken references', () => {
@@ -33,13 +33,13 @@ test('content: validation catches broken references', () => {
   assert.throws(() => validateBetaContent(dup), /duplicate/);
 });
 
-test('store: multi-select, non-ordinal states on one record', () => {
+test('store: one main answer; a new pick replaces the old one', () => {
   const b = defaultBeta();
   toggleListValue(b, 'ACT_POWER_EXCHANGE', 'relationship_states', 'curious');
   toggleListValue(b, 'ACT_POWER_EXCHANGE', 'relationship_states', 'fantasy_only');
   toggleListValue(b, 'ACT_POWER_EXCHANGE', 'action_directions', 'receiving');
   const r = b.responses.ACT_POWER_EXCHANGE;
-  assert.deepEqual(r.relationship_states.sort(), ['curious', 'fantasy_only']);
+  assert.deepEqual(r.relationship_states, ['fantasy_only']);
   assert.deepEqual(r.action_directions, ['receiving']);
   assert.equal(r.boundary.status, 'not_disclosed');
   assert.equal(r.boundary.shareable, false);
@@ -65,12 +65,10 @@ test('store: unanswered is distinct from not_interested; clearing returns to una
   assert.equal(isRecordEmpty(undefined), true);
 });
 
-test('store: conflicts are reported, never auto-resolved', () => {
+test('store: yes and no cannot both be picked; private-limit conflicts are reported', () => {
   const b = defaultBeta();
   ['not_interested', 'want_to_explore'].forEach(s => toggleListValue(b, 'ACT_DOMINANCE', 'relationship_states', s));
-  const c = findStateConflicts(b.responses.ACT_DOMINANCE.relationship_states);
-  assert.deepEqual(c, [['not_interested', 'want_to_explore']]);
-  assert.equal(b.responses.ACT_DOMINANCE.relationship_states.length, 2, 'both states kept');
+  assert.deepEqual(b.responses.ACT_DOMINANCE.relationship_states, ['want_to_explore']);
   assert.deepEqual(findStateConflicts(['curious'], 'hard_limit'), [['boundary:hard_limit', 'curious']]);
   assert.deepEqual(findStateConflicts(['tried_before', 'not_interested']), [], 'valid example from brief');
 });

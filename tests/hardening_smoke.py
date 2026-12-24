@@ -147,7 +147,7 @@ def main():
         page = new_page(browser, viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         vp = page.evaluate("document.querySelector('meta[name=viewport]').content")
         ok("viewport allows pinch-zoom", "user-scalable=no" not in vp and "maximum-scale" not in vp)
-        ok("Charter reachable from mobile header", page.locator("#headerControls button", has_text="Charter").is_visible())
+        ok("Charter reachable on mobile", page.locator("#appRoot button", has_text="Our charter").is_visible())
         page.close()
 
         # ---------- 4. Modals: dialog semantics, Escape, backdrop, focus return ----------
@@ -155,14 +155,14 @@ def main():
         for mid in ['vaultModal', 'ethicsModal', 'pngModal', 'shareModal']:
             attrs = page.evaluate(f"(() => {{ const m = document.getElementById('{mid}'); const l = document.getElementById(m.getAttribute('aria-labelledby')); return [m.getAttribute('role'), m.getAttribute('aria-modal'), Boolean(l && l.textContent.trim())]; }})()")
             ok(f"{mid} has dialog role, aria-modal, label", attrs == ['dialog', 'true', True])
-        page.locator("#headerControls button", has_text="Charter").focus()
+        page.locator("#appRoot button", has_text="Our charter").focus()
         page.keyboard.press("Enter")
         page.wait_for_timeout(100)
         ok("focus moves into the dialog", page.evaluate("document.getElementById('ethicsModal').contains(document.activeElement)"))
         page.keyboard.press("Escape")
         page.wait_for_timeout(100)
         ok("Escape closes modal", page.locator("#ethicsModal").is_hidden())
-        ok("focus returns to the trigger", page.evaluate("document.activeElement && document.activeElement.textContent.trim()") == "Charter")
+        ok("focus returns to the trigger", page.evaluate("document.activeElement && document.activeElement.textContent.trim()") == "Our charter")
         page.evaluate("app.openEthicsModal()")
         page.evaluate("(() => { const m = document.getElementById('ethicsModal'); m.dispatchEvent(new MouseEvent('mousedown', {bubbles: true})); m.click(); })()")
         page.wait_for_timeout(100)

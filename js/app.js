@@ -21,6 +21,8 @@ import { betaToolkitCustomView } from './beta/views/toolkit-custom.js';
 import { betaLibraryView } from './beta/views/library-view.js';
 import { betaTreeView } from './beta/views/tree-view.js';
 import { betaJourneysView } from './beta/views/journeys-view.js';
+import { betaHomeView } from './beta/views/home-view.js';
+import { backButtonMethods } from './features/back-button.js';
 import { betaTutorialView } from './beta/views/tutorial-view.js';
 import { quizMethods } from './features/quiz.js';
 import { profileMethods } from './features/profile.js';
@@ -65,6 +67,8 @@ export const app = {
   betaPrivate: defaultBetaPrivate(), // boundaries: isolated from map, exports, share links, Dyad
   betaContent: null,
   betaRoute: 'home', // home | snapshot | deep | map | checklist | archetypes | negotiate | toolkit | library | data
+  betaSpace: 'map', // open moon page (data/spaces-v1.js)
+  homeGuide: null, // guide step on the home page
   betaDeepModule: null,
   betaOpenConcept: null, // concept expanded in Deep Map B
   betaNotebookOpen: false, // session-only reveal of the private notebook
@@ -119,5 +123,7 @@ Object.assign(
   betaLibraryView,
   betaTreeView,
   betaJourneysView,
-  betaTutorialView
+  betaTutorialView,
+  betaHomeView,
+  backButtonMethods
 );

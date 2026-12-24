@@ -135,11 +135,6 @@ export const backupMethods = {
     return true;
   },
 
-  backupLater() {
-    writePrefs({ backupLaterAt: Date.now() });
-    this.render();
-  },
-
   async backupCheck() {
     const file = document.getElementById('restoreFile')?.files?.[0];
     const pass = String(document.getElementById('restorePass')?.value || '').trim();
@@ -200,12 +195,24 @@ export const backupMethods = {
     try { localStorage.removeItem(PREFS_KEY); } catch (_) { /* storage off */ }
   },
 
-  renderBackupNudge() {
-    if (this.ephemeralProfile || this.betaDemo || !backupDue(readPrefs(), this.vaultHasData())) return '';
-    return `<div role="note" data-backup-nudge class="text-left glass-panel rounded-2xl p-4 border border-teal-400/40 space-y-2">
-      <div class="text-sm font-semibold text-white">Keep your map safe</div>
-      <p class="text-xs text-zinc-300 leading-relaxed">${this.isIosBrowser() ? 'Safari can erase what is saved here after 7 days without a visit.' : 'Your answers live only in this browser.'} A backup file takes a minute.</p>
-      <div class="flex flex-wrap gap-2"><button type="button" onclick="app.openVaultModal();document.getElementById('backupSection')?.scrollIntoView()" class="act-btn act-main">Make a backup</button>
-      <button type="button" onclick="app.backupLater()" class="act-btn">Later</button></div></div>`;
+  hasMapAnswers() {
+    const b = this.betaDemo ? this.betaDemo.stash.beta : this.beta, p = this.betaDemo ? this.betaDemo.stash.betaPrivate : this.betaPrivate;
+    return hasBetaData({ ...b, ageConfirmedAt: null }, p);
+  },
+
+  // Backup reminder as a small pop-up: at most once per visit, only on a calm page (start page or home),
+  // never over another window, the 18+ screen, the quick-hide cover or a demo.
+  async maybeBackupPopup() {
+    if (this.backupAsked || this.ephemeralProfile || this.betaDemo || this.inpageResolve || !this.adultConfirmed()) return;
+    if (!(this.view === 'landing' || (this.view === 'beta' && this.betaRoute === 'home'))) return;
+    if (document.querySelector('[role="dialog"]:not(.hidden)') || document.getElementById('hideCover')?.hidden === false) return;
+    if (!backupDue(readPrefs(), this.vaultHasData())) return;
+    this.backupAsked = true;
+    const choice = await this.askInPage({
+      title: 'Keep your map safe',
+      text: `${this.isIosBrowser() ? 'Safari can erase what is saved here after 7 days without a visit.' : 'Your answers live only in this browser.'} A backup file takes a minute.`,
+      buttons: [{ id: 'later', label: 'Later', variant: 'ghost' }, { id: 'go', label: 'Make a backup', variant: 'teal' }]
+    });
+    if (choice === 'go') { this.openVaultModal(); document.getElementById('backupSection')?.scrollIntoView(); } else writePrefs({ backupLaterAt: Date.now() });
   }
 };

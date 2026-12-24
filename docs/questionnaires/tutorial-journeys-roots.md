@@ -17,12 +17,12 @@
 - Private things (hard limits, boundaries, the notebook, negotiations, every toolkit entry, root notes) never appear on the map, in images, share links or default exports.
 - Exports are files you control; share links are readable by anyone who has them.
 
-### 3. Snapshot: a five-minute first pass (2 min)
+### 3. Short questionnaire: a five-minute first pass (2 min)
 
 - Nine short questions: why you are here, which areas you want on your map, and how you relate to them.
 - The last question picks where you go next — your map, the vocabulary, the toolkit for talking, or the community article.
 
-### 4. Deep Map: concept by concept (2 min)
+### 4. Longer questionnaire: kink by kink (2 min)
 
 - Optional modules in any order. For each of the 36 concepts you can pick several words (curious, fantasy only, want to try, love it…), which side you like, when, experience and conditions.
 - "Unanswered" is not "not for me". Module H is a private notebook for boundaries.
@@ -48,11 +48,11 @@
 - Short articles with sources: consent frameworks, negotiation, drop, rope and impact safety, breath play, kink vs abuse, the law in Canada, first aid, what research says, practices in depth, community.
 - The 12 "why" roots live here too, each with examples, research, study searches and a private notes box.
 
-### 9. The toolkit and the scene cycle (2 min)
+### 9. Six moons: how the app fits together (2 min)
 
-- Twenty tools, placed on one cycle: learn → meet → talk → prepare → play → care → reflect, and round again.
+- Home is one cycle of six spaces: Map → Learn → Negotiate → Play → Care and After → Reflect, and round again. Each holds the tools you need at that moment.
 - Every tool links to its articles and to the next step. Everything you type in a tool is private.
-- The red "Something's wrong" button is always at the top of the toolkit.
+- Help, at the top of every screen, has the emergency steps. The brain in the middle takes colour from your own answers.
 
 ### 10. Before meeting someone new (2 min)
 
@@ -99,7 +99,7 @@
 ### Maya (she/her, 29) — Curious newcomer who decides to go slowly
 
 1. **Reads before doing** — Maya starts with the library: "Your first 90 days" and "Kink or abuse?".
-2. **Snapshot + checklist, privately** — Lots of Maybes and a few "don't know what it is". Breath play goes in her private hard-limit column.
+2. **Short questionnaire + checklist, privately** — Lots of Maybes and a few "don't know what it is". Breath play goes in her private hard-limit column.
 3. **Finds a word** — She picks Explorer as "This is me" and keeps Submissive as a Maybe.
 4. **Notices a pattern** — Who-is-it-for: being told what to wear is for her — she wants to feel chosen.
 5. **Spots two red flags** — Rook pushes to meet at his place and dislikes her safe call. She writes it down.

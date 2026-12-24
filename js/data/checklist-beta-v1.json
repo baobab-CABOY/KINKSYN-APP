@@ -12,7 +12,7 @@
     },
     {
       "id": "curious",
-      "label": "Maybe / curious"
+      "label": "Maybe"
     },
     {
       "id": "fantasy_only",
@@ -24,11 +24,12 @@
     },
     {
       "id": "unfamiliar",
-      "label": "Don't know what it is"
+      "label": "Don't know it"
     },
     {
       "id": "prefer_not_to_answer",
-      "label": "Prefer not to say"
+      "label": "Prefer not to say",
+      "retired": true
     }
   ],
   "role_options": [
