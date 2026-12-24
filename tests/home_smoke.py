@@ -27,7 +27,7 @@ def main():
         ok("brain is alive", page.locator("#homeBrain canvas").count() == 1)
         ok("no answers: offers the 5 minutes", "5 minutes" in page.inner_text("[data-home-main]"))
         page.locator("#brainPause").click()
-        ok("brain can be paused", page.inner_text("#brainPause") == "Turn")
+        ok("brain can be paused", page.inner_text("#brainPause") == "Move")
         page.locator("[data-home-guide]").click()
         titles = []
         for _ in range(8):
@@ -73,7 +73,7 @@ def main():
         page.close()
         page = fresh(reduced_motion="reduce")
         page.evaluate("app.openBeta('home')"); page.wait_for_selector("#homeBrain canvas")
-        ok("reduced motion: the brain stands still", page.inner_text("#brainPause") == "Turn")
+        ok("reduced motion: the brain stands still", page.inner_text("#brainPause") == "Move")
         browser.close()
     for s, n in steps: print(f"{s}  {n}")
     for e in errors: print("ERROR", e)

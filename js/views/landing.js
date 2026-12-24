@@ -16,8 +16,8 @@ export const landingView = {
         <div class="max-w-xl w-full text-center space-y-7 animate-enter">
           <div class="space-y-4">
             <img src="assets/logo.png" alt="Kinky Synapses logo" class="mx-auto w-28 h-28 sm:w-36 sm:h-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]" />
-            <h1 class="night-title text-4xl sm:text-5xl leading-tight">From first spark<br>to aftercare</h1>
-            <p class="text-lg text-[#ffe7b8]">The kink toolkit: map it, talk about it, play, land softly.</p>
+            <h1 class="night-title text-4xl sm:text-5xl leading-tight">From first spark<br>to <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-purple-400 to-rose-400">aftercare</span></h1>
+            <p class="text-lg text-zinc-300">The kink toolkit: map it, talk about it, play, land softly.</p>
           </div>
           ${this.sharedPartnerPending ? `
           <div role="status" class="text-left glass-panel rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.06] space-y-2">
