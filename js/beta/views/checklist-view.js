@@ -12,7 +12,7 @@ const INTEREST_YES = ['appealing', 'curious', 'fantasy_only'];
 // `describedBy` names the item so screen readers hear "Yes — <item>" rather than just "Yes".
 const mini = (label, on, onclick, tone = 'purple', { focusKey = '', describedBy = '' } = {}) => `<button type="button" onclick="${onclick}" aria-pressed="${on}"
   ${focusKey ? `data-focus-key="${esc(focusKey)}"` : ''} ${describedBy ? `aria-describedby="${esc(describedBy)}"` : ''}
-  class="min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs transition ${on
+  class="min-h-[44px] px-2.5 py-1 rounded-lg border text-xs sm:text-xs transition ${on
     ? (tone === 'rose' ? 'border-rose-400/80 bg-rose-500/25 text-white' : tone === 'teal' ? 'border-teal-400/80 bg-teal-500/20 text-white' : 'border-purple-400/80 bg-purple-500/25 text-white')
     : 'border-white/10 bg-black/40 text-zinc-300 hover:bg-white/[0.06]'}">${on ? '✓ ' : ''}${esc(label)}</button>`;
 
@@ -46,7 +46,7 @@ export const betaChecklistView = {
       return `<details class="glass-panel rounded-2xl border border-white/10" ${open ? 'open' : ''} ontoggle="app.betaChecklistGroup('${d.id}', this.open)">
         <summary class="cursor-pointer list-none p-4 flex items-center justify-between gap-3 min-h-[56px]">
           <span class="text-sm font-medium text-white">${esc(d.label)}</span>
-          <span class="font-mono text-[11px] text-zinc-500 shrink-0">${done}/${count} ▾</span>
+          <span class="font-mono text-xs text-zinc-400 shrink-0">${done}/${count} ▾</span>
         </summary>
         ${open ? `<div class="px-3 sm:px-4 pb-4 space-y-4">${concepts.map(({ k, its }) => `
           <div class="space-y-2" id="chk-${k.id}">
@@ -61,9 +61,9 @@ export const betaChecklistView = {
         <div class="flex flex-wrap items-center gap-2">
           <label class="flex-1 min-w-[160px]"><span class="sr-only">Search checklist</span>
             <input id="betaChecklistSearch" type="search" value="${esc(ui.search)}" oninput="app.betaChecklistSet('search', this.value)" placeholder="Search items…"
-              class="w-full min-h-[40px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400" /></label>
+              class="w-full min-h-[44px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400" /></label>
           <label><span class="sr-only">Area</span>
-            <select id="betaChecklistDomain" onchange="app.betaChecklistSet('domain', this.value)" class="min-h-[40px] bg-black/60 border border-white/10 rounded-xl px-2 text-sm text-zinc-100">
+            <select id="betaChecklistDomain" onchange="app.betaChecklistSet('domain', this.value)" class="min-h-[44px] bg-black/60 border border-white/10 rounded-xl px-2 text-sm text-zinc-100">
               <option value="">All areas</option>${c.domains.map(d => `<option value="${d.id}" ${ui.domain === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
             </select></label>
         </div>
@@ -72,14 +72,14 @@ export const betaChecklistView = {
           ${mini(ui.showPrivate ? 'Private hard-limit column shown' : 'Show private hard-limit column', ui.showPrivate, "app.betaChecklistSet('showPrivate', !app.betaChecklistUi.showPrivate)", 'rose')}
           ${mini('Copy my list', ui.panel === 'copy', "app.betaChecklistPanel('copy')")}
           ${mini('Print answered items', false, 'app.betaChecklistPrint(true)')}
-          <span class="text-[11px] font-mono text-zinc-500 ml-auto">${answered}/${items.length} answered</span>
+          <span class="text-xs font-mono text-zinc-400 ml-auto">${answered}/${items.length} answered</span>
         </div>
         ${ui.panel === 'copy' ? this.renderBetaChecklistCopyPanel() : ''}
-        ${ui.showPrivate ? `<p class="text-[11px] text-rose-200/90">Hard limits are stored with your private boundaries: never shown in the views, map, share links, Dyad or PNG, and left out of exports unless you choose. ${this.vaultPassphrase ? 'Encrypted with your vault passphrase.' : 'Not encrypted — no vault passphrase is set.'}</p>` : ''}
-        <p class="text-[11px] text-zinc-500">▲ needs specific knowledge · ▲▲ higher risk — learn from experienced educators first. Ticking “Yes” is not consent; it is a note to yourself.</p>
+        ${ui.showPrivate ? `<p class="text-xs text-rose-200/90">Hard limits are stored with your private boundaries: never shown in the views, the map or images, and left out of exports unless you choose. ${this.vaultPassphrase ? 'Encrypted with your vault passphrase.' : 'Not encrypted — no vault passphrase is set.'}</p>` : ''}
+        <p class="text-xs text-zinc-400">▲ needs specific knowledge · ▲▲ higher risk — learn from experienced educators first. Ticking “Yes” is not consent; it is a note to yourself.</p>
       </div>
-      ${groups || '<p class="text-sm text-zinc-500">No items match.</p>'}
-      <p class="text-[11px] text-zinc-500">${esc(cl.provenance)}</p>`;
+      ${groups || '<p class="text-sm text-zinc-400">No items match.</p>'}
+      <p class="text-xs text-zinc-400">${esc(cl.provenance)}</p>`;
   },
 
   renderBetaChecklistItem(it) {
@@ -98,10 +98,10 @@ export const betaChecklistView = {
     return `<div class="p-3 rounded-xl border ${a.interest || a.roles?.length || a.experience || a.note ? 'border-purple-400/30 bg-purple-500/[0.05]' : 'border-white/[0.08] bg-black/40'} space-y-2" data-check-item="${it.id}">
       <div class="flex items-start justify-between gap-2">
         <span id="${lid}" class="text-sm text-zinc-100">${esc(it.label)}</span>
-        <span class="shrink-0 flex items-center gap-2">${it.risk !== 'standard' ? `<span class="font-mono text-[10px] ${it.risk === 'high' ? 'text-rose-300' : 'text-amber-300'}" title="${esc(riskNote)}">${it.risk === 'high' ? '▲▲ higher risk' : '▲ needs care'}</span>` : ''}
-          <button type="button" onclick="app.tkOpenRisk('${it.id}')" data-risk-lens="${it.id}" class="font-mono text-[10px] text-teal-300 underline underline-offset-2 min-h-[28px]" aria-label="Risks and learning: ${esc(it.label)}">learn</button></span>
+        <span class="shrink-0 flex items-center gap-2">${it.risk !== 'standard' ? `<span class="font-mono text-xs ${it.risk === 'high' ? 'text-rose-300' : 'text-amber-300'}" title="${esc(riskNote)}">${it.risk === 'high' ? '▲▲ higher risk' : '▲ needs care'}</span>` : ''}
+          <button type="button" onclick="app.tkOpenRisk('${it.id}')" data-risk-lens="${it.id}" class="font-mono text-xs text-teal-300 underline underline-offset-2 min-h-[44px]" aria-label="Risks and learning: ${esc(it.label)}">learn</button></span>
       </div>
-      ${it.risk === 'high' ? `<p class="text-[11px] text-rose-200/80">${esc(riskNote)}</p>` : ''}
+      ${it.risk === 'high' ? `<p class="text-xs text-rose-200/80">${esc(riskNote)}</p>` : ''}
       <div class="flex flex-wrap gap-1" role="group" aria-label="Interest">${cl.interest_options.filter(o => !o.retired || a.interest === o.id).map(o => `<button type="button" onclick="app.betaChecklistChoice('${it.id}','interest','${o.id}')" aria-pressed="${a.interest === o.id}"
         data-focus-key="chk:${it.id}:interest:${o.id}" aria-describedby="${lid}" class="answer-chip answer-chip-s" style="--c:${ANSWER_LOOK[o.id]?.color || '#d4d4d8'}"><span aria-hidden="true" class="answer-sign">${ANSWER_LOOK[o.id]?.sign || '·'}</span>${esc(o.label)}</button>`).join('')}</div>
       <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Role and experience">
@@ -110,8 +110,8 @@ export const betaChecklistView = {
         ${ui.showPrivate ? `${mini('Hard limit (private)', limited, `app.betaChecklistLimit('${it.id}')`, 'rose', fk('limit', 'on'))}` : ''}
         ${noteOpen ? '' : `${mini('Add note', false, `app.betaChecklistNoteOpen('${it.id}')`, 'teal', fk('note', 'open'))}`}
       </div>
-      ${clash ? `<p class="text-[11px] text-rose-200/90" data-check-clash="${it.id}">Marked “${esc(cl.interest_options.find(o => o.id === a.interest)?.label || '')}” and hard limit — different contexts or partners? Nothing is changed automatically; adjust either if you like.</p>` : ''}
-      ${noteOpen ? `<label class="block"><span class="text-[11px] text-zinc-400">Your note (only shown here and in this concept's detail panel)</span>
+      ${clash ? `<p class="text-xs text-rose-200/90" data-check-clash="${it.id}">Marked “${esc(cl.interest_options.find(o => o.id === a.interest)?.label || '')}” and hard limit — different contexts or partners? Nothing is changed automatically; adjust either if you like.</p>` : ''}
+      ${noteOpen ? `<label class="block"><span class="text-xs text-zinc-400">Your note (only shown here and in this concept's detail panel)</span>
         <textarea id="chkNote-${it.id}" data-check-note="${it.id}" maxlength="${CHECKLIST_NOTE_MAX}" rows="2" aria-describedby="${lid}"
           onchange="app.betaChecklistNote('${it.id}', this.value)"
           class="mt-1 w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none focus:border-purple-400">${esc(a.note || '')}</textarea></label>` : ''}
@@ -131,16 +131,16 @@ export const betaChecklistView = {
   renderBetaChecklistCopyPanel() {
     const ui = this.betaChecklistState();
     return `<div id="betaChecklistCopy" class="p-3 rounded-xl border border-purple-400/30 bg-black/50 space-y-2">
-      <p class="text-[11px] text-zinc-300">Copies your <strong>Yes</strong>, <strong>Maybe</strong> and <strong>Fantasy only</strong> items as plain text. Hard limits are never included. Anything on the clipboard can be read by other apps on this device — paste it somewhere private, then copy something else.</p>
-      <label class="flex items-center gap-2 text-[11px] text-zinc-200"><input id="betaCopyNotes" type="checkbox" class="w-4 h-4 accent-purple-500" ${ui.includeNotes ? 'checked' : ''}
+      <p class="text-xs text-zinc-300">Copies your <strong>Yes</strong>, <strong>Maybe</strong> and <strong>Fantasy only</strong> items as plain text. Hard limits are never included. Anything on the clipboard can be read by other apps on this device — paste it somewhere private, then copy something else.</p>
+      <label class="flex items-center gap-2 text-xs text-zinc-200"><input id="betaCopyNotes" type="checkbox" class="w-4 h-4 accent-purple-500" ${ui.includeNotes ? 'checked' : ''}
         onchange="app.betaChecklistSet('includeNotes', this.checked)"/>Include my notes</label>
       <div class="flex flex-wrap gap-2">
         ${mini('Copy to clipboard', false, 'app.betaChecklistCopy()', 'purple', { focusKey: 'chk:copy:go' })}
         ${mini('Show text', Boolean(ui.copyFallback), "app.betaChecklistSet('copyFallback', !app.betaChecklistUi.copyFallback)", 'teal', { focusKey: 'chk:copy:show' })}
         ${mini('Close', false, "app.betaChecklistPanel('copy')", 'teal', { focusKey: 'chk:copy:close' })}
       </div>
-      ${ui.copyFallback ? `<label class="block"><span class="text-[11px] text-zinc-400">Select all and copy:</span>
-        <textarea id="betaCopyText" readonly rows="8" class="mt-1 w-full bg-black/70 border border-white/10 rounded-lg p-2 text-[11px] font-mono text-zinc-100">${esc(this.betaChecklistCopyText())}</textarea></label>` : ''}
+      ${ui.copyFallback ? `<label class="block"><span class="text-xs text-zinc-400">Select all and copy:</span>
+        <textarea id="betaCopyText" readonly rows="8" class="mt-1 w-full bg-black/70 border border-white/10 rounded-lg p-2 text-xs font-mono text-zinc-100">${esc(this.betaChecklistCopyText())}</textarea></label>` : ''}
     </div>`;
   },
 
@@ -152,19 +152,19 @@ export const betaChecklistView = {
       <div class="flex flex-wrap items-center gap-2 beta-noprint">
         ${mini('Back to checklist', false, 'app.betaChecklistPrint(false)', 'teal', { focusKey: 'chk:print:back' })}
         ${mini('Print', false, 'window.print()', 'purple', { focusKey: 'chk:print:go' })}
-        <label class="flex items-center gap-2 text-[11px] text-zinc-200"><input id="betaPrintNotes" type="checkbox" class="w-4 h-4 accent-purple-500" ${ui.includeNotes ? 'checked' : ''}
+        <label class="flex items-center gap-2 text-xs text-zinc-200"><input id="betaPrintNotes" type="checkbox" class="w-4 h-4 accent-purple-500" ${ui.includeNotes ? 'checked' : ''}
           onchange="app.betaChecklistSet('includeNotes', this.checked)"/>Include my notes</label>
-        <span class="text-[11px] text-zinc-500">Hard limits are never printed.</span>
+        <span class="text-xs text-zinc-400">Hard limits are never printed.</span>
       </div>
       <div class="beta-print-sheet glass-panel rounded-2xl border border-white/10 p-4 space-y-4">
         <div><h2 class="text-lg font-semibold text-white">My checklist</h2>
-          <p class="text-[11px] text-zinc-400">Private self-reflection — not consent, not a promise. Answered items only.</p></div>
+          <p class="text-xs text-zinc-400">Private self-reflection — not consent, not a promise. Answered items only.</p></div>
         ${groups.length ? groups.map(g => `<section class="space-y-2"><h3 class="text-sm font-semibold text-teal-200">${esc(g.label)}</h3>
-          ${g.concepts.map(k => `<div><div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">${esc(k.label)}</div>
+          ${g.concepts.map(k => `<div><div class="text-xs font-mono uppercase tracking-wider text-zinc-400">${esc(k.label)}</div>
             <ul class="mt-1 space-y-1">${k.items.map(it => `<li class="text-xs text-zinc-100" data-print-item="${it.id}"><span class="font-medium">${esc(it.label)}</span>
               <span class="text-zinc-400"> — ${esc([it.interest, it.roles.join(' / '), it.experience].filter(Boolean).join(' · ') || 'note only')}</span>
-              ${it.note ? `<div class="text-[11px] text-zinc-300 pl-3">Note: ${esc(it.note)}</div>` : ''}</li>`).join('')}</ul></div>`).join('')}</section>`).join('')
-          : '<p class="text-sm text-zinc-500">Nothing answered yet.</p>'}
+              ${it.note ? `<div class="text-xs text-zinc-300 pl-3">Note: ${esc(it.note)}</div>` : ''}</li>`).join('')}</ul></div>`).join('')}</section>`).join('')
+          : '<p class="text-sm text-zinc-400">Nothing answered yet.</p>'}
       </div>
     </div>`;
   },

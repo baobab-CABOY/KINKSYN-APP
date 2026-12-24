@@ -113,5 +113,5 @@ test('image export: strips ids/data/handlers/titles, neutral drops branding, add
   assert.ok(neutral.svg.includes('ROLE-PLAY'), 'content labels stay');
   assert.equal(neutral.width, 800); assert.equal(neutral.height, 800);
   assert.equal(exportFileName('radar', true, new Date('2026-11-29T10:00:00Z')), 'image-2026-11-29.png');
-  assert.equal(exportFileName('radar', false, new Date('2026-11-29T10:00:00Z')), 'kinksys-radar-2026-11-29.png');
+  assert.equal(exportFileName('radar', false, new Date('2026-11-29T10:00:00Z')), 'kinky-synapses-radar-2026-11-29.png');
 });

@@ -1,0 +1,595 @@
+{
+ "note": "Synthetic data made with the retired classic quiz (0.12.1).",
+ "profile": {
+  "nodes": {
+   "core": {
+    "id": "core",
+    "score": 100,
+    "receivingScore": 100,
+    "givingScore": 100,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Integrated Blueprint",
+    "statusTag": "Active Hub"
+   },
+   "surrender": {
+    "id": "surrender",
+    "score": 93,
+    "receivingScore": 93,
+    "givingScore": 0,
+    "fantasyRatio": 4,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "somatic": {
+    "id": "somatic",
+    "score": 64,
+    "receivingScore": 61,
+    "givingScore": 24,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "devotion": {
+    "id": "devotion",
+    "score": 95,
+    "receivingScore": 89,
+    "givingScore": 54,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Switch / Both",
+    "statusTag": "Embodied Reality"
+   },
+   "transgression": {
+    "id": "transgression",
+    "score": 59,
+    "receivingScore": 59,
+    "givingScore": 0,
+    "fantasyRatio": 60,
+    "isPrimarilyFantasy": true,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Fantasy-Leaning"
+   },
+   "primal": {
+    "id": "primal",
+    "score": 67,
+    "receivingScore": 63,
+    "givingScore": 32,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Switch / Both",
+    "statusTag": "Embodied Reality"
+   },
+   "theater": {
+    "id": "theater",
+    "score": 72,
+    "receivingScore": 72,
+    "givingScore": 0,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "nurturance": {
+    "id": "nurturance",
+    "score": 100,
+    "receivingScore": 96,
+    "givingScore": 37,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "restraint": {
+    "id": "restraint",
+    "score": 0,
+    "receivingScore": 0,
+    "givingScore": 0,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Switch / Both",
+    "statusTag": "Hard Limit"
+   },
+   "impact": {
+    "id": "impact",
+    "score": 0,
+    "receivingScore": 0,
+    "givingScore": 0,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Switch / Both",
+    "statusTag": "Hard Limit"
+   },
+   "sensory": {
+    "id": "sensory",
+    "score": 100,
+    "receivingScore": 100,
+    "givingScore": 0,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "protocol": {
+    "id": "protocol",
+    "score": 83,
+    "receivingScore": 79,
+    "givingScore": 33,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "service": {
+    "id": "service",
+    "score": 100,
+    "receivingScore": 90,
+    "givingScore": 90,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Switch / Both",
+    "statusTag": "Embodied Reality"
+   },
+   "verbal": {
+    "id": "verbal",
+    "score": 70,
+    "receivingScore": 70,
+    "givingScore": 0,
+    "fantasyRatio": 52,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "chase": {
+    "id": "chase",
+    "score": 73,
+    "receivingScore": 70,
+    "givingScore": 26,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "roleplay": {
+    "id": "roleplay",
+    "score": 63,
+    "receivingScore": 63,
+    "givingScore": 0,
+    "fantasyRatio": 15,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "voyeur": {
+    "id": "voyeur",
+    "score": 65,
+    "receivingScore": 65,
+    "givingScore": 0,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   },
+   "caretaking": {
+    "id": "caretaking",
+    "score": 100,
+    "receivingScore": 97,
+    "givingScore": 23,
+    "fantasyRatio": 0,
+    "isPrimarilyFantasy": false,
+    "polarity": "Receive (Sub / Bottom)",
+    "statusTag": "Embodied Reality"
+   }
+  },
+  "baselineSummary": {
+   "cognitiveRest": "Core Desire / Hell Yes",
+   "sensoryFocus": "Core Desire / Hell Yes",
+   "containmentNeed": "Core Desire / Hell Yes",
+   "aftercareNeed": "Core Desire / Hell Yes"
+  },
+  "trackMode": "full",
+  "answeredCount": 24,
+  "totalQuestions": 24,
+  "timestamp": 1798087834395
+ },
+ "snapshots": [
+  {
+   "id": "snap_1798087834395",
+   "label": "Autumn",
+   "timestamp": 1798087834395,
+   "archetype": "Receptive Nurturance \u00d7 Devotion Blueprint",
+   "nodes": {
+    "core": {
+     "id": "core",
+     "score": 100,
+     "receivingScore": 100,
+     "givingScore": 100,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Integrated Blueprint",
+     "statusTag": "Active Hub"
+    },
+    "surrender": {
+     "id": "surrender",
+     "score": 93,
+     "receivingScore": 93,
+     "givingScore": 0,
+     "fantasyRatio": 4,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "somatic": {
+     "id": "somatic",
+     "score": 64,
+     "receivingScore": 61,
+     "givingScore": 24,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "devotion": {
+     "id": "devotion",
+     "score": 95,
+     "receivingScore": 89,
+     "givingScore": 54,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Switch / Both",
+     "statusTag": "Embodied Reality"
+    },
+    "transgression": {
+     "id": "transgression",
+     "score": 59,
+     "receivingScore": 59,
+     "givingScore": 0,
+     "fantasyRatio": 60,
+     "isPrimarilyFantasy": true,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Fantasy-Leaning"
+    },
+    "primal": {
+     "id": "primal",
+     "score": 67,
+     "receivingScore": 63,
+     "givingScore": 32,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Switch / Both",
+     "statusTag": "Embodied Reality"
+    },
+    "theater": {
+     "id": "theater",
+     "score": 72,
+     "receivingScore": 72,
+     "givingScore": 0,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "nurturance": {
+     "id": "nurturance",
+     "score": 100,
+     "receivingScore": 96,
+     "givingScore": 37,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "restraint": {
+     "id": "restraint",
+     "score": 0,
+     "receivingScore": 0,
+     "givingScore": 0,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Switch / Both",
+     "statusTag": "Hard Limit"
+    },
+    "impact": {
+     "id": "impact",
+     "score": 0,
+     "receivingScore": 0,
+     "givingScore": 0,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Switch / Both",
+     "statusTag": "Hard Limit"
+    },
+    "sensory": {
+     "id": "sensory",
+     "score": 100,
+     "receivingScore": 100,
+     "givingScore": 0,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "protocol": {
+     "id": "protocol",
+     "score": 83,
+     "receivingScore": 79,
+     "givingScore": 33,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "service": {
+     "id": "service",
+     "score": 100,
+     "receivingScore": 90,
+     "givingScore": 90,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Switch / Both",
+     "statusTag": "Embodied Reality"
+    },
+    "verbal": {
+     "id": "verbal",
+     "score": 70,
+     "receivingScore": 70,
+     "givingScore": 0,
+     "fantasyRatio": 52,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "chase": {
+     "id": "chase",
+     "score": 73,
+     "receivingScore": 70,
+     "givingScore": 26,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "roleplay": {
+     "id": "roleplay",
+     "score": 63,
+     "receivingScore": 63,
+     "givingScore": 0,
+     "fantasyRatio": 15,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "voyeur": {
+     "id": "voyeur",
+     "score": 65,
+     "receivingScore": 65,
+     "givingScore": 0,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    },
+    "caretaking": {
+     "id": "caretaking",
+     "score": 100,
+     "receivingScore": 97,
+     "givingScore": 23,
+     "fantasyRatio": 0,
+     "isPrimarilyFantasy": false,
+     "polarity": "Receive (Sub / Bottom)",
+     "statusTag": "Embodied Reality"
+    }
+   }
+  }
+ ],
+ "journalEntries": [
+  {
+   "id": "j1",
+   "nodeId": "surrender",
+   "note": "old note <img src=x onerror=window.__xss=1>",
+   "timestamp": 1760000000000
+  }
+ ],
+ "savedPartners": [
+  {
+   "id": "p1",
+   "name": "River",
+   "profile": {
+    "nodes": {
+     "core": {
+      "id": "core",
+      "score": 100,
+      "receivingScore": 100,
+      "givingScore": 100,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Integrated Blueprint",
+      "statusTag": "Active Hub"
+     },
+     "surrender": {
+      "id": "surrender",
+      "score": 93,
+      "receivingScore": 93,
+      "givingScore": 0,
+      "fantasyRatio": 4,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "somatic": {
+      "id": "somatic",
+      "score": 64,
+      "receivingScore": 61,
+      "givingScore": 24,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "devotion": {
+      "id": "devotion",
+      "score": 95,
+      "receivingScore": 89,
+      "givingScore": 54,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Switch / Both",
+      "statusTag": "Embodied Reality"
+     },
+     "transgression": {
+      "id": "transgression",
+      "score": 59,
+      "receivingScore": 59,
+      "givingScore": 0,
+      "fantasyRatio": 60,
+      "isPrimarilyFantasy": true,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "primal": {
+      "id": "primal",
+      "score": 67,
+      "receivingScore": 63,
+      "givingScore": 32,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Switch / Both",
+      "statusTag": "Embodied Reality"
+     },
+     "theater": {
+      "id": "theater",
+      "score": 72,
+      "receivingScore": 72,
+      "givingScore": 0,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "nurturance": {
+      "id": "nurturance",
+      "score": 100,
+      "receivingScore": 96,
+      "givingScore": 37,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "restraint": {
+      "id": "restraint",
+      "score": 0,
+      "receivingScore": 0,
+      "givingScore": 0,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Switch / Both",
+      "statusTag": "Hard Limit"
+     },
+     "impact": {
+      "id": "impact",
+      "score": 0,
+      "receivingScore": 0,
+      "givingScore": 0,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Switch / Both",
+      "statusTag": "Hard Limit"
+     },
+     "sensory": {
+      "id": "sensory",
+      "score": 100,
+      "receivingScore": 100,
+      "givingScore": 0,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "protocol": {
+      "id": "protocol",
+      "score": 83,
+      "receivingScore": 79,
+      "givingScore": 33,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "service": {
+      "id": "service",
+      "score": 100,
+      "receivingScore": 90,
+      "givingScore": 90,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Switch / Both",
+      "statusTag": "Embodied Reality"
+     },
+     "verbal": {
+      "id": "verbal",
+      "score": 70,
+      "receivingScore": 70,
+      "givingScore": 0,
+      "fantasyRatio": 52,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "chase": {
+      "id": "chase",
+      "score": 73,
+      "receivingScore": 70,
+      "givingScore": 26,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "roleplay": {
+      "id": "roleplay",
+      "score": 63,
+      "receivingScore": 63,
+      "givingScore": 0,
+      "fantasyRatio": 15,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "voyeur": {
+      "id": "voyeur",
+      "score": 65,
+      "receivingScore": 65,
+      "givingScore": 0,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     },
+     "caretaking": {
+      "id": "caretaking",
+      "score": 100,
+      "receivingScore": 97,
+      "givingScore": 23,
+      "fantasyRatio": 0,
+      "isPrimarilyFantasy": false,
+      "polarity": "Receive (Sub / Bottom)",
+      "statusTag": "Embodied Reality"
+     }
+    },
+    "name": "Linked Partner",
+    "limitsWithheld": false,
+    "baselineSummary": {
+     "cognitiveRest": "Shared Signature",
+     "sensoryFocus": "Shared Signature",
+     "containmentNeed": "Shared Signature",
+     "aftercareNeed": "Mutual Grounding"
+    }
+   }
+  }
+ ],
+ "link": "eyJzdXJyZW5kZXIiOls5Myw0LDAsOTMsMCwwXSwic29tYXRpYyI6WzY0LDAsMCw2MSwyNCwwXSwiZGV2b3Rpb24iOls5NSwwLDIsODksNTQsMF0sInRyYW5zZ3Jlc3Npb24iOls1OSw2MCwwLDU5LDAsMF0sInByaW1hbCI6WzY3LDAsMiw2MywzMiwwXSwidGhlYXRlciI6WzcyLDAsMCw3MiwwLDBdLCJudXJ0dXJhbmNlIjpbMTAwLDAsMCw5NiwzNywwXSwicmVzdHJhaW50IjpbMCwwLDIsMCwwLDFdLCJpbXBhY3QiOlswLDAsMiwwLDAsMV0sInNlbnNvcnkiOlsxMDAsMCwwLDEwMCwwLDBdLCJwcm90b2NvbCI6WzgzLDAsMCw3OSwzMywwXSwic2VydmljZSI6WzEwMCwwLDIsOTAsOTAsMF0sInZlcmJhbCI6WzcwLDUyLDAsNzAsMCwwXSwiY2hhc2UiOls3MywwLDAsNzAsMjYsMF0sInJvbGVwbGF5IjpbNjMsMTUsMCw2MywwLDBdLCJ2b3lldXIiOls2NSwwLDAsNjUsMCwwXSwiY2FyZXRha2luZyI6WzEwMCwwLDAsOTcsMjMsMF19",
+ "linkNoLimits": "eyJfbGltIjowLCJzdXJyZW5kZXIiOls5Myw0LDAsOTMsMCwwXSwic29tYXRpYyI6WzY0LDAsMCw2MSwyNCwwXSwiZGV2b3Rpb24iOls5NSwwLDIsODksNTQsMF0sInRyYW5zZ3Jlc3Npb24iOls1OSw2MCwwLDU5LDAsMF0sInByaW1hbCI6WzY3LDAsMiw2MywzMiwwXSwidGhlYXRlciI6WzcyLDAsMCw3MiwwLDBdLCJudXJ0dXJhbmNlIjpbMTAwLDAsMCw5NiwzNywwXSwic2Vuc29yeSI6WzEwMCwwLDAsMTAwLDAsMF0sInByb3RvY29sIjpbODMsMCwwLDc5LDMzLDBdLCJzZXJ2aWNlIjpbMTAwLDAsMiw5MCw5MCwwXSwidmVyYmFsIjpbNzAsNTIsMCw3MCwwLDBdLCJjaGFzZSI6WzczLDAsMCw3MCwyNiwwXSwicm9sZXBsYXkiOls2MywxNSwwLDYzLDAsMF0sInZveWV1ciI6WzY1LDAsMCw2NSwwLDBdLCJjYXJldGFraW5nIjpbMTAwLDAsMCw5NywyMywwXX0="
+}

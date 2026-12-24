@@ -484,7 +484,7 @@ export const LIBRARY = [
       'Remove identifying details: faces, tattoos, birthmarks, mail and windows in the background, location data in the file.',
       'Messages and apps can be screenshotted or subpoenaed; say sensitive things in person.',
       'Marks: agree where they may and may not appear, considering work, gym, family and medical appointments.',
-      'This app keeps everything on your device; still set a passphrase and be careful with exports and share links, which are readable by anyone who has them.',
+      'This app keeps everything on your device; still set a passphrase and be careful with exports and saved images, which are readable by anyone who has them.',
       'If you are outed or threatened with it, NCSF and local organisations can sometimes help.'
     ],
     myths: [

@@ -19,7 +19,9 @@ export const SPACES = [
     flow: 'What you learn here makes the talk easier.',
     items: [
       ['Library', '55 short articles, with sources.', '❏', 'app.libOpen(null)'],
+      ['Every kink, explained', 'Plain words for each one.', 'Aa', 'app.betaWords()'],
       'TL_RISK', 'TL_SKILL',
+      ['Books', 'Twelve titles to go deeper.', '❐', "app.libOpen('BOOKS')"],
       ['Example journeys', 'Follow 10 fictional people.', '☺', 'app.journeyOpen(null)'],
       ['Tutorial', 'The whole app, chapter by chapter.', '▷', 'app.tutorialGo(null)'],
       'TL_SEARCH'

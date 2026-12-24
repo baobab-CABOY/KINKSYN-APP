@@ -20,31 +20,31 @@ export const betaMapDetailView = {
     if (!n) return '';
     const stateList = n.relationship_states.length
       ? `<ul class="space-y-1">${n.relationship_states.map(s => `<li class="flex items-center gap-2 text-xs text-zinc-200">${ANSWER_LOOK[s] ? `<span aria-hidden="true" style="color:${ANSWER_LOOK[s].color}">${ANSWER_LOOK[s].sign}</span>` : legendIcon(s)}<span>${esc(c.stateById[s]?.label || s)}</span></li>`).join('')}</ul>`
-      : '<p class="text-xs text-zinc-500">Not answered. (This is different from “Not for me”.)</p>';
+      : '<p class="text-xs text-zinc-400">Not answered. (This is different from “Not for me”.)</p>';
     if (n.type === 'domain') {
       const concepts = c.concepts.filter(k => k.domain_ids.includes(id));
       const dStates = this.beta.domainResponses[id]?.relationship_states || [];
       return `<div class="glass-panel rounded-2xl border border-white/10 p-4 space-y-3">
-        <div><div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Area · ${n.concept_count} linked concepts (node size is fixed)</div>
+        <div><div class="font-mono text-xs uppercase tracking-wider text-zinc-400">Area · ${n.concept_count} linked concepts (node size is fixed)</div>
           <h3 class="text-base font-semibold text-white">${esc(n.label)}</h3>
           <p class="text-xs text-zinc-400 mt-1">${esc(n.description)}</p></div>
-        <div><div class="text-[11px] text-zinc-400 mb-1">Your answer for this area</div>${stateList}</div>
+        <div><div class="text-xs text-zinc-400 mb-1">Your answer for this area</div>${stateList}</div>
         ${this.betaMap.editing ? answerChips(c, dStates[0], s => `app.betaToggleDomainState('${id}', '${s}')`, n.label) : ''}
         <div class="flex flex-wrap gap-2">${button(this.betaMap.editing ? 'Done' : 'Edit answer', `app.betaMapEdit(${!this.betaMap.editing})`, 'ghost')}</div>
-        <div><div class="text-[11px] text-zinc-400 mb-1">Concepts in this area</div>
-          <div class="flex flex-wrap gap-1.5">${concepts.map(k => `<button type="button" onclick="app.betaSelectNode('${k.id}')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-zinc-200 min-h-[36px]">${esc(k.label)}</button>`).join('')}</div></div>
+        <div><div class="text-xs text-zinc-400 mb-1">Concepts in this area</div>
+          <div class="flex flex-wrap gap-1.5">${concepts.map(k => `<button type="button" onclick="app.betaSelectNode('${k.id}')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-xs text-zinc-200 min-h-[44px]">${esc(k.label)}</button>`).join('')}</div></div>
       </div>`;
     }
     const k = c.conceptById[id];
-    const row = (label, value) => value ? `<div><div class="text-[11px] text-zinc-500">${esc(label)}</div><div class="text-xs text-zinc-200">${esc(value)}</div></div>` : '';
+    const row = (label, value) => value ? `<div><div class="text-xs text-zinc-400">${esc(label)}</div><div class="text-xs text-zinc-200">${esc(value)}</div></div>` : '';
     const note = this.beta.responses[id]?.note; // user's own note: shown only here, never on nodes
     return `<div class="glass-panel rounded-2xl border border-white/10 p-4 space-y-3">
-      <div><div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Concept${k.status === 'beta_draft' ? ' · draft definition' : ''}</div>
+      <div><div class="font-mono text-xs uppercase tracking-wider text-zinc-400">Concept${k.status === 'beta_draft' ? ' · draft definition' : ''}</div>
         <h3 class="text-base font-semibold text-white">${esc(n.label)}</h3>
         <p class="text-xs text-zinc-400 mt-1">${esc(n.description)}</p></div>
-      <div class="flex flex-wrap gap-1.5">${n.domain_ids.map(d => `<button type="button" onclick="app.betaSelectNode('${d}')" class="px-2 py-1 rounded-lg border border-white/10 bg-black/40 text-[11px] text-teal-200 min-h-[32px]">${esc(c.domainById[d].label)}</button>`).join('')}</div>
+      <div class="flex flex-wrap gap-1.5">${n.domain_ids.map(d => `<button type="button" onclick="app.betaSelectNode('${d}')" class="px-2 py-1 rounded-lg border border-white/10 bg-black/40 text-xs text-teal-200 min-h-[44px]">${esc(c.domainById[d].label)}</button>`).join('')}</div>
       ${this.betaMap.editing ? this.renderBetaConceptEditor(id, { context: 'map' }) : `
-        <div><div class="text-[11px] text-zinc-400 mb-1">Your answer</div>${stateList}</div>
+        <div><div class="text-xs text-zinc-400 mb-1">Your answer</div>${stateList}</div>
         ${row('Your side', n.action_directions.map(d => c.directionById[d]?.label || d).join(', '))}
         ${row('When', n.time_context !== 'unspecified' ? labelFrom(TIME_CONTEXT_OPTIONS, n.time_context) : '')}
         ${row('Experience', n.experience !== 'not_answered' ? labelFrom(EXPERIENCE_OPTIONS, n.experience) : '')}
@@ -67,13 +67,13 @@ export const betaMapDetailView = {
     const lab = (list, id) => list.find(o => o.id === id)?.label || id;
     const answered = items.filter(it => this.beta.checklist[it.id]);
     return `<div class="pt-2 border-t border-white/[0.08] space-y-1.5">
-      <div class="flex items-center justify-between"><span class="text-[11px] text-zinc-400">Checklist items (${answered.length}/${items.length} answered)</span>
-        <button type="button" onclick="app.betaOpenChecklist('${cid}')" class="text-[11px] font-mono text-purple-300 underline">Open in checklist</button></div>
+      <div class="flex items-center justify-between"><span class="text-xs text-zinc-400">Checklist items (${answered.length}/${items.length} answered)</span>
+        <button type="button" onclick="app.betaOpenChecklist('${cid}')" class="text-xs font-mono text-purple-300 underline">Open in checklist</button></div>
       <ul class="space-y-1">${items.map(it => {
         const a = this.beta.checklist[it.id];
         const bits = a ? [a.interest && lab(cl.interest_options, a.interest), a.roles?.length && a.roles.map(r => lab(cl.role_options, r)).join('/'), a.experience && lab(cl.experience_options, a.experience)].filter(Boolean).join(' · ') : '';
         // The item note is shown here (and in the checklist) only — never on wheel/radar/grid/3D/graph/list.
-        return `<li class="text-[11px]" data-detail-check="${it.id}"><div class="flex justify-between gap-2"><span class="text-zinc-300">${esc(it.label)}</span><span class="${a ? 'text-purple-200' : 'text-zinc-600'} text-right shrink-0">${esc(bits || (a?.note ? 'note only' : '—'))}</span></div>
+        return `<li class="text-xs" data-detail-check="${it.id}"><div class="flex justify-between gap-2"><span class="text-zinc-300">${esc(it.label)}</span><span class="${a ? 'text-purple-200' : 'text-zinc-400'} text-right shrink-0">${esc(bits || (a?.note ? 'note only' : '—'))}</span></div>
           ${a?.note ? `<div class="text-zinc-400 pl-2 border-l border-white/10 mt-0.5 whitespace-pre-wrap break-words">Note: ${esc(a.note)}</div>` : ''}</li>`;
       }).join('')}</ul>
     </div>`;
@@ -82,9 +82,9 @@ export const betaMapDetailView = {
   renderBetaLegend() {
     const c = this.betaContent;
     return `<ul class="space-y-1">
-      <li class="flex items-center gap-2 text-[11px] text-zinc-300">${legendIcon('unanswered')}<span><strong class="text-zinc-100">Not answered</strong> — neutral grey (not the same as “Not for me”)</span></li>
-      ${MAIN_ANSWERS.map(id => c.stateById[id]).map(s => `<li class="flex items-center gap-2 text-[11px] text-zinc-300">${legendIcon(s.id)}<span><strong class="text-zinc-100">${esc(s.label)}</strong> — ${esc(STATE_CUES[s.id] || '')}</span></li>`).join('')}
+      <li class="flex items-center gap-2 text-xs text-zinc-300">${legendIcon('unanswered')}<span><strong class="text-zinc-100">Not answered</strong> — neutral grey (not the same as “Not for me”)</span></li>
+      ${MAIN_ANSWERS.map(id => c.stateById[id]).map(s => `<li class="flex items-center gap-2 text-xs text-zinc-300">${legendIcon(s.id)}<span><strong class="text-zinc-100">${esc(s.label)}</strong> — ${esc(STATE_CUES[s.id] || '')}</span></li>`).join('')}
     </ul>
-    <p class="text-[11px] text-zinc-500 mt-2">Large circles are areas, small ones are kinks. Private boundaries never appear here.</p>`;
+    <p class="text-xs text-zinc-400 mt-2">Large circles are areas, small ones are kinks. Private boundaries never appear here.</p>`;
   }
 };

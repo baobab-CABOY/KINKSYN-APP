@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("KINK_PORT", "8766"))  # override to run suites in parallel
 KEY = 'synapse_v4_vault'
+OLD = json.loads((ROOT / "tests/fixtures/old-vault.json").read_text())
+LOAD_OLD = f"(() => {{ const o = {json.dumps(OLD)}; app.profile = o.profile; app.journalEntries = o.journalEntries; app.persistVault(); }})()"
 MARK_NOTEBOOK = 'SYNTH_NOTEBOOK_7731'
 MARK_BOUNDARY = 'SYNTH_BOUNDARY_4417'
 MARK_NOTE = 'SYNTH_NOTE_2290'
@@ -162,11 +164,7 @@ def main():
         ok("export excludes private data by default", MARK_BOUNDARY not in default_export and MARK_NOTEBOOK not in default_export)
         page.check("#betaExportPrivate")
         ok("export includes private data only when chosen", MARK_NOTEBOOK in page.evaluate("app.betaBuildExportText()"))
-        page.evaluate("app.loadDemoProfile()")  # legacy flow still works alongside beta
-        share = page.evaluate("atob(app.encodeProfile(app.profile, 'full'))")
-        ok("legacy share link carries no beta data", all(m not in share for m in [MARK_BOUNDARY, MARK_NOTEBOOK, "ACT_", "DOM_"]))
-        page.evaluate("app.openPngExportModal(); app.setLimitChoice('png','yes'); app.closeModal('pngModal')")
-        ok("legacy PNG still renders", page.evaluate("(app.lastPosterDataUrl||'').startsWith('data:image/png')"))
+        page.evaluate(LOAD_OLD)  # an older map lives alongside
         s = stored(page)
         ok("vault schema v2 stores beta + legacy together", s["data"]["schemaVersion"] == 2 and s["data"]["profile"] and s["data"]["beta"]["responses"])
 
@@ -184,7 +182,7 @@ def main():
 
         # ---------- 7. Migration: legacy unencrypted vault ----------
         page = new_page(browser)
-        page.evaluate("app.loadDemoProfile()")
+        page.evaluate("(o) => { app.profile = o; }", OLD["profile"])
         legacy = page.evaluate("({encrypted:false, data:{profile: app.profile, snapshots: [], journalEntries:[{id:'j1',nodeId:'surrender',note:'old',timestamp:1}], savedPartners:[], legacyExtra:'keep-me', updatedAt: 1}})")
         page.evaluate(f"localStorage.setItem('{KEY}', JSON.stringify({json.dumps(legacy)}))")
         page.reload(); page.wait_for_function("window.app && app.view")
@@ -196,14 +194,13 @@ def main():
         ok("migration keeps legacy + unknown fields", s["journalEntries"][0]["note"] == "old" and s["legacyExtra"] == "keep-me" and s["beta"]["responses"]["ACT_SERVICE"])
 
         # ---------- 8. Migration: legacy ENCRYPTED vault + locked guard ----------
-        page.evaluate("""async () => {
+        page.evaluate("""async (old) => {
           app.beta = (await import('./js/beta/store.js')).defaultBeta();
           localStorage.clear();
-          app.loadDemoProfile();
           const { vaultCrypto } = await import('./js/core/crypto.js');
-          const env = await vaultCrypto.encryptPayload({ profile: app.profile, snapshots: [], journalEntries: [], savedPartners: [] }, 'synthetic-pass');
+          const env = await vaultCrypto.encryptPayload({ profile: old, snapshots: [], journalEntries: [], savedPartners: [] }, 'synthetic-pass');
           localStorage.setItem('synapse_v4_vault', JSON.stringify(env));
-        }""")
+        }""", OLD["profile"])
         page.reload(); page.wait_for_function("window.app && app.view")
         raw_before = page.evaluate(f"localStorage.getItem('{KEY}')")
         ok("encrypted legacy vault boots locked", page.evaluate("app.vaultStatus") == "locked")

@@ -15,7 +15,7 @@ export const TUTORIAL = [
       'Answers live only in this browser on this device. There is no account, no server, no analytics.',
       'Without a passphrase they are stored unencrypted. With one, the vault is encrypted (AES-256-GCM); the passphrase cannot be recovered if you forget it.',
       'Private things (hard limits, boundaries, the notebook, negotiations, every toolkit entry, root notes) never appear on the map, in images, share links or default exports.',
-      'Exports are files you control; share links are readable by anyone who has them.'
+      'Exports are files you control. Anyone who has the file can read it, unless it is a backup with a passphrase.'
     ],
     try: [['Your data', "app.betaGo('data')"], ['Set a passphrase', 'app.openVaultModal()']] },
   { id: 'T_SNAPSHOT', title: 'Short questionnaire: a five-minute first pass', minutes: 2,

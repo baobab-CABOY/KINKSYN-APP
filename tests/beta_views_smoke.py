@@ -143,9 +143,8 @@ def main():
                 # ---------- Grid / Reference / detail ----------
         page.evaluate("app.betaMapSetMode('grid')")
         ok("grid lists all 36 concepts", page.locator("#betaGrid [data-grid-id]").count() == 36)
-        page.evaluate("app.betaMapSetMode('reference')")
+        page.evaluate("app.betaWords()")
         ok("reference lists all checklist items", all(page.locator("#betaReference", has_text=t).count() == 1 for t in ["Spanking with a hand", "Safewords", "Suspension"]))
-        page.evaluate("app.betaMap.filtersOpen || app.betaMapToggleFilters()")
         page.fill("#betaMapSearch", "safeword")
         page.dispatch_event("#betaMapSearch", "input")
         ok("reference search filters + keeps focus", page.locator("#betaReference", has_text="Suspension").count() == 0
@@ -298,8 +297,6 @@ def main():
         page.wait_for_timeout(700)
         ok("checklist + limits survive encrypted reload", page.evaluate("app.beta.checklist.CHK_024.interest") == "not_interested"
            and page.evaluate("app.betaPrivate.checklistLimits.CHK_028") is True)
-        share = page.evaluate("(app.loadDemoProfile(), atob(app.encodeProfile(app.profile,'full')))")
-        ok("classic share link has no checklist data", "CHK_" not in share)
         ctx.close()
 
         # ---------- Mobile 3D tap ----------

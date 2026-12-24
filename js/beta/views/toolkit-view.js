@@ -11,9 +11,9 @@ const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { ye
 export function pill(label, on, onclick, tone = 'purple', extra = '') {
   const t = { purple: 'border-purple-400/80 bg-purple-500/25', teal: 'border-teal-400/80 bg-teal-500/20', rose: 'border-rose-400/70 bg-rose-500/20' }[tone];
   return `<button type="button" onclick="${onclick}" aria-pressed="${on}" ${extra}
-    class="min-h-[38px] px-2.5 py-1.5 rounded-lg border text-xs text-left transition ${on ? `${t} text-white` : 'border-white/10 bg-black/40 text-zinc-300 hover:bg-white/[0.06]'}">${on ? '<span aria-hidden="true">✓ </span>' : ''}${esc(label)}</button>`;
+    class="min-h-[44px] px-2.5 py-1.5 rounded-lg border text-xs text-left transition ${on ? `${t} text-white` : 'border-white/10 bg-black/40 text-zinc-300 hover:bg-white/[0.06]'}">${on ? '<span aria-hidden="true">✓ </span>' : ''}${esc(label)}</button>`;
 }
-export const linkBtn = (label, onclick) => `<button type="button" onclick="${onclick}" class="text-xs text-teal-300 hover:text-teal-100 underline underline-offset-2 min-h-[32px] text-left">${esc(label)}</button>`;
+export const linkBtn = (label, onclick) => `<button type="button" onclick="${onclick}" class="text-xs text-teal-300 hover:text-teal-100 underline underline-offset-2 min-h-[44px] text-left">${esc(label)}</button>`;
 
 export const betaToolkitView = {
   renderBetaToolkit() {
@@ -24,33 +24,36 @@ export const betaToolkitView = {
 
   // Header shared by every tool page: phase, blurb, linked articles, neighbours in the cycle.
   renderTkHeader(t) {
-    const order = SPACES.flatMap(x => x.items).filter(x => typeof x === 'string');
-    const next = toolById[order[order.indexOf(t.id) + 1]];
     const arts = articlesForTool(t.id).slice(0, 4);
     return `<div class="space-y-2">
       <div class="flex flex-wrap items-center gap-2">
         ${button(`← ${spaceById[spaceOfTool(t.id)].name}`, `app.spaceOpen('${spaceOfTool(t.id)}')`, 'ghost')}
       </div>
       ${sectionTitle('', `${t.icon} ${t.title}`, t.blurb)}
-      ${arts.length ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-[11px] text-zinc-500">Read:</span>${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div>` : ''}
-      ${SENSITIVE.has(t.id) && !this.vaultPassphrase && !this.betaDemo ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-[12px] text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
-      ${next ? `<div class="text-[11px] text-zinc-500">Next: ${linkBtn(next.title, `app.tkOpen('${next.id}')`)}</div>` : ''}
+      ${arts.length ? `<details class="text-sm"><summary class="cursor-pointer text-zinc-300 min-h-[44px] flex items-center">Read about it (${arts.length})</summary><div class="flex flex-col items-start">${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div></details>` : ''}
+      ${SENSITIVE.has(t.id) && !this.vaultPassphrase && !this.betaDemo ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-xs text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
     </div>`;
   },
 
   renderTkTool(t) {
     const body = t.kind === 'card' ? this.renderTkCard(t) : t.kind === 'log' ? this.renderTkLog(t) : this.renderTkCustom(t);
     const fb = this.tkState().copyFallback;
-    return `${this.renderTkHeader(t)}
-      ${fb ? card(`<label class="block text-xs text-zinc-400">Copy did not work in this browser — select the text below.<textarea readonly rows="6" class="${inputCls} mt-1 font-mono text-[11px]">${esc(fb)}</textarea></label>${button('Close', 'app.tkState().copyFallback=null; app.renderBeta()')}`) : ''}
-      ${body}`;
+    return `<div data-tool-page="${t.id}">${this.renderTkHeader(t)}</div>
+      ${fb ? card(`<label class="block text-xs text-zinc-400">Copy did not work in this browser — select the text below.<textarea readonly rows="6" class="${inputCls} mt-1 font-mono text-xs">${esc(fb)}</textarea></label>${button('Close', 'app.tkState().copyFallback=null; app.renderBeta()')}`) : ''}
+      ${body}
+      ${this.renderTkNext(t)}`;
+  },
+  renderTkNext(t) {
+    const order = SPACES.flatMap(x => x.items).filter(x => typeof x === 'string');
+    const next = toolById[order[order.indexOf(t.id) + 1]];
+    return next ? `<div class="text-sm text-zinc-300">Next: ${linkBtn(next.title, `app.tkOpen('${next.id}')`)}</div>` : '';
   },
 
   // ---- generic fields ----
   renderTkField(t, f, value, mode) {
     const id = `tk-${t.id}-${f.id}`;
     const action = (v) => `app.tkPick('${t.id}','${f.id}','${v}')`;
-    const label = `<div class="text-[12px] text-zinc-300 mb-1">${esc(f.label)}</div>`;
+    const label = `<div class="text-xs text-zinc-300 mb-1">${esc(f.label)}</div>`;
     if (f.type === 'one' || f.type === 'many') {
       const picked = Array.isArray(value) ? value : value ? [value] : [];
       return `<div role="group" aria-label="${esc(f.label)}">${label}<div class="flex flex-wrap gap-1.5">${f.options.map(o => pill(o.label, picked.includes(o.id), action(o.id), o.note ? 'rose' : 'purple')).join('')}</div></div>`;
@@ -65,9 +68,9 @@ export const betaToolkitView = {
     if (f.type === 'items') return this.renderTkItemsField(t, f, value || []);
     if (f.type === 'nego') {
       const saved = this.betaPrivate.negotiations || [];
-      if (!saved.length) return `<div>${label}<p class="text-[11px] text-zinc-500">No saved negotiations yet. ${linkBtn('Negotiate →', "app.betaGo('negotiate')")}</p></div>`;
+      if (!saved.length) return `<div>${label}<p class="text-xs text-zinc-400">No saved negotiations yet. ${linkBtn('Negotiate →', "app.betaGo('negotiate')")}</p></div>`;
       return `<div>${label}<div class="flex flex-wrap gap-1.5">${saved.map(n => pill(`${n.names?.a || 'A'} & ${n.names?.b || 'B'} · ${fmtDate(n.savedAt)}`, value === n.id, action(n.id), 'teal')).join('')}</div>
-        ${value ? `<p class="text-[11px] text-zinc-500 mt-1">Activities nobody said no to are added to the plan automatically.</p>` : ''}</div>`;
+        ${value ? `<p class="text-xs text-zinc-400 mt-1">Activities nobody said no to are added to the plan automatically.</p>` : ''}</div>`;
     }
     if (f.type === 'scene') {
       const plans = this.tk().logs.TL_PLAN || [];
@@ -87,10 +90,10 @@ export const betaToolkitView = {
     const risk = (id) => { const r = c.checklistById[id]?.risk; return r === 'high' ? ' ▲▲' : r === 'elevated' ? ' ▲' : ''; };
     const chipFor = (id, on) => pill(`${c.checklistById[id]?.label || id}${risk(id)}`, on, `app.tkPick('${t.id}','${f.id}','${id}')`, on ? 'teal' : 'purple');
     return `<div class="space-y-2" role="group" aria-label="${esc(f.label)}">
-      <div class="text-[12px] text-zinc-300">${esc(f.label)}</div>
-      ${f.help ? `<p class="text-[11px] text-zinc-500 -mt-1">${esc(f.help)}</p>` : ''}
+      <div class="text-xs text-zinc-300">${esc(f.label)}</div>
+      ${f.help ? `<p class="text-xs text-zinc-400 -mt-1">${esc(f.help)}</p>` : ''}
       ${value.length ? `<div class="flex flex-wrap gap-1.5" data-tk-picked>${value.map(id => chipFor(id, true)).join('')}</div>` : ''}
-      ${sugg.length ? `<div><div class="text-[11px] text-zinc-500 mb-1">From your checklist (Yes / Maybe)</div><div class="flex flex-wrap gap-1.5">${sugg.slice(0, 24).map(id => chipFor(id, false)).join('')}</div></div>` : ''}
+      ${sugg.length ? `<div><div class="text-xs text-zinc-400 mb-1">From your checklist (Yes / Maybe)</div><div class="flex flex-wrap gap-1.5">${sugg.slice(0, 24).map(id => chipFor(id, false)).join('')}</div></div>` : ''}
       <input id="tkPickQuery" type="search" value="${esc(ui.pickQuery)}" oninput="app.tkPickQuery(this.value)" placeholder="Search all 122 acts…" aria-label="Search checklist acts" class="${inputCls}" />
       ${found.length ? `<div class="flex flex-wrap gap-1.5">${found.map(id => chipFor(id, false)).join('')}</div>` : ''}
     </div>`;
@@ -101,8 +104,8 @@ export const betaToolkitView = {
     if (!notes.length) return '';
     return `<div class="p-3 rounded-xl border border-amber-400/30 bg-amber-500/[0.06] space-y-1.5" data-tk-notes>
       <div class="text-xs font-semibold text-amber-100">Things to consider</div>
-      <ul class="space-y-1">${notes.map(n => `<li class="text-[12px] text-zinc-200"><span class="text-amber-200">${esc(n.option)}:</span> ${esc(n.note)}</li>`).join('')}</ul>
-      <p class="text-[11px] text-zinc-500">Suggestions only — you decide.</p>
+      <ul class="space-y-1">${notes.map(n => `<li class="text-xs text-zinc-200"><span class="text-amber-200">${esc(n.option)}:</span> ${esc(n.note)}</li>`).join('')}</ul>
+      <p class="text-xs text-zinc-400">Suggestions only — you decide.</p>
     </div>`;
   },
 
@@ -119,7 +122,7 @@ export const betaToolkitView = {
           ${t.id === 'TL_SIGNALS' && rec ? button('Show full screen (during play)', 'app.tkSignalsFull(true)', 'primary') : ''}
           ${rec ? button('Clear card', `app.tkClearCard('${t.id}')`, 'ghost') : ''}
         </div>
-        <p class="text-[11px] text-zinc-500">${rec ? `Saved privately ${fmtDate(rec.updated_at)}.` : 'Saved as you go, privately on this device.'} Copy only happens when you tap it.</p>
+        <p class="text-xs text-zinc-400">${rec ? `Saved privately ${fmtDate(rec.updated_at)}.` : 'Saved as you go, privately on this device.'} Copy only happens when you tap it.</p>
       </div>`)}
       ${this.renderTkCardLinks(t)}`;
   },
@@ -151,7 +154,7 @@ export const betaToolkitView = {
       TL_VETTING: [['Safe call plan', "app.tkOpen('TL_SAFECALL')"], ['Kink or abuse?', "app.libOpen('LIB_ABUSE')"]]
     }[t.id] || [];
     if (!go.length) return '';
-    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-1"><span class="text-[11px] text-zinc-500">Connected:</span>${go.map(([l, a]) => linkBtn(l, a)).join('')}</div>`;
+    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-1"><span class="text-xs text-zinc-400">Connected:</span>${go.map(([l, a]) => linkBtn(l, a)).join('')}</div>`;
   },
 
   // ---- log tools ----
@@ -166,11 +169,11 @@ export const betaToolkitView = {
       ${this.renderTkNotes(t, d)}
       ${t.id === 'TL_PLAN' ? this.renderTkPlanExtras(d) : ''}
       <div class="flex flex-wrap gap-2">${button(ui.editing ? 'Save changes' : 'Save entry', 'app.tkSaveEntry()', 'teal')}</div>
-      <p class="text-[11px] text-zinc-500">Saved privately on this device only when you tap Save.</p>
+      <p class="text-xs text-zinc-400">Saved privately on this device only when you tap Save.</p>
     </div>`);
-    const entries = list.length ? card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">Saved (${list.length})</h3>
+    const entries = list.length ? card(`<div class="space-y-2" data-tk-saved><h3 class="text-sm font-semibold text-white">Saved (${list.length})</h3>
       ${list.map(e => this.renderTkEntry(t, e)).join('')}</div>`) : '';
-    return form + entries + this.renderTkLogLinks(t);
+    return (this.demoTour === null ? form + entries : entries + form) + this.renderTkLogLinks(t); // the tour shows a finished one first
   },
 
   renderTkEntry(t, e) {
@@ -182,13 +185,13 @@ export const betaToolkitView = {
       const ids = Array.isArray(v) ? v : v ? [v] : [];
       return ids.map(id => x.options.find(o => o.id === id)?.label).filter(Boolean).join(', ');
     }).filter(Boolean).slice(0, 3).join(' · ');
-    const items = f.items?.length || f.update?.length ? `<div class="text-[11px] text-zinc-400">${esc((f.items || f.update).map(id => c.checklistById[id]?.label || id).slice(0, 8).join(', '))}</div>` : '';
+    const items = f.items?.length || f.update?.length ? `<div class="text-xs text-zinc-400">${esc((f.items || f.update).map(id => c.checklistById[id]?.label || id).slice(0, 8).join(', '))}</div>` : '';
     const notes = notesFor(t, f).length;
     return `<div class="p-3 rounded-xl border border-white/10 bg-black/40 space-y-1" data-tk-entry="${e.id}">
-      <div class="flex items-baseline justify-between gap-2"><span class="text-sm text-zinc-100">${esc(title || fmtDate(e.at))}</span><span class="font-mono text-[10px] text-zinc-500 shrink-0">${esc(fmtDate(e.at))}</span></div>
-      ${summary ? `<div class="text-[11px] text-zinc-300">${esc(summary)}</div>` : ''}
+      <div class="flex items-baseline justify-between gap-2"><span class="text-sm text-zinc-100">${esc(title || fmtDate(e.at))}</span><span class="font-mono text-xs text-zinc-400 shrink-0">${esc(fmtDate(e.at))}</span></div>
+      ${summary ? `<div class="text-xs text-zinc-300">${esc(summary)}</div>` : ''}
       ${items}
-      ${notes ? `<div class="text-[11px] text-amber-200">${notes === 1 ? 'One thing' : 'Some things'} to consider — open to see</div>` : ''}
+      ${notes ? `<div class="text-xs text-amber-200">${notes === 1 ? 'One thing' : 'Some things'} to consider — open to see</div>` : ''}
       <div class="flex flex-wrap gap-x-3">${linkBtn('Open / edit', `app.tkEditEntry('${e.id}')`)}${linkBtn('Copy', `app.tkCopyEntry('${e.id}')`)}${linkBtn('Delete', `app.tkDeleteEntry('${e.id}')`)}
         ${t.id === 'TL_PLAN' ? linkBtn('Kit for this scene', `app.tkKitSource('${e.id}'); app.tkOpen('TL_KIT')`) + linkBtn('Debrief this scene', `app.tkOpen('TL_DEBRIEF', { draft: { scene: '${e.id}' } })`) : ''}
         ${t.id === 'TL_DEBRIEF' && f.update?.length ? linkBtn('Update these in the checklist', `app.tkOpenChecklistItem('${f.update[0]}')`) : ''}</div>
@@ -199,16 +202,16 @@ export const betaToolkitView = {
   renderTkPlanExtras(d) {
     const c = this.betaContent;
     const items = planItems({ fields: d }, this.betaPrivate.negotiations || []);
-    if (!items.length) return `<p class="text-[11px] text-zinc-500">Pick activities to see the kit and risk notes for this scene.</p>`;
+    if (!items.length) return `<p class="text-xs text-zinc-400">Pick activities to see the kit and risk notes for this scene.</p>`;
     const kit = kitFor(items, c);
     const risky = items.map(id => riskFor(id, c)).filter(r => r && r.level !== 'standard');
     const fromNego = d.nego ? negotiationItems((this.betaPrivate.negotiations || []).find(n => n.id === d.nego)).filter(id => !(d.items || []).includes(id)) : [];
     return `<div class="space-y-3 p-3 rounded-xl border border-teal-400/25 bg-teal-500/[0.04]" data-tk-plan-extras>
-      ${fromNego.length ? `<div class="text-[11px] text-zinc-400">From the negotiation: ${esc(fromNego.map(id => c.checklistById[id]?.label).join(', '))}</div>` : ''}
+      ${fromNego.length ? `<div class="text-xs text-zinc-400">From the negotiation: ${esc(fromNego.map(id => c.checklistById[id]?.label).join(', '))}</div>` : ''}
       <div><div class="text-xs font-semibold text-teal-100">Kit (${kit.length})</div>
-        <ul class="text-[12px] text-zinc-300 list-disc pl-5">${kit.map(k => `<li>${esc(k.label)}</li>`).join('')}</ul></div>
+        <ul class="text-xs text-zinc-300 list-disc pl-5">${kit.map(k => `<li>${esc(k.label)}</li>`).join('')}</ul></div>
       ${risky.length ? `<div><div class="text-xs font-semibold text-amber-100">Needs care</div>
-        <ul class="space-y-1">${risky.map(r => `<li class="text-[12px] text-zinc-300"><span class="${r.level === 'high' ? 'text-rose-300' : 'text-amber-300'}">${esc(r.item.label)}${r.level === 'high' ? ' ▲▲' : ' ▲'}</span>${r.safety ? ` — ${esc(r.safety)}` : ''} ${linkBtn('Risk lens', `app.tkOpenRisk('${r.item.id}')`)}</li>`).join('')}</ul></div>` : ''}
+        <ul class="space-y-1">${risky.map(r => `<li class="text-xs text-zinc-300"><span class="${r.level === 'high' ? 'text-rose-300' : 'text-amber-300'}">${esc(r.item.label)}${r.level === 'high' ? ' ▲▲' : ' ▲'}</span>${r.safety ? ` — ${esc(r.safety)}` : ''} ${linkBtn('Risk lens', `app.tkOpenRisk('${r.item.id}')`)}</li>`).join('')}</ul></div>` : ''}
       <div class="flex flex-wrap gap-x-3">${linkBtn('Signals card', "app.tkOpen('TL_SIGNALS')")}${linkBtn('Body map', "app.tkOpen('TL_BODYMAP')")}${linkBtn('Ready to play?', "app.tkOpen('TL_READY')")}${linkBtn('Aftercare plan', "app.tkOpen('TL_AFTERCARE')")}</div>
     </div>`;
   },
@@ -223,6 +226,6 @@ export const betaToolkitView = {
       TL_WHOFOR: [['Aftercare plan', "app.tkOpen('TL_AFTERCARE')"], ['Negotiate', "app.betaGo('negotiate')"]]
     }[t.id] || [];
     if (!go.length) return '';
-    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-1"><span class="text-[11px] text-zinc-500">Connected:</span>${go.map(([l, a]) => linkBtn(l, a)).join('')}</div>`;
+    return `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-1"><span class="text-xs text-zinc-400">Connected:</span>${go.map(([l, a]) => linkBtn(l, a)).join('')}</div>`;
   }
 };

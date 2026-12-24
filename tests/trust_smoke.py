@@ -67,15 +67,15 @@ def main():
         # ---- Front door -------------------------------------------------------
         door = lambda pg: pg.locator("[data-front-door]").count() == 1 and pg.locator("#headerControls button").count() == 0
         ok("front door first", door(page))
-        for js in ["app.startQuiz('quick')", "app.loadDemoProfile(true)", "app.betaOpenDemo('sub')", "app.openBeta('checklist')", "app.goHome()", "app.confirmAdult()"]:
+        for js in ["app.demoStart('dom')", "app.openOlderMap()", "app.betaOpenDemo('sub')", "app.openBeta('checklist')", "app.goHome()", "app.confirmAdult()"]:
             page.evaluate(js)
             page.wait_for_timeout(80)
             ok(f"nothing opens before it: {js}", door(page))
         code = "eyJzdXJyZW5kZXIiOls5MCwwLDAsOTAsMjAsMF19"
         shared = open_page(browser, f"#synapse={code}")
-        ok("shared link waits behind the front door", door(shared) and "shared partner map was opened" not in shared.locator("#appRoot").inner_text())
+        ok("shared link waits behind the front door", door(shared) and "map someone shared with you" not in shared.locator("#appRoot").inner_text())
         shared.check("#adultCheck"); shared.evaluate("app.confirmAdult()")
-        ok("shared link opens after it", "shared partner map was opened" in shared.locator("#appRoot").inner_text())
+        ok("shared link opens after it", "map someone shared with you" in shared.locator("#appRoot").inner_text())
         shared.reload(); shared.wait_for_function("window.app && app.view")
         ok("asked once per browser, stores no answers", shared.locator("[data-front-door]").count() == 0 and shared.evaluate(f"localStorage.getItem('{KEY}')") is None)
         for f in ["privacy.html", "terms.html"]:

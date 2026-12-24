@@ -43,7 +43,7 @@ export function backupDue(prefs, hasData, now = Date.now()) {
 const summary = d => {
   const n = o => Object.keys(o || {}).length;
   return [
-    `${n(d.beta?.responses)} kinks`, `${n(d.beta?.checklist)} checklist acts`, d.profile ? 'a classic map' : null,
+    `${n(d.beta?.responses)} kinks`, `${n(d.beta?.checklist)} checklist acts`, d.profile ? 'an older map' : null,
     d.journalEntries?.length ? `${d.journalEntries.length} journal notes` : null, d.savedPartners?.length ? `${d.savedPartners.length} saved partners` : null
   ].filter(Boolean).join(', ');
 };
@@ -164,7 +164,7 @@ export const backupMethods = {
     await this.cancelPendingVaultWrites();
     try {
       this.betaDemo = null;
-      this.profile = null; this.partnerProfile = null; this.snapshots = []; this.journalEntries = []; this.savedPartners = [];
+      this.profile = null; this.snapshots = []; this.journalEntries = []; this.savedPartners = [];
       this.resetBetaViewState?.();
       this.hydrateVaultData(data);
       this.vaultStatus = 'unlocked';
@@ -176,7 +176,6 @@ export const backupMethods = {
       return false;
     }
     this.closeModal('vaultModal');
-    this.destroyGraph();
     this.view = 'landing';
     this.render();
     this.showToast('Your backup is back');
@@ -203,7 +202,7 @@ export const backupMethods = {
   // Backup reminder as a small pop-up: at most once per visit, only on a calm page (start page or home),
   // never over another window, the 18+ screen, the quick-hide cover or a demo.
   async maybeBackupPopup() {
-    if (this.backupAsked || this.ephemeralProfile || this.betaDemo || this.inpageResolve || !this.adultConfirmed()) return;
+    if (this.backupAsked || this.betaDemo || this.inpageResolve || !this.adultConfirmed()) return;
     if (!(this.view === 'landing' || (this.view === 'beta' && this.betaRoute === 'home'))) return;
     if (document.querySelector('[role="dialog"]:not(.hidden)') || document.getElementById('hideCover')?.hidden === false) return;
     if (!backupDue(readPrefs(), this.vaultHasData())) return;

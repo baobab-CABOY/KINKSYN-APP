@@ -10,7 +10,7 @@ import { graphVisible, hubWarmth, WARMTH_STEPS, MAX_WARMTH } from '../intensity.
 import { betaMapActions } from './map-actions.js';
 import { betaBrainView } from './brain-view.js';
 
-export const BETA_VIEW_MODES = [['graph', 'Map'], ['brain', '3D'], ['tree', 'Tree'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['grid', 'Grid'], ['list', 'List'], ['reference', 'Words']];
+export const BETA_VIEW_MODES = [['graph', 'Map'], ['brain', '3D'], ['wheel', 'Wheel'], ['tiers', 'Tiers'], ['radar', 'Radar'], ['tree', 'Tree'], ['grid', 'Grid'], ['list', 'List']];
 
 export const betaMapView = {
   ...betaMapDetailView,
@@ -83,9 +83,9 @@ export const betaMapView = {
     const m = this.betaMap;
     const g = this.betaGraphModel();
     return `<div id="betaGraphControls" class="flex items-center justify-between gap-3 px-3 py-1.5 border-b border-white/10 bg-black/40">
-      <p id="betaGraphHint" class="text-[11px] text-zinc-400">${esc(this.betaGraphHint(g))}</p>
+      <p id="betaGraphHint" class="text-xs text-zinc-400">${esc(this.betaGraphHint(g))}</p>
       <button type="button" onclick="app.betaMapAllBranches()" aria-pressed="${Boolean(m.allBranches)}"
-        class="shrink-0 min-h-[40px] px-2.5 rounded-lg border ${m.allBranches ? 'border-purple-400/60 text-white bg-purple-500/20' : 'border-white/15 text-zinc-300 bg-black/40'} text-[11px]">${m.allBranches ? 'Show areas first' : 'Open all'}</button>
+        class="shrink-0 min-h-[44px] px-2.5 rounded-lg border ${m.allBranches ? 'border-purple-400/60 text-white bg-purple-500/20' : 'border-white/15 text-zinc-300 bg-black/40'} text-xs">${m.allBranches ? 'Show areas first' : 'Open all'}</button>
     </div>`;
   },
 
@@ -102,14 +102,13 @@ export const betaMapView = {
     const answered = conceptAnswers + Object.keys(this.beta.checklist || {}).length;
     return `
       <div class="space-y-1">
-        <h2 class="text-xl font-semibold text-white">${this.betaDemo ? 'Example map' : 'My map'}</h2>
-        ${!answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
-          : !conceptAnswers && ['graph', 'brain', 'wheel', 'grid', 'list'].includes(m.mode) ? `<div id="betaMapHint" class="text-xs text-teal-200/90">Only checklist answers so far. See them in the <button type="button" class="underline" onclick="app.betaMapSetMode('radar')">Radar</button>, or <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> to fill the rest.</div>` : ''}
+        <h2 class="text-xl font-semibold text-white">${m.mode === 'reference' ? 'Every kink, explained' : this.betaDemo ? 'Example map' : 'My map'}</h2>
+        ${m.mode === 'reference' ? '' : !answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
+          : !conceptAnswers && ['graph', 'brain', 'wheel', 'tiers', 'grid', 'list'].includes(m.mode) ? `<div id="betaMapHint" class="text-xs text-teal-200/90">Only checklist answers so far. See them in the <button type="button" class="underline" onclick="app.betaMapSetMode('radar')">Radar</button>, or <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> to fill the rest.</div>` : ''}
       </div>
-      ${this.renderBetaMapToolbar()}
-      ${this.renderBetaShowBar()}
-      ${m.filtersOpen ? this.renderBetaMapFilters() : ''}
-      ${m.domains ? `<div class="text-[11px] text-teal-200/90">Showing ${m.domains.length} selected area${m.domains.length > 1 ? 's' : ''}. <button type="button" class="underline" onclick="app.betaMapToggleFilter('domain','__all')">Show all areas</button></div>` : ''}
+      ${m.mode === 'reference' ? `<input id="betaMapSearch" type="search" value="${esc(m.search)}" oninput="app.betaMapSearch(this)" placeholder="Search" aria-label="Search every kink" class="voice-input" />` : this.renderBetaMapToolbar() + this.renderBetaShowBar()}
+      ${m.filtersOpen && m.mode !== 'reference' ? this.renderBetaMapFilters() : ''}
+      ${m.domains ? `<div class="text-xs text-teal-200/90">Showing ${m.domains.length} selected area${m.domains.length > 1 ? 's' : ''}. <button type="button" class="underline" onclick="app.betaMapToggleFilter('domain','__all')">Show all areas</button></div>` : ''}
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-3 items-start">
         <div class="glass-panel rounded-2xl border border-white/10 overflow-hidden min-w-0">
           ${this.renderBetaMapMain()}
@@ -133,12 +132,13 @@ export const betaMapView = {
     if (mode === 'wheel') return this.renderBetaWheel();
     if (mode === 'radar') return this.renderBetaRadar();
     if (mode === 'grid') return this.renderBetaGrid();
+    if (mode === 'tiers') return this.renderBetaTiers();
     if (mode === 'reference') return this.renderBetaReference();
     return `${this.renderBetaGraphControls()}<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
         class="block w-full h-[min(68vh,115vw)] min-h-[340px] lg:h-[78vh] touch-none select-none bg-[#06060a]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
       <div class="absolute bottom-2 right-2 flex gap-1">
         ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
-          class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
+          class="min-w-[40px] min-h-[44px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
       </div></div>`;
   },
 
@@ -161,7 +161,7 @@ export const betaMapView = {
       <label class="block"><span class="sr-only">Search</span>
         <input id="betaMapSearch" type="search" value="${esc(m.search)}" oninput="app.betaMapSearch(this)" placeholder="Search a kink…"
           class="w-full min-h-[44px] bg-black/60 border border-white/10 rounded-xl px-3 text-sm text-zinc-100 focus:outline-none focus:border-purple-400" /></label>
-      <span id="betaMatchCount" class="text-[11px] text-zinc-400" aria-live="polite"></span>
+      <span id="betaMatchCount" class="text-xs text-zinc-400" aria-live="polite"></span>
       <div class="space-y-1.5"><div class="text-xs text-zinc-300">Only these answers</div>
         <div class="flex flex-wrap gap-1.5">${MAIN_ANSWERS.map(id => pick(id, c.stateById[id].label)).join('')}${pick('unanswered', 'Not answered')}</div></div>
       <div class="space-y-1.5"><div class="text-xs text-zinc-300">Only these areas</div>
@@ -207,13 +207,13 @@ export const betaMapView = {
         const items = model.nodes.filter(n => n.type === 'concept' && n.domain_ids.includes(d.id) && visible.has(n.id) && (!matches || matches.has(n.id)));
         if (!items.length && filtered) return '';
         return `<li><button type="button" onclick="app.betaSelectNode('${d.id}')" class="text-left text-sm font-semibold text-white hover:underline">${esc(d.label)}</button>
-          <span class="text-[11px] text-zinc-400"> — ${esc(describe(dn))}</span>
+          <span class="text-xs text-zinc-400"> — ${esc(describe(dn))}</span>
           <ul class="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5">${items.map(n => `<li>
             <button type="button" onclick="app.betaSelectNode('${n.id}')" data-list-id="${n.id}" data-status="${n.answer_status}"
               class="w-full text-left p-2 rounded-xl border ${this.betaMap.selected === n.id ? 'border-purple-400/70 bg-purple-500/10' : 'border-white/[0.08] bg-black/40'} min-h-[44px]">
               <span class="block text-xs text-zinc-100">${esc(n.label)}</span>
-              <span class="block text-[11px] ${n.answer_status === 'answered' ? 'text-purple-200' : 'text-zinc-600'}">${esc(describe(n))}</span>
-            </button></li>`).join('') || '<li class="text-[11px] text-zinc-600">No concepts match the current filters.</li>'}</ul></li>`;
+              <span class="block text-xs ${n.answer_status === 'answered' ? 'text-purple-200' : 'text-zinc-400'}">${esc(describe(n))}</span>
+            </button></li>`).join('') || '<li class="text-xs text-zinc-400">No concepts match the current filters.</li>'}</ul></li>`;
       }).join('') || '<li class="text-xs text-zinc-400">Nothing matches these filters.</li>'}</ul>`;
   },
 

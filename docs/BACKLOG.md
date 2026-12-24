@@ -5,33 +5,27 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 ## Privacy & safety (do first)
 - **[content]** `privacy.html` / `terms.html` are drafts: operator, contact and applicable law missing; needs a lawyer.
 - **[content]** Emergency cards (`js/data/emergency-v1.js`) need a clinician's review; re-open sources at least yearly.
-- **[privacy]** Autosave writes the profile + journal to localStorage **unencrypted** whenever no passphrase is set
-  (after every quiz/edit). Options: no autosave until the user opts in, or prompt for a passphrase on first save.
-  (Beta private notes now prompt before the first write — night build; classic autosave unchanged.)
-- **[content]** Resource lists (books, guides, videos) need fact-checking before release. Several titles/authors look
-  invented or misattributed (e.g. some "Loving BDSM", "OMGYes", "Evie Lupine" items, "The Heart of Dominance").
+- **[content]** `docs/RESEARCH.md` last part: judgements to confirm with the psychologist and the educator.
 
 ## Toolkit + Library (0.8.0) — see docs/TOOLKIT.md §6
 - **[content]** Toolkit + library wording, facts, sources, kit rules, risk notes, scripts and emergency steps are
   provisional → owner + educator review (readable copies in `docs/questionnaires/{library,toolkit}-v1.md`).
 - **[content]** 0.9.0 additions also provisional: 31 articles, 12 roots, 10 journeys, 16 tutorial chapters
   (`docs/questionnaires/{library,tutorial-journeys-roots}.md`). Age-role article kept deliberately short.
-- **[content]** Classic insight-panel resources may be invented — replace with library links.
 - **[ux]** Tools hub is long on phones; consider collapsing phases. Body map figure is schematic.
 - **[ux]** Two-device tools (shared plan, partner's body map) need the E2EE design first.
 - **[ux]** Tree: leaf labels only on selection; dense on phones (List view stays the accessible alternative).
-- **[ux]** Nav bar has 12 entries; consider grouping (Learn / Together / Views / Help).
 
 ## Bugs
-- **[bug]** `loadSavedPartner` / presets don't persist which partner is active across reloads.
-- **[bug]** Unlocking the vault replaces a classic result computed while locked, without asking (review #12).
-- **[bug]** One-pager PNG footer line may overflow 1200 px width (unverified visually).
+(none known)
 
+## Owner decisions waiting
+- Connect "Your voice": which Supabase project (`docs/FEEDBACK.md`).
+- Supporter look: keep the gold rope? Price and place decided later.
 
 ## Tech
 - **[tech]** Owner, on GitHub: delete merged branches `night-build`, `chore/slim-context`, `feat/negotiation-module`, `feat/nego-flashcards`, `feat/nego-flashcards-v2`, `backup/feat-nego-flashcards` (all kept in `archive/backups`; sandbox cannot delete).
-- **[tech]** Split big files when next touched: `views/insight-panel.js`, `beta/views/negotiation-view.js`, `beta/negotiation/engine.js`, `features/vault.js`.
-- **[tech]** Demo answers live in `quiz.js`; could move to `js/data/presets.js`.
+- **[tech]** Split big files when next touched: `beta/views/negotiation-view.js`, `beta/negotiation/engine.js`, `features/vault.js`.
 - **[tech]** Inline `onclick="app.…"` handlers; fine for now, consider event delegation if views grow.
 
 ## Ideas (from charter / roadmap)

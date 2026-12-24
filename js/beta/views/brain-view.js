@@ -35,10 +35,10 @@ export const betaBrainView = {
         <g id="b3dNodes">${nodes}</g>
       </svg>
       <div class="absolute bottom-2 right-2 flex gap-1">
-        <button type="button" onclick="app.betaBrain('auto')" aria-pressed="${rot.auto}" class="min-h-[40px] px-3 rounded-xl glass-panel border ${rot.auto ? 'border-purple-400/60 text-white' : 'border-white/15 text-zinc-300'} text-xs font-mono">${rot.auto ? 'Spinning' : 'Spin'}</button>
-        ${[['in', '+', 'Zoom in'], ['out', '−', 'Zoom out'], ['reset', 'Reset', 'Reset view']].map(([a, t, l]) => `<button type="button" aria-label="${l}" onclick="app.betaBrain('${a}')" class="min-w-[40px] min-h-[40px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
+        <button type="button" onclick="app.betaBrain('auto')" aria-pressed="${rot.auto}" class="min-h-[44px] px-3 rounded-xl glass-panel border ${rot.auto ? 'border-purple-400/60 text-white' : 'border-white/15 text-zinc-300'} text-xs font-mono">${rot.auto ? 'Spinning' : 'Spin'}</button>
+        ${[['in', '+', 'Zoom in'], ['out', '−', 'Zoom out'], ['reset', 'Reset', 'Reset view']].map(([a, t, l]) => `<button type="button" aria-label="${l}" onclick="app.betaBrain('${a}')" class="min-w-[40px] min-h-[44px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
       </div>
-      <p class="absolute top-2 left-3 text-[10px] font-mono text-zinc-500 pointer-events-none">Drag to turn · pinch / scroll to zoom · a visual metaphor, not anatomy</p>
+      <p class="absolute top-2 left-3 text-xs font-mono text-zinc-400 pointer-events-none">Drag to turn · pinch / scroll to zoom · a visual metaphor, not anatomy</p>
     </div>`;
   },
 

@@ -4,11 +4,11 @@
 `main.js` → `app.init()` (`ui/shell.js`):
 1. `checkLocalVaultOnBoot()` reads `localStorage[VAULT_STORAGE_KEY]`:
    `{encrypted:false, data}` → hydrate + `unlocked`; `{encrypted:true, salt, iv, cipher}` → `locked`; none → `empty`.
-2. If URL hash has `#synapse=…`: decoded map becomes `app.profile` if none exists, else `app.partnerProfile`.
-3. `app.view` ∈ `landing | quiz | graph` → `app.render()` swaps `#appRoot` innerHTML and re-renders header.
-   Graph view also calls `renderInsightPanel()` and creates a `NeuralGraphEngine` on the next frame.
+2. If URL hash has `#synapse=…`: an old partner link; decoded into `app.sharedOld` (memory only) and shown read-only.
+3. `app.view` ∈ `landing | beta | older` → `app.render()` swaps `#appRoot` innerHTML and re-renders header.
 
-## Profile shape (`app.profile`)
+## First-version data (retired in 0.13.0, still kept and readable: `features/older-map.js`)
+Nothing computes or edits it any more. `app.profile` shape:
 ```js
 {
   nodes: {                       // 18 keys: 'core' + DRIVERS ids + ACTIVITIES ids
@@ -25,36 +25,18 @@
   trackMode: 'quick'|'full', answeredCount, totalQuestions, timestamp
 }
 ```
-`app.answers = { q1: { resonance: 'core'|'curious'|'fantasy'|'neutral'|'limit', polarity: 0|1|2 } }`
-(polarity 0 = receive, 1 = give, 2 = switch).
-
-## Scoring (`computeProfile`)
-For each answered question, for each `weights[nodeId] = factor`:
-- `maxPossible += factor`; `earned = max(0, resonance.weight) * factor` (core 1.0, curious .65, fantasy .55, neutral 0, limit -0.8 → 0).
-- Receiving/giving: polarity 0 → all to receiving, 1 → all to giving, 2 or no-polarity question → 0.9 to each.
-- `score = round(total / maxPossible * 100)`; same for rec/give.
-- Polarity label: receive if rec > give×1.3 and ≥ switch, etc.
-- **Hard Limit**: a node answered `limit` on a question where its factor is 1.0 (its own question) is always
-  Hard Limit with scores zeroed. Otherwise Hard Limit only if score is 0 and limit weight ≥ neutral weight.
-
-Live edits (`updateLiveNodeState`) bypass the quiz: fixed scores core 92 / curious 65 / fantasy 58 / neutral 0 / limit 0,
-and the off-polarity side = 22 % of score (switch = 92 % each).
-
-## Share links (`encodeProfile` / `decodeProfile`)
+## Old share links (`decodeProfile`; no new ones are made)
 `#synapse=` + base64(JSON) of `{ nodeId: [score, fantasyRatio, polCode, rec, give, isLimit] }`, core omitted.
 Scope `vibe` keeps only top-3 drivers + Hard Limit nodes; missing nodes decode as `statusTag: 'Scoped / Hidden'`.
 Not encrypted: anyone holding the link can read it (the fragment never reaches a server).
 `decodeProfile` treats links as untrusted: ≤ 4000 chars, must be an object with ≥ 1 known node array, every number
 clamped to 0–100 (`Number.isFinite`, else 0), polarity code ∈ {0,1,2} (else 2). On boot (`shell.js init`) the hash is
-removed with `history.replaceState` before decoding. With an own profile the link becomes `partnerProfile`; without
-one (or with a locked vault) it is held in `sharedPartnerPending` (memory only) — landing offers "Take the quiz to
-compare" (becomes the overlay in `startQuiz`) or "Preview their map" (temporary profile, below); unlock also adopts it
-as the overlay.
+removed with `history.replaceState` before decoding. It is never saved or adopted.
 
 ## Vault payload (`persistVault`)
 `{ profile, snapshots[≤15], journalEntries[], savedPartners[≤8], updatedAt }`, stored plain or as
 AES-GCM envelope (`PBKDF2-SHA256, 100k iterations, 16-byte salt, 12-byte IV`). Passphrase kept in memory only.
-`computeProfile` and every edit autosave; with no passphrase that means **plaintext localStorage**.
+Every edit autosaves; with no passphrase that means **plaintext localStorage**.
 
 **Write serialisation + generation counter (night build).** `persistVault` runs one `writeVaultNow` at a time and
 coalesces (`persistPending` / `persistAgain`). `writeVaultNow` captures `vaultGeneration` before encrypting and drops

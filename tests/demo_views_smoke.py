@@ -44,8 +44,8 @@ def main():
         # ---------- landing copy ----------
         body = page.inner_text("body")
         ok("landing: old tagline gone", "DESIRE & POLARITY" not in body.upper() and "AES-256 Local Vault" not in body)
-        ok("landing: new headline and value props", "From first spark" in body and "kink toolkit" in body and "kink map" in body and "Short questionnaire" in body and "Longer questionnaire" in body and "beta" not in body.lower())
-        ok("landing: demo buttons for sub / dom / switch", all(page.get_by_role("button", name=n, exact=True).count() == 1 for n in ["Sub", "Dom", "Switch"]))
+        ok("landing: new headline and value props", "From first spark" in body and "kink toolkit" in body and "See it in action" in body and "Short questionnaire" in body and "Longer questionnaire" in body and "beta" not in body.lower())
+        ok("landing: demo buttons for sub / dom / switch", page.locator("[data-demo]").count() == 3)
         ok("page title rephrased", "Polarity" not in page.title())
 
         # ---------- real answers first, then a demo must not touch them ----------
@@ -73,7 +73,7 @@ def main():
 
         # ---------- demo profiles ----------
         page.evaluate("app.goHome()")
-        page.get_by_role("button", name="Dom", exact=True).click()
+        page.locator("[data-demo=dom]").click()
         page.wait_for_function("app.betaDemo")
         ok("demo bar shows", page.locator("#betaDemoBar").is_visible())
         ok("dom demo: every concept answered", page.evaluate("Object.keys(app.beta.responses).length") == 36)
@@ -99,8 +99,7 @@ def main():
         shown = {"graph": "[...document.querySelectorAll('#betaSvg .beta-node')].map(n => n.dataset.id)", "brain": "[...document.querySelectorAll('#beta3dSvg .beta-node')].map(n => n.dataset.id)",
                  "tree": "[...document.querySelectorAll('[data-leaf]')].filter(n => n.getAttribute('opacity') === '1').map(n => n.dataset.leaf)",
                  "wheel": "[...document.querySelectorAll('#betaWheel [data-shown=\"1\"]')].map(n => n.dataset.wheelId)", "radar": "[...document.querySelectorAll('#betaRadar [data-radar-id]')].map(n => n.dataset.radarId)",
-                 "grid": "[...document.querySelectorAll('#betaGrid [data-grid-id]')].map(n => n.dataset.gridId)", "list": "[...document.querySelectorAll('[data-list-id]')].map(n => n.dataset.listId)",
-                 "reference": "[...document.querySelectorAll('#betaReference button[onclick*=betaSelectNode]')].map(n => n.getAttribute('onclick').match(/ACT_\\w+/)[0])"}
+                 "grid": "[...document.querySelectorAll('#betaGrid [data-grid-id]')].map(n => n.dataset.gridId)", "list": "[...document.querySelectorAll('[data-list-id]')].map(n => n.dataset.listId)"}
         for want, setup in [("L", "app.betaMap.states = null; app.betaMap.minWarmth = 4"), ("N", "app.betaMap.minWarmth = 0; app.betaMap.states = ['not_interested']")]:
             state = {"L": "enjoy_or_would_choose_again", "N": "not_interested"}[want]
             expect = page.evaluate(f"Object.values(app.beta.responses).filter(r => r.relationship_states[0] === '{state}').map(r => r.concept_id).sort()")
@@ -178,7 +177,7 @@ def main():
 
         # ---------- landing demo button (fresh page, age already confirmed) ----------
         page.evaluate("app.goHome()")
-        page.get_by_role("button", name="Switch", exact=True).click()
+        page.locator("[data-demo=switch]").click()
         page.wait_for_function("app.betaDemo && app.betaDemo.kind === 'switch'")
         ok("landing demo button opens the switch demo on the map", page.evaluate("app.betaRoute") == "map")
         browser.close()

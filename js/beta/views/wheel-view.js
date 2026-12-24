@@ -91,7 +91,7 @@ export const betaWheelView = {
     return `<div class="p-2 sm:p-4">
       ${this.renderBetaExportPanel('wheel')}
       ${zoomId ? `<div class="flex flex-wrap items-center justify-center gap-2 mb-2">
-        <button type="button" id="betaWheelBack" onclick="app.betaWheelZoom(null)" class="min-h-[40px] px-3 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono text-teal-100">← Back to full wheel</button>
+        <button type="button" id="betaWheelBack" onclick="app.betaWheelZoom(null)" class="min-h-[44px] px-3 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono text-teal-100">← Back to full wheel</button>
         <span class="text-xs text-zinc-300">${esc(zd.label)}</span></div>` : ''}
       <svg id="betaWheel" viewBox="-400 -400 800 800" class="block w-full max-w-[760px] mx-auto h-auto" role="group" data-wheel-zoom="${zoomId || ''}"
         aria-label="${esc(zoomId ? `Wheel zoomed into ${zd.label}: its concepts in the outer ring` : 'Wheel: areas (inner ring, select one to zoom in) and concepts (outer ring)')}">
@@ -106,17 +106,17 @@ export const betaWheelView = {
         ${labels.join('')}
         ${centre}
       </svg>
-      <div class="flex flex-wrap items-center justify-center gap-3 mt-3 text-[11px] text-zinc-300">
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-zinc-300">
         ${[['interest', 'Love it, Yes (brightest)'], ['lit', 'Want to try, Maybe (softer)'], ['fantasy', 'Fantasy only (striped)'], ['no', 'Not for me (hatched)'], ['unsure', 'Not sure (dotted)'], ['none', 'Not answered']].map(([k, l]) =>
           `<span class="flex items-center gap-1.5"><svg width="20" height="14" aria-hidden="true"><defs>${HATCH(`lg-${k}`)}${FANTASY(`lf-${k}`)}</defs><rect x="1" y="1" width="18" height="12" rx="2" ${segStyle(k, '#a855f7').replace('url(#wHatch)', `url(#lg-${k})`).replace('url(#wFant)', `url(#lf-${k})`)}/></svg>${l}</span>`).join('')}
         <label class="flex items-center gap-1.5"><input type="checkbox" class="w-4 h-4 accent-purple-500" ${withChecklist ? 'checked' : ''} onchange="app.betaMap.wheelChecklist=this.checked; app.renderBeta()"/>Add checklist ring</label>
         <label class="flex items-center gap-1.5"><span>Zoom into</span>
-          <select id="betaWheelZoomSelect" onchange="app.betaWheelZoom(this.value || null)" class="min-h-[32px] bg-black/60 border border-white/10 rounded-lg px-1.5 text-[11px] text-zinc-100">
+          <select id="betaWheelZoomSelect" onchange="app.betaWheelZoom(this.value || null)" class="min-h-[44px] bg-black/60 border border-white/10 rounded-lg px-1.5 text-xs text-zinc-100">
             <option value="">Full wheel</option>${all.map(g => `<option value="${g.d.id}" ${zoomId === g.d.id ? 'selected' : ''}>${esc(g.d.label)}</option>`).join('')}
           </select></label>
         ${this.renderBetaExportButton('wheel')}
       </div>
-      <p class="text-[11px] text-zinc-500 text-center mt-1">Tap an area to zoom in. Hard limits never appear here.</p>
+      <p class="text-xs text-zinc-400 text-center mt-1">Tap an area to zoom in. Hard limits never appear here.</p>
     </div>`;
   },
 
