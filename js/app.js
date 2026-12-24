@@ -29,6 +29,7 @@ import { journalMethods } from './features/journal.js';
 import { exportPngMethods } from './features/export-png.js';
 import { dyadMethods } from './features/dyad.js';
 import { backupMethods } from './features/backup.js';
+import { frontDoorMethods } from './features/front-door.js';
 import { helpMethods } from './features/help.js';
 import { landingView } from './views/landing.js';
 import { quizView } from './views/quiz-view.js';
@@ -62,13 +63,12 @@ export const app = {
   beta: defaultBeta(),
   betaPrivate: defaultBetaPrivate(), // boundaries: isolated from map, exports, share links, Dyad
   betaContent: null,
-  betaRoute: 'home', // gate | home | snapshot | deep | map | checklist | archetypes | negotiate | toolkit | library | data
+  betaRoute: 'home', // home | snapshot | deep | map | checklist | archetypes | negotiate | toolkit | library | data
   betaDeepModule: null,
   betaOpenConcept: null, // concept expanded in Deep Map B
   betaNotebookOpen: false, // session-only reveal of the private notebook
   betaMap: { selected: null, mode: 'graph', rot: null, wheelChecklist: false, radarAll: false, domains: null, states: null, showUnanswered: true, collapsed: [], expanded: [], allBranches: false, minWarmth: 0, search: '', editing: false, filtersOpen: false, view: null },
   betaDemo: null, // { kind, stash:{beta,betaPrivate} } while a demo profile is shown (never saved)
-  betaPendingDemo: null,
   betaConfirmDelete: false,
   betaChecklistUi: null,
   betaArchetypeUi: null, // archetypes library UI: { search, area, open[], why[] } (view-only)
@@ -93,6 +93,7 @@ Object.assign(
   dyadMethods,
   helpMethods,
   backupMethods,
+  frontDoorMethods,
   landingView,
   quizView,
   graphView,

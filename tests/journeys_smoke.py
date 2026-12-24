@@ -25,11 +25,10 @@ def boot(page, prompt_off=True):
     if prompt_off:
         page.add_init_script(NO_PROMPT)
     page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+    page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
     page.goto(f"http://127.0.0.1:{PORT}/index.html")
     page.wait_for_function("window.app && app.view")
     page.evaluate("app.openBeta('home')"); page.wait_for_function("app.view === 'beta'")
-    if page.locator("#betaAgeCheck").count():
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
 
 
 def where(page):

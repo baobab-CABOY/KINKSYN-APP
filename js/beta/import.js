@@ -154,7 +154,7 @@ export function parseBetaImport(input, content) {
     try { raw = JSON.parse(input); } catch (_) { return { ok: false, error: 'This is not a valid JSON file.' }; }
   }
   if (!isObj(raw)) return { ok: false, error: 'This is not a valid beta export (expected a JSON object).' };
-  if (raw.export_type !== IMPORT_EXPORT_TYPE) return { ok: false, error: 'This is not a valid KINKSYN beta export (unknown export type).' };
+  if (raw.export_type !== IMPORT_EXPORT_TYPE) return { ok: false, error: 'This is not a valid Kinky Synapses beta export (unknown export type).' };
 
   const counter = { dropped: 0, truncated: 0 };
   const deepById = deepQuestionById(content);

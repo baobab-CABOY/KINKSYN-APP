@@ -39,10 +39,11 @@ def main():
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(f"http://127.0.0.1:{PORT}/index.html")
         page.wait_for_function("window.app && app.view")
         page.evaluate("app.openBeta('negotiate')"); page.wait_for_function("app.view === 'beta'")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
         ok("negotiate route behind the 18+ gate", page.evaluate("app.betaRoute") == "negotiate")
         ok("start page shows short + long and 3 demos", page.locator("[data-nego-demo]").count() == 3
            and page.get_by_text("Ten questions").count() == 1)
@@ -162,9 +163,10 @@ def main():
         # Mobile layout: columns stack, no horizontal overflow.
         m = browser.new_context(viewport={"width": 375, "height": 800}, has_touch=True, is_mobile=True).new_page()
         m.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        m.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         m.goto(f"http://127.0.0.1:{PORT}/index.html"); m.wait_for_function("window.app && app.view")
         m.evaluate("app.openBeta('negotiate')"); m.wait_for_function("app.view === 'beta'")
-        m.check("#betaAgeCheck"); m.evaluate("app.betaConfirmAge()")
+        pass
         m.locator('[data-nego-demo="first_date"]').tap()
         ok("mobile: summary renders", m.locator("[data-nego-zone]").count() == 3)
         m.get_by_role("button", name="Scene mode").tap()

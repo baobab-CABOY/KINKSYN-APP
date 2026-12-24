@@ -88,6 +88,8 @@
 | `js/data/tutorial-v1.js` / `js/beta/views/tutorial-view.js` | 16 chapters (body, try buttons, example) / route `tutorial`, progress in `beta.tutorial.done` (written to the real profile even inside an example), home nudge |
 | `tests/tree.test.mjs` / `tests/journeys.test.mjs` / `tests/journeys_smoke.py` | Roots + layout + journal / journeys + tutorial integrity / browser: all 10 journeys step by step, never saved, tree, root note privacy, tutorial, encryption prompt, mobile |
 | `js/data/toolkit-v1.js` | PROVISIONAL `PHASES` (7, scene cycle, incl. existing pages), `TOOLS` (20 `TL_*`: kind card/log/custom, typed `fields`, option `note`s), `KIT_ITEMS`, `RISK_NOTES` (per concept), `SCRIPTS`, `BODY_ZONES`, `ZONE_STATES`. Readable copy `docs/questionnaires/toolkit-v1.md` |
+| `js/features/front-door.js` | App-wide 18+ screen (`adultConfirmed`, `confirmAdult`, `renderFrontDoor`); date in `ks_device_prefs.adultAt` |
+| `privacy.html`, `terms.html` | Legal drafts, open before 18+. "to complete" parts need the owner and a lawyer |
 | `js/features/backup.js` | Backup file (`backupSave`, `backupCheck`, `parseBackup`), reminder (`backupDue`, dates in `ks_device_prefs`), `askWipe`, `protectStorage` |
 | `js/features/help.js` | Help window (`openHelp`, `HELP_LINES`, `HELP_CHECKED`): no personal data, works before 18+ and when locked |
 | `js/data/emergency-v1.js` | `EMERGENCY` cards (steps + sources), `EMERGENCY_CHECKED` date, `EMERGENCY_STATUS`. Re-open the source and update the date when a step changes |

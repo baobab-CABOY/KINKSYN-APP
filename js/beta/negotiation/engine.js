@@ -40,7 +40,7 @@ export function cleanChecklist(raw, validIds = null) {
   return Object.keys(out).length ? out : null;
 }
 
-// Partner import: accepts a KINKSYN beta export (or just its checklist object). Ignores private_boundaries.
+// Partner import: accepts a Kinky Synapses beta export (or just its checklist object). Ignores private_boundaries.
 export function parsePartnerChecklist(text, validIds = null) {
   let data;
   try { data = JSON.parse(text); } catch (_) { throw new Error('That is not valid JSON.'); }
@@ -313,7 +313,7 @@ function agreementLines(nego) {
 // Plain-text copy (for pasting into notes). Names are user text: caller decides where it goes.
 export function summaryText(nego, content) {
   const s = buildSummary(nego, content);
-  const lines = [`KINKSYN negotiation — ${nego.names.a} & ${nego.names.b} (${nego.version}) — ${new Date().toLocaleDateString()}`,
+  const lines = [`Kinky Synapses negotiation — ${nego.names.a} & ${nego.names.b} (${nego.version}) — ${new Date().toLocaleDateString()}`,
     'Not a contract. Anyone can pause or stop at any time.', ''];
   if (s.blocked) lines.push('!! Not today: postpone anything beyond cuddles.', '');
   if (s.flags.length) { lines.push('Notes:'); s.flags.forEach(f => lines.push(`- [${f.level}] ${f.text}`)); lines.push(''); }

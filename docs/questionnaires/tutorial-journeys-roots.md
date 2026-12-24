@@ -6,7 +6,7 @@
 
 ### 1. Welcome: what this app is (and isn't) (2 min)
 
-- KINKSYN helps you put words to what you like, talk about it with partners, and do it with care — from the first curious thought to the days after a scene.
+- Kinky Synapses helps you put words to what you like, talk about it with partners, and do it with care — from the first curious thought to the days after a scene.
 - It is a private notebook and a set of tools, not a test. There are no scores, no "your type is…", no compatibility ratings, and nothing here is consent to anything.
 - Everything is optional. Skip anything, change answers any time, stop whenever you want. 18+ only.
 

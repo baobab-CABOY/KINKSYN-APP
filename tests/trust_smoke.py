@@ -33,11 +33,11 @@ def main():
         return page
 
     def enter(page, route="home"):
+        if page.locator("#adultCheck").count():
+            page.check("#adultCheck")
+            page.evaluate("app.confirmAdult()")
         page.evaluate(f"app.openBeta('{route}')")
         page.wait_for_function("app.view === 'beta'")
-        if page.locator("#betaAgeCheck").count():
-            page.check("#betaAgeCheck")
-            page.evaluate("app.betaConfirmAge()")
 
     def help_check(page, name):
         page.locator("#helpBtn").click()
@@ -53,6 +53,25 @@ def main():
 
         # ---- Help everywhere ------------------------------------------------
         help_check(page, "first screen, before any 18+ check")
+
+        # ---- Front door -------------------------------------------------------
+        door = lambda pg: pg.locator("[data-front-door]").count() == 1 and pg.locator("#headerControls button").count() == 0
+        ok("front door first", door(page))
+        for js in ["app.startQuiz('quick')", "app.loadDemoProfile(true)", "app.betaOpenDemo('sub')", "app.openBeta('checklist')", "app.goHome()", "app.confirmAdult()"]:
+            page.evaluate(js)
+            page.wait_for_timeout(80)
+            ok(f"nothing opens before it: {js}", door(page))
+        code = "eyJzdXJyZW5kZXIiOls5MCwwLDAsOTAsMjAsMF19"
+        shared = open_page(browser, f"#synapse={code}")
+        ok("shared link waits behind the front door", door(shared) and "shared partner map was opened" not in shared.locator("#appRoot").inner_text())
+        shared.check("#adultCheck"); shared.evaluate("app.confirmAdult()")
+        ok("shared link opens after it", "shared partner map was opened" in shared.locator("#appRoot").inner_text())
+        shared.reload(); shared.wait_for_function("window.app && app.view")
+        ok("asked once per browser, stores no answers", shared.locator("[data-front-door]").count() == 0 and shared.evaluate(f"localStorage.getItem('{KEY}')") is None)
+        for f in ["privacy.html", "terms.html"]:
+            shared.goto(url.replace("index.html", f))
+            ok(f"{f} is marked as a draft", "Not yet checked by a lawyer" in shared.locator("main").inner_text())
+        page = open_page(browser)
         page.locator("#helpBtn").click()
         page.evaluate("app.helpGo('body')")
         ok("help shows all emergency cards", page.locator("#helpModal [data-emergency]").count() >= 14)
@@ -87,7 +106,7 @@ def main():
         page.fill("#backupPass", "short")
         page.evaluate("app.backupSave('short')")
         page.wait_for_timeout(100)
-        ok("short passphrase refused", page.evaluate("!localStorage.getItem('ks_device_prefs')"))
+        ok("short passphrase refused", page.evaluate("!JSON.parse(localStorage.getItem('ks_device_prefs')).lastBackupAt"))
         with page.expect_download() as dl:
             page.evaluate("app.backupSave('synthetic-backup-pass')")
         path = dl.value.path()
@@ -128,7 +147,7 @@ def main():
         with page.expect_download() as dl:
             page.evaluate("app.backupSave()")
         ok("a locked vault can be backed up as it is", '"envelope"' in Path(dl.value.path()).read_text())
-        page.evaluate("app.unlockVaultWithPassphrase('old-pass')")
+        page.evaluate("() => { app.unlockVaultWithPassphrase('old-pass'); }")
         page.wait_for_function(f"JSON.parse(localStorage.getItem('{KEY}')).iter === 600000")
         ok("old vault opens and is upgraded", page.evaluate("Object.keys(app.beta.checklist).length === 3"))
 

@@ -1,4 +1,4 @@
-// Beta shell: route dispatcher, sub-nav, 18+ gate, home, "Your data" page.
+// Beta shell: route dispatcher, sub-nav, home, "Your data" page.
 import { esc, card, button, sectionTitle } from './ui-kit.js';
 import { attachMapController } from '../map-controller.js';
 import { attachBrain3D } from '../brain3d.js';
@@ -10,8 +10,7 @@ export const betaShellView = {
   renderBetaView() {
     if (!this.betaContent) return '<div class="p-6 text-center font-mono text-xs text-zinc-500">Loading beta…</div>';
     const r = this.betaRoute;
-    const body = r === 'gate' ? this.renderBetaGate()
-      : r === 'snapshot' ? this.renderBetaSnapshot()
+    const body = r === 'snapshot' ? this.renderBetaSnapshot()
       : r === 'deep' ? this.renderBetaDeep()
       : r === 'map' ? this.renderBetaMap()
       : r === 'checklist' ? this.renderBetaChecklist()
@@ -31,8 +30,8 @@ export const betaShellView = {
     return `
       <div class="flex-1 bg-grid-pattern px-3 sm:px-6 py-4 sm:py-6">
         <div class="${wide ? 'max-w-7xl' : 'max-w-3xl'} mx-auto space-y-4 ${animate ? 'animate-enter' : ''}">
-          ${r === 'gate' ? '' : this.renderBetaNav()}
-          ${r === 'gate' ? '' : this.renderBetaDemoBar()}
+          ${this.renderBetaNav()}
+          ${this.renderBetaDemoBar()}
           ${body}
         </div>
       </div>`;
@@ -78,32 +77,6 @@ export const betaShellView = {
     return 'This app sends your answers nowhere: no account, server, sync or analytics. Styles and fonts are part of the app itself, so the page loads nothing from other websites. Your host (GitHub Pages) still sees that you opened the app, like any website.';
   },
 
-  renderBetaGate() {
-    const c = this.betaContent;
-    return card(`
-      <div class="space-y-4">
-        <img src="assets/logo.png" alt="" class="w-16 h-16 mx-auto" />
-        ${sectionTitle('Beta · self-reflection', 'Before you start', '')}
-        <p class="text-sm text-zinc-300 leading-relaxed">${esc(c.disclaimer)}</p>
-        <ul class="text-xs sm:text-sm text-zinc-400 space-y-1.5 list-disc pl-5">
-          <li>Every question is optional. Skip anything, change answers later, stop any time.</li>
-          <li>Answers describe interest or curiosity only — they are never consent to anything.</li>
-          <li>There is no score, type, diagnosis or compatibility rating in this beta.</li>
-          <li>No sharing in this beta: answers are not added to share links, Dyad or the PNG one-pager.</li>
-          <li>${this.betaStorageText()}</li>
-          <li>${this.betaThirdPartyText()}</li>
-        </ul>
-        <label class="flex items-start gap-3 p-3 rounded-xl bg-black/40 border border-white/10 cursor-pointer">
-          <input id="betaAgeCheck" type="checkbox" class="mt-0.5 w-5 h-5 accent-purple-500" />
-          <span class="text-sm text-zinc-200">I confirm I am 18 or older.</span>
-        </label>
-        <div class="flex flex-wrap gap-2">
-          ${button('Enter the beta', 'app.betaConfirmAge()', 'primary')}
-          ${button('Back to classic', 'app.goHome()')}
-        </div>
-      </div>`);
-  },
-
   renderBetaHome() {
     const c = this.betaContent;
     const snap = c.questionnaires.snapshot;
@@ -121,7 +94,7 @@ export const betaShellView = {
         <div>${button(cta, onclick, 'ghost')}</div>
       </div>`;
     return `
-      ${sectionTitle('KINKSYN beta', 'Map your interests in your own words', c.disclaimer)}
+      ${sectionTitle('Your kink map', 'Map your interests in your own words', c.disclaimer)}
       ${this.renderTutorialNudge ? this.renderTutorialNudge() : ''}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         ${tile(snap.title, 'A short first pass: what brings you here, which areas you want on your map, and how you relate to them.',
@@ -152,7 +125,7 @@ export const betaShellView = {
         <p class="text-xs text-zinc-400">Fully answered examples. Your own answers are kept aside and nothing is saved.</p>
         <div class="flex flex-wrap gap-2">${DEMO_KINDS.map(k => button(`${k.label} — ${k.blurb}`, `app.betaLoadDemo('${k.id}')`, 'ghost')).join('')}</div>
       </div>`}
-      <p class="text-[11px] text-zinc-500 font-mono">Content v${esc(c.schema_version)} · ${esc(c.release_status)} · the classic quiz and graph are unchanged (KINKSYS logo → home).</p>`;
+      <p class="text-[11px] text-zinc-500 font-mono">Content v${esc(c.schema_version)} · ${esc(c.release_status)} · the classic quiz and graph are unchanged (logo → home).</p>`;
   },
 
   renderBetaData() {

@@ -300,6 +300,7 @@ export const shellMethods = {
   renderHeader() {
     const header = document.getElementById('headerControls');
     if (!header) return;
+    if (!this.adultConfirmed()) { header.innerHTML = ''; return; }
 
     const vaultBadgeText = this.vaultStatus === 'locked'
       ? 'Unlock Vault'
@@ -364,6 +365,10 @@ export const shellMethods = {
     if (!root) return;
     this.renderHeader();
 
+    if (!this.adultConfirmed()) { // nothing else shows before the 18+ screen, whatever the view
+      root.innerHTML = this.renderFrontDoor();
+      return;
+    }
     if (this.view === 'landing') {
       root.innerHTML = this.renderLandingView();
     } else if (this.view === 'quiz') {

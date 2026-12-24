@@ -40,6 +40,7 @@ def main():
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text
                 and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(url)
         page.wait_for_function("window.app && app.view")
         return page
@@ -54,11 +55,6 @@ def main():
         page = new_page(browser, viewport={"width": 1280, "height": 900})
         page.evaluate("app.openBeta('snapshot')")
         page.wait_for_function("app.view === 'beta'")
-        ok("18+ gate shown before questionnaire", page.evaluate("app.betaRoute") == "gate")
-        page.evaluate("app.betaConfirmAge()")
-        ok("gate requires checkbox", page.evaluate("app.betaRoute") == "gate" and not page.evaluate("app.beta.ageConfirmedAt"))
-        page.check("#betaAgeCheck")
-        page.evaluate("app.betaConfirmAge()")
         ok("gate continues to requested route", page.evaluate("app.betaRoute") == "snapshot")
         ok("beta never computes a legacy profile", page.evaluate("app.profile") is None)
 
@@ -194,7 +190,7 @@ def main():
         page.reload(); page.wait_for_function("window.app && app.view")
         ok("legacy vault hydrates with beta defaults", page.evaluate("app.profile && app.journalEntries.length === 1 && Object.keys(app.beta.responses).length === 0"))
         page.evaluate("app.openBeta('home')"); page.wait_for_function("app.view === 'beta'")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
         page.evaluate("app.betaConceptToggle('ACT_SERVICE','relationship_states','curious')")
         s = stored(page)["data"]
         ok("migration keeps legacy + unknown fields", s["journalEntries"][0]["note"] == "old" and s["legacyExtra"] == "keep-me" and s["beta"]["responses"]["ACT_SERVICE"])
@@ -217,7 +213,7 @@ def main():
         ok("locked vault is never overwritten", page.evaluate(f"localStorage.getItem('{KEY}')") == raw_before)
         page.evaluate("app.unlockVaultWithPassphrase('synthetic-pass')")
         page.wait_for_function("app.view === 'beta' && app.betaContent")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
         page.evaluate("app.betaConceptToggle('ACT_NEGOTIATION','relationship_states','want_to_explore')")
         page.wait_for_timeout(600)
         s = stored(page)
@@ -235,7 +231,7 @@ def main():
         # ---------- 9. Mobile: touch tap opens details ----------
         page = new_page(browser, viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
         page.evaluate("app.openBeta('map')"); page.wait_for_function("app.view === 'beta'")
-        page.check("#betaAgeCheck"); page.evaluate("app.betaConfirmAge()")
+        pass
         page.wait_for_selector("#betaSvg .beta-node")
         # Tests run without the Tailwind CDN: give the SVG the size Tailwind would, then refit.
         page.add_style_tag(content="#betaSvg{display:block;width:100%;height:460px}")

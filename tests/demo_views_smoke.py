@@ -36,6 +36,7 @@ def main():
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
         page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(f"console: {m.text}"))
         page.route("**/*", lambda r: r.abort() if "127.0.0.1" not in r.request.url else r.continue_())
+        page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(f"http://127.0.0.1:{PORT}/index.html")
         page.wait_for_function("window.app && app.view")
         page.add_style_tag(content=SIZE_CSS)
@@ -50,8 +51,6 @@ def main():
         # ---------- real answers first, then a demo must not touch them ----------
         page.evaluate("app.openBeta('home')")
         page.wait_for_function("app.view === 'beta' && app.betaContent")
-        page.check("#betaAgeCheck")
-        page.evaluate("app.betaConfirmAge()")
         page.evaluate("app.betaConceptToggle('ACT_TICKLING','relationship_states','curious')")
         page.wait_for_timeout(300)
 

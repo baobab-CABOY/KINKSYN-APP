@@ -26,7 +26,7 @@ export function buildExportSvg(markup, { neutral = false, title = '', size = 160
   const H = h + footer;
   const outW = size, outH = Math.round((size * H) / w);
   const inner = clean.replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  const foot = neutral ? '' : `<text x="${x + w / 2}" y="${y + h + footer * 0.62}" text-anchor="middle" font-size="${(footer * 0.34).toFixed(1)}" fill="#a1a1aa" font-family="Inter, Helvetica, Arial, sans-serif" letter-spacing="2">KINKSYS BETA · ${esc(title.toUpperCase())} · PRIVATE</text>`;
+  const foot = neutral ? '' : `<text x="${x + w / 2}" y="${y + h + footer * 0.62}" text-anchor="middle" font-size="${(footer * 0.34).toFixed(1)}" fill="#a1a1aa" font-family="Inter, Helvetica, Arial, sans-serif" letter-spacing="2">KINKY SYNAPSES · ${esc(title.toUpperCase())} · PRIVATE</text>`;
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x} ${y} ${w} ${H}" width="${outW}" height="${outH}">`
       + `<rect x="${x}" y="${y}" width="${w}" height="${H}" fill="${EXPORT_BG}"/>${inner}${foot}</svg>`,

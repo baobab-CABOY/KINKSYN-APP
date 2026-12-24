@@ -53,7 +53,7 @@ export const betaLibraryView = {
       ${related.length ? card(`<div class="space-y-1"><h3 class="text-sm font-semibold text-white">Related reading</h3><div class="flex flex-col items-start">${related.map(r => linkBtn(r.title, `app.libOpen('${r.id}')`)).join('')}</div></div>`) : ''}
       ${card(`<div class="space-y-1"><h3 class="text-sm font-semibold text-white">Sources & further reading</h3>
         <ul class="space-y-1">${a.sources.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-300 underline underline-offset-2 break-words">${esc(s.t)}</a></li>`).join('')}</ul>
-        <p class="text-[11px] text-zinc-500 pt-1">Opening a source leaves this app; the other site sees your visit. Written for KINKSYN in its own words; provisional until reviewed by educators.</p></div>`)}
+        <p class="text-[11px] text-zinc-500 pt-1">Opening a source leaves this app; the other site sees your visit. Written for Kinky Synapses in its own words; provisional until reviewed by educators.</p></div>`)}
     </div>`;
   }
 };

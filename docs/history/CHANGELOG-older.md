@@ -2,6 +2,11 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.2-beta — 2026-12-23 (Emergency content)
+- "Something's wrong" rewritten: 14 cards (6 new: after neck pressure, allergic reaction, alcohol or drugs, fall, stuck ring, stuck object), each with
+  sources opened 2026-12-23. CPR no longer waits for training; leg-raising removed from fainting. All wait for clinician review.
+- Breath-play article: warning signs after neck pressure. Data moved to `js/data/emergency-v1.js`.
+
 ## 0.9.1-beta — 2026-12-23 (Honest sharing)
 - Links and the one-pager image now ask "Include my hard limits?" every time; nothing is made before you answer.
 - Left out = the link holds no limits and no zero answers, and the other person reads "Limits were not included. Ask before you play."

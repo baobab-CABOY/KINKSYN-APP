@@ -1,4 +1,4 @@
-# KINKSYS / KINKSYN — Roadmap
+# Kinky Synapses — Roadmap
 
 Living list of what comes next. Status: **done** · **beta** (shipped, needs feedback) · **next** · **later** · **idea**.
 **Order of work since 2026-12-23:** Trust → One app → Connected + reviewable → Together → Open the doors (1.0); steps are in the

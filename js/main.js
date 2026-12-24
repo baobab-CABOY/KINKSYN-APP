@@ -7,7 +7,7 @@ function bootstrapApp() {
   try {
     app.init();
   } catch (err) {
-    console.error('KINKSYN boot error:', err);
+    console.error('Kinky Synapses boot error:', err);
     const root = document.getElementById('appRoot');
     if (root) {
       root.textContent = `Initialization error: ${err.message}`;

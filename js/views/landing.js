@@ -6,9 +6,10 @@ export const landingView = {
     return `
       <div class="flex-1 bg-grid-pattern flex flex-col items-center justify-center px-4 py-8 sm:py-12">
         <div class="max-w-3xl w-full text-center space-y-6 animate-enter">
-          <img src="assets/logo.png" alt="KINKSYS logo" class="mx-auto w-36 h-36 sm:w-44 sm:h-44 animate-pulse-glow drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]" />
+          <img src="assets/logo.png" alt="Kinky Synapses logo" class="mx-auto w-36 h-36 sm:w-44 sm:h-44 animate-pulse-glow drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]" />
 
           <div class="space-y-3">
+            <p class="text-sm font-semibold text-zinc-200">Kinky Synapses</p>
             <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
               Map your <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-purple-400 to-rose-400">kinks</span>.
             </h1>
@@ -113,6 +114,7 @@ export const landingView = {
             <button type="button" onclick="app.openEthicsModal()" class="text-xs font-mono text-zinc-500 hover:text-teal-300 transition underline underline-offset-4">
               Our charter: consent, safety, care →
             </button>
+            <p class="mt-3 text-xs text-zinc-400"><a class="underline" href="privacy.html">Privacy</a> · <a class="underline" href="terms.html">Terms</a> · © 2026 Kinky Synapses. All rights reserved.</p>
           </div>
         </div>
       </div>
