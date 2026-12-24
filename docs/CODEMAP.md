@@ -23,6 +23,7 @@
 | `js/features/older-map.js` | First-version data, read-only: `OLD_LABELS`, `oldWord`, `renderOlderMap`, `deleteOlderData`, `decodeProfile` (old links) |
 | `js/beta/tour.js` | Demo tour: `TOUR` steps (`go` sets the screen, `target` is lit), `tourGo/tourApply/tourEnd`, `renderTourCard`. Demo tools filled by `journeys.js demoToolkit` |
 | `js/beta/views/tiers-view.js` | My tiers: `tierGroups`, `tiersSvg` (picture), `renderBetaTiers`, `beta.tierOrder` |
+| `js/beta/supporter-frames.js` | Six frames for saved images (`SUPPORTER_FRAMES`, `supporterFrame`), off; test `tests/frames.test.mjs` |
 | `js/features/voice.js`, `js/features/voice-api.js` | Your voice (feedback, ideas, polls); the api file is the only sender. `docs/FEEDBACK.md` |
 | `desk.html`, `js/desk.js` | Owner review desk |
 | `supabase/migrations/*`, `tools/test-feedback-db.mjs` | Feedback database + its access tests (local Postgres) |

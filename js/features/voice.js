@@ -35,7 +35,9 @@ export const voiceMethods = {
   voiceDraw() { if (this.betaRoute === 'voice') this.renderBeta(); },
   async voiceLoad() {
     const u = this.voiceState();
-    try { u.board = await rpc('voice_board', { p_token: voteCode(false) }); u.error = null; } catch (e) { u.error = 'Could not load this. Check your connection and try again.'; }
+    const ask = () => rpc('voice_board', { p_token: voteCode(false) });
+    // The database naps when nobody came for a while: the first try wakes it, the second gets the answer.
+    try { u.board = await ask().catch(() => new Promise(r => setTimeout(r, 5000)).then(ask)); u.error = null; } catch (e) { u.error = 'Could not load this. Check your connection and try again.'; }
     this.voiceDraw();
   },
   voiceTopic(id) { this.voiceState().topic = id; this.voiceDraw(); },
