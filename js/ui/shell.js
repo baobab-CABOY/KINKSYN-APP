@@ -6,6 +6,7 @@ export const shellMethods = {
   init() {
     this.checkLocalVaultOnBoot();
     this.initModalA11y();
+    this.initQuickHide();
     try {
       const hash = window.location.hash || '';
       if (hash.includes('synapse=')) {

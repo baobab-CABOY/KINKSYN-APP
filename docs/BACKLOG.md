@@ -3,11 +3,11 @@
 Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, **[tech]**. Remove when done (log in CHANGELOG).
 
 ## Privacy & safety (do first)
+- **[content]** `privacy.html` / `terms.html` are drafts: operator, contact and applicable law missing; needs a lawyer.
+- **[content]** Emergency cards (`js/data/emergency-v1.js`) need a clinician's review; re-open sources at least yearly.
 - **[privacy]** Autosave writes the profile + journal to localStorage **unencrypted** whenever no passphrase is set
   (after every quiz/edit). Options: no autosave until the user opts in, or prompt for a passphrase on first save.
   (Beta private notes now prompt before the first write — night build; classic autosave unchanged.)
-- **[privacy]** Share links are plain base64; the charter says "zero-knowledge". Consider an optional link passphrase
-  or wording that makes clear the link itself is readable.
 - **[content]** Resource lists (books, guides, videos) need fact-checking before release. Several titles/authors look
   invented or misattributed (e.g. some "Loving BDSM", "OMGYes", "Evie Lupine" items, "The Heart of Dominance").
 
@@ -27,8 +27,6 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[bug]** Unlocking the vault replaces a classic result computed while locked, without asking (review #12).
 - **[bug]** One-pager PNG footer line may overflow 1200 px width (unverified visually).
 
-## UX
-- **[ux]** Naming is mixed: KINKSYN / KINKY SYNAPSES / SYNAPSE. Pick one (storage key `synapse_v4_vault` must stay or be migrated).
 
 ## Tech
 - **[tech]** Owner, on GitHub: delete merged branches `night-build`, `chore/slim-context`, `feat/negotiation-module`, `feat/nego-flashcards`, `feat/nego-flashcards-v2`, `backup/feat-nego-flashcards` (all kept in `archive/backups`; sandbox cannot delete).
@@ -39,7 +37,6 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 ## Ideas (from charter / roadmap)
 - Polycule maps (3+ profiles), E2EE negotiation rooms, printable protocol decks (Sanctuary Pass).
 - Snapshot diff view ("time-lapse" comparison) — snapshots are stored but not compared yet.
-- Export/import vault as a file (backup between devices).
 
 ## Beta questionnaire + map (0.3.0-beta implemented)
 Done: Snapshot, modular Deep Map (skip/resume/edit, reuses Snapshot), versioned storage + migration (plain and
@@ -74,7 +71,6 @@ Still open:
 - [ ] [content] Renamed inline options change the stored value (inline options are stored as their text). Old answers still display; consider stable option ids in the JSON.
 - [ ] [ux] A negotiation saved while a demo profile is on is dropped with the demo (by design, but no warning yet).
 - [ ] [ux] Demo profiles are one-click and unsaved; consider a "copy demo into my answers" only if owners ask (risk of mixing).
-- [ ] [content] Naming: beta content says "KINKSYN Snapshot / Deep Map", app is branded KINKSYS. Pick one.
 - [ ] [content] No curated `related_to` edges in the JSON yet (renderer supports `related_ids`).
 - [ ] [privacy] Consider requiring or strongly prompting a passphrase before writing the private notebook (today it
   follows the vault setting and is plaintext without one; the UI says so).

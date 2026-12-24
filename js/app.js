@@ -30,6 +30,7 @@ import { exportPngMethods } from './features/export-png.js';
 import { dyadMethods } from './features/dyad.js';
 import { backupMethods } from './features/backup.js';
 import { frontDoorMethods } from './features/front-door.js';
+import { quickHideMethods } from './features/quick-hide.js';
 import { helpMethods } from './features/help.js';
 import { landingView } from './views/landing.js';
 import { quizView } from './views/quiz-view.js';
@@ -94,6 +95,7 @@ Object.assign(
   helpMethods,
   backupMethods,
   frontDoorMethods,
+  quickHideMethods,
   landingView,
   quizView,
   graphView,

@@ -49,8 +49,6 @@ const summary = d => {
 };
 
 export const backupMethods = {
-  backupRestore: null, // { parsed, data, pass } between "check" and "replace"
-
   isIosBrowser() {
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     return ios && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches);
@@ -85,7 +83,7 @@ export const backupMethods = {
         : `<label for="backupPass" class="block text-xs text-zinc-200">Choose a passphrase for the file (${MIN_PASS} characters or more). If you forget it, the file cannot be opened.</label>
            <input id="backupPass" type="password" autocomplete="new-password" class="act-input" />
            <button type="button" onclick="app.backupSave(document.getElementById('backupPass').value)" class="act-btn act-main">Save a backup file</button>`}
-      <details class="pt-1" ${this.backupRestore ? 'open' : ''}><summary class="cursor-pointer text-sm text-zinc-100 min-h-[44px] flex items-center">Bring back a backup</summary>
+      <details class="pt-1"><summary class="cursor-pointer text-sm text-zinc-100 min-h-[44px] flex items-center">Bring back a backup</summary>
         <div class="space-y-2.5 pt-1">
           <label for="restoreFile" class="block text-xs text-zinc-200">Backup file</label>
           <input id="restoreFile" type="file" accept="application/json,.json" class="text-xs text-zinc-200" />

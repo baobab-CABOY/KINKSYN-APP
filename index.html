@@ -8,12 +8,19 @@
   <meta name="apple-mobile-web-app-title" content="Synapses" />
   <meta name="theme-color" content="#08080c" />
   <title>Kinky Synapses · Map your kinks</title>
+  <script>
+    // Still hidden after a reload: apply before anything is painted (js/features/quick-hide.js).
+    try { if (sessionStorage.getItem('ks_hidden')) { document.documentElement.classList.add('ks-hidden'); document.title = 'Notes'; } } catch (_) {}
+  </script>
   <!-- Prebuilt Tailwind + self-hosted fonts: no third-party requests. Rebuild: tools/build-css.sh -->
   <link rel="stylesheet" href="css/tailwind.css" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="bg-[#08080c] text-zinc-100 min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200">
+  <!-- Quick hide (js/features/quick-hide.js): plain page, no mark of the app -->
+  <div id="hideCover"><h1>Notes</h1><p>No notes yet.</p><button type="button" id="hideBack" onclick="window.app && app.quickHideBack()">New note</button></div>
+
 
   <!-- Top Navigation Header -->
   <header class="w-full border-b border-white/[0.08] bg-[#08080c]/95 backdrop-blur-md sticky top-0 z-40">
@@ -29,6 +36,7 @@
       <div id="headerControls" class="ml-auto flex items-center gap-1.5 sm:gap-2">
         <!-- Populated dynamically -->
       </div>
+      <button type="button" id="hideBtn" onclick="app.quickHide()" class="hide-btn">Hide</button>
       <button type="button" id="helpBtn" onclick="app.openHelp()" class="help-btn">Help</button>
     </div>
   </header>

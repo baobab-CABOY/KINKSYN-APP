@@ -121,3 +121,13 @@ html, body {
 .act-input{display:block;width:100%;min-height:44px;padding:0 .875rem;border-radius:.75rem;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.6);color:#fff;font-size:1rem}
 #backupSection summary::before{content:"+";margin-right:.5rem;font-weight:700}
 #backupSection details[open] summary::before{content:"–"}
+
+/* Quick hide */
+.hide-btn{flex-shrink:0;min-height:40px;padding:0 .75rem;border-radius:.625rem;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;font-size:.8125rem;font-weight:600}
+#hideCover{display:none;position:fixed;inset:0;z-index:200;background:#fff;color:#1f2937;padding:24px 20px;font:17px/1.5 system-ui,sans-serif}
+#hideCover h1{font-size:1.75rem;font-weight:700;margin:0 0 1rem}
+#hideCover button{margin-top:1.5rem;min-height:48px;padding:0 1.25rem;border-radius:.75rem;background:#e5e7eb;color:#111827;font:inherit;font-weight:600;border:0}
+.ks-hidden body,.ks-curtain body{background:#fff;overflow:hidden}
+.ks-hidden body>*:not(#hideCover),.ks-curtain body>*{display:none!important}
+.ks-hidden #hideCover{display:block}
+@media (max-width:430px){#headerControls{gap:.25rem}#headerControls button{padding-left:.5rem;padding-right:.5rem}header>div{gap:.375rem!important}.help-btn,.hide-btn{padding:0 .625rem}}
