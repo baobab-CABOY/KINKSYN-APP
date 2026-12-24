@@ -20,8 +20,8 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 (none known)
 
 ## Owner decisions waiting
-- Connect "Your voice": which Supabase project (`docs/FEEDBACK.md`).
-- Supporter look: keep the gold rope? Price and place decided later.
+- Connect "Your voice" to ART-INSIGHTS (chosen 2026-12-24): database ready; waiting for his desk account, then merge PR #24 (`docs/FEEDBACK.md`).
+- Supporter look: gold rope kept; which of the other five frames? Price and place decided later.
 
 ## Tech
 - **[tech]** Owner, on GitHub: delete merged branches `night-build`, `chore/slim-context`, `feat/negotiation-module`, `feat/nego-flashcards`, `feat/nego-flashcards-v2`, `backup/feat-nego-flashcards` (all kept in `archive/backups`; sandbox cannot delete).

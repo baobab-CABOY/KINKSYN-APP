@@ -139,6 +139,41 @@ def main():
         ok("desk: a new idea starts hidden", "Hidden" in page.inner_text("#desk"))
         page.close()
 
+        # ---- Your voice, connected: the live address, served from here, with a stand-in database ----
+        LIVE, DB, calls = "https://baobab-caboy.github.io/KINKSYN-APP/", "https://qhsghvlyudalvcfkpyno.supabase.co", []
+        page = browser.new_context(viewport={"width": 390, "height": 844}).new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.add_init_script("location.protocol === 'https:' && localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))")
+        state = {"down": 1}
+        def live(r):
+            u = r.request.url.split("#")[0].split("?")[0]
+            if u.startswith(LIVE):
+                f = ROOT / (u[len(LIVE):] or "index.html")
+                return r.fulfill(path=str(f), content_type={".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".png": "image/png"}.get(f.suffix, "font/woff2"))
+            if not u.startswith(DB): return r.abort()
+            cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*"}
+            if r.request.method == "OPTIONS": return r.fulfill(status=204, headers=cors)
+            name, body = u.rsplit("/", 1)[1], json.loads(r.request.post_data or "{}")
+            calls.append((name, body, r.request.headers))
+            if name == "voice_board" and state["down"]: state["down"] -= 1; return r.fulfill(status=503, headers=cors, body="{}")
+            if name == "desk_all" and "authorization" in r.request.headers and "good" not in r.request.headers["authorization"]: return r.fulfill(status=403, headers=cors, body='{"message":"not allowed"}')
+            out = {"voice_send": True, "voice_board": {"ideas": [], "polls": []}, "desk_all": {"messages": [], "ideas": [], "polls": []}}.get(name, {})
+            return r.fulfill(status=200, headers={**cors, "content-type": "application/json"}, body=json.dumps(out))
+        page.route("**/*", live)
+        page.goto(LIVE + "index.html"); page.wait_for_function("window.app && app.view")
+        page.evaluate("async () => { await app.openBeta('map'); app.betaConceptToggle(app.betaContent.concepts[0].id, 'relationship_states', 'appealing'); app.betaGo('home'); }")
+        ok("live: the link shows, nothing is asked of the server before", page.locator("[data-open-voice]").count() == 1 and not calls)
+        page.locator("[data-open-voice]").click(); ok("live: no example banner", page.locator("[data-voice-example]").count() == 0)
+        page.fill("#voiceBody", "Lovely wheel"); page.locator("#voiceNext").click(); ok("live: nothing sent before the yes", not calls)
+        page.locator("#voiceSend").click(); page.wait_for_selector("[data-voice-sent]")
+        ok("live: sends the typed words and nothing else", len(calls) == 1 and calls[0][0] == "voice_send" and set(calls[0][1]) == {"p_kind", "p_topic", "p_body", "p_email", "p_version", "p_trap", "p_ms"} and calls[0][1]["p_body"] == "Lovely wheel" and calls[0][1]["p_email"] is None and "referer" not in calls[0][2])
+        page.evaluate("app.voiceOpen('polls')"); page.wait_for_selector("text=No poll right now", timeout=12000); ok("live: a sleeping database gets a second try", [c[0] for c in calls].count("voice_board") == 2)
+        page.goto(LIVE + "desk.html"); page.wait_for_selector("#deskEmail"); page.fill("#deskEmail", "o@example.com"); page.locator('[data-act="link"]').click(); page.wait_for_selector("[role=alert]")
+        ok("desk: asks for a link, never makes an account", calls[-1][0] == "otp" and calls[-1][1] == {"email": "o@example.com", "create_user": False})
+        page.goto("about:blank"); page.goto(LIVE + "desk.html#access_token=bad&type=magiclink"); page.wait_for_selector("#deskEmail"); ok("desk: a stranger's sign-in opens nothing", "not the owner" in page.inner_text("#desk"))
+        page.goto("about:blank"); page.goto(LIVE + "desk.html#access_token=good&type=magiclink"); page.wait_for_selector('[data-act="out"]'); ok("desk: the owner gets in, the key leaves the address", "good" not in page.url)
+        page.close()
+
         # ---- Books, reading size, buttons ----
         page = fresh()
         page.evaluate("async () => { await app.openBeta('home'); app.libOpen('BOOKS'); }"); ok("12 books, each with a source", page.locator("[data-book] a[href^=https]").count() == 12)

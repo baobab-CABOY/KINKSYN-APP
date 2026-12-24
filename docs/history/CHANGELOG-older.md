@@ -2,6 +2,9 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.11.1-beta — 2026-12-24 (Rope logo)
+- New logo, picked by the owner: an infinity of rope with neurons. Full emblem on large sizes; the rope alone (`assets/mark.png`) in the header, tab and phone icon.
+
 ## 0.11.0-beta — 2026-12-24 (Moon home)
 - **Home** is a cycle of six moons: Map, Learn, Negotiate, Play, Care and After, Reflect. Each opens a space with its own tools; the menu went from 12 items to these six.
 - **3D brain** in the middle: turns, fires synapses, starts white and takes the colours of your own answers (never private limits). Can be paused.

@@ -71,7 +71,7 @@ function draw() {
   if (!ui.data) { root.innerHTML = `${head}${msg}<p class="text-zinc-300">Loading…</p>`; return; }
   const n = ui.data.messages.filter(m => m.status === 'new').length;
   root.innerHTML = `<div class="flex items-center justify-between">${head}${connected() ? btn('Sign out', 'out') : ''}</div>
-    ${connected() ? '' : '<p class="text-sm text-amber-100 border border-amber-400/40 bg-amber-500/[0.08] rounded-xl p-3">Example content. Not connected yet: nothing here is real or saved.</p>'}${msg}
+    ${connected() ? '' : '<p class="text-sm text-amber-100 border border-amber-400/40 bg-amber-500/[0.08] rounded-xl p-3">Example content. This copy is not connected: nothing here is real or saved.</p>'}${msg}
     <div class="grid grid-cols-3 gap-2">${[['messages', `Messages${n ? ` (${n})` : ''}`], ['ideas', 'Ideas'], ['polls', 'Polls']].map(([k, l]) => `<button type="button" data-act="tab:${k}" aria-pressed="${ui.tab === k}" class="view-tab">${l}</button>`).join('')}</div>
     ${ui.edit ? editor() : { messages, ideas, polls }[ui.tab]()}`;
 }
