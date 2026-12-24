@@ -2,6 +2,10 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.3-beta — 2026-12-23 (Help everywhere)
+- **Help** button on every screen, before the 18+ check and with a locked vault: something wrong with a body (14 cards), "I'm not okay",
+  "I don't feel safe with someone". Numbers checked 2026-12-23. New `js/features/help.js`, new suite `tests/trust_smoke.py`.
+
 ## 0.9.2-beta — 2026-12-23 (Emergency content)
 - "Something's wrong" rewritten: 14 cards (6 new: after neck pressure, allergic reaction, alcohol or drugs, fall, stuck ring, stuck object), each with
   sources opened 2026-12-23. CPR no longer waits for training; leg-raising removed from fainting. All wait for clinician review.

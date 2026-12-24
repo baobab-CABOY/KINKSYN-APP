@@ -37,6 +37,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 | Boot, shell, header, modals | `index.html`, `js/main.js`, `js/app.js` (state), `js/ui/shell.js`, `js/config.js` (version, flags) |
 | Classic | `js/features/{quiz,profile,journal,dyad,export-png}.js`, `js/views/*`, `js/graph/engine.js`, data `js/data/{nodes,questions,presets}.js` |
 | Vault (localStorage, optional AES-GCM) | `js/features/vault.js`, `js/core/crypto.js` |
+| Trust layer (0.9.1–0.9.6) | `js/features/{help,backup,front-door,quick-hide}.js`, `js/data/emergency-v1.js`, `privacy.html`, `terms.html`; tests `trust_smoke.py`, `backup.test.mjs` |
 | Beta flow / actions / store | `js/beta/{flow,actions,store,content,import,conflicts}.js` |
 | Beta views | `js/beta/views/*` (shell, question, map, data-views, wheel-radar, checklist, archetypes, negotiation), `js/beta/export-image.js` |
 | **2D graph / 3D brain** | **Read `docs/modules/graph.md` first** (9 files, one line each): `js/beta/{intensity,model,map-svg,map-controller,brain3d}.js`, `views/{map-view,brain-view,map-actions,map-detail}.js` |
@@ -59,7 +60,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
   Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
 - Beta states are multi-select, non-ordinal (except the owner-approved graph warmth order in `intensity.js`); unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
-- Honest storage wording: plaintext unless a passphrase is set; share links are readable base64. Private writes ask
+- Honest storage wording: plaintext unless a passphrase is set; share links are readable base64, and hard limits go in only after an explicit yes each time. Private writes ask
   to encrypt first (`PRIVATE_WRITE_PROMPT` on; skipped in demos/examples; flow tests set `privatePromptEnabled=false`).
 - Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.
 - Owner content changes only when he asks; otherwise flag it.

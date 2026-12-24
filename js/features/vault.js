@@ -334,6 +334,8 @@ export const vaultMethods = {
 
       ${this.renderBackupSection()}
 
+      ${this.renderLockSection()}
+
       <!-- Time-Lapse Evolution Snapshots -->
       <div class="p-3.5 rounded-xl bg-black/45 border border-white/[0.08] space-y-3">
         <div class="flex items-center justify-between">

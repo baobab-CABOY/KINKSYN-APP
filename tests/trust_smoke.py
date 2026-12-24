@@ -151,6 +151,38 @@ def main():
         page.wait_for_function(f"JSON.parse(localStorage.getItem('{KEY}')).iter === 600000")
         ok("old vault opens and is upgraded", page.evaluate("Object.keys(app.beta.checklist).length === 3"))
 
+        # ---- Quick hide and auto-lock -----------------------------------------
+        def covered(pg):
+            return pg.evaluate("[...document.body.children].filter(e => e.offsetParent !== null || getComputedStyle(e).display !== 'none').map(e => e.id).join()") == "hideCover" and pg.title() == "Notes"
+        page = open_page(browser)
+        page.evaluate("app.privatePromptEnabled = false")
+        enter(page)
+        page.evaluate("app.beta.checklist.CHK_001 = { interest: 'yes', roles: [] }; app.betaSave(); app.openVaultModal()")
+        page.wait_for_function(f"localStorage.getItem('{KEY}')")
+        page.keyboard.press("Escape")
+        page.click("#hideBtn")
+        ok("hide: only the plain page shows, over everything", covered(page))
+        page.reload(); page.wait_for_function("window.app && app.view")
+        ok("still hidden after a reload", covered(page))
+        page.click("#hideBack")
+        ok("New note brings the app back", not page.locator("#hideCover").is_visible() and page.locator("#helpBtn").is_visible())
+        ok("no auto-lock without a passphrase", page.evaluate("app.idleCheck(Date.now() + 9e6)") is False)
+        page.evaluate("async () => { await app.persistVault('synthetic-pass'); }")
+        page.evaluate("app.openBeta('toolkit')")
+        page.wait_for_function("app.view === 'beta'")
+        page.evaluate("app.tkOpen('TL_SIGNALS')")
+        ok("signals card never locks by itself", page.evaluate("app.idleCheck(Date.now() + 9e6)") is False)
+        page.evaluate("app.betaGo('home')")
+        ok("not before the pause is over", page.evaluate("app.idleCheck(Date.now() + 60000)") is False)
+        with page.expect_navigation():
+            page.evaluate("() => { setTimeout(() => app.idleCheck(Date.now() + 6 * 60000), 0); }")
+        page.wait_for_function("window.app && app.vaultStatus === 'locked'")
+        ok("auto-lock: hidden, locked, passphrase and answers gone from memory", covered(page) and page.evaluate("app.vaultPassphrase === null && !Object.keys(app.beta.checklist).length"))
+        page.click("#hideBack")
+        page.evaluate("() => { app.unlockVaultWithPassphrase('synthetic-pass'); }")
+        page.wait_for_function("app.vaultStatus === 'unlocked'")
+        ok("nothing lost after a lock", page.evaluate("app.beta.checklist.CHK_001.interest") == "yes")
+
         browser.close()
     httpd.shutdown()
     for s, n in steps:
