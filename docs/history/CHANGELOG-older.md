@@ -2,6 +2,15 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.0-beta — 2026-12-11 (Examples, tutorial, tree, 31 more articles)
+- **Example journeys**: 10 fictional people (newcomer, rope pair, D/s couple, brat, organiser, older sensual top,
+  wheelchair-using pup, CNC-as-fantasy…) to follow step by step; each step opens the real page with their data. Never saved.
+- **Tutorial**: 16 chapters with "try it" buttons and examples; progress kept (non-sensitive). Home nudge.
+- **Tree view** rebuilt: trunk, 11 branches, 36 leaves (your words), 12 "why" roots lit by selection only; root pages with
+  research, study searches and a private note. **Library**: 55 articles (+ research & history, practices in depth).
+- Owner decisions: PR #8 merged; rope safety note fixed (radial nerve); encryption prompt ON (not in demos/examples).
+- Tests: +3 unit files, new `journeys_smoke.py` (all 10 journeys, tutorial, tree, prompt).
+
 ## 0.8.0-beta — 2026-12-10 (Toolkit + Library: the scene cycle)
 - **Toolkit**: 20 private tools on one cycle (learn → meet → talk → prepare → play → care → reflect): search everything,
   risk lens, skill path, who-is-it-for, green & red flags, safe call, signals card (full screen), body map, health card,

@@ -100,3 +100,15 @@ html, body {
 .limit-choice[aria-pressed=true]{border-color:#2dd4bf;background:rgba(20,184,166,.2);color:#ccfbf1}
 .limit-choice[aria-pressed=true]::before{content:"✓ "}
 #shareOutput.hidden,#pngOutput.hidden{display:none}
+
+/* Help (always visible) */
+.help-btn{flex-shrink:0;min-height:40px;padding:0 .75rem;border-radius:.625rem;border:1px solid rgba(251,113,133,.6);background:rgba(244,63,94,.18);color:#ffe4e6;font-size:.8125rem;font-weight:600}
+.help-btn:hover{background:rgba(244,63,94,.3)}
+.help-choice{display:block;width:100%;text-align:left;min-height:64px;padding:.875rem 1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4)}
+.help-choice:hover{border-color:rgba(255,255,255,.4)}
+.help-link,.help-back{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:.75rem;font-size:.875rem;font-weight:600}
+.help-link{background:#fff;color:#111}
+.help-back{border:1px solid rgba(255,255,255,.2);color:#e4e4e7}
+#helpModal{z-index:70}
+#headerControls button{white-space:nowrap}
+@media (max-width:430px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}}

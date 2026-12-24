@@ -85,7 +85,7 @@ export const shellMethods = {
   initModalA11y() {
     if (this.modalA11yReady) return;
     this.modalA11yReady = true;
-    const ids = ['vaultModal', 'ethicsModal', 'pngModal', 'shareModal'];
+    const ids = ['vaultModal', 'ethicsModal', 'pngModal', 'shareModal', 'helpModal'];
     ids.forEach(id => {
       const m = document.getElementById(id);
       if (!m) return;
@@ -129,7 +129,7 @@ export const shellMethods = {
   topDialog() {
     const inpage = document.getElementById('inpageDialog');
     if (inpage && !inpage.classList.contains('hidden')) return inpage;
-    return ['shareModal', 'pngModal', 'ethicsModal', 'vaultModal']
+    return ['helpModal', 'shareModal', 'pngModal', 'ethicsModal', 'vaultModal']
       .map(id => document.getElementById(id))
       .find(m => m && !m.classList.contains('hidden')) || null;
   },

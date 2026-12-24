@@ -28,6 +28,7 @@ import { vaultMethods } from './features/vault.js';
 import { journalMethods } from './features/journal.js';
 import { exportPngMethods } from './features/export-png.js';
 import { dyadMethods } from './features/dyad.js';
+import { helpMethods } from './features/help.js';
 import { landingView } from './views/landing.js';
 import { quizView } from './views/quiz-view.js';
 import { graphView } from './views/graph-view.js';
@@ -89,6 +90,7 @@ Object.assign(
   journalMethods,
   exportPngMethods,
   dyadMethods,
+  helpMethods,
   landingView,
   quizView,
   graphView,
