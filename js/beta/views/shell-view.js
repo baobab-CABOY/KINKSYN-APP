@@ -38,14 +38,16 @@ export const betaShellView = {
   },
 
   afterBetaRender() {
+    const nav = document.querySelector('nav[aria-label="Sections"]'), here = nav?.querySelector('[aria-current="page"]');
+    if (here) nav.scrollLeft = here.offsetLeft - nav.offsetLeft - 40; // the current section is always in sight
     if (this.view !== 'beta' || this.betaRoute !== 'map') return;
     if (this.betaMap.mode === 'graph') attachMapController(this);
     if (this.betaMap.mode === 'brain') attachBrain3D(this);
   },
 
   renderBetaNav() {
-    const items = [['home', 'Beta home'], ['snapshot', 'Snapshot'], ['deep', 'Deep Map'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['toolkit', 'Toolkit'], ['library', 'Library'], ['map', 'Views'], ['journeys', 'Examples'], ['tutorial', 'Tutorial'], ['data', 'Your data']];
-    return `<nav aria-label="Beta sections" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+    const items = [['home', 'Home'], ['snapshot', 'Short quiz'], ['deep', 'Longer quiz'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['negotiate', 'Negotiate'], ['toolkit', 'Toolkit'], ['library', 'Library'], ['map', 'My map'], ['journeys', 'Examples'], ['tutorial', 'Tutorial'], ['data', 'Your data']];
+    return `<nav aria-label="Sections" class="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
       ${items.map(([id, label]) => `<button type="button" onclick="app.betaGo('${id}')" aria-current="${this.betaRoute === id ? 'page' : 'false'}"
         class="shrink-0 min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-mono transition ${
           this.betaRoute === id ? 'border-teal-400/70 bg-teal-500/20 text-teal-100' : 'border-white/10 bg-black/40 text-zinc-400 hover:text-zinc-100'
@@ -58,10 +60,10 @@ export const betaShellView = {
     if (!this.betaDemo) return '';
     if (this.betaDemo.journey) return this.renderJourneyBar();
     return `<div id="betaDemoBar" role="status" class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.08]">
-      <span class="text-xs text-amber-100 font-medium mr-1">Demo — not saved</span>
+      <span class="text-xs text-amber-100 font-medium mr-1">Demo</span>
       ${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaLoadDemo('${k.id}')" aria-pressed="${this.betaDemo.kind === k.id}"
         class="px-2.5 py-1 rounded-lg border text-xs font-mono ${this.betaDemo.kind === k.id ? 'border-amber-300 bg-amber-400/25 text-white' : 'border-white/15 text-zinc-300 hover:text-white'}">${k.label}</button>`).join('')}
-      <button type="button" onclick="app.betaExitDemo()" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10">Exit demo</button>
+      <button type="button" onclick="app.betaExitDemo()" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10" aria-label="Exit demo">Exit</button>
     </div>`;
   },
 
@@ -99,10 +101,10 @@ export const betaShellView = {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         ${tile(snap.title, 'A short first pass: what brings you here, which areas you want on your map, and how you relate to them.',
           `~${snap.estimated_minutes} min · ${snapAnswered}/${snap.questions.length - 1} answered`,
-          "app.betaGo('snapshot')", this.beta.snapshot.completedAt ? 'Review Snapshot' : 'Start Snapshot', 'border-teal-500/30')}
-        ${tile(deep.title, 'Optional modules you can do in any order. Extends your Snapshot answers concept by concept.',
+          "app.betaGo('snapshot')", this.beta.snapshot.completedAt ? 'Review' : 'Start', 'border-teal-500/30')}
+        ${tile(deep.title, 'Optional modules you can do in any order. Adds detail, kink by kink.',
           `~${deep.estimated_minutes} min · ${conceptCount}/36 concepts`,
-          "app.betaGo('deep')", deepAnswered || conceptCount ? 'Continue Deep Map' : 'Open Deep Map', 'border-purple-500/30')}
+          "app.betaGo('deep')", deepAnswered || conceptCount ? 'Continue' : 'Start', 'border-purple-500/30')}
         ${tile(c.checklist.title, 'The classic yes / maybe / no list of specific acts, with giving / receiving, experience, and an optional private hard-limit column.',
           `${Object.keys(this.beta.checklist).length}/${c.checklist.items.length} items`, "app.betaGo('checklist')", 'Open checklist', 'border-amber-500/30')}
         ${tile('Negotiate together', 'Two people, one screen: short or long question flow that sorts what you want into fun, grey and danger zones, with play examples. Uses your checklists if you have them. Three demos.',
@@ -121,11 +123,10 @@ export const betaShellView = {
           this.vaultPassphrase ? 'encrypted' : 'not encrypted', "app.betaGo('data')", 'Manage data', 'border-white/10')}
       </div>
       ${this.betaDemo ? '' : `<div class="glass-panel rounded-2xl border border-amber-400/30 p-4 space-y-2">
-        <h3 class="text-sm font-semibold text-white">Try a demo profile</h3>
+        <h3 class="text-sm font-semibold text-white">Demos</h3>
         <p class="text-xs text-zinc-400">Fully answered examples. Your own answers are kept aside and nothing is saved.</p>
         <div class="flex flex-wrap gap-2">${DEMO_KINDS.map(k => button(`${k.label} — ${k.blurb}`, `app.betaLoadDemo('${k.id}')`, 'ghost')).join('')}</div>
-      </div>`}
-      <p class="text-[11px] text-zinc-500 font-mono">Content v${esc(c.schema_version)} · ${esc(c.release_status)} · the classic quiz and graph are unchanged (logo → home).</p>`;
+      </div>`}`;
   },
 
   renderBetaData() {
@@ -146,7 +147,7 @@ export const betaShellView = {
           <div class="font-semibold text-teal-200">This file contains</div>
           <ul class="list-disc pl-5 space-y-0.5">
             <li>${pv.counts.concepts} concept answers · ${pv.counts.areas} area answers · ${pv.counts.checklist} checklist answers</li>
-            <li>${pv.counts.snapshot} Snapshot answers · ${pv.counts.deep} Deep Map answers · ${pv.counts.archetypes || 0} archetype choices</li>
+            <li>${pv.counts.snapshot} short and ${pv.counts.deep} longer questionnaire answers · ${pv.counts.archetypes || 0} archetype choices</li>
             <li>${pv.private ? `${pv.counts.private} private boundary entries (not imported unless you tick the box)` : 'no private boundaries'}</li>
             ${pv.dropped ? `<li class="text-amber-200">${pv.dropped} unknown or invalid items will be left out</li>` : ''}
             ${pv.truncated ? `<li class="text-amber-200">${pv.truncated} long texts will be shortened</li>` : ''}
@@ -179,6 +180,10 @@ export const betaShellView = {
         <textarea id="betaExportText" readonly rows="8" class="hidden w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-[11px] text-zinc-300"></textarea>
       </div>`)}
       ${importCard}
+      ${this.vaultProfile() ? card(`<div class="space-y-3">
+        <h3 class="text-sm font-semibold text-white">Your older map</h3>
+        <p class="text-xs text-zinc-400">From the first version of the app. It is still saved and you can still open it.</p>
+        ${button('Open my older map', "app.view = 'graph'; app.render()", 'ghost')}</div>`) : ''}
       ${card(`<div class="space-y-3">
         <h3 class="text-sm font-semibold text-white">Delete beta answers</h3>
         <p class="text-xs text-zinc-400">Removes all beta answers, checklist answers, private boundary notes, saved negotiations and toolkit entries from this device. The classic profile, journal and snapshots are kept. To delete everything, use “Wipe Local Data” in the Vault.</p>

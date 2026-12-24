@@ -3,6 +3,7 @@
 // Item notes → beta.checklist[id].note: shown only on that item and in the map's concept detail panel.
 import { esc, sectionTitle } from './ui-kit.js';
 import { setChecklistChoice, toggleChecklistRole, toggleChecklistLimit, setChecklistNote, CHECKLIST_NOTE_MAX } from '../store.js';
+import { ANSWER_LOOK } from '../answers.js';
 import { buildChecklistCopyText, buildChecklistPrintModel } from '../checklist-text.js';
 
 const INTEREST_YES = ['appealing', 'curious', 'fantasy_only'];
@@ -85,6 +86,8 @@ export const betaChecklistView = {
     const cl = this.betaContent.checklist;
     const a = this.beta.checklist[it.id] || {};
     const ui = this.betaChecklistState();
+    // Side and experience appear once there is something to say about them (fewer buttons per act).
+    const wants = INTEREST_YES.includes(a.interest) || a.roles?.length;
     const limited = Boolean(this.betaPrivate.checklistLimits[it.id]);
     const riskNote = cl.risk_levels[it.risk];
     const lid = `chkl-${it.id}`;
@@ -99,13 +102,13 @@ export const betaChecklistView = {
           <button type="button" onclick="app.tkOpenRisk('${it.id}')" data-risk-lens="${it.id}" class="font-mono text-[10px] text-teal-300 underline underline-offset-2 min-h-[28px]" aria-label="Risks and learning: ${esc(it.label)}">learn</button></span>
       </div>
       ${it.risk === 'high' ? `<p class="text-[11px] text-rose-200/80">${esc(riskNote)}</p>` : ''}
-      <div class="flex flex-wrap gap-1" role="group" aria-label="Interest">${cl.interest_options.map(o => mini(o.label, a.interest === o.id, `app.betaChecklistChoice('${it.id}','interest','${o.id}')`, 'purple', fk('interest', o.id))).join('')}</div>
+      <div class="flex flex-wrap gap-1" role="group" aria-label="Interest">${cl.interest_options.filter(o => !o.retired || a.interest === o.id).map(o => `<button type="button" onclick="app.betaChecklistChoice('${it.id}','interest','${o.id}')" aria-pressed="${a.interest === o.id}"
+        data-focus-key="chk:${it.id}:interest:${o.id}" aria-describedby="${lid}" class="answer-chip answer-chip-s" style="--c:${ANSWER_LOOK[o.id]?.color || '#d4d4d8'}"><span aria-hidden="true" class="answer-sign">${ANSWER_LOOK[o.id]?.sign || '·'}</span>${esc(o.label)}</button>`).join('')}</div>
       <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Role and experience">
-        ${cl.role_options.map(o => mini(o.label, (a.roles || []).includes(o.id), `app.betaChecklistRole('${it.id}','${o.id}')`, 'teal', fk('role', o.id))).join('')}
-        <span class="w-px h-5 bg-white/10 mx-1" aria-hidden="true"></span>
-        ${cl.experience_options.map(o => mini(o.label, a.experience === o.id, `app.betaChecklistChoice('${it.id}','experience','${o.id}')`, 'teal', fk('experience', o.id))).join('')}
-        ${ui.showPrivate ? `<span class="w-px h-5 bg-white/10 mx-1" aria-hidden="true"></span>${mini('Hard limit (private)', limited, `app.betaChecklistLimit('${it.id}')`, 'rose', fk('limit', 'on'))}` : ''}
-        ${noteOpen ? '' : `<span class="w-px h-5 bg-white/10 mx-1" aria-hidden="true"></span>${mini('Add note', false, `app.betaChecklistNoteOpen('${it.id}')`, 'teal', fk('note', 'open'))}`}
+        ${wants ? cl.role_options.map(o => mini(o.label, (a.roles || []).includes(o.id), `app.betaChecklistRole('${it.id}','${o.id}')`, 'teal', fk('role', o.id))).join('') : ''}
+        ${wants || a.experience || a.interest === 'not_interested' ? cl.experience_options.map(o => mini(o.label, a.experience === o.id, `app.betaChecklistChoice('${it.id}','experience','${o.id}')`, 'teal', fk('experience', o.id))).join('') : ''}
+        ${ui.showPrivate ? `${mini('Hard limit (private)', limited, `app.betaChecklistLimit('${it.id}')`, 'rose', fk('limit', 'on'))}` : ''}
+        ${noteOpen ? '' : `${mini('Add note', false, `app.betaChecklistNoteOpen('${it.id}')`, 'teal', fk('note', 'open'))}`}
       </div>
       ${clash ? `<p class="text-[11px] text-rose-200/90" data-check-clash="${it.id}">Marked “${esc(cl.interest_options.find(o => o.id === a.interest)?.label || '')}” and hard limit — different contexts or partners? Nothing is changed automatically; adjust either if you like.</p>` : ''}
       ${noteOpen ? `<label class="block"><span class="text-[11px] text-zinc-400">Your note (only shown here and in this concept's detail panel)</span>

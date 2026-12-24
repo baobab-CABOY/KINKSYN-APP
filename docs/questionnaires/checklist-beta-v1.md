@@ -8,7 +8,7 @@ _Provisional list drafted for the beta; owner and community review needed before
 
 ## Columns (every item, all optional)
 
-- **Interest** (pick one; tap again to clear): Yes · Maybe / curious · Fantasy only · No · Don't know what it is · Prefer not to say
+- **Interest** (pick one; tap again to clear): Yes · Maybe · Fantasy only · No · Don't know it · Prefer not to say
 - **Role** (any): Giving · Receiving · Watching · Being watched
 - **Experience** (pick one): Never · Tried · Regularly
 - **Hard limit (private)** — hidden column; stored with private boundaries, never shown in views, share links, Dyad, PNG or default exports.

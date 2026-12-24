@@ -12,11 +12,11 @@ export const TIME_CONTEXT_OPTIONS = [
 
 export const EXPERIENCE_OPTIONS = [
   { id: 'not_answered', label: 'Not answered' },
-  { id: 'none', label: 'No experience' },
-  { id: 'a_little', label: 'A little' },
-  { id: 'some', label: 'Some' },
-  { id: 'a_lot', label: 'A lot' },
-  { id: 'prefer_not_to_say', label: 'Prefer not to say' }
+  { id: 'none', label: 'Never' },
+  { id: 'a_little', label: 'Tried it' },
+  { id: 'some', label: 'A few times', retired: true },
+  { id: 'a_lot', label: 'Do it regularly' },
+  { id: 'prefer_not_to_say', label: 'Prefer not to say', retired: true }
 ];
 
 // null = not answered. Only meaningful when there is some experience.
@@ -29,6 +29,7 @@ export const ENJOYMENT_OPTIONS = [
 ];
 
 export const CONDITION_OPTIONS = [
+  { id: 'depends', label: 'It depends' },
   { id: 'trusted_person', label: 'With someone I trust' },
   { id: 'talk_first', label: 'After talking it through' },
   { id: 'start_gently', label: 'Starting gently' },
@@ -62,20 +63,15 @@ export const DOMAIN_COLORS = {
   DOM_COMMUNICATION_CARE: '#2dd4bf'
 };
 
-// Visual cue per relationship state (spec §3). Never a gradient; every cue also has a text description.
+// Visual cue per main answer on the graph. Every cue also has a text description.
 export const STATE_CUES = {
+  enjoy_or_would_choose_again: 'filled, brightest glow, small dot',
+  appealing: 'filled with the area colour',
+  want_to_explore: 'bright white outline',
   curious: 'dotted outer ring',
   fantasy_only: 'soft violet halo',
-  appealing: 'filled with the domain colour',
-  want_to_explore: 'bright white outline',
-  open_under_conditions: 'segmented ring',
-  tried_before: 'small square marker',
-  currently_practice: 'double outline',
-  enjoy_or_would_choose_again: 'small dot marker',
   not_interested: 'muted outline with − sign',
-  unfamiliar: '? sign',
-  unsure: 'dashed ring',
-  prefer_not_to_answer: 'small hollow diamond'
+  unsure: 'dashed ring'
 };
 
 // Combinations to clarify with the user — never auto-resolved (brief: "Contradictory combinations").
@@ -87,5 +83,5 @@ export const STATE_CONFLICTS = [
 
 // Private boundary statuses that may conflict with eager states (checked only inside the private editor).
 export const BOUNDARY_CONFLICTS = {
-  hard_limit: ['want_to_explore', 'appealing', 'curious', 'currently_practice']
+  hard_limit: ['enjoy_or_would_choose_again', 'want_to_explore', 'appealing', 'curious', 'currently_practice']
 };

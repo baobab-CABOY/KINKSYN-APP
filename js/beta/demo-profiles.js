@@ -8,32 +8,32 @@ export const DEMO_KINDS = [
   { id: 'switch', label: 'Switch', blurb: 'Likes both sides, depending on the person.' }
 ];
 
-// Tier per concept: [sub, dom, switch]. L love · Y yes · E want to try · F fantasy · M maybe · N no · U unfamiliar
-// Mostly "yes" and "maybe", only a few "love it" each, so the maps are about half lit and the three demos
-// are easy to tell apart when you switch between them.
+// Tier per concept: [sub, dom, switch]. L love · Y yes · E want to try · M maybe · F fantasy · N no · U not sure
+// Every demo uses every answer, so each view and each filter has something to show, and the three maps
+// look clearly different from each other.
 const TIERS = {
-  ACT_POWER_EXCHANGE: 'YYL', ACT_DOMINANCE: 'NLY', ACT_SUBMISSION: 'LNY', ACT_SERVICE: 'YME', ACT_PROTOCOL_RITUAL: 'MYM',
-  ACT_SENSATION_PLAY: 'YYL', ACT_IMPACT_PLAY: 'EYY', ACT_TEMPERATURE_PLAY: 'EME', ACT_TICKLING: 'MNY',
-  ACT_BONDAGE_RESTRAINT: 'LYE', ACT_POSITIONAL_RESTRAINT: 'YEM', ACT_BLINDFOLD_SENSORY: 'YEY',
-  ACT_ROLEPLAY: 'MEL', ACT_CHARACTER_PERSONA: 'FMY', ACT_UNIFORMS_COSTUME: 'MFE',
-  ACT_FETISH_OBJECTS: 'NMM', ACT_FABRICS_TEXTURES: 'EMM', ACT_FOOTWEAR_CLOTHING: 'NEM',
-  ACT_VOYEURISM_CONSENSUAL: 'MYE', ACT_EXHIBITIONISM_CONSENSUAL: 'ENY', ACT_PERFORMANCE: 'FMF',
-  ACT_ANTICIPATION: 'YYY', ACT_TRUST_VULNERABILITY: 'LMY', ACT_HEADSPACE: 'YEM',
-  ACT_EDGING_PACING: 'MYY', ACT_EROTIC_TOUCH: 'YYY', ACT_INTIMACY_AFTERCARE: 'YMY',
-  ACT_DDLG_AGEPLAY_ADULT: 'FUN', ACT_PET_PLAY_ADULT: 'ENM',
-  ACT_RELATIONSHIP_AGREEMENTS: 'MYM', ACT_ONGOING_DYNAMICS: 'ELM',
-  ACT_EVENTS_COMMUNITY: 'EMY', ACT_EDUCATION_SKILL: 'MYM', ACT_NEGOTIATION: 'YLY', ACT_BOUNDARIES: 'YYY', ACT_AFTERCARE_REPAIR: 'YYM'
+  ACT_POWER_EXCHANGE: 'LYL', ACT_DOMINANCE: 'NLY', ACT_SUBMISSION: 'LNY', ACT_SERVICE: 'YME', ACT_PROTOCOL_RITUAL: 'EYN',
+  ACT_SENSATION_PLAY: 'YYL', ACT_IMPACT_PLAY: 'ELY', ACT_TEMPERATURE_PLAY: 'MEY', ACT_TICKLING: 'NNY',
+  ACT_BONDAGE_RESTRAINT: 'LYE', ACT_POSITIONAL_RESTRAINT: 'YEM', ACT_BLINDFOLD_SENSORY: 'YEL',
+  ACT_ROLEPLAY: 'MFL', ACT_CHARACTER_PERSONA: 'FNY', ACT_UNIFORMS_COSTUME: 'EFM',
+  ACT_FETISH_OBJECTS: 'NMF', ACT_FABRICS_TEXTURES: 'MUE', ACT_FOOTWEAR_CLOTHING: 'NEU',
+  ACT_VOYEURISM_CONSENSUAL: 'UYE', ACT_EXHIBITIONISM_CONSENSUAL: 'FNY', ACT_PERFORMANCE: 'FMF',
+  ACT_ANTICIPATION: 'YYY', ACT_TRUST_VULNERABILITY: 'LMY', ACT_HEADSPACE: 'YFM',
+  ACT_EDGING_PACING: 'EYY', ACT_EROTIC_TOUCH: 'YYL', ACT_INTIMACY_AFTERCARE: 'LYY',
+  ACT_DDLG_AGEPLAY_ADULT: 'NUN', ACT_PET_PLAY_ADULT: 'EFN',
+  ACT_RELATIONSHIP_AGREEMENTS: 'MLN', ACT_ONGOING_DYNAMICS: 'ELF',
+  ACT_EVENTS_COMMUNITY: 'MEY', ACT_EDUCATION_SKILL: 'YEM', ACT_NEGOTIATION: 'YLE', ACT_BOUNDARIES: 'YYY', ACT_AFTERCARE_REPAIR: 'YMM'
 };
 const KIND_INDEX = { sub: 0, dom: 1, switch: 2 };
 
 export const TIER_RECORD = {
-  L: { relationship_states: ['appealing', 'currently_practice', 'enjoy_or_would_choose_again'], time_context: 'current_and_future', experience: 'a_lot', enjoyment: 'enjoyed', conditions: ['trusted_person'] },
-  Y: { relationship_states: ['appealing', 'tried_before'], time_context: 'current', experience: 'some', enjoyment: 'enjoyed', conditions: ['trusted_person', 'talk_first'] },
-  E: { relationship_states: ['curious', 'want_to_explore'], time_context: 'future', experience: 'none', enjoyment: null, conditions: ['start_gently', 'more_knowledge'] },
+  L: { relationship_states: ['enjoy_or_would_choose_again'], time_context: 'current_and_future', experience: 'a_lot', enjoyment: 'enjoyed', conditions: ['trusted_person'] },
+  Y: { relationship_states: ['appealing'], time_context: 'current', experience: 'a_little', enjoyment: 'enjoyed', conditions: ['trusted_person', 'talk_first'] },
+  E: { relationship_states: ['want_to_explore'], time_context: 'future', experience: 'none', enjoyment: null, conditions: ['start_gently', 'more_knowledge'] },
   F: { relationship_states: ['fantasy_only'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] },
-  M: { relationship_states: ['open_under_conditions', 'curious'], time_context: 'future', experience: 'a_little', enjoyment: 'mixed', conditions: ['talk_first', 'right_mood'] },
+  M: { relationship_states: ['curious'], time_context: 'future', experience: 'a_little', enjoyment: 'mixed', conditions: ['depends', 'talk_first'] },
   N: { relationship_states: ['not_interested'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] },
-  U: { relationship_states: ['unfamiliar', 'unsure'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] }
+  U: { relationship_states: ['unsure'], time_context: 'unspecified', experience: 'none', enjoyment: null, conditions: [] }
 };
 export const TIER_INTEREST = { L: 'appealing', Y: 'appealing', E: 'curious', F: 'fantasy_only', M: 'curious', N: 'not_interested', U: 'unfamiliar' };
 const TIER_EXPERIENCE = { L: 'regularly', Y: 'tried', E: 'never', F: 'never', M: 'tried', N: 'never', U: 'never' };
@@ -52,9 +52,9 @@ function directionsFor(cid, kind, tier) {
   if (tier === 'N' || tier === 'U') return [];
   if (WATCH.has(cid)) return kind === 'switch' ? ['observing', 'being_observed'] : ['observing'];
   if (SHOWN.has(cid)) return kind === 'switch' ? ['being_observed', 'observing'] : ['being_observed'];
-  if (TOGETHER.has(cid)) return kind === 'switch' ? ['co_creating', 'flexible_or_depends'] : ['co_creating'];
+  if (TOGETHER.has(cid)) return ['co_creating'];
   if (cid === 'ACT_DOMINANCE' || cid === 'ACT_SUBMISSION') return kind === 'switch' ? ['flexible_or_depends'] : ['doing_or_giving'];
-  if (kind === 'switch') return ['doing_or_giving', 'receiving', 'flexible_or_depends'];
+  if (kind === 'switch') return ['flexible_or_depends'];
   const give = kind === 'dom' ? !SUB_GIVES.has(cid) : SUB_GIVES.has(cid);
   return [give ? 'doing_or_giving' : 'receiving'];
 }
@@ -79,7 +79,7 @@ const SNAPSHOT = {
     SNAP_07: ['Physical sensation', 'Trust and connection', 'Power and control', 'Emotional intensity'] },
   dom: { SNAP_03: ['Dominant', 'Top', 'Rigger', 'Sadist'], SNAP_06: ['doing_or_giving', 'observing'],
     SNAP_07: ['Power and control', 'Ritual or structure', 'Physical sensation', 'Trust and connection'] },
-  switch: { SNAP_03: ['Switch', 'Brat', 'Brat tamer', 'Exhibitionist'], SNAP_06: ['doing_or_giving', 'receiving', 'flexible_or_depends', 'co_creating'],
+  switch: { SNAP_03: ['Switch', 'Brat', 'Brat tamer', 'Exhibitionist'], SNAP_06: ['flexible_or_depends', 'co_creating'],
     SNAP_07: ['Playfulness', 'Physical sensation', 'Power and control', 'Look and materials', 'Community'] }
 };
 
@@ -159,13 +159,12 @@ export function buildDemoProfile(content, kind) {
     };
   }
 
-  // Domain feelings follow the strongest concept tier in that domain.
+  // An area's answer is the middle of its concepts, so one loved kink doesn't make the whole area loved.
   const order = 'LYEMFUN';
   const domainResponses = {};
   for (const d of content.domains) {
     const tiers = content.concepts.filter(c => c.domain_ids.includes(d.id)).map(c => tierOf(c.id));
-    let best = tiers.sort((a, b) => order.indexOf(a) - order.indexOf(b))[0] || 'M';
-    if (best === 'L' && tiers.filter(t => t === 'L').length < 2) best = 'Y'; // one "love it" doesn't make the whole area love
+    const best = tiers.sort((a, b) => order.indexOf(a) - order.indexOf(b))[Math.floor(tiers.length / 2)] || 'M';
     domainResponses[d.id] = { relationship_states: [...TIER_RECORD[best].relationship_states], updated_at: stamp };
   }
 
@@ -176,6 +175,13 @@ export function buildDemoProfile(content, kind) {
     let interest = limits.includes(it.id) ? 'not_interested' : TIER_INTEREST[tier];
     if (it.risk === 'high' && !limits.includes(it.id)) interest = STEP_DOWN[interest] || interest;
     else if (it.risk === 'elevated' && hash(it.id + kind) % 3 === 0) interest = STEP_DOWN[interest] || interest;
+    // Nobody answers a whole group the same way: some acts drop a step, some are a no, a few are unknown.
+    const h = hash(kind + it.id) % 9;
+    if (!limits.includes(it.id) && tier !== 'N') {
+      if (h < 2) interest = STEP_DOWN[interest] || interest;
+      else if (h === 2 && tier !== 'L') interest = 'not_interested';
+      else if (h === 3 && 'EMF'.includes(tier)) interest = 'unfamiliar';
+    }
     const yes = interest === 'appealing' || interest === 'curious' || interest === 'fantasy_only';
     let experience = TIER_EXPERIENCE[tier];
     if (interest !== 'appealing' && experience === 'regularly') experience = 'tried';

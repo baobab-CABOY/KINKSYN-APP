@@ -106,7 +106,7 @@ export async function loadBetaContent() {
 // Options for a question as [{ value, label }]. `source` questions use stable ids; inline options use their text.
 export function questionOptions(content, q) {
   if (q.source === 'domains') return content.domains.map(d => ({ value: d.id, label: d.label }));
-  if (q.source === 'direction_options') return content.direction_options.map(o => ({ value: o.id, label: o.label }));
+  if (q.source === 'direction_options') return content.direction_options.map(o => ({ value: o.id, label: o.label, ...(o.retired ? { retired: true } : {}) }));
   if (q.source === 'relationship_state_options') return content.relationship_state_options.map(o => ({ value: o.id, label: o.label }));
   return (q.options || []).map(o => ({ value: o, label: o }));
 }

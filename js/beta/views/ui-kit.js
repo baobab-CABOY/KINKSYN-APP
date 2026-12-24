@@ -1,5 +1,6 @@
 // Small HTML helpers shared by beta views. All text passes through escapeHtml.
 import { escapeHtml } from '../../core/utils.js';
+import { MAIN_ANSWERS, ANSWER_LOOK } from '../answers.js';
 
 export const esc = escapeHtml;
 
@@ -40,3 +41,12 @@ export function button(label, onclick, variant = 'ghost', extra = '', focusKey =
 }
 
 export const card = (inner, extra = '') => `<div class="glass-panel rounded-2xl border border-white/10 p-4 sm:p-5 ${extra}">${inner}</div>`;
+
+// The seven main answers as one-choice buttons (sign + colour + word). `call(id)` returns the onclick string.
+export function answerChips(content, current, call, name = '') {
+  return `<div class="flex flex-wrap gap-1.5" role="group" aria-label="${esc(name ? `Your answer: ${name}` : 'Your answer')}">${MAIN_ANSWERS.map(id => {
+    const on = current === id, look = ANSWER_LOOK[id], onclick = call(id);
+    return `<button type="button" onclick="${onclick}" ${focusKeyAttr(onclick)} aria-pressed="${on}" class="answer-chip" style="--c:${look.color}">
+      <span aria-hidden="true" class="answer-sign">${look.sign}</span>${esc(content.stateById[id].label)}</button>`;
+  }).join('')}</div>`;
+}

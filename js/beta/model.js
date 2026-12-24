@@ -3,6 +3,8 @@
 // cannot reach node data, tooltips or the list view. Notes are also excluded (spec: user-note never a node).
 
 import { DOMAIN_COLORS } from './field-options.js';
+import { warmthOf } from './intensity.js';
+import { CHECKLIST_OF } from './answers.js';
 
 export function buildBetaGraphModel(content, beta) {
   const responses = beta?.responses || {};
@@ -56,7 +58,7 @@ export function buildBetaGraphModel(content, beta) {
 // Which nodes to show. Never mutates the model or the answers.
 // filters: { domains:Set|null, states:Set|null (may include 'unanswered'), showUnanswered:bool, collapsed:Set, search:string }
 export function visibleNodeIds(model, filters = {}) {
-  const { domains = null, states = null, showUnanswered = true, collapsed = new Set() } = filters;
+  const { domains = null, states = null, showUnanswered = true, collapsed = new Set(), minWarmth = 0 } = filters;
   const ids = new Set();
   model.nodes.forEach(n => {
     if (n.type === 'domain') {
@@ -65,6 +67,7 @@ export function visibleNodeIds(model, filters = {}) {
     }
     if (domains && !n.domain_ids.some(d => domains.has(d))) return;
     if (n.domain_ids.every(d => collapsed.has(d))) return;
+    if (minWarmth && warmthOf(n.relationship_states) < minWarmth) return; // the "Show" slider, same on every view
     if (n.answer_status === 'unanswered') {
       if (!showUnanswered) return;
       if (states && !states.has('unanswered')) return;
@@ -72,6 +75,15 @@ export function visibleNodeIds(model, filters = {}) {
     ids.add(n.id);
   });
   return ids;
+}
+
+// The same filter for checklist acts (wheel ring, radar and grid from the checklist). The checklist has no
+// "Love it" or "Want to try", so the slider reads its Yes as the top step and its Maybe as "any interest".
+export function actPasses(rec, { states = null, showUnanswered = true, minWarmth = 0 } = {}) {
+  const interest = rec?.interest || null;
+  if (minWarmth && warmthOf(interest ? [interest] : []) < Math.min(minWarmth, 3)) return false;
+  if (!interest) return showUnanswered && (!states || states.has('unanswered'));
+  return !states || [...states].some(s => CHECKLIST_OF[s] === interest);
 }
 
 export function searchMatches(model, query) {

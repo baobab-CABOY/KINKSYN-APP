@@ -9,7 +9,7 @@ export const TOOLKIT_VERSION = '1.0.0';
 
 // The scene cycle: every tool and existing beta page sits in one phase. Order matters (UI + "next step").
 export const PHASES = [
-  { id: 'learn', label: 'Learn & know yourself', blurb: 'What you like, what it involves, what it takes to do well.', pages: [['snapshot', 'Snapshot'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['library', 'Library']] },
+  { id: 'learn', label: 'Learn & know yourself', blurb: 'What you like, what it involves, what it takes to do well.', pages: [['snapshot', 'Short questionnaire'], ['checklist', 'Checklist'], ['archetypes', 'Archetypes'], ['library', 'Library']] },
   { id: 'meet', label: 'Meet & vet', blurb: 'Meeting someone new without skipping the safety habits.', pages: [] },
   { id: 'talk', label: 'Talk & agree', blurb: 'Negotiation, signals, bodies and boundaries — before anyone is in role.', pages: [['negotiate', 'Negotiate']] },
   { id: 'prepare', label: 'Prepare', blurb: 'Plan the scene, check you are ready, pack the kit.', pages: [] },

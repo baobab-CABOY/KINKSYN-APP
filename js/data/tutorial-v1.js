@@ -18,18 +18,18 @@ export const TUTORIAL = [
       'Exports are files you control; share links are readable by anyone who has them.'
     ],
     try: [['Your data', "app.betaGo('data')"], ['Set a passphrase', 'app.openVaultModal()']] },
-  { id: 'T_SNAPSHOT', title: 'Snapshot: a five-minute first pass', minutes: 2,
+  { id: 'T_SNAPSHOT', title: 'Short questionnaire: a five-minute first pass', minutes: 2,
     body: [
       'Nine short questions: why you are here, which areas you want on your map, and how you relate to them.',
       'The last question picks where you go next — your map, the vocabulary, the toolkit for talking, or the community article.'
     ],
-    try: [['Open Snapshot', "app.betaGo('snapshot')"]] },
-  { id: 'T_DEEP', title: 'Deep Map: concept by concept', minutes: 2,
+    try: [['Open the short questionnaire', "app.betaGo('snapshot')"]] },
+  { id: 'T_DEEP', title: 'Longer questionnaire: kink by kink', minutes: 2,
     body: [
       'Optional modules in any order. For each of the 36 concepts you can pick several words (curious, fantasy only, want to try, love it…), which side you like, when, experience and conditions.',
       '"Unanswered" is not "not for me". Module H is a private notebook for boundaries.'
     ],
-    try: [['Open Deep Map', "app.betaGo('deep')"]] },
+    try: [['Open the longer questionnaire', "app.betaGo('deep')"]] },
   { id: 'T_CHECKLIST', title: 'Checklist: 122 specific acts', minutes: 3,
     body: [
       'The classic yes / maybe / fantasy / no list, with giving, receiving, watching and being watched, and your experience.',

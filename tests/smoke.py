@@ -39,7 +39,7 @@ def main():
         page.add_init_script("""localStorage.getItem('ks_device_prefs') || localStorage.setItem('ks_device_prefs', JSON.stringify({ adultAt: 1, backupLaterAt: Date.now() }))""")
         page.goto(url)
         page.wait_for_function("window.app && app.view === 'landing'")
-        ok("landing renders", page.locator("text=Quick Pulse").count() > 0)
+        ok("landing renders", page.locator("text=Short questionnaire").count() == 1 and page.locator("text=Longer questionnaire").count() == 1 and page.locator("text=Classic").count() == 0)
 
         # Quick quiz: answer all 10 and finish
         page.evaluate("app.startQuiz('quick')")

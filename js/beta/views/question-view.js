@@ -1,5 +1,6 @@
 // Snapshot steps, Deep Map hub/modules, generic question renderer, private notebook gate.
-import { esc, chip, card, button, sectionTitle } from './ui-kit.js';
+import { esc, chip, card, button, sectionTitle, answerChips } from './ui-kit.js';
+import { needsChoice } from '../answers.js';
 import { questionOptions } from '../content.js';
 
 const PRIVATE_MODULES = new Set(['DEEP_H']);
@@ -18,7 +19,7 @@ export const betaQuestionView = {
   betaAnswerSummary(q) {
     const c = this.betaContent;
     if (q.type === 'per_selected_domain_states') {
-      const rows = Object.entries(this.beta.domainResponses)
+      const rows = Object.entries(this.beta.domainResponses).filter(([, r]) => r.relationship_states?.length)
         .map(([d, r]) => `${c.domainById[d]?.label || d}: ${r.relationship_states.map(s => c.stateById[s]?.label || s).join(', ')}`);
       return rows.length ? rows : null;
     }
@@ -39,7 +40,7 @@ export const betaQuestionView = {
     let body = '';
     if (q.type === 'multi_select') {
       const otherPicked = (a.values || []).some(v => /other|own words|write below/i.test(v));
-      body = `<div class="flex flex-wrap gap-2">${opts.map((o, i) => chip(o.label, (a.values || []).includes(o.value), `app.betaToggleOption('${q.id}', ${i})`)).join('')}</div>
+      body = `<div class="flex flex-wrap gap-2">${opts.map((o, i) => (o.retired && !(a.values || []).includes(o.value) ? '' : chip(o.label, (a.values || []).includes(o.value), `app.betaToggleOption('${q.id}', ${i})`))).join('')}</div>
         ${q.allow_text && (otherPicked || a.text) ? textBox(q.id, a.text, 'Your own words (saved when you leave the box)') : ''}
         <p class="text-[11px] text-zinc-500">Choose any that fit, or none.</p>`;
     } else if (q.type === 'single_select') {
@@ -58,9 +59,10 @@ export const betaQuestionView = {
         return `<div class="p-3 rounded-xl bg-black/40 border border-white/[0.08] space-y-2">
           <div class="text-sm font-medium text-white">${esc(d?.label || dId)}</div>
           <div class="text-[11px] text-zinc-500">${esc(d?.description || '')}</div>
-          <div class="flex flex-wrap gap-1.5">${c.relationship_state_options.map(s => chip(s.label, cur.includes(s.id), `app.betaToggleDomainState('${dId}', '${s.id}')`)).join('')}</div>
+          ${needsChoice(this.beta.domainResponses[dId]) ? this.renderEarlierAnswers(this.beta.domainResponses[dId]) : ''}
+          ${answerChips(c, cur[0], s => `app.betaToggleDomainState('${dId}', '${s}')`, d?.label)}
         </div>`;
-      }).join('') + '<p class="text-[11px] text-zinc-500">Several can be true at once (for example “Curious” and “Fantasy only”). None of these is better or worse.</p>'
+      }).join('') + '<p class="text-[11px] text-zinc-500">None of these is better or worse. Tap again to clear.</p>'
         : `<p class="text-sm text-zinc-400">No areas picked in the previous step. Go back to pick some, or skip.</p>`;
     } else if (q.type === 'review') {
       body = this.renderBetaReview();
@@ -72,6 +74,12 @@ export const betaQuestionView = {
       ${body}
       ${answered && q.type !== 'per_selected_domain_states' ? `<button type="button" onclick="app.betaClearAnswer('${q.id}')" class="text-[11px] font-mono text-zinc-500 hover:text-rose-300 underline">Clear this answer</button>` : ''}
     </section>`;
+  },
+
+  // Shown only when someone's older answers disagreed: we ask, we never pick for them.
+  renderEarlierAnswers(rec) {
+    const words = rec.earlier_states.map(s => `“${esc(this.betaContent.stateById[s]?.label || s)}”`).join(', ');
+    return `<p role="status" data-needs-choice class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.08] text-xs text-amber-100">Before, you picked ${words}. Which one fits best today?</p>`;
   },
 
   renderBetaReview() {
@@ -122,12 +130,12 @@ export const betaQuestionView = {
     if (!m) {
       const snapDomains = (this.beta.snapshot.answers.SNAP_04?.values || []).map(id => this.betaContent.domainById[id]?.label).filter(Boolean);
       return `
-        ${sectionTitle(`${deep.title} · ~${deep.estimated_minutes} min`, 'Pick any module, in any order', 'Your Snapshot answers stay as they are; the Deep Map adds detail on top.')}
-        ${snapDomains.length ? card(`<div class="text-xs text-zinc-400">From your Snapshot — areas on your map: <span class="text-zinc-200">${snapDomains.map(esc).join(' · ')}</span></div>`) : ''}
+        ${sectionTitle(`${deep.title} · ~${deep.estimated_minutes} min`, 'Pick any part, in any order', 'It adds detail to your short questionnaire. Stop whenever you like.')}
+        ${snapDomains.length ? card(`<div class="text-xs text-zinc-400">Areas on your map: <span class="text-zinc-200">${snapDomains.map(esc).join(' · ')}</span></div>`) : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${mods.map((x, i) => `
           <button type="button" onclick="app.betaGo('deep', '${x.id}')" class="text-left glass-panel rounded-2xl border ${PRIVATE_MODULES.has(x.id) ? 'border-rose-500/30' : 'border-white/10'} p-4 hover:bg-white/[0.04] transition min-h-[72px]">
             <div class="flex items-start justify-between gap-2">
-              <span class="text-sm font-medium text-white">${String.fromCharCode(65 + i)}. ${esc(x.title)}</span>
+              <span class="text-sm font-medium text-white">${i + 1}. ${esc(x.title)}</span>
               ${PRIVATE_MODULES.has(x.id) ? '<span class="font-mono text-[10px] text-rose-300 shrink-0">private</span>' : ''}
             </div>
             <div class="font-mono text-[11px] text-zinc-500 mt-1">${PRIVATE_MODULES.has(x.id) ? 'Only visible here · never on the map' : this.betaModuleProgress(x)}</div>
@@ -137,18 +145,18 @@ export const betaQuestionView = {
     let inner;
     if (m.id === 'DEEP_B') inner = this.renderBetaConceptInventory(m);
     else if (PRIVATE_MODULES.has(m.id) && !this.betaNotebookOpen) inner = this.renderBetaNotebookGate(m);
-    else inner = `${m.id === 'DEEP_D' ? this.renderBetaSnapContext('SNAP_06', 'From your Snapshot — ways of participating') : ''}
-      ${m.id === 'DEEP_E' ? this.renderBetaSnapContext('SNAP_07', 'From your Snapshot — what makes it meaningful') : ''}
+    else inner = `${m.id === 'DEEP_D' ? this.renderBetaSnapContext('SNAP_06', 'You said earlier') : ''}
+      ${m.id === 'DEEP_E' ? this.renderBetaSnapContext('SNAP_07', 'You said earlier') : ''}
       ${(m.questions || []).map(q => card(this.renderBetaQuestion(q))).join('')}
       ${PRIVATE_MODULES.has(m.id) ? '<p class="text-[11px] text-rose-300/80">Stored separately from your other answers. Never shown on the map, in share links, Dyad or the PNG, and left out of exports unless you choose to include it.</p>' : ''}`;
     return `
-      ${sectionTitle(`Deep Map · module ${String.fromCharCode(65 + idx)} of ${mods.length}`, m.title, m.description || '')}
+      ${sectionTitle(`Longer questionnaire · part ${idx + 1} of ${mods.length}`, m.title, m.description || '')}
       ${inner}
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        ${button('← All modules', "app.betaGo('deep')")}
+        ${button('← All parts', "app.betaGo('deep')")}
         <div class="flex gap-2">
           ${idx > 0 ? button('Previous', `app.betaGo('deep', '${mods[idx - 1].id}')`) : ''}
-          ${idx < mods.length - 1 ? button('Next module →', `app.betaGo('deep', '${mods[idx + 1].id}')`, 'primary') : button('See my map', "app.betaGo('map')", 'primary')}
+          ${idx < mods.length - 1 ? button('Next part →', `app.betaGo('deep', '${mods[idx + 1].id}')`, 'primary') : button('See my map', "app.betaGo('map')", 'primary')}
         </div>
       </div>`;
   },
@@ -191,8 +199,8 @@ export const betaQuestionView = {
         <div class="px-4 pb-4 space-y-2">
           <div class="text-[11px] text-zinc-500">${esc(d.description)}</div>
           <div class="p-2.5 rounded-xl bg-black/30 border border-white/[0.06] space-y-1.5">
-            <div class="text-[11px] text-zinc-400">This area overall${dStates.length ? ' (from your Snapshot — you can add to it)' : ''}:</div>
-            <div class="flex flex-wrap gap-1.5">${c.relationship_state_options.map(s => chip(s.label, dStates.includes(s.id), `app.betaToggleDomainState('${d.id}', '${s.id}')`)).join('')}</div>
+            <div class="text-[11px] text-zinc-400">This area overall</div>
+            ${answerChips(c, dStates[0], s => `app.betaToggleDomainState('${d.id}', '${s}')`, d.label)}
           </div>
           ${concepts.map(k => this.renderBetaConceptRow(k)).join('')}
         </div>
@@ -209,7 +217,7 @@ export const betaQuestionView = {
       <button type="button" onclick="app.betaExpandConcept('${k.id}')" aria-expanded="${open}" class="w-full text-left p-3 flex items-start justify-between gap-3 min-h-[52px]">
         <span class="min-w-0"><span class="block text-sm text-zinc-100">${esc(k.label)}</span>
           ${others.length ? `<span class="block text-[10px] text-zinc-500">also: ${others.map(esc).join(', ')}</span>` : ''}
-          <span class="block text-[11px] mt-0.5 ${r ? 'text-purple-200' : 'text-zinc-600'}">${r ? r.relationship_states.map(s => esc(c.stateById[s]?.label || s)).join(' · ') || 'details only' : 'Not answered'}</span></span>
+          <span class="block text-[11px] mt-0.5 ${r ? 'text-purple-200' : 'text-zinc-600'}">${r ? r.relationship_states.map(s => esc(c.stateById[s]?.label || s)).join(' · ') || (needsChoice(r) ? 'Pick one answer' : 'details only') : 'Not answered'}</span></span>
         <span class="font-mono text-[11px] text-zinc-400 shrink-0">${open ? 'Close' : r ? 'Edit' : 'Answer'}</span>
       </button>
       ${open ? `<div class="px-3 pb-3">${this.renderBetaConceptEditor(k.id)}</div>` : ''}

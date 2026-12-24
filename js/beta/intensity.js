@@ -15,8 +15,8 @@ export const WARMTH_STATES = {
 export const WARMTH_STEPS = [
   { id: 0, label: 'Everything' },
   { id: 1, label: 'Any interest' },
-  { id: 2, label: 'Want to try and up' },
-  { id: 3, label: 'Clear yes' },
+  { id: 2, label: 'Want to try +' },
+  { id: 3, label: 'Yes and love' },
   { id: 4, label: 'Love it only' }
 ];
 export const MAX_WARMTH = WARMTH_STEPS.length - 1;

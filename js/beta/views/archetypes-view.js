@@ -74,7 +74,7 @@ export const betaArchetypesView = {
       class="flex items-center gap-3 w-full text-left min-h-[44px] p-2 rounded-xl border ${on ? 'border-teal-400/60 bg-teal-500/10' : 'border-white/10 bg-black/40'}">
       <span aria-hidden="true" class="inline-flex w-10 h-6 rounded-full p-0.5 shrink-0 ${on ? 'bg-teal-500 justify-end' : 'bg-zinc-700 justify-start'}"><span class="w-5 h-5 rounded-full bg-white"></span></span>
       <span class="text-sm text-zinc-100">Suggest archetypes from my answers</span></button>`;
-    let body = '<p class="text-xs text-zinc-400">Off. When on, the app compares your Deep Map and checklist answers with simple, written rules and shows the exact answers behind each suggestion. Private boundaries and hard limits are never read.</p>';
+    let body = '<p class="text-xs text-zinc-400">Off. When on, the app compares your questionnaire and checklist answers with simple, written rules and shows the exact answers behind each suggestion. Private boundaries and hard limits are never read.</p>';
     if (on) {
       const sugg = suggestArchetypes(c, c.archetypes, this.beta);
       body = sugg.length ? `<ul class="space-y-2">${sugg.map(s => {

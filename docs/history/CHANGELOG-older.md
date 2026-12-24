@@ -2,6 +2,11 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.5-beta — 2026-12-23 (Front door + new name)
+- One **18+ screen** for the whole app, shared links included; Help, Privacy and Terms stay open. It replaces the beta-only gate.
+- The app is now **Kinky Synapses** everywhere (saved data and old exports keep working).
+- Draft `privacy.html` and `terms.html` (waiting for a lawyer). Charter: prices for things that don't exist removed.
+
 ## 0.9.4-beta — 2026-12-23 (Never lose your map)
 - **Backup file** of everything, locked with a passphrase; bring it back here or on another device. Home reminds you (30 days, "Later" = 14).
   Plain warning on iPhone, "add to home screen" (icon named "Synapses"), and the browser is asked not to clear the data.

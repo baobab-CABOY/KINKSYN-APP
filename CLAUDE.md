@@ -60,7 +60,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
   views, share links, URLs, PNG, Dyad, archetypes or default exports. `buildBetaGraphModel` takes no private arg.
 - `escapeHtml()` / `esc()` on all user text. No scores, %, percentiles, diagnosis or single computed type.
   Graph "warmth" (`intensity.js`) is view-only emphasis from the picked words: slider shows words, never numbers; never stored.
-- Beta states are multi-select, non-ordinal (except the owner-approved graph warmth order in `intensity.js`); unanswered ≠ "Not for me". Conflicts are shown, not auto-resolved.
+- One main answer per kink (7, `js/beta/answers.js`); experience is separate. Old clashing answers: ask, never pick. Only order = `intensity.js` warmth. Unanswered ≠ "Not for me".
 - Honest storage wording: plaintext unless a passphrase is set; share links are readable base64, and hard limits go in only after an explicit yes each time. Private writes ask
   to encrypt first (`PRIVATE_WRITE_PROMPT` on; skipped in demos/examples; flow tests set `privatePromptEnabled=false`).
 - Never break saved vaults (schema v2, migrate in `normalize*`) or share links. Demos are never saved.

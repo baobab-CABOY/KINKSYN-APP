@@ -29,7 +29,7 @@ export const JOURNEYS = [
     },
     story: [
       { title: 'Reads before doing', text: 'Maya starts with the library: "Your first 90 days" and "Kink or abuse?".', go: { article: 'LIB_NEWCOMER' } },
-      { title: 'Snapshot + checklist, privately', text: 'Lots of Maybes and a few "don\'t know what it is". Breath play goes in her private hard-limit column.', go: { route: 'checklist' } },
+      { title: 'Short questionnaire + checklist, privately', text: 'Lots of Maybes and a few "don\'t know what it is". Breath play goes in her private hard-limit column.', go: { route: 'checklist' } },
       { title: 'Finds a word', text: 'She picks Explorer as "This is me" and keeps Submissive as a Maybe.', go: { route: 'archetypes' } },
       { title: 'Notices a pattern', text: 'Who-is-it-for: being told what to wear is for her — she wants to feel chosen.', go: { tool: 'TL_WHOFOR' } },
       { title: 'Spots two red flags', text: 'Rook pushes to meet at his place and dislikes her safe call. She writes it down.', go: { tool: 'TL_VETTING' } },

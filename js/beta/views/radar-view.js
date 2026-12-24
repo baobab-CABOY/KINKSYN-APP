@@ -49,16 +49,18 @@ export const betaRadarView = {
     const domains = m.domains ? new Set(m.domains) : null;
     const q = (m.search || '').trim().toLowerCase();
     const entries = this.betaRadarEntries(source);
-    const areas = c.domains.filter(d => (!domains || domains.has(d.id)) && entries.some(e => e.d.id === d.id));
+    const { visible } = this.betaMapModel();
+    const passes = e => (fromChecklist ? this.betaActVisible(e.id) : visible.has(e.id));
+    const areas = c.domains.filter(d => (!domains || domains.has(d.id)) && entries.some(e => e.d.id === d.id && (!this.betaFiltered() || (passes(e) && e.v !== null))));
     const areaMode = radarAreaMode(m.radarArea, window.innerWidth) && areas.length > 0;
     let area = null;
-    if (areaMode) area = areas.find(d => d.id === m.radarArea) || areas.find(d => entries.some(e => e.d.id === d.id && e.v !== null)) || areas[0];
-    const items = entries.filter(e => (!domains || domains.has(e.d.id)) && (!area || e.d.id === area.id)
+    if (areaMode) area = areas.find(d => d.id === m.radarArea) || areas.find(d => entries.some(e => e.d.id === d.id && e.v !== null && passes(e))) || areas[0];
+    const items = entries.filter(e => passes(e) && (!domains || domains.has(e.d.id)) && (!area || e.d.id === area.id)
       && (!q || e.label.toLowerCase().includes(q)) && (showAll || e.v !== null));
     const ai = area ? areas.indexOf(area) : -1;
     const sourceSwitch = `<div class="flex items-center justify-center" role="group" aria-label="Radargram source">
         <div class="flex rounded-xl border border-white/10 overflow-hidden">
-          ${[['answers', 'From my answers (36 concepts)'], ['checklist', 'From the checklist (122 acts)']].map(([id, l]) => `<button type="button" id="betaRadarSrc-${id}" onclick="app.betaMap.radarSource='${id}'; app.renderBeta()" aria-pressed="${source === id}"
+          ${[['answers', 'Kinks'], ['checklist', 'Acts (checklist)']].map(([id, l]) => `<button type="button" id="betaRadarSrc-${id}" onclick="app.betaMap.radarSource='${id}'; app.renderBeta()" aria-pressed="${source === id}"
             class="min-h-[40px] px-3 text-xs font-mono ${source === id ? 'bg-purple-500/30 text-white' : 'bg-black/40 text-zinc-400'}">${l}</button>`).join('')}
         </div></div>`;
     const areaNav = areaMode ? `<div class="flex items-center justify-center gap-2" role="group" aria-label="Radargram area">
@@ -71,10 +73,9 @@ export const betaRadarView = {
       <label class="flex items-center gap-1.5"><input id="betaRadarSplit" type="checkbox" class="w-4 h-4 accent-purple-500" ${split ? 'checked' : ''} onchange="app.betaMap.radarSplit=this.checked; app.renderBeta()"/>Split giving / receiving</label>
       <button type="button" id="betaRadarAreasToggle" onclick="app.betaRadarArea('${areaMode ? '__all' : (areas[0]?.id || '__all')}')" aria-pressed="${!areaMode}"
         class="min-h-[36px] px-3 rounded-lg border border-white/15 bg-black/40 font-mono text-zinc-200">${areaMode ? 'All areas' : 'One area at a time'}</button>
-      ${this.renderBetaExportButton('radar')}
-      <span class="text-zinc-500">Filters → Areas also focuses it</span></div>`;
+      ${this.renderBetaExportButton('radar')}</div>`;
     if (!items.length) {
-      return `<div class="p-6 text-center space-y-3">${this.renderBetaExportPanel('radar')}${sourceSwitch}${areaNav}<p class="text-sm text-zinc-400">${area ? `No answered ${fromChecklist ? 'checklist items' : 'concepts'} in this area yet.` : fromChecklist ? 'This radargram draws one spoke per checklist item you answer.' : 'This radargram draws one spoke per concept you answer in the Snapshot or Deep Map.'}</p>
+      return `<div class="p-6 text-center space-y-3">${this.renderBetaExportPanel('radar')}${sourceSwitch}${areaNav}<p class="text-sm text-zinc-400">${this.betaFiltered() ? 'Nothing matches these filters.' : area ? `No answered ${fromChecklist ? 'checklist items' : 'concepts'} in this area yet.` : fromChecklist ? 'This radargram draws one spoke per checklist item you answer.' : 'This radargram draws one spoke per concept you answer.'}</p>
         ${fromChecklist ? `<button type="button" onclick="app.betaGo('checklist')" class="min-h-[42px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Open the checklist</button>`
           : `<button type="button" onclick="app.betaGo('deep','DEEP_B')" class="min-h-[42px] px-4 rounded-xl border border-purple-500 bg-purple-600 text-white text-sm">Answer concepts</button>`}${controls}</div>`;
     }
@@ -150,7 +151,7 @@ export const betaRadarView = {
       ${areaMode ? '' : `<div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-300">${legend}</div>`}
       <p class="text-[11px] text-zinc-500 text-center max-w-2xl mx-auto">${fromChecklist
         ? 'One spoke per checklist item, in checklist order. Yes reaches the outer ring, Maybe and Fantasy only (striped violet) the middle, No points inward (hatched), Don\'t know shows as a small diamond.'
-        : 'One spoke per concept, from your Snapshot and Deep Map answers. Into it / do it / love it reaches the outer ring; want to try, curious or maybe the middle; fantasy only is striped violet; not for me points inward; not sure or skipped is a small diamond.'} Nothing is added up or scored, and hard limits never appear.</p>
+        : 'One spoke per concept, from your questionnaire. Love it and Yes reach the outer ring; Want to try and Maybe the middle; fantasy only is striped violet; not for me points inward; not sure or skipped is a small diamond.'} Nothing is added up or scored, and hard limits never appear.</p>
     </div>`;
   },
 

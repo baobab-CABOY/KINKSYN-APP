@@ -131,3 +131,32 @@ html, body {
 .ks-hidden body>*:not(#hideCover),.ks-curtain body>*{display:none!important}
 .ks-hidden #hideCover{display:block}
 @media (max-width:430px){#headerControls{gap:.25rem}#headerControls button{padding-left:.5rem;padding-right:.5rem}header>div{gap:.375rem!important}.help-btn,.hide-btn{padding:0 .625rem}}
+
+/* One main answer: sign + word, tinted with the answer's own colour */
+.answer-chip { display: inline-flex; align-items: center; gap: .4rem; min-height: 42px; padding: .45rem .8rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(0,0,0,.4); color: #e4e4e7; font-size: .8125rem; transition: background .15s, border-color .15s; }
+.answer-chip .answer-sign { color: var(--c); font-weight: 700; }
+.answer-chip:hover { border-color: var(--c); }
+.answer-chip:focus-visible, .answer-tile:focus-visible, .view-tab:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+.answer-chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #0b0b10; font-weight: 600; }
+.answer-chip[aria-pressed="true"] .answer-sign { color: #0b0b10; }
+
+/* Grid view: one tile per kink, coloured by the answer */
+.answer-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: .4rem; }
+.answer-chip-s { min-height: 38px; padding: .3rem .65rem; font-size: .75rem; }
+.answer-tile { display: flex; flex-direction: column; justify-content: flex-start; min-height: 64px; padding: .5rem .55rem .5rem .7rem; border-radius: .75rem; text-align: left; font-size: .75rem; line-height: 1.25; color: #f4f4f5; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 20%, #0b0b10); overflow-wrap: anywhere; }
+.answer-tile .answer-sign { display: block; color: var(--c); font-weight: 700; font-size: .875rem; }
+.answer-tile[data-a="enjoy_or_would_choose_again"] { background: color-mix(in srgb, var(--c) 42%, #0b0b10); }
+.answer-tile[data-a="not_interested"] { background: #111116; color: #a1a1aa; }
+.answer-tile[data-a=""] { background: transparent; border-style: dashed; border-color: rgba(255,255,255,.16); color: #a1a1aa; }
+.answer-tile[data-selected="1"] { outline: 2px solid #fff; }
+
+/* View picker: every view reachable without scrolling sideways */
+.view-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+@media (min-width: 768px) { .view-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.view-tab { min-height: 44px; border-radius: .75rem; border: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.4); color: #d4d4d8; font-size: .8125rem; }
+.view-tab[aria-pressed="true"] { background: rgba(168,85,247,.32); border-color: rgba(216,180,254,.7); color: #fff; font-weight: 600; }
+
+/* Landing: the two ways to start */
+.start-card { display: block; width: 100%; padding: 1.1rem 1.2rem; border-radius: 1rem; text-align: left; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 12%, #0b0b10); transition: background .15s, border-color .15s; }
+.start-card:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, #0b0b10); }
+.start-card:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }

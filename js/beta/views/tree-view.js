@@ -5,7 +5,6 @@ import { esc } from './ui-kit.js';
 import { TREE, computeTreeLayout, litRoots, leafWarmth } from '../tree.js';
 import { ROOTS, rootsForConcept } from '../../data/roots-v1.js';
 import { DOMAIN_COLORS } from '../field-options.js';
-import { WARMTH_STEPS, MAX_WARMTH } from '../intensity.js';
 
 const LEAF_OP = [0, 0.35, 0.55, 0.8, 1];
 const key = (id) => `onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();app.betaTreeSelect('${id}')}"`;
@@ -21,7 +20,7 @@ export const betaTreeView = {
     const L = this.betaTreeLayout();
     const sel = this.betaMap.treeSel || null;
     const lit = litRoots(sel, c);
-    const min = this.betaMap.minWarmth || 0;
+    const { visible } = this.betaMapModel();
     const selDom = sel && c.domainById[sel] ? sel : sel && c.conceptById[sel] ? c.conceptById[sel].domain_ids[0] : null;
     const { cx, trunkTop, groundY } = TREE;
     const branchPaths = L.branches.map(b => {
@@ -32,7 +31,7 @@ export const betaTreeView = {
     const twigs = L.leaves.map(l => { const b = L.byDom[l.domain]; return `<line x1="${b.x.toFixed(1)}" y1="${b.y.toFixed(1)}" x2="${l.x.toFixed(1)}" y2="${l.y.toFixed(1)}" stroke="#6b4f3a" stroke-opacity="0.55" stroke-width="2.5"/>`; }).join('');
     const leaves = L.leaves.map(l => {
       const w = leafWarmth(this.beta, l.id);
-      const dim = w < min;
+      const dim = !visible.has(l.id);
       const col = DOMAIN_COLORS[l.domain] || '#a78bfa';
       const isSel = sel === l.id;
       const showLabel = isSel || sel === l.domain;
@@ -58,14 +57,8 @@ export const betaTreeView = {
         <rect x="${(r.x - wpx / 2).toFixed(1)}" y="${(r.y - 14).toFixed(1)}" width="${wpx.toFixed(1)}" height="28" rx="14" fill="${on ? 'rgba(251,191,36,0.22)' : 'rgba(255,255,255,0.05)'}" stroke="${on ? '#fbbf24' : 'rgba(255,255,255,0.2)'}"/>
         <text x="${r.x.toFixed(1)}" y="${(r.y + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="${on ? '#fef3c7' : '#a8a29e'}">${esc(label)}</text></g>`;
     }).join('');
-    const v = min;
     return `<div id="betaTree" class="space-y-0">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 border-b border-white/10 bg-black/40">
-        <label class="flex items-center gap-2 flex-1 min-w-[220px]"><span class="text-[11px] font-mono text-zinc-400 shrink-0">Highlight</span>
-          <input id="betaTreeWarmth" type="range" min="0" max="${MAX_WARMTH}" step="1" value="${v}" aria-valuetext="${esc(WARMTH_STEPS[v].label)}" onchange="app.betaTreeWarmth(this.value)" class="beta-range flex-1 min-w-[110px]" />
-          <span class="text-[11px] text-purple-100 shrink-0 w-[118px]">${esc(WARMTH_STEPS[v].label)}</span></label>
-        <p class="basis-full text-[10px] text-zinc-500">Leaves fill with your own words; tap a leaf or branch to light the "why" roots it often grows from. Roots never change with your answers — tap one to read about it.</p>
-      </div>
+      <p class="px-3 py-2 text-[11px] text-zinc-400 border-b border-white/10">Tap a leaf or a branch to light the roots it often grows from.</p>
       <svg id="betaTreeSvg" viewBox="0 0 ${TREE.w} ${TREE.h}" class="w-full h-auto block" role="group" aria-label="Tree view of your map">
         <rect x="0" y="${groundY}" width="${TREE.w}" height="${TREE.h - groundY}" fill="rgba(120,85,60,0.08)"/>
         <line x1="0" y1="${groundY}" x2="${TREE.w}" y2="${groundY}" stroke="#78553c" stroke-opacity="0.6" stroke-width="2"/>
@@ -105,10 +98,6 @@ export const betaTreeView = {
 
   betaTreeSelect(id) {
     this.betaMap.treeSel = this.betaMap.treeSel === id ? null : id;
-    this.renderBeta();
-  },
-  betaTreeWarmth(v) {
-    this.betaMap.minWarmth = Math.max(0, Math.min(MAX_WARMTH, Number(v) || 0));
     this.renderBeta();
   }
 };

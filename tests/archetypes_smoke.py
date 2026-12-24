@@ -57,7 +57,7 @@ def main():
         page.evaluate("app.openBeta('archetypes')"); page.wait_for_function("app.view === 'beta'")
         pass
         ok("Archetypes route opens after the gate", page.evaluate("app.betaRoute") == "archetypes")
-        ok("nav has an Archetypes tab", page.get_by_role("navigation", name="Beta sections").get_by_role("button", name="Archetypes").count() == 1)
+        ok("nav has an Archetypes tab", page.get_by_role("navigation", name="Sections").get_by_role("button", name="Archetypes").count() == 1)
         n_lib = page.evaluate("app.betaContent.archetypes.archetypes.length")
         ok("library renders every archetype card", page.locator("[data-arc]").count() == n_lib and n_lib >= 22)
         ok("suggestions are off by default", page.evaluate("app.beta.archetypeSettings.suggest") is False

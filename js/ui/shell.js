@@ -77,6 +77,7 @@ export const shellMethods = {
 
   goHome() {
     this.exitEphemeralProfile();
+    if (this.betaDemo) this.betaExitDemo(); // the start page always leads to your own answers
     this.destroyGraph();
     this.view = 'landing';
     this.render();
@@ -318,9 +319,6 @@ export const shellMethods = {
         <button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">
           ${vaultBadgeText}
         </button>
-        <button type="button" onclick="app.goHome()" class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-[11px] font-mono text-zinc-300 transition">
-          Classic
-        </button>
       `;
       return;
     }
@@ -329,12 +327,6 @@ export const shellMethods = {
       header.innerHTML = `
         <button type="button" onclick="app.openVaultModal()" class="${vaultBtnClass}">
           ${vaultBadgeText}
-        </button>
-        <button type="button" onclick="app.openEthicsModal()" class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-[11px] font-mono text-zinc-300 transition">
-          Charter
-        </button>
-        <button type="button" onclick="app.loadDemoProfile()" class="px-2.5 py-1.5 rounded-lg border border-white/10 hover:border-purple-400/40 bg-white/[0.03] text-[11px] font-mono text-zinc-300 hover:text-white transition">
-          Demo
         </button>
       `;
     } else if (this.view === 'quiz') {
@@ -386,6 +378,8 @@ export const shellMethods = {
       root.innerHTML = this.renderBetaView();
       this.afterBetaRender();
     }
+    clearTimeout(this.backupTimer);
+    this.backupTimer = setTimeout(() => this.maybeBackupPopup(), 1200);
   },
 
   initGraphCanvas() {

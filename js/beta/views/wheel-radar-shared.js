@@ -80,9 +80,14 @@ export const textArc = (r, a0, a1) => {
 };
 export const HATCH = id => `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#16161c"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6b6b75" stroke-width="2.4"/></pattern>`;
 
-export function segStyle(kind, color) {
+export const FANTASY = id => `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#2e1065"/><line x1="0" y1="0" x2="0" y2="8" stroke="#a78bfa" stroke-width="3"/></pattern>`;
+
+// Brightness follows the person's own word (Love it > Yes > Want to try > Maybe). View only, never a number.
+const LIT = [0.95, 0.4, 0.62, 0.82, 1];
+export function segStyle(kind, color, warmth = 0, edge = true) {
   return {
-    interest: `fill="${color}" fill-opacity="0.95"`,
+    interest: `fill="${color}" fill-opacity="${LIT[warmth]}"${warmth === 4 && edge ? ' stroke="#fff" stroke-width="2"' : ''}`,
+    fantasy: 'fill="url(#wFant)"',
     lit: `fill="${color}" fill-opacity="0.55"`,
     no: 'fill="url(#wHatch)"',
     unsure: `fill="${color}" fill-opacity="0.16" stroke="#e4e4e7" stroke-width="1.3" stroke-dasharray="3 3"`,

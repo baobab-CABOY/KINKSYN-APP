@@ -90,3 +90,5 @@ Still open:
 - [ ] [tech] Classic quiz while the vault is locked now shows "unlock to save" instead of overwriting the vault — the
   result isn't saved until unlocked; consider prompting unlock before starting the classic quiz too.
 - [ ] [content] Review beta taxonomy and prompts with community members before production claims.
+- [ ] [ux] New home + Guide: owner picks one of 4 drawings (0.10.0). Then shorten the 12-item menu.
+- [ ] [ux] Radar: labels are cut on phones; List/Radar tiles could use the answer colours.
