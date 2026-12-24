@@ -91,5 +91,5 @@ Still open:
   result isn't saved until unlocked; consider prompting unlock before starting the classic quiz too.
 - [ ] [content] Review beta taxonomy and prompts with community members before production claims.
 - [x] [ux] Moon home, guide, short menu, Back button, radar labels, map refit (0.11.0).
-- [ ] [brand] Logo: owner picks one of 5 (https://claude.ai/artifact/TaoXSmficw38ApZKpZdYuZ), then replace assets/logo + icons.
+- [x] [brand] Logo: rope, picked from 5 (0.11.1). Source: `assets/logo.svg`.
 - [ ] [tech] Remove the classic quiz code (kept on archive/before-simple-flow); keep old maps, journal and share links readable.
