@@ -2,6 +2,10 @@
 
 Moved out of `CHANGELOG.md` on 2026-11-30 to keep it short. Newest first.
 
+## 0.9.6-beta — 2026-12-23 (Quick hide)
+- **Hide** on every screen: one tap to a plain "Notes" page; with a passphrase it locks the vault too. Still hidden after a reload.
+- Auto-lock after 5 minutes (1, 15 or never), but never while a signals, health or emergency card is open. Blank page in the app switcher.
+
 ## 0.9.5-beta — 2026-12-23 (Front door + new name)
 - One **18+ screen** for the whole app, shared links included; Help, Privacy and Terms stay open. It replaces the beta-only gate.
 - The app is now **Kinky Synapses** everywhere (saved data and old exports keep working).

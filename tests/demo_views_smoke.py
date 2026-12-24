@@ -44,7 +44,7 @@ def main():
         # ---------- landing copy ----------
         body = page.inner_text("body")
         ok("landing: old tagline gone", "DESIRE & POLARITY" not in body.upper() and "AES-256 Local Vault" not in body)
-        ok("landing: new headline and value props", "kink map" in body and "Short questionnaire" in body and "Longer questionnaire" in body and "beta" not in body.lower())
+        ok("landing: new headline and value props", "From first spark" in body and "kink toolkit" in body and "kink map" in body and "Short questionnaire" in body and "Longer questionnaire" in body and "beta" not in body.lower())
         ok("landing: demo buttons for sub / dom / switch", all(page.get_by_role("button", name=n, exact=True).count() == 1 for n in ["Sub", "Dom", "Switch"]))
         ok("page title rephrased", "Polarity" not in page.title())
 
@@ -72,8 +72,9 @@ def main():
         saved_before = page.evaluate(f"localStorage.getItem('{KEY}')")
 
         # ---------- demo profiles ----------
-        page.evaluate("app.betaGo('home')")
-        page.get_by_role("button", name="Dom — Leans toward leading, setting rules and tying.").click()
+        page.evaluate("app.goHome()")
+        page.get_by_role("button", name="Dom", exact=True).click()
+        page.wait_for_function("app.betaDemo")
         ok("demo bar shows", page.locator("#betaDemoBar").is_visible())
         ok("dom demo: every concept answered", page.evaluate("Object.keys(app.beta.responses).length") == 36)
         ok("dom demo: every checklist item answered", page.evaluate("Object.keys(app.beta.checklist).length") == page.evaluate("app.betaContent.checklist.items.length"))

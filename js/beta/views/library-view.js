@@ -31,7 +31,7 @@ export const betaLibraryView = {
         <span class="block text-[11px] text-zinc-400 mt-0.5 leading-snug">${esc(a.summary)}</span></button>`).join('')}</div>
       ${q || s.area ? '' : card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">The 12 "why" roots</h3><p class="text-xs text-zinc-400">Common motives behind kink, as drawn under the Tree view. Read them, and keep private notes on the ones that speak to you.</p>
         <div class="flex flex-wrap gap-1.5">${ROOTS.map(r => `<button type="button" onclick="app.libOpenRoot('${r.id}')" class="px-2.5 py-1.5 rounded-lg border border-amber-400/30 bg-amber-500/[0.07] text-[11px] text-amber-100 min-h-[34px]">${esc(r.label)}</button>`).join('')}</div></div>`)}
-      ${list.length ? '' : '<p class="text-xs text-zinc-400">No article matches. Try the toolkit search for checklist acts and tools.</p>'}
+      ${list.length ? '' : '<p class="text-xs text-zinc-400">No article matches. Try Learn → Search everything for checklist acts and tools.</p>'}
       <p class="text-[11px] text-zinc-500 font-mono">Library v1 · provisional, written for this app · general information, not medical or legal advice · sources open in your browser.</p>`;
   },
 
@@ -42,7 +42,7 @@ export const betaLibraryView = {
     const concepts = a.concepts.map(id => c.conceptById[id]).filter(Boolean);
     const items = a.items.map(id => c.checklistById[id]).filter(Boolean);
     return `<div class="space-y-4" data-lib-article="${a.id}">
-      <div class="flex flex-wrap gap-2">${button('← Library', 'app.libOpen(null)', 'ghost')}${button('Toolkit', 'app.tkHome()', 'ghost')}</div>
+      <div class="flex flex-wrap gap-2">${button('← Library', 'app.libOpen(null)', 'ghost')}</div>
       ${sectionTitle(`${LIBRARY_AREAS.find(x => x.id === a.area).label} · ${a.minutes} min`, a.title, a.summary)}
       ${card(`<ul class="space-y-2">${a.points.map(p => `<li class="flex gap-2 text-sm text-zinc-200 leading-relaxed"><span class="text-teal-300 shrink-0" aria-hidden="true">•</span><span>${esc(p)}</span></li>`).join('')}</ul>`)}
       ${a.myths.length ? card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">Myth / fact</h3>${a.myths.map(m => `<div class="p-2.5 rounded-lg bg-black/40 border border-white/10"><p class="text-xs text-rose-200 line-through decoration-rose-300/60">${esc(m.myth)}</p><p class="text-sm text-zinc-100 mt-1">${esc(m.fact)}</p></div>`).join('')}</div>`) : ''}

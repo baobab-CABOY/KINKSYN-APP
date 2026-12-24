@@ -38,6 +38,10 @@
 | `js/data/checklist-beta-v1.json` | PROVISIONAL traditional checklist (122 acts → concept ids, risk standard/elevated/high, interest/role/experience options). Readable copy generated to `docs/questionnaires/checklist-beta-v1.md` |
 | `js/data/questionnaire-beta-v1.json` (963) | **Owner's content source of truth**: 11 domains, 36 concepts, 12 states, 7 directions, Snapshot (9 q), Deep Map (9 modules). Don't edit for UI reasons |
 | `js/beta/content.js` (82) | `loadBetaContent` (fetch+validate+index, cached), `validateBetaContent`, `indexBetaContent`, `questionOptions`, `deepQuestionById` |
+| `js/data/spaces-v1.js` | `SPACES`: the six moons, their tools, guide text; `spaceOfTool`, `SPACE_OF_ROUTE`, `SPACE_OF_PHASE` |
+| `js/beta/views/home-view.js` | `renderBetaHome`, guide (`homeGuideGo`), `renderBetaSpace`, `renderBetaNav`, `moonSvg` |
+| `js/beta/brain-gl.js` | Home brain in plain WebGL: `brainTints` (pure), `mountBrain`, `toggleBrain` |
+| `js/features/back-button.js` | Back/Forward inside the app (`rememberScreen`, `initBackButton`); screens stay in memory only |
 | `js/beta/answers.js` | The 7 main answers (`MAIN_ANSWERS`, `ANSWER_LOOK` colours/signs), safe settling of old multi-answers (`settleStates`), `needsChoice`, `toggleExclusive` |
 | `js/beta/field-options.js` (91) | PROVISIONAL option lists (time/experience/enjoyment/conditions/boundary status), `DOMAIN_COLORS`, `STATE_CUES`, conflict rules |
 | `js/beta/store.js` (168) | Pure: `defaultBeta/defaultBetaPrivate`, `normalizeBeta*` (vault migration), `toggleListValue`, `setRecordField`, `clearRecord`, `toggleDomainState`, `findStateConflicts`, `hasBetaData`, `buildBetaExport`, checklist setters incl. `setChecklistNote` |

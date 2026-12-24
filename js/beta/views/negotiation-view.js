@@ -65,7 +65,7 @@ export const betaNegotiationView = {
         <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${esc(info.sub)}</p></button>`;
     };
     return `
-      ${sectionTitle('Beta · together', NEGOTIATION_INTRO.title, NEGOTIATION_INTRO.disclaimer)}
+      ${sectionTitle('Together', NEGOTIATION_INTRO.title, NEGOTIATION_INTRO.disclaimer)}
       ${card(`<div class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${versionTile('short')}${versionTile('long')}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -86,7 +86,7 @@ export const betaNegotiationView = {
           <details class="rounded-xl border border-white/10 bg-black/30 p-3" ${d.checklistB ? 'open' : ''}>
             <summary class="cursor-pointer text-xs text-teal-200">${d.checklistB ? `✓ ${esc(d.b || 'Person B')}'s checklist loaded (${Object.keys(d.checklistB).length} answers)` : `Add ${esc(d.b || 'Person B')}'s checklist (their beta JSON export)`}</summary>
             <div class="space-y-2 mt-2">
-              <p class="text-[11px] text-zinc-400">Person B exports from their own device (Beta → Your data → Export, without private boundaries) and shares the file with you. Only Yes/Maybe/No and roles are read; it stays in this tab and is not saved.</p>
+              <p class="text-[11px] text-zinc-400">Person B exports from their own device (Home → Your data → Export, without private boundaries) and shares the file with you. Only Yes/Maybe/No and roles are read; it stays in this tab and is not saved.</p>
               <input type="file" accept="application/json,.json" onchange="app.negoImportFile(this)" class="text-xs text-zinc-300" />
               <textarea id="negoImportText" rows="3" placeholder="…or paste the JSON here" class="w-full bg-black/60 border border-white/10 rounded-xl p-2 font-mono text-[11px] text-zinc-300"></textarea>
               <div class="flex flex-wrap gap-2">${button('Load pasted JSON', 'app.negoImportText()', 'ghost')}${d.checklistB ? button('Remove', "app.negoDraftSet('checklistB', null)", 'ghost') : ''}</div>
@@ -247,7 +247,7 @@ export const betaNegotiationView = {
         ${n.demoId ? '<p class="text-[11px] text-zinc-500">Demo — not saved.</p>' : `<div class="space-y-2 pt-1 border-t border-white/10">
           <label class="flex items-start gap-2 text-xs text-zinc-300 pt-2"><input id="negoSaveConsent" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-500" />
             We both agree to save this negotiation on this device (stored with private boundaries${this.vaultPassphrase ? ', encrypted' : ', <strong class="text-amber-200">not encrypted</strong>'}; imported checklists are not kept).</label>
-          ${button('Save privately', 'app.negoSave()', 'teal')}</div>`}
+          ${this.betaDemo ? '<p class="text-xs text-amber-100">You are in a demo: this is not kept when you leave it.</p>' : ''}${button('Save privately', 'app.negoSave()', 'teal')}</div>`}
       </div>`)}`;
   }
 };

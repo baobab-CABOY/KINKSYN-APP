@@ -95,14 +95,21 @@ export function segStyle(kind, color, warmth = 0, edge = true) {
   }[kind];
 }
 
-export function radialLabel(text, angle, r, { size = 12, max = 28, fill = '#e4e4e7', weight = 500 } = {}) {
+export function radialLabel(text, angle, r, { size = 12, max = 28, fill = '#e4e4e7', weight = 500, wrap = false } = {}) {
   let deg = (angle * 180) / Math.PI;
   const left = Math.cos(angle) < 0;
   if (left) deg += 180;
-  const t = text.length > max ? `${text.slice(0, max - 1)}…` : text;
+  const cut = x => (x.length > max ? `${x.slice(0, max - 1)}…` : x);
+  let lines = [cut(text)];
+  if (wrap && text.length > max) { // two lines instead of cutting the words
+    const words = text.split(' ');
+    let a = words.shift();
+    while (words.length && `${a} ${words[0]}`.length <= max) a += ` ${words.shift()}`;
+    lines = words.length ? [a, cut(words.join(' '))] : [cut(a)];
+  }
   const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
   return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" transform="rotate(${deg.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"
     text-anchor="${left ? 'end' : 'start'}" dominant-baseline="middle" font-size="${size}" font-weight="${weight}" fill="${fill}"
-    font-family="Inter, sans-serif" pointer-events="none">${esc(t)}</text>`;
+    font-family="Inter, sans-serif" pointer-events="none">${lines.length === 1 ? esc(lines[0]) : lines.map((l, i) => `<tspan x="${x.toFixed(1)}" dy="${i ? size * 1.05 : -size * 0.5}">${esc(l)}</tspan>`).join('')}</text>`;
 }
 

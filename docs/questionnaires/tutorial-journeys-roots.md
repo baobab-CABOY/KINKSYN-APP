@@ -48,11 +48,11 @@
 - Short articles with sources: consent frameworks, negotiation, drop, rope and impact safety, breath play, kink vs abuse, the law in Canada, first aid, what research says, practices in depth, community.
 - The 12 "why" roots live here too, each with examples, research, study searches and a private notes box.
 
-### 9. The toolkit and the scene cycle (2 min)
+### 9. Six moons: how the app fits together (2 min)
 
-- Twenty tools, placed on one cycle: learn → meet → talk → prepare → play → care → reflect, and round again.
+- Home is one cycle of six spaces: Map → Learn → Negotiate → Play → Care and After → Reflect, and round again. Each holds the tools you need at that moment.
 - Every tool links to its articles and to the next step. Everything you type in a tool is private.
-- The red "Something's wrong" button is always at the top of the toolkit.
+- Help, at the top of every screen, has the emergency steps. The brain in the middle takes colour from your own answers.
 
 ### 10. Before meeting someone new (2 min)
 

@@ -12,12 +12,12 @@ export const landingView = {
     const locked = this.vaultStatus === 'locked';
     const has = locked || this.hasMapAnswers();
     return `
-      <div class="flex-1 bg-grid-pattern flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+      <div class="flex-1 night flex flex-col items-center justify-center px-4 py-8 sm:py-12">
         <div class="max-w-xl w-full text-center space-y-7 animate-enter">
           <div class="space-y-4">
             <img src="assets/logo.png" alt="Kinky Synapses logo" class="mx-auto w-28 h-28 sm:w-36 sm:h-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]" />
-            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-tight">Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-purple-400 to-rose-400">kink map</span></h1>
-            <p class="text-base text-zinc-300">See what you like. Private, at your own pace.</p>
+            <h1 class="night-title text-4xl sm:text-5xl leading-tight">From first spark<br>to aftercare</h1>
+            <p class="text-lg text-[#ffe7b8]">The kink toolkit: map it, talk about it, play, land softly.</p>
           </div>
           ${this.sharedPartnerPending ? `
           <div role="status" class="text-left glass-panel rounded-2xl p-4 border border-amber-400/40 bg-amber-500/[0.06] space-y-2">
@@ -31,19 +31,22 @@ export const landingView = {
             </div>
           </div>` : ''}
 
-          ${has ? `<button type="button" onclick="${locked ? 'app.openBeta()' : "app.openBeta('map')"}" class="w-full min-h-[56px] rounded-2xl bg-purple-600 hover:bg-purple-500 text-white text-base font-semibold transition" data-continue>${locked ? 'Unlock my map' : 'Continue my map'}</button>` : ''}
+          ${has ? `<button type="button" onclick="app.openBeta('home')" class="moon-main w-full" data-continue>${locked ? 'Unlock my map' : 'Continue'}</button>` : ''}
 
           <div class="space-y-3 text-left">
+            <h2 class="text-center text-base text-white">${has ? 'Your kink map' : 'Start with your kink map'}</h2>
             ${start('snapshot', 'Short questionnaire', '5 min', 'A first map, in 9 quick steps.', '#2dd4bf')}
             ${start('deep', 'Longer questionnaire', '20 min', 'Kink by kink. Skip anything, stop any time.', '#a855f7')}
           </div>
 
           <div class="space-y-3">
-            <h2 class="text-sm text-zinc-300">Or look at a demo</h2>
+            <h2 class="text-base text-white">Or look at a demo</h2>
             <div class="grid grid-cols-3 gap-2">${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaOpenDemo('${k.id}')" class="min-h-[48px] rounded-xl border border-white/15 hover:border-purple-300/60 bg-black/40 text-sm text-white">${k.label}</button>`).join('')}</div>
           </div>
 
-          <p class="text-xs text-zinc-400"><button type="button" onclick="app.openEthicsModal()" class="underline min-h-[44px] px-1">Our charter</button> · <a class="underline" href="privacy.html">Privacy</a> · <a class="underline" href="terms.html">Terms</a><br>© 2026 Kinky Synapses. All rights reserved.</p>
+          ${has ? '' : `<button type="button" onclick="app.openBeta('home')" class="moon-link text-base" data-look-inside>Skip to the toolkit</button>`}
+
+          <p class="text-xs text-zinc-200"><button type="button" onclick="app.openEthicsModal()" class="underline min-h-[44px] px-1">Our charter</button> · <a class="underline" href="privacy.html">Privacy</a> · <a class="underline" href="terms.html">Terms</a><br>© 2026 Kinky Synapses. All rights reserved.</p>
         </div>
       </div>
     `;

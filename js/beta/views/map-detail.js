@@ -23,7 +23,6 @@ export const betaMapDetailView = {
       : '<p class="text-xs text-zinc-500">Not answered. (This is different from “Not for me”.)</p>';
     if (n.type === 'domain') {
       const concepts = c.concepts.filter(k => k.domain_ids.includes(id));
-      const isCollapsed = this.betaMap.collapsed.includes(id);
       const dStates = this.beta.domainResponses[id]?.relationship_states || [];
       return `<div class="glass-panel rounded-2xl border border-white/10 p-4 space-y-3">
         <div><div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Area · ${n.concept_count} linked concepts (node size is fixed)</div>
@@ -31,8 +30,7 @@ export const betaMapDetailView = {
           <p class="text-xs text-zinc-400 mt-1">${esc(n.description)}</p></div>
         <div><div class="text-[11px] text-zinc-400 mb-1">Your answer for this area</div>${stateList}</div>
         ${this.betaMap.editing ? answerChips(c, dStates[0], s => `app.betaToggleDomainState('${id}', '${s}')`, n.label) : ''}
-        <div class="flex flex-wrap gap-2">${button(this.betaMap.editing ? 'Done' : 'Edit answer', `app.betaMapEdit(${!this.betaMap.editing})`, 'ghost')}
-          ${button(isCollapsed ? 'Expand area' : 'Collapse area', `app.betaMapToggleCollapse('${id}')`, 'ghost')}</div>
+        <div class="flex flex-wrap gap-2">${button(this.betaMap.editing ? 'Done' : 'Edit answer', `app.betaMapEdit(${!this.betaMap.editing})`, 'ghost')}</div>
         <div><div class="text-[11px] text-zinc-400 mb-1">Concepts in this area</div>
           <div class="flex flex-wrap gap-1.5">${concepts.map(k => `<button type="button" onclick="app.betaSelectNode('${k.id}')" class="px-2 py-1.5 rounded-lg border border-white/10 bg-black/40 text-[11px] text-zinc-200 min-h-[36px]">${esc(k.label)}</button>`).join('')}</div></div>
       </div>`;

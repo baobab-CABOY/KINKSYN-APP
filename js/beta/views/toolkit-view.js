@@ -1,8 +1,8 @@
 // Toolkit hub (the scene cycle) + generic renderer for "card" and "log" tools.
 // Tool data is private (betaPrivate.toolkit); this view is the only place it is shown, besides explicit Copy.
 import { esc, card, button, sectionTitle } from './ui-kit.js';
-import { PHASES, TOOLS, toolById, phaseById, toolsInPhase, articlesForTool, notesFor, suggestedItems, negotiationItems, planItems, kitFor, riskFor } from '../toolkit/registry.js';
-import { toolkitCount } from '../toolkit/store.js';
+import { toolById, articlesForTool, notesFor, suggestedItems, negotiationItems, planItems, kitFor, riskFor } from '../toolkit/registry.js';
+import { spaceById, spaceOfTool, SPACES } from '../../data/spaces-v1.js';
 
 const inputCls = 'w-full bg-black/60 border border-white/10 rounded-lg px-2.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-purple-400';
 const SENSITIVE = new Set(['TL_HEALTH', 'TL_REPAIR', 'TL_DROP', 'TL_VETTING', 'TL_SAFECALL', 'TL_BODYMAP', 'TL_DEBRIEF']);
@@ -19,54 +19,22 @@ export const betaToolkitView = {
   renderBetaToolkit() {
     const ui = this.tkState();
     if (ui.tool) return this.renderTkTool(toolById[ui.tool]);
-    return this.renderTkHub();
-  },
-
-  renderTkHub() {
-    const tk = this.tk();
-    const n = toolkitCount(tk);
-    const pageBtn = ([route, label]) => `<button type="button" onclick="app.betaGo('${route}')" class="px-2.5 py-1.5 rounded-lg border border-indigo-400/30 bg-indigo-500/10 text-[11px] text-indigo-100 min-h-[34px]">${esc(label)} →</button>`;
-    const used = (t) => (t.kind === 'card' ? Boolean(tk.cards[t.id]) : t.kind === 'log' ? (tk.logs[t.id] || []).length : t.id === 'TL_BODYMAP' ? Object.keys(tk.bodyMap.zones).length : t.id === 'TL_SKILL' ? Object.keys(tk.skills).length : 0);
-    const tile = (t) => {
-      const u = used(t);
-      return `<button type="button" onclick="app.tkOpen('${t.id}')" data-tool="${t.id}" class="text-left p-3 rounded-xl border ${t.id === 'TL_EMERGENCY' ? 'border-rose-400/50 bg-rose-500/[0.08]' : 'border-white/10 bg-black/40'} hover:bg-white/[0.06] transition flex gap-3 min-h-[64px]">
-        <span aria-hidden="true" class="shrink-0 w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center text-base text-teal-200">${esc(t.icon)}</span>
-        <span class="min-w-0"><span class="block text-sm font-medium text-white">${esc(t.title)}${u ? ` <span class="font-mono text-[10px] text-teal-300">· ${typeof u === 'number' && t.kind === 'log' ? `${u} saved` : 'in use'}</span>` : ''}</span>
-          <span class="block text-[11px] text-zinc-400 leading-snug mt-0.5">${esc(t.blurb)}</span></span>
-      </button>`;
-    };
-    return `
-      ${sectionTitle('Toolkit · 20 tools', 'The scene cycle', 'Learn → meet → talk → prepare → play → care → reflect, and round again. Every tool links to the library and to the rest of the app. What you type stays private on this device.')}
-      <div class="glass-panel rounded-2xl border border-rose-400/40 p-3 flex flex-wrap items-center gap-2">
-        <span class="text-xs text-rose-100 flex-1 min-w-[180px]">Something going wrong right now?</span>
-        ${button('Something\'s wrong — quick steps', "app.tkOpen('TL_EMERGENCY')", 'danger')}
-      </div>
-      <div class="flex flex-wrap gap-1.5" role="navigation" aria-label="Cycle phases">${PHASES.map((p, i) => `<a href="#tk-phase-${p.id}" class="px-2 py-1 rounded-lg border border-white/10 bg-black/40 text-[11px] font-mono text-zinc-300">${i + 1}. ${esc(p.label)}</a>`).join('')}</div>
-      ${PHASES.map((p, i) => `<section id="tk-phase-${p.id}" class="glass-panel rounded-2xl border border-white/10 p-4 space-y-3">
-        <div class="flex items-baseline gap-2"><span class="font-mono text-[11px] text-teal-300">${i + 1}</span><h3 class="text-sm font-semibold text-white">${esc(p.label)}</h3></div>
-        <p class="text-xs text-zinc-400 -mt-1">${esc(p.blurb)}</p>
-        ${p.pages.length ? `<div class="flex flex-wrap gap-1.5">${p.pages.map(pageBtn).join('')}</div>` : ''}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${toolsInPhase(p.id).map(tile).join('')}</div>
-      </section>`).join('')}
-      ${card(`<p class="text-xs text-zinc-400 leading-relaxed">${this.betaStorageText()} ${n} toolkit entries stored. Toolkit entries are private: they never appear on the map, in share links, images or Dyad, and are only exported if you tick “include private” on Your data.</p>`)}
-      <p class="text-[11px] text-zinc-500 font-mono">Toolkit v1 · provisional content, needs educator review · not medical or legal advice.</p>`;
+    return this.renderBetaSpace();
   },
 
   // Header shared by every tool page: phase, blurb, linked articles, neighbours in the cycle.
   renderTkHeader(t) {
-    const p = phaseById[t.phase];
-    const idx = TOOLS.indexOf(t);
-    const next = TOOLS[idx + 1];
+    const order = SPACES.flatMap(x => x.items).filter(x => typeof x === 'string');
+    const next = toolById[order[order.indexOf(t.id) + 1]];
     const arts = articlesForTool(t.id).slice(0, 4);
     return `<div class="space-y-2">
       <div class="flex flex-wrap items-center gap-2">
-        ${button('← All tools', 'app.tkHome()', 'ghost')}
-        <span class="font-mono text-[10px] uppercase tracking-widest text-teal-300">${esc(p.label)}</span>
+        ${button(`← ${spaceById[spaceOfTool(t.id)].name}`, `app.spaceOpen('${spaceOfTool(t.id)}')`, 'ghost')}
       </div>
       ${sectionTitle('', `${t.icon} ${t.title}`, t.blurb)}
       ${arts.length ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="text-[11px] text-zinc-500">Read:</span>${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div>` : ''}
       ${SENSITIVE.has(t.id) && !this.vaultPassphrase && !this.betaDemo ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-[12px] text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
-      ${next ? `<div class="text-[11px] text-zinc-500">Next in the cycle: ${linkBtn(next.title, `app.tkOpen('${next.id}')`)}</div>` : ''}
+      ${next ? `<div class="text-[11px] text-zinc-500">Next: ${linkBtn(next.title, `app.tkOpen('${next.id}')`)}</div>` : ''}
     </div>`;
   },
 

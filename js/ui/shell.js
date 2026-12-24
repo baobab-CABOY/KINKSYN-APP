@@ -6,6 +6,8 @@ export const shellMethods = {
   init() {
     this.checkLocalVaultOnBoot();
     this.initModalA11y();
+    this.initBackButton();
+    this.initResize();
     this.initQuickHide();
     try {
       const hash = window.location.hash || '';
@@ -75,9 +77,19 @@ export const shellMethods = {
     this.render();
   },
 
+  // Turning the phone refits the map to its new width.
+  initResize() {
+    let w = window.innerWidth, timer;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === w) return;
+      w = window.innerWidth; clearTimeout(timer);
+      timer = setTimeout(() => { if (this.view === 'beta' && this.betaRoute === 'map' && !this.betaMap.editing) { this.betaMap.view = null; this.renderBeta(); } }, 200);
+    });
+  },
+
   goHome() {
     this.exitEphemeralProfile();
-    if (this.betaDemo) this.betaExitDemo(); // the start page always leads to your own answers
+    if (this.betaDemo) this.betaExitDemo(true); // the start page always leads to your own answers
     this.destroyGraph();
     this.view = 'landing';
     this.render();
@@ -378,6 +390,7 @@ export const shellMethods = {
       root.innerHTML = this.renderBetaView();
       this.afterBetaRender();
     }
+    this.rememberScreen();
     clearTimeout(this.backupTimer);
     this.backupTimer = setTimeout(() => this.maybeBackupPopup(), 1200);
   },

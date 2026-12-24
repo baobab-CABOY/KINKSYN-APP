@@ -69,7 +69,7 @@ Still open:
   conditions, boundary statuses) were not defined in the content JSON — owner review needed; consider moving into the JSON.
 - [x] [content] All 36 concept descriptions written (0.6.0-beta, status `beta_reviewed_copy`) — still worth a community read.
 - [ ] [content] Renamed inline options change the stored value (inline options are stored as their text). Old answers still display; consider stable option ids in the JSON.
-- [ ] [ux] A negotiation saved while a demo profile is on is dropped with the demo (by design, but no warning yet).
+- [x] [ux] A negotiation saved in a demo is dropped with the demo (by design; warning since 0.11.0).
 - [ ] [ux] Demo profiles are one-click and unsaved; consider a "copy demo into my answers" only if owners ask (risk of mixing).
 - [ ] [content] No curated `related_to` edges in the JSON yet (renderer supports `related_ids`).
 - [ ] [privacy] Consider requiring or strongly prompting a passphrase before writing the private notebook (today it
@@ -86,9 +86,10 @@ Still open:
 - [x] [ux] Snapshot SNAP_08 ("what next") routes the finish button; since 0.8.0 "Prepare a conversation" → Toolkit
   (talk phase) and "Explore community" → Library community article.
 - [x] [ux] JSON import (restore an export) — night build. Whole-vault file backup (classic + beta) still open.
-- [ ] [ux] Map: refit on window resize; labels at far zoom are hidden for unanswered concepts only.
+- [x] [ux] Map: refit on window resize; labels at far zoom are hidden for unanswered concepts only.
 - [ ] [tech] Classic quiz while the vault is locked now shows "unlock to save" instead of overwriting the vault — the
   result isn't saved until unlocked; consider prompting unlock before starting the classic quiz too.
 - [ ] [content] Review beta taxonomy and prompts with community members before production claims.
-- [ ] [ux] New home + Guide: owner picks one of 4 drawings (0.10.0). Then shorten the 12-item menu.
-- [ ] [ux] Radar: labels are cut on phones; List/Radar tiles could use the answer colours.
+- [x] [ux] Moon home, guide, short menu, Back button, radar labels, map refit (0.11.0).
+- [ ] [brand] Logo: owner picks one of 5 (https://claude.ai/artifact/TaoXSmficw38ApZKpZdYuZ), then replace assets/logo + icons.
+- [ ] [tech] Remove the classic quiz code (kept on archive/before-simple-flow); keep old maps, journal and share links readable.

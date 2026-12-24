@@ -109,7 +109,7 @@ export const betaRadarView = {
           data-radar-id="${id}" data-kind="unsure"${sel} onclick="app.betaSelectNode('${k.id}')" class="cursor-pointer"><title>${esc(title)}</title></path>`);
       }
       const size = areaMode ? (items.length > 14 ? 20 : 26) : items.length > 70 ? 8.5 : items.length > 40 ? 10 : 13;
-      labels.push(radialLabel(label, ang, R + 24, { size, max: areaMode ? 18 : 30, fill: v === null ? '#71717a' : '#e4e4e7', weight: v === 1 ? 700 : 500 }));
+      labels.push(radialLabel(label, ang, R + 24, { size, max: areaMode ? 18 : 30, wrap: areaMode, fill: v === null ? '#71717a' : '#e4e4e7', weight: v === 1 ? 700 : 500 }));
       if (lastD && lastD.id !== d.id) { bands.push({ d: lastD, a0: bandStart, a1: -Math.PI / 2 + step * i }); bandStart = -Math.PI / 2 + step * i; }
       lastD = d;
     });

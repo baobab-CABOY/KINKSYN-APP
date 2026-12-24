@@ -2,7 +2,7 @@
 
 Local-first adult web app "Kinky Synapses · Map your kinks" (older names: KINKSYS, KINKSYN). No backend, no build, no npm deps for the app.
 Two models side by side: **classic** (18-node scored graph, quiz, journal, PNG, Dyad share links) and **beta**
-(`js/beta/`: Snapshot, Deep Map, checklist, 7 views, archetypes, Negotiate, Toolkit (20 tools), Library (55 articles), Tree view, 10 example journeys, tutorial, demos — never feeds classic scoring/Dyad).
+(`js/beta/`: the app; classic is retired, old maps open from Your data. Never feeds classic scoring/Dyad).
 
 ## The COUNCIL (use on every job)
 Work through these hats; full roles in the claude.ai Project doc `claude/council.md`, work order in `claude/build-plan.md`.
@@ -40,6 +40,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 | Vault (localStorage, optional AES-GCM) | `js/features/vault.js`, `js/core/crypto.js` |
 | Trust layer (0.9.1–0.9.6) | `js/features/{help,backup,front-door,quick-hide}.js`, `js/data/emergency-v1.js`, `privacy.html`, `terms.html`; tests `trust_smoke.py`, `backup.test.mjs` |
 | Beta flow / actions / store | `js/beta/{flow,actions,store,content,import,conflicts}.js` |
+| **Home, six moons, menu, guide** | `js/data/spaces-v1.js` (every page + tool sits in one space), `views/home-view.js`, `js/beta/brain-gl.js` (WebGL brain), `js/features/back-button.js`; test `home_smoke.py` |
 | Beta views | `js/beta/views/*` (shell, question, map, data-views, wheel-radar, checklist, archetypes, negotiation), `js/beta/export-image.js` |
 | **2D graph / 3D brain** | **Read `docs/modules/graph.md` first** (9 files, one line each): `js/beta/{intensity,model,map-svg,map-controller,brain3d}.js`, `views/{map-view,brain-view,map-actions,map-detail}.js` |
 | Beta content (owner's) | `js/data/{questionnaire-beta-v1,checklist-beta-v1,archetypes-beta-v1}.json`, `js/data/negotiation-v1.js` |

@@ -46,14 +46,14 @@ export const betaFlowMethods = {
       // Saving now would overwrite the encrypted vault; unlock first.
       this.pendingViewAfterUnlock = 'beta';
       this.openVaultModal();
-      this.showToast('Unlock your vault first so beta answers are saved with it');
+      this.showToast('Unlock your vault first so your answers are saved with it');
       return;
     }
     try {
       this.betaContent = await loadBetaContent();
     } catch (err) {
       console.error(err);
-      this.showToast('Could not load beta content');
+      this.showToast('Could not load the questions. Check your connection.');
       return;
     }
     this.beta.content_version = this.betaContent.schema_version;
@@ -67,7 +67,10 @@ export const betaFlowMethods = {
 
   // ---- Demo profiles (never saved: the real answers wait in betaDemo.stash; see vault.js) ----
   async betaOpenDemo(kind) {
-    if (this.view !== 'beta' || !this.betaContent) await this.openBeta('map');
+    if (this.view !== 'beta' || !this.betaContent) {
+      this.skipScreen = true; // Back from a demo goes to where the person was, not through an empty map
+      try { await this.openBeta('map'); } finally { this.skipScreen = false; }
+    }
     if (this.view !== 'beta') return; // locked vault or load error
     this.betaLoadDemo(kind);
   },
@@ -89,7 +92,7 @@ export const betaFlowMethods = {
     this.render();
   },
 
-  betaExitDemo() {
+  betaExitDemo(quiet = false) {
     if (!this.betaDemo) return;
     this.beta = this.betaDemo.stash.beta;
     this.betaPrivate = this.betaDemo.stash.betaPrivate;
@@ -98,7 +101,7 @@ export const betaFlowMethods = {
     this.betaDemo = null;
     this.betaMap.selected = null;
     this.render();
-    this.showToast('Back to your own answers');
+    if (!quiet) this.showToast('Back to your own answers');
   },
 
   betaGo(route, moduleId = null) {
@@ -125,6 +128,7 @@ export const betaFlowMethods = {
     const caret = ref && typeof active.selectionStart === 'number' ? active.selectionStart : null;
     if (root) root.innerHTML = this.renderBetaView();
     this.afterBetaRender();
+    this.rememberScreen();
     window.scrollTo(0, y);
     if (ref) {
       const el = findFocusRef(ref, root);
