@@ -177,7 +177,7 @@ html, body {
 .orbit-tail { fill: none; stroke: #c4b5fd; stroke-width: .5; stroke-linecap: round; opacity: .55; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 .is-still .orbit-light { animation-play-state: paused; }
-.home-brain { position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.home-brain { position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .home-brain canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .home-brain img { width: 60%; opacity: .8; }
 .moon-btn { position: absolute; width: 31cqw; margin-top: -6.6cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; transition: filter .3s; border-radius: 1rem; }
@@ -215,3 +215,7 @@ html, body {
 .space-next .moon { width: 38px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .moon-btn { transition: none; } .orbit-light { animation: none; } }
 @media print { .night { background: #fff !important; } }
+
+/* Windows open below the top bar: Hide and Help can always be tapped */
+[role="dialog"].fixed { top: 3.5rem; }
+[role="dialog"].fixed > div { max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; }
