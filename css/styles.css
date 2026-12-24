@@ -215,3 +215,7 @@ html, body {
 .space-next .moon { width: 38px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .moon-btn { transition: none; } .orbit-light { animation: none; } }
 @media print { .night { background: #fff !important; } }
+
+/* Windows open below the top bar: Hide and Help can always be tapped */
+[role="dialog"].fixed { top: 3.5rem; }
+[role="dialog"].fixed > div { max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; }

@@ -26,6 +26,9 @@ export const helpMethods = {
   helpPart: null, // null | 'body' | 'distress' | 'unsafe'
 
   openHelp(part = null) {
+    // Help comes first: close whatever window is open, so it can never sit underneath.
+    if (this.inpageResolve) this.closeInPage(null);
+    document.querySelectorAll('[role="dialog"].fixed:not(.hidden)').forEach(d => { if (d.id && d.id !== 'helpModal' && d.id !== 'inpageDialog') this.closeModal(d.id); });
     const m = document.getElementById('helpModal');
     if (!m) return;
     this.helpPart = part;
