@@ -25,6 +25,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 ## Stack & conventions
 - Plain HTML + ES modules. Styling = prebuilt `css/tailwind.css` (+ `css/styles.css`), fonts self-hosted in `assets/fonts`.
   **New Tailwind classes → run `tools/build-css.sh`** and commit the CSS (CI fails if stale). Serve over HTTP.
+  Version bump or new js file → `node tools/stamp.mjs` (ties all files of a release together; CI checks).
 - One global `app` (`js/app.js`): state fields + mixins via `Object.assign`; methods use `this`.
   Inline handlers call `app.x()`. Views return HTML strings (innerHTML).
 - `app.render()` redraws the view; beta pages use `app.renderBeta()` (keeps focus).

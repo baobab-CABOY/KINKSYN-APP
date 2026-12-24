@@ -11,6 +11,7 @@ node --test tests/*.test.mjs > /tmp/kink-test-unit.log 2>&1 || fail=1
 echo "unit    $(grep -E '^# (pass|fail)' /tmp/kink-test-unit.log | tr '\n' ' ')"
 grep -E '^not ok' /tmp/kink-test-unit.log | head -5
 node tools/gen-questionnaires.mjs > /dev/null && git diff --quiet docs/questionnaires || echo "DOCS    docs/questionnaires changed (regenerated) — commit them"
+node tools/stamp.mjs && { git diff --quiet index.html || echo "STAMP   index.html changed (versions restamped) — commit it"; }
 tools/build-css.sh > /dev/null && { git diff --quiet css/tailwind.css || echo "CSS     css/tailwind.css rebuilt (new classes) — commit it"; }
 i=0
 for s in "${SUITES[@]}"; do
