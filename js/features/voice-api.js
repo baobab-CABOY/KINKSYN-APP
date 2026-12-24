@@ -1,10 +1,10 @@
 // The only file that can send something out. Used by the "Your voice" page and by desk.html.
-// Not connected (FEEDBACK.url empty): an example board in memory, nothing leaves the page.
+// Not connected (another address than FEEDBACK.site, or no url): an example board in memory, nothing leaves the page.
 import { FEEDBACK } from '../config.js';
 
-export const connected = () => Boolean(FEEDBACK.url && FEEDBACK.key);
+export const connected = () => Boolean(FEEDBACK.url && FEEDBACK.key) && location.hostname === FEEDBACK.site;
 // On the live site the page stays hidden until it is connected. Elsewhere (preview, tests) it shows as an example.
-export const voiceVisible = () => connected() || location.hostname !== 'baobab-caboy.github.io';
+export const voiceVisible = () => connected() || location.hostname !== FEEDBACK.site;
 
 export async function rpc(name, args = {}, session = null) {
   if (!connected()) return example(name, args);

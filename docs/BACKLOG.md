@@ -20,7 +20,7 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 (none known)
 
 ## Owner decisions waiting
-- Connect "Your voice" to ART-INSIGHTS (chosen 2026-12-24): his click in Supabase, then his desk account (`docs/FEEDBACK.md`).
+- Connect "Your voice" to ART-INSIGHTS (chosen 2026-12-24): database ready; waiting for his desk account, then merge PR #24 (`docs/FEEDBACK.md`).
 - Supporter look: gold rope kept; which of the other five frames? Price and place decided later.
 
 ## Tech

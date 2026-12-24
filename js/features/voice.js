@@ -74,7 +74,7 @@ export const voiceMethods = {
     const body = u.step === 'check' ? this.renderVoiceCheck() : u.step === 'sent' ? this.renderVoiceSent() : u.tab === 'ideas' ? this.renderVoiceIdeas() : u.tab === 'polls' ? this.renderVoicePolls() : this.renderVoiceForm();
     return `<div class="space-y-4" data-voice="${u.tab}">
       <div class="space-y-1"><h2 class="night-title text-3xl">Your voice</h2><p class="text-base text-zinc-300">Help shape the app. No account needed.</p></div>
-      ${connected() ? '' : '<p class="text-sm text-amber-100 border border-amber-400/40 bg-amber-500/[0.08] rounded-xl p-3" data-voice-example>Preview with example content. This page is not connected yet: nothing you write here is sent. <a href="desk.html" class="underline">See the owner’s review desk</a></p>'}
+      ${connected() ? '' : '<p class="text-sm text-amber-100 border border-amber-400/40 bg-amber-500/[0.08] rounded-xl p-3" data-voice-example>Preview with example content. This copy of the app is not connected: nothing you write here is sent. <a href="desk.html" class="underline">See the owner’s review desk</a></p>'}
       <div class="grid grid-cols-3 gap-2" role="group" aria-label="Choose">${tab('feedback', 'Feedback')}${tab('ideas', 'Ideas')}${tab('polls', 'Polls')}</div>
       ${u.error ? `<p role="alert" class="text-sm text-rose-200 border border-rose-400/50 bg-rose-500/10 rounded-xl p-3">${esc(u.error)}</p>` : ''}
       ${body}</div>`;
@@ -105,7 +105,7 @@ export const voiceMethods = {
   },
   renderVoiceSent() {
     return card(`<div class="space-y-4 text-center" data-voice-sent><p class="night-title text-2xl">${connected() ? 'Thank you' : 'This is where it would say thank you'}</p>
-      <p class="text-base text-zinc-200">${connected() ? 'It is in. Good ideas can end up on the Ideas page for a vote, rewritten without anything personal.' : 'Not connected yet, so nothing was sent.'}</p>
+      <p class="text-base text-zinc-200">${connected() ? 'It is in. Good ideas can end up on the Ideas page for a vote, rewritten without anything personal.' : 'This copy is not connected, so nothing was sent.'}</p>
       <button type="button" onclick="app.voiceOpen('polls')" class="moon-main w-full">See the polls</button></div>`);
   },
   renderVoiceIdeas() {

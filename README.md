@@ -5,7 +5,7 @@ What people answer stays on their device, optionally locked with a passphrase (A
 
 - **Map**: a 5-minute or a 20-minute questionnaire, a 122-act checklist, archetypes. Eight ways to look at it.
 - **Six spaces**: Map, Learn, Negotiate, Play, Care and After, Reflect. 20 tools and 55 sourced articles.
-- **Demos** with a short tour. **Your voice**: feedback, ideas and polls (not connected yet, `docs/FEEDBACK.md`).
+- **Demos** with a short tour. **Your voice**: feedback, ideas and polls (`docs/FEEDBACK.md`).
 - No scores, no percentages, no "type". Content is provisional until specialists have reviewed it.
 
 ## Run and test

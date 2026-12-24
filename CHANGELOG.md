@@ -4,6 +4,7 @@ Last 3 releases. Older: `docs/history/CHANGELOG-older.md`.
 
 ## 0.13.1-beta — 2026-12-24 (Supporter frames)
 - Six frames for saved images: gold rope, red rope, steel chain, leather, moon cycle, synapses (`js/beta/supporter-frames.js`). Still switched off, nothing for sale.
+- Your voice is connected (database in Canada). Only the live address sends; the preview shows examples.
 - Your voice: the first visit after a quiet time waits for the database to wake up.
 
 ## 0.13.0-beta — 2026-12-24 (See it first, your voice)
