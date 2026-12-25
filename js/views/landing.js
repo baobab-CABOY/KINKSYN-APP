@@ -18,7 +18,7 @@ export const landingView = {
         <div class="max-w-xl w-full text-center space-y-8 animate-enter">
           <div class="space-y-4">
             <img src="assets/logo.png" alt="Kinky Synapses logo" class="mx-auto w-28 h-28 sm:w-36 sm:h-36 drop-shadow-[0_0_28px_rgba(168,85,247,0.45)]" />
-            <h1 class="night-title text-4xl sm:text-5xl leading-tight">From first spark<br>to <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-purple-400 to-rose-400">aftercare</span></h1>
+            <h1 class="night-title text-4xl sm:text-5xl leading-tight">From first spark<br>to aftercare</h1>
             <p class="text-lg text-zinc-300">The kink toolkit: map, negotiate, play, land softly.</p>
           </div>
 
@@ -33,8 +33,8 @@ export const landingView = {
 
           <section class="space-y-3 text-left" aria-labelledby="ownTitle">
             <h2 id="ownTitle" class="text-center text-lg font-semibold text-white">${has ? 'Your own map' : 'Or make your own map'}</h2>
-            ${start('snapshot', 'Short questionnaire', '5 min', 'A first map, in 9 quick steps.', '#2dd4bf')}
-            ${start('deep', 'Longer questionnaire', '20 min', 'Kink by kink. Skip anything, stop any time.', '#a855f7')}
+            ${start('snapshot', 'Short questionnaire', '5 min', 'A first map, in 9 quick steps.', '#7e3aed')}
+            ${start('deep', 'Longer questionnaire', '20 min', 'Kink by kink. Skip anything, stop any time.', '#52505f')}
           </section>
 
           ${has ? '' : `<button type="button" onclick="app.openBeta('home')" class="moon-link text-base" data-look-inside>Skip to the toolkit</button>`}

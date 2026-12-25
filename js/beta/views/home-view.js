@@ -112,12 +112,11 @@ export const betaHomeView = {
     </div>`;
   },
 
-  // The menu on every page except home: home + the six moons.
+  // The menu on every page except home: the six moons (at the thumb on a phone). Home = the rope logo.
   renderBetaNav() {
     if (this.betaRoute === 'home') return '';
     const here = this.betaCurrentSpace();
     return `<nav aria-label="Sections" class="moon-nav">
-      <button type="button" onclick="app.betaGo('home')"><svg aria-hidden="true" viewBox="0 0 64 64" class="moon"><path d="M12 30L32 12L52 30V52H38V38H26V52H12Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>Home</span></button>
       ${SPACES.map(s => `<button type="button" onclick="app.spaceOpen('${s.id}')" aria-current="${here === s.id ? 'page' : 'false'}" aria-label="${esc(s.name)}">${moonSvg(s)}<span>${esc(s.nav)}</span></button>`).join('')}
     </nav>`;
   }

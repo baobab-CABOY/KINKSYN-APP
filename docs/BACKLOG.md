@@ -16,10 +16,13 @@ Known issues and ideas. Tag: **[bug]**, **[privacy]**, **[content]**, **[ux]**, 
 - **[ux]** Two-device tools (shared plan, partner's body map) need the E2EE design first.
 - **[ux]** Tree: leaf labels only on selection; dense on phones (List view stays the accessible alternative).
 
+- **[content]** 19 of the 100 references were only seen as a record: read them before quoting (`docs/knowledge/REFERENCES.md`).
+
 ## Bugs
 (none known)
 
 ## Owner decisions waiting
+- What the 100 references change in the logic: Project doc `claude/review-2026-12-25.md`, 12 numbered proposals. Nothing of it is built.
 - Connect "Your voice" to ART-INSIGHTS (chosen 2026-12-24): database ready; waiting for his desk account, then merge PR #24 (`docs/FEEDBACK.md`).
 - Supporter look: gold rope kept; which of the other five frames? Price and place decided later.
 

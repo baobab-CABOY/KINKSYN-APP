@@ -16,7 +16,7 @@ export const betaJourneysView = {
   },
 
   renderJourneyList() {
-    return `${sectionTitle('Example journeys · fictional', '10 people, start to finish', 'Made-up adults, each using the app their own way: a newcomer, a rope pair, a married D/s couple, a brat who postpones after drinks, an event organiser, a sensual top with a bad back, a wheelchair-using pup, someone keeping a fantasy as fantasy. Open one to follow their steps; every step opens the real page with their data. Nothing is saved, and your own answers are kept aside.')}
+    return `${sectionTitle('All made up', '10 people, start to finish', 'Made-up adults, each using the app their own way: a newcomer, a rope pair, a married D/s couple, a brat who postpones after drinks, an event organiser, a sensual top with a bad back, a wheelchair-using pup, someone keeping a fantasy as fantasy. Open one to follow their steps; every step opens the real page with their data. Nothing is saved, and your own answers are kept aside.')}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-journey-count="${JOURNEYS.length}">${JOURNEYS.map(j => `<button type="button" onclick="app.journeyOpen('${j.id}')" data-journey="${j.id}" class="text-left p-3 rounded-xl border border-white/10 bg-black/40 hover:bg-white/[0.06] min-h-[76px]">
         <span class="flex items-baseline justify-between gap-2"><span class="text-sm font-semibold text-white">${esc(j.name)}</span><span class="font-mono text-xs text-zinc-400">${esc(j.pronouns)} · ${j.age}</span></span>
         <span class="block text-xs text-zinc-300 mt-0.5">${esc(j.tagline)}</span>
@@ -28,15 +28,15 @@ export const betaJourneysView = {
     const loaded = this.betaDemo?.journey === j.id;
     const partner = j.partner ? journeyById[j.partner] : null;
     return `<div class="space-y-4" data-journey-page="${j.id}">
-      <div class="flex flex-wrap gap-2">${button('← All journeys', 'app.journeyOpen(null)', 'ghost')}
+      <div class="flex flex-wrap gap-2">${button('Back to All journeys', 'app.journeyOpen(null)', 'ghost')}
         ${loaded ? button('Exit example', 'app.betaExitDemo()', 'ghost') : button(`Load ${j.name}'s data`, `app.journeyLoad('${j.id}')`, 'teal')}</div>
-      ${sectionTitle(`Fictional · ${j.pronouns} · ${j.age}`, j.name, j.tagline)}
+      ${sectionTitle(`Made up, ${j.pronouns}, ${j.age}`, j.name, j.tagline)}
       ${partner ? `<p class="text-xs text-zinc-400">Plays with ${esc(partner.name)} — ${button(`${partner.name}'s side`, `app.journeyOpen('${partner.id}')`, 'ghost')}</p>` : ''}
       <ol class="space-y-2">${j.story.map((s, i) => `<li class="glass-panel rounded-xl border border-white/10 p-3 flex gap-3" data-journey-step="${i}">
         <span class="shrink-0 w-7 h-7 rounded-full bg-teal-500/20 text-teal-200 font-mono text-xs flex items-center justify-center">${i + 1}</span>
         <span class="flex-1 min-w-0"><span class="block text-sm font-medium text-white">${esc(s.title)}</span>
           <span class="block text-xs text-zinc-300 mt-0.5">${esc(s.text)}</span>
-          <span class="block mt-1.5">${button('See it in the app →', stepAction(s.go, j.id), 'ghost', `data-journey-go="${i}"`)}</span></span>
+          <span class="block mt-1.5">${button('See it in the app', stepAction(s.go, j.id), 'ghost', `data-journey-go="${i}"`)}</span></span>
       </li>`).join('')}</ol>
       ${card('<p class="text-xs text-zinc-400">While an example is loaded, the yellow bar at the top shows whose data you see. "Back to story" returns here; "Exit" brings back your own answers. Edits you make to an example are thrown away.</p>')}
     </div>`;

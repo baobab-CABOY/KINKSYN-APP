@@ -62,6 +62,7 @@ export const app = {
   betaConfirmDelete: false,
   betaChecklistUi: null,
   betaArchetypeUi: null, // archetypes library UI: { search, area, open[], why[] } (view-only)
+  betaMapMoreViews: false, // map page: the four extra views are unfolded (screen only)
   nego: null, // negotiation in progress (session only; saved only on explicit consent → betaPrivate.negotiations)
   negoDraft: null,
   negoCardsOpen: false, // flash-card panel on question steps

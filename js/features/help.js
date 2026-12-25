@@ -51,7 +51,7 @@ export const helpMethods = {
     const call = `<div class="p-3 rounded-xl border border-rose-400/50 bg-rose-500/10 space-y-2">
       <p class="text-sm text-white font-semibold">In danger right now, or someone is badly hurt?</p>
       <div class="flex flex-wrap gap-2">${link('tel:911', 'Call 911 (Canada, US)')}${link('tel:112', 'Call 112 (EU)')}</div></div>`;
-    const back = '<button type="button" onclick="app.helpGo(null)" class="help-back">← All help</button>';
+    const back = '<button type="button" onclick="app.helpGo(null)" class="help-back">Back to all help</button>';
     const choice = (id, title, text) => `<button type="button" onclick="app.helpGo('${id}')" class="help-choice"><span class="block text-base text-white font-semibold">${esc(title)}</span><span class="block text-sm text-zinc-300 mt-0.5">${esc(text)}</span></button>`;
     const checked = `<p class="text-xs text-zinc-400">Numbers checked ${HELP_CHECKED}. This app does not call or tell anyone for you, and does not record that you opened this.</p>`;
     const views = {

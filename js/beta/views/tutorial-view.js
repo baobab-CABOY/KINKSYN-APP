@@ -17,7 +17,7 @@ export const betaTutorialView = {
 
   renderTutorialIndex() {
     const done = this.tutorialDone();
-    return `${sectionTitle('Tutorial', 'Learn the whole app in 16 short chapters', `About ${TUTORIAL.reduce((n, c) => n + c.minutes, 0)} minutes. Every chapter has buttons to try the real thing, and most have a fictional example to look at.`)}
+    return `${sectionTitle('', 'Learn the whole app in 16 short chapters', `About ${TUTORIAL.reduce((n, c) => n + c.minutes, 0)} minutes. Every chapter has buttons to try the real thing, and most have a fictional example to look at.`)}
       ${card(`<div class="flex flex-wrap items-center gap-2"><span class="text-xs text-zinc-300 flex-1">${done.size} of ${TUTORIAL.length} chapters done</span>
         ${button(done.size ? 'Continue' : 'Start the tutorial', `app.tutorialGo(${Math.max(0, TUTORIAL.findIndex(c => !done.has(c.id)))})`, 'teal')}
         ${done.size ? button('Reset progress', 'app.tutorialReset()', 'ghost') : ''}</div>`)}
@@ -32,15 +32,15 @@ export const betaTutorialView = {
     const ex = c.example ? journeyById[c.example[0]] : null;
     const exStep = ex ? ex.story[c.example[1]] : null;
     return `<div class="space-y-4" data-tutorial-chapter="${c.id}">
-      <div class="flex flex-wrap items-center gap-2">${button('← All chapters', 'app.tutorialGo(null)', 'ghost')}<span class="font-mono text-xs text-teal-300">Chapter ${i + 1} of ${TUTORIAL.length} · ${c.minutes} min</span></div>
+      <div class="flex flex-wrap items-center gap-2">${button('Back to All chapters', 'app.tutorialGo(null)', 'ghost')}<span class="font-mono text-xs text-teal-300">Chapter ${i + 1} of ${TUTORIAL.length} · ${c.minutes} min</span></div>
       <div class="h-1.5 rounded-full bg-white/10 overflow-hidden" aria-hidden="true"><div class="h-full bg-teal-400" style="width:${Math.round(((i + 1) / TUTORIAL.length) * 100)}%"></div></div>
       ${sectionTitle('', c.title, '')}
       ${card(`<div class="space-y-2">${c.body.map(p => `<p class="text-sm text-zinc-200 leading-relaxed">${esc(p)}</p>`).join('')}</div>`)}
       ${card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">Try it</h3><div class="flex flex-wrap gap-2">${c.try.map(([label, act]) => button(label, act, 'ghost')).join('')}</div>
         ${ex && exStep ? `<div class="pt-2 border-t border-white/10 text-xs text-zinc-300"><span class="text-amber-200">Example (fictional):</span> ${esc(ex.name)} — ${esc(exStep.text)}
-          <div class="mt-1.5">${button(`See ${ex.name}'s version →`, stepAction(exStep.go, ex.id), 'ghost')}</div></div>` : ''}</div>`)}
+          <div class="mt-1.5">${button(`See ${ex.name}'s version`, stepAction(exStep.go, ex.id), 'ghost')}</div></div>` : ''}</div>`)}
       <div class="flex flex-wrap gap-2">
-        ${i > 0 ? button('← Previous', `app.tutorialGo(${i - 1})`, 'ghost') : ''}
+        ${i > 0 ? button('Back to Previous', `app.tutorialGo(${i - 1})`, 'ghost') : ''}
         ${button(done ? 'Done ✓ — next' : 'Mark done & next', `app.tutorialDoneNext(${i})`, 'teal')}
       </div>
     </div>`;

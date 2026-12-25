@@ -27,6 +27,7 @@
 | `js/features/voice.js`, `js/features/voice-api.js` | Your voice (feedback, ideas, polls); the api file is the only sender. `docs/FEEDBACK.md` |
 | `desk.html`, `js/desk.js` | Owner review desk |
 | `supabase/migrations/*`, `tools/test-feedback-db.mjs` | Feedback database + its access tests (local Postgres) |
+| `js/data/references-v1.js` | 100 references (generated: edit `docs/knowledge/references.json`, run `tools/gen-references.mjs`); page `renderLibSources` (`libOpen('SOURCES')`); test `tests/references.test.mjs` |
 | `js/data/books-v1.js` | 12 checked books (`renderLibBooks` in library-view) |
 | `docs/RESEARCH.md` | Sources behind the questionnaire |
 | `tests/smoke.py` | Start page, tour, tiers, older maps, voice, desk, books, reading size + 44 px on 42 pages |

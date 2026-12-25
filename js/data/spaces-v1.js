@@ -21,6 +21,7 @@ export const SPACES = [
       ['Library', '55 short articles, with sources.', '❏', 'app.libOpen(null)'],
       ['Every kink, explained', 'Plain words for each one.', 'Aa', 'app.betaWords()'],
       'TL_RISK', 'TL_SKILL',
+      ['What research says', '100 references: what they found, and how sure it is.', '⌕', "app.libOpen('SOURCES')"],
       ['Books', 'Twelve titles to go deeper.', '❐', "app.libOpen('BOOKS')"],
       ['Example journeys', 'Follow 10 fictional people.', '☺', 'app.journeyOpen(null)'],
       ['Tutorial', 'The whole app, chapter by chapter.', '▷', 'app.tutorialGo(null)'],

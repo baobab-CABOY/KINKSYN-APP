@@ -140,7 +140,7 @@ export const betaToolkitCustomView = {
     return `${card(`<div class="space-y-2"><div class="text-xs text-zinc-300">Build the kit from</div>
         <div class="flex flex-wrap gap-1.5">${pill('My checklist Yes / Maybe', src === 'checklist', "app.tkKitSource('checklist')", 'teal')}
           ${plans.slice(-6).reverse().map(p => pill(p.fields.title || 'Scene plan', src === p.id, `app.tkKitSource('${p.id}')`, 'teal')).join('')}
-          ${plans.length ? '' : linkBtn('Make a scene plan →', "app.tkOpen('TL_PLAN')")}</div>
+          ${plans.length ? '' : linkBtn('Make a scene plan', "app.tkOpen('TL_PLAN')")}</div>
         ${!src ? '<p class="text-xs text-zinc-400">Without a source you get the basics every scene needs.</p>' : ''}</div>`)}
       ${card(`<ul class="space-y-1.5" data-tk-kit="${kit.length}">${kit.map(k => `<li><button type="button" onclick="app.tkKitCheck('${k.id}')" aria-pressed="${Boolean(checked[k.id])}" class="w-full text-left flex items-start gap-2 p-2 rounded-lg border ${checked[k.id] ? 'border-teal-400/50 bg-teal-500/10' : 'border-white/10 bg-black/40'} min-h-[44px]">
           <span aria-hidden="true" class="w-5 h-5 shrink-0 rounded border border-white/30 flex items-center justify-center text-xs">${checked[k.id] ? '✓' : ''}</span>

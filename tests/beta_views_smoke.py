@@ -65,6 +65,7 @@ def main():
         ok("tapping a choice again clears it", page.evaluate("app.beta.checklist.CHK_023.interest") is None)
         btn(item("CHK_024"), "No").click()
         ok("high-risk items carry a visible warning", item("CHK_024").filter(has_text="higher risk").count() == 1)
+        page.locator("#betaChecklistMore > summary").click()
         page.get_by_role("button", name="Show private hard-limit column").click()
         btn(item("CHK_028"), "Hard limit (private)").click()
         # PRIVATE_WRITE_PROMPT is off (owner decision 2026-11-29): the hard limit saves straight away.
@@ -171,6 +172,7 @@ def main():
         ok("Yes + hard limit shows a clarification hint in the private column", page.locator('[data-check-clash="CHK_028"]').count() == 1)
         page.evaluate("app.betaChecklistSet('showPrivate', false)")
         ok("clash hint hidden with the private column", page.locator('[data-check-clash]').count() == 0)
+        page.evaluate("document.getElementById('betaChecklistMore').open = true")
         page.get_by_role("button", name=re.compile(r"^(✓ )?Copy my list$")).click()
         ok("copy panel warns about the clipboard", page.locator("#betaChecklistCopy", has_text="other apps").count() == 1)
         page.get_by_role("button", name=re.compile(r"^(✓ )?Show text$")).click()

@@ -29,9 +29,9 @@ export const betaShellView = {
     const animate = this.betaAnimKey !== key;
     this.betaAnimKey = key;
     return `
-      <div class="flex-1 ${['home', 'space', 'voice'].includes(r) ? 'night' : 'bg-grid-pattern'} px-3 sm:px-6 py-4 sm:py-6">
+      <div class="flex-1 night px-4 sm:px-6 py-4 sm:py-6 ${r === 'home' ? '' : 'has-nav'}">
+        ${this.renderBetaNav()}
         <div class="${wide ? 'max-w-7xl' : 'max-w-3xl'} mx-auto space-y-4 ${animate ? 'animate-enter' : ''}">
-          ${this.renderBetaNav()}
           ${this.renderBetaDemoBar()}
           ${body}
         </div>
@@ -52,12 +52,12 @@ export const betaShellView = {
   renderBetaDemoBar() {
     if (!this.betaDemo) return '';
     if (this.betaDemo.journey) return this.renderJourneyBar();
-    return `<div id="betaDemoBar" role="status" class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.08]">
-      <span class="text-xs text-amber-100 font-medium mr-1">Demo</span>
+    return `<div id="betaDemoBar" role="status" class="demo-line">
+      <span>Demo</span>
       ${DEMO_KINDS.map(k => `<button type="button" onclick="app.betaLoadDemo('${k.id}')" aria-pressed="${this.betaDemo.kind === k.id}"
-        class="px-2.5 py-1 rounded-lg border text-xs font-mono ${this.betaDemo.kind === k.id ? 'border-amber-300 bg-amber-400/25 text-white' : 'border-white/15 text-zinc-300 hover:text-white'}">${k.label}</button>`).join('')}
-      ${this.demoTour === null ? '<button type="button" onclick="app.tourGo(0)" class="ml-auto px-2.5 py-1 rounded-lg border border-white/15 text-xs text-zinc-200 hover:bg-white/10">Tour</button>' : ''}
-      <button type="button" onclick="app.betaExitDemo()" class="${this.demoTour === null ? '' : 'ml-auto'} px-2.5 py-1 rounded-lg border border-white/15 text-xs font-mono text-zinc-200 hover:bg-white/10" aria-label="Exit demo">Exit</button>
+        >${k.label}</button>`).join('')}
+      ${this.demoTour === null ? '<button type="button" onclick="app.tourGo(0)" class="ml-auto">Tour</button>' : ''}
+      <button type="button" onclick="app.betaExitDemo()" class="${this.demoTour === null ? '' : 'ml-auto'}" aria-label="Exit demo">Exit</button>
     </div>`;
   },
 
@@ -107,7 +107,7 @@ export const betaShellView = {
       </div>`);
     const negoCount = (this.betaPrivate.negotiations || []).length;
     return `
-      ${sectionTitle('Your data', 'Storage, export and delete', 'Plain description of what this app does with your answers.')}
+      ${sectionTitle('', 'Your data', 'Where it is, how to export it, how to delete it.')}
       ${card(`<div class="space-y-2 text-sm text-zinc-300 leading-relaxed">
         <p>${this.betaStorageText()}</p>
         <p>${this.betaThirdPartyText()}</p>

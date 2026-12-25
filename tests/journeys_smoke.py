@@ -95,7 +95,7 @@ def main():
         ok("Jules: latest debrief opens with their words", "Theo noticed my hand" in page.input_value("#tk-TL_DEBRIEF-good"))
         page.evaluate("app.journeyLoad('theo'); app.journeyOpenNegotiation()")
         ok("Theo: saved negotiation opens on the summary", page.locator("[data-nego-zone]").count() == 3)
-        page.get_by_role("button", name="Plan this scene →").click()
+        page.get_by_role("button", name="Plan this scene").click()
         ok("Theo: negotiation → scene plan carries agreed acts", 'CHK_040' in page.evaluate("app.tkUi.draft.items || []"))
         page.evaluate("app.journeyLoad('kai'); app.journeyOpenTool('TL_READY')")
         ok("Kai: readiness shows the substances note", "not tonight" in page.inner_text("[data-tk-notes]"))
