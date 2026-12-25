@@ -1,13 +1,13 @@
 # Kinky Synapses — context for Claude (keep ≤ 8 KB)
 
 Local-first adult web app "Kinky Synapses". No backend, no build, no npm deps for the app.
-The app is `js/beta/`. The first version (scored quiz) is gone since 0.13.0: its saved data stays readable, words only (`older-map.js`).
+The app is `js/beta/`. The old scored quiz is gone: its saved data stays readable (`older-map.js`).
 
 ## The COUNCIL (use on every job)
 Work through these hats; full roles in the claude.ai Project doc `claude/council.md`, work order in `claude/build-plan.md`.
 - **Small fix:** Builder, UX/UI, Reviewer. **Feature:** + Mastermind, Safety, Privacy, User Advocate + any hat it touches.
 - **Content:** Kink, Safety, Psychology, Researcher, Editor, Reviewer. **Sharing, money, accounts, community:** Privacy, Legal,
-  Ethics, Safety, Marketing, Community, Devil's Advocate. **Review / roadmap:** all, closed by the Chair (Product Steward).
+  Ethics, Safety, Marketing, Community, Devil's Advocate. **Review / roadmap:** all, closed by the Chair.
 - **STOP hats** (Safety, Psychology, Kink, Ethics, Privacy, Legal) can pause a change: name the risk, who is hurt, the smallest
   fix; the owner decides. Order when hats disagree: safety + consent > privacy + law > wellbeing + ethics > coherence > ease > growth > speed.
 - The Builder never approves its own work: the Reviewer checks the real screen. Hats are not professionals: never call
@@ -22,11 +22,11 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 - Don't paste long outputs back; pipe through `tail`/`grep`.
 
 ## Stack & conventions
-- Plain HTML + ES modules. Styling = prebuilt `css/tailwind.css` (+ `css/styles.css`), fonts self-hosted in `assets/fonts`.
+- Plain HTML + ES modules. Styling = prebuilt `css/tailwind.css` (+ `css/styles.css`, look = its last part), fonts in `assets/fonts`.
   **New Tailwind classes → run `tools/build-css.sh`** and commit the CSS (CI fails if stale). Serve over HTTP.
   Version bump or new js file → `node tools/stamp.mjs` (ties all files of a release together; CI checks).
 - One global `app` (`js/app.js`): state fields + mixins via `Object.assign`; methods use `this`.
-  Inline handlers call `app.x()`. Views return HTML strings (innerHTML).
+  Inline handlers call `app.x()`. Views return HTML strings.
 - `app.render()` redraws the view; beta pages use `app.renderBeta()` (keeps focus).
 - Persist with `this.betaSave()`. Confirm with `await this.askInPage({...})`.
 - Files < ~500 lines. New feature module → `js/features/x.js` or `js/beta/...`, add to `app.js`.
@@ -49,6 +49,7 @@ Work through these hats; full roles in the claude.ai Project doc `claude/council
 | Examples + tutorial | `js/data/{journeys,tutorial,roots}-v1.js`; `js/beta/journeys.js`; views `journeys-view.js`, `tutorial-view.js`, `tree-view.js` |
 | Demos | `js/beta/demo-profiles.js` (sub/dom/switch), `js/beta/negotiation/demos.js` (journeys load the same way: never saved) |
 | Tests | `tests/*.test.mjs` (node), `tests/*_smoke.py` (Playwright) |
+| 100 references | `docs/knowledge/references.json` → `node tools/gen-references.mjs` |
 | Generated docs | `node tools/gen-questionnaires.mjs` → `docs/questionnaires/*` (CI fails if stale) |
 
 ## Recipes (short — full list in `docs/CODEMAP.md`)

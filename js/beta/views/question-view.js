@@ -100,19 +100,15 @@ export const betaQuestionView = {
     const step = Math.min(this.beta.snapshot.step || 0, qs.length - 1);
     const q = qs[step];
     const last = step === qs.length - 1;
-    const pct = Math.round(((step + 1) / qs.length) * 100);
     return `
-      ${sectionTitle(`${snap.title} · ~${snap.estimated_minutes} min`, `Step ${step + 1} of ${qs.length}`, '')}
-      <div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="${qs.length}" aria-valuenow="${step + 1}">
-        <div class="h-full bg-gradient-to-r from-teal-400 to-purple-500" style="width:${pct}%"></div></div>
-      <div class="flex flex-wrap gap-1">${qs.map((x, i) => `<button type="button" onclick="app.betaSnapGo(${i})" aria-label="Go to step ${i + 1}"
-        class="w-7 h-7 rounded-lg text-xs font-mono border ${i === step ? 'border-purple-400 bg-purple-500/30 text-white' : this.betaAnswerSummary(x) ? 'border-teal-500/40 bg-teal-500/10 text-teal-200' : 'border-white/10 text-zinc-400'}">${i + 1}</button>`).join('')}</div>
+      ${sectionTitle(`Step ${step + 1} of ${qs.length}, about ${snap.estimated_minutes} minutes in all`, snap.title, '')}
+      <div class="steps" role="group" aria-label="Steps">${qs.map((x, i) => `<button type="button" onclick="app.betaSnapGo(${i})" aria-label="Go to step ${i + 1}" ${i === step ? 'aria-current="step"' : ''} class="${this.betaAnswerSummary(x) ? 'is-done' : ''}"><i></i></button>`).join('')}</div>
       ${card(this.renderBetaQuestion(q))}
       <div class="flex items-center justify-between gap-2">
-        ${button('← Back', step ? `app.betaSnapGo(${step - 1})` : "app.betaGo('home')")}
+        ${button('Back', step ? `app.betaSnapGo(${step - 1})` : "app.betaGo('home')")}
         <div class="flex gap-2">
           ${last ? button('Save & see my map', 'app.betaSnapFinish()', 'primary')
-            : `${this.betaAnswerSummary(q) ? '' : button('Skip', `app.betaSnapGo(${step + 1})`)}${button('Next →', `app.betaSnapGo(${step + 1})`, 'primary')}`}
+            : `${this.betaAnswerSummary(q) ? '' : button('Skip', `app.betaSnapGo(${step + 1})`)}${button('Next', `app.betaSnapGo(${step + 1})`, 'primary')}`}
         </div>
       </div>`;
   },
@@ -130,7 +126,7 @@ export const betaQuestionView = {
     if (!m) {
       const snapDomains = (this.beta.snapshot.answers.SNAP_04?.values || []).map(id => this.betaContent.domainById[id]?.label).filter(Boolean);
       return `
-        ${sectionTitle(`${deep.title} · ~${deep.estimated_minutes} min`, 'Pick any part, in any order', 'It adds detail to your short questionnaire. Stop whenever you like.')}
+        ${sectionTitle(`About ${deep.estimated_minutes} minutes in all`, 'Pick any part, in any order', 'It adds detail to your short questionnaire. Stop whenever you like.')}
         ${snapDomains.length ? card(`<div class="text-xs text-zinc-400">Areas on your map: <span class="text-zinc-200">${snapDomains.map(esc).join(' · ')}</span></div>`) : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${mods.map((x, i) => `
           <button type="button" onclick="app.betaGo('deep', '${x.id}')" class="text-left glass-panel rounded-2xl border ${PRIVATE_MODULES.has(x.id) ? 'border-rose-500/30' : 'border-white/10'} p-4 hover:bg-white/[0.04] transition min-h-[72px]">
@@ -150,13 +146,13 @@ export const betaQuestionView = {
       ${(m.questions || []).map(q => card(this.renderBetaQuestion(q))).join('')}
       ${PRIVATE_MODULES.has(m.id) ? '<p class="text-xs text-rose-300/80">Stored separately from your other answers. Never shown on the map, in images or the PNG, and left out of exports unless you choose to include it.</p>' : ''}`;
     return `
-      ${sectionTitle(`Longer questionnaire · part ${idx + 1} of ${mods.length}`, m.title, m.description || '')}
+      ${sectionTitle(`Part ${idx + 1} of ${mods.length}`, m.title, m.description || '')}
       ${inner}
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-        ${button('← All parts', "app.betaGo('deep')")}
+        ${button('Back to All parts', "app.betaGo('deep')")}
         <div class="flex gap-2">
           ${idx > 0 ? button('Previous', `app.betaGo('deep', '${mods[idx - 1].id}')`) : ''}
-          ${idx < mods.length - 1 ? button('Next part →', `app.betaGo('deep', '${mods[idx + 1].id}')`, 'primary') : button('See my map', "app.betaGo('map')", 'primary')}
+          ${idx < mods.length - 1 ? button('Next part', `app.betaGo('deep', '${mods[idx + 1].id}')`, 'primary') : button('See my map', "app.betaGo('map')", 'primary')}
         </div>
       </div>`;
   },

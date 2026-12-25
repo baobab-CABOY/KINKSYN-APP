@@ -22,11 +22,13 @@ export function chip(label, selected, onclick, { title = '', tone = 'purple', fo
     }">${selected ? '<span aria-hidden="true">✓ </span>' : ''}${esc(label)}</button>`;
 }
 
-export function sectionTitle(eyebrow, title, sub = '') {
-  return `<div class="space-y-1">
-    ${eyebrow ? `<div class="font-mono text-xs uppercase tracking-widest text-teal-300">${esc(eyebrow)}</div>` : ''}
-    <h2 class="text-lg sm:text-xl font-semibold text-white leading-snug">${esc(title)}</h2>
-    ${sub ? `<p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${esc(sub)}</p>` : ''}
+// Page title: the name first, one short line, then quiet facts (minutes, counts). `more` = the full small print, folded.
+export function sectionTitle(meta, title, sub = '', more = '') {
+  return `<div class="page-head">
+    <h2 class="page-title">${esc(title)}</h2>
+    ${sub ? `<p class="page-sub">${esc(sub)}</p>` : ''}
+    ${meta ? `<p class="page-meta">${esc(meta)}</p>` : ''}
+    ${more ? `<details class="page-more"><summary>Good to know</summary><p>${esc(more)}</p></details>` : ''}
   </div>`;
 }
 

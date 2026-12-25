@@ -27,7 +27,7 @@ export const betaArchetypesView = {
     });
     const areas = c.domains.filter(d => lib.archetypes.some(a => archetypeAreas(c, a).includes(d.id)));
     return `
-      ${sectionTitle('Archetypes · draft', 'Find words that may fit you', lib.disclaimer)}
+      ${sectionTitle('', 'Words that may fit you', 'You choose them, several or none. A word is never consent.', lib.disclaimer)}
       ${this.renderBetaArchetypeSummary()}
       ${this.renderBetaArchetypeSuggest()}
       <section id="betaArchLibrary" aria-label="Archetype library" class="space-y-3">

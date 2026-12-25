@@ -91,7 +91,7 @@ export const betaWheelView = {
     return `<div class="p-2 sm:p-4">
       ${this.renderBetaExportPanel('wheel')}
       ${zoomId ? `<div class="flex flex-wrap items-center justify-center gap-2 mb-2">
-        <button type="button" id="betaWheelBack" onclick="app.betaWheelZoom(null)" class="min-h-[44px] px-3 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono text-teal-100">← Back to full wheel</button>
+        <button type="button" id="betaWheelBack" onclick="app.betaWheelZoom(null)" class="min-h-[44px] px-3 rounded-xl border border-teal-400/60 bg-teal-500/15 text-xs font-mono text-teal-100">Back to full wheel</button>
         <span class="text-xs text-zinc-300">${esc(zd.label)}</span></div>` : ''}
       <svg id="betaWheel" viewBox="-400 -400 800 800" class="block w-full max-w-[760px] mx-auto h-auto" role="group" data-wheel-zoom="${zoomId || ''}"
         aria-label="${esc(zoomId ? `Wheel zoomed into ${zd.label}: its concepts in the outer ring` : 'Wheel: areas (inner ring, select one to zoom in) and concepts (outer ring)')}">

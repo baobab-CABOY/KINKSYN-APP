@@ -247,3 +247,66 @@ html { overflow-x: hidden; }
 /* Reading size: sentences are 14 px or more, small labels 13 px */
 .text-xs { font-size: .8125rem; line-height: 1.15rem; }
 :where(#appRoot, [role="dialog"]) :is(p, li, label).text-xs { font-size: .875rem; line-height: 1.3rem; }
+
+/* ---- 0.14.0 look: black, moonlight, and one warm thread (the rope of the logo) ----
+   Titles: Marcellus, round like the moons. Text: Inter. Violet = the one thing to do. Rope = links and small accents.
+   Answer colours are kept for answers only. No capitals, no typewriter face, few boxes. */
+:root { --night: #08080c; --panel: #111018; --rope: #f0c9a4; --moon: #ece4fb; --violet: #7e3aed; }
+.night-title, .page-title { font-family: 'Marcellus', 'Inter', serif; font-weight: 400; letter-spacing: 0; color: #fff; text-wrap: balance; }
+.night { background: var(--night); }
+.page-head { padding: .25rem 0 .1rem; }
+.page-title { font-size: 1.75rem; line-height: 1.15; }
+.page-sub { margin-top: .45rem; font-size: 1rem; line-height: 1.5; color: #d4d4d8; max-width: 38rem; }
+.page-meta { margin-top: .35rem; font-size: .875rem; color: #a1a1aa; }
+.page-more > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--rope); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(240,201,164,.4); }
+.page-more > p { font-size: .9375rem; line-height: 1.55; color: #d4d4d8; max-width: 38rem; padding-bottom: .5rem; }
+@media (min-width: 640px) { .page-title { font-size: 2.125rem; } }
+.font-mono { font-family: inherit; }
+.uppercase { text-transform: none; }
+.tracking-wider, .tracking-widest { letter-spacing: 0; }
+.bg-teal-600 { background-color: var(--rope); color: #17110b; border-color: var(--rope); }
+.bg-teal-600:hover { background-color: #f8dabb; }
+.glass-panel { background: var(--panel); border-color: transparent; box-shadow: none; }
+.brand-name { font-family: 'Marcellus', serif; font-size: 1.0625rem; color: #fff; }
+.brand-home { font-size: .9375rem; color: #d4d4d8; }
+@media (max-width: 639px) { body:not(:has(.has-nav)) .brand-home { display: none; } }
+@media (min-width: 640px) { .brand-home { display: none; } }
+.pill { min-height: 44px; padding: 0 1rem; border-radius: 999px; font-size: .9375rem; color: #d4d4d8; background: var(--panel); }
+.pill[aria-pressed="true"] { background: var(--moon); color: #14101f; font-weight: 600; }
+.ref-list { display: flex; flex-direction: column; }
+.ref-list li { padding: 1rem 0; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: .35rem; }
+.ref-title { color: var(--rope); font-size: 1rem; line-height: 1.35; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(240,201,164,.4); }
+
+/* Steps of the short questionnaire: one thin line, thumb-high targets */
+.steps { display: flex; gap: .3rem; }
+.steps button { flex: 1; min-height: 44px; display: flex; align-items: center; }
+.steps i { display: block; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); }
+.steps .is-done i { background: var(--rope); }
+.steps [aria-current] i { height: 8px; border-radius: 4px; background: #a78bfa; }
+
+/* Demo: one quiet line instead of a box of boxes */
+.demo-line { display: flex; align-items: center; gap: .15rem; font-size: .875rem; color: #a1a1aa; }
+.demo-line span { margin-right: .2rem; }
+.demo-line button { padding: 0 .5rem; color: #d4d4d8; font-size: .9375rem; }
+.demo-line button[aria-pressed="true"] { color: var(--rope); text-decoration: underline; text-underline-offset: 5px; }
+
+/* The six moons: at the thumb on phones, on top on wide screens */
+.moon-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 48rem; margin: 0 auto 1rem; }
+.moon-nav button { font-size: .8125rem; }
+@media (max-width: 767px) {
+  .moon-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; max-width: none; padding: .35rem .5rem max(.35rem, env(safe-area-inset-bottom)); background: var(--night); border-top: 1px solid rgba(255,255,255,.1); }
+  .moon-nav button[aria-current="page"] { background: none; color: var(--rope); }
+  .has-nav { padding-bottom: 6.5rem; }
+  .has-nav .tour-card { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  .has-nav .tour-space { height: 380px; }
+}
+@media print { .moon-nav, .demo-line { display: none !important; } }
+#headerControls button { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.05); color: #f4f4f5; }
+
+/* Map: four views and a quiet More */
+.view-tabs:has(.view-more) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.view-tab { border-color: transparent; background: var(--panel); font-size: .9375rem; }
+.view-tab[aria-pressed="true"] { background: var(--moon); border-color: transparent; color: #14101f; }
+.view-more { background: none; color: var(--rope); text-decoration: underline; text-underline-offset: 5px; }
+/* Lists: lines, not boxes in boxes */
+#betaMapList button.rounded-lg, #betaMapList li > button, #betaMapList .rounded-xl { border-radius: 0; background: none; border-width: 0 0 1px; }

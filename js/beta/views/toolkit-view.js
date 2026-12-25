@@ -27,9 +27,9 @@ export const betaToolkitView = {
     const arts = articlesForTool(t.id).slice(0, 4);
     return `<div class="space-y-2">
       <div class="flex flex-wrap items-center gap-2">
-        ${button(`← ${spaceById[spaceOfTool(t.id)].name}`, `app.spaceOpen('${spaceOfTool(t.id)}')`, 'ghost')}
+        ${button(`Back to ${spaceById[spaceOfTool(t.id)].name}`, `app.spaceOpen('${spaceOfTool(t.id)}')`, 'ghost')}
       </div>
-      ${sectionTitle('', `${t.icon} ${t.title}`, t.blurb)}
+      ${sectionTitle('', t.title, t.blurb)}
       ${arts.length ? `<details class="text-sm"><summary class="cursor-pointer text-zinc-300 min-h-[44px] flex items-center">Read about it (${arts.length})</summary><div class="flex flex-col items-start">${arts.map(a => linkBtn(a.title, `app.libOpen('${a.id}')`)).join('')}</div></details>` : ''}
       ${SENSITIVE.has(t.id) && !this.vaultPassphrase && !this.betaDemo ? `<div class="p-2.5 rounded-xl border border-amber-400/40 bg-amber-500/[0.07] text-xs text-amber-100 flex flex-wrap items-center gap-2" data-tk-encrypt-nudge><span class="flex-1 min-w-[180px]">This tool holds very sensitive notes and your vault is not encrypted.</span>${button('Set a passphrase', 'app.openVaultModal()', 'teal')}</div>` : ''}
     </div>`;
@@ -68,7 +68,7 @@ export const betaToolkitView = {
     if (f.type === 'items') return this.renderTkItemsField(t, f, value || []);
     if (f.type === 'nego') {
       const saved = this.betaPrivate.negotiations || [];
-      if (!saved.length) return `<div>${label}<p class="text-xs text-zinc-400">No saved negotiations yet. ${linkBtn('Negotiate →', "app.betaGo('negotiate')")}</p></div>`;
+      if (!saved.length) return `<div>${label}<p class="text-xs text-zinc-400">No saved negotiations yet. ${linkBtn('Negotiate', "app.betaGo('negotiate')")}</p></div>`;
       return `<div>${label}<div class="flex flex-wrap gap-1.5">${saved.map(n => pill(`${n.names?.a || 'A'} & ${n.names?.b || 'B'} · ${fmtDate(n.savedAt)}`, value === n.id, action(n.id), 'teal')).join('')}</div>
         ${value ? `<p class="text-xs text-zinc-400 mt-1">Activities nobody said no to are added to the plan automatically.</p>` : ''}</div>`;
     }

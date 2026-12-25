@@ -1,0 +1,1628 @@
+[
+ {
+  "id": "R001",
+  "k": "review",
+  "a": "Schori, Jackowski, Schön",
+  "y": 2022,
+  "t": "How safe is BDSM? A literature review on fatal outcome in BDSM play",
+  "p": "International Journal of Legal Medicine",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/34383118/",
+  "f": "17 published deaths between 1986 and 2020. Drugs or alcohol were involved in 64.3% of them. Where experience was reported, nobody was new to it.",
+  "l": "Only published cases, so the real number is unknown.",
+  "m": "Experience does not protect. Alcohol and drugs belong at the top of every risk note, not at the bottom.",
+  "lib": [
+   "LIB_BREATH",
+   "LIB_EDGE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R002",
+  "k": "study",
+  "a": "Sprott and colleagues",
+  "y": 2021,
+  "t": "Rates of Injury and Healthcare Utilization for Kink-Identified Patients",
+  "p": "Journal of Sexual Medicine",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/34481743/",
+  "f": "1,398 kink-involved people. 58.3% had not told their doctor about it, 49.6% had not told their therapist.",
+  "l": "Volunteers from the community, not a random sample.",
+  "m": "People arrive at care without the words. A card to show a doctor would help.",
+  "lib": [
+   "LIB_CLINICAL",
+   "LIB_FIRSTAID"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R003",
+  "k": "study",
+  "a": "TASHRA",
+  "y": 2022,
+  "t": "International Kink Health Study",
+  "p": "ClinicalTrials.gov NCT05318053",
+  "u": "https://clinicaltrials.gov/study/NCT05318053",
+  "f": "A large health study of kink-involved people. It reports that 13.5% of the 2016 survey had had a kink injury.",
+  "l": "Study plan and earlier figures, not final results.",
+  "m": "Injury is a minority experience, but not rare. Watch for the results.",
+  "lib": [
+   "LIB_FIRSTAID"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R004",
+  "k": "study",
+  "a": "Drouin, Hernandez, Machette, Garcia, Boyd",
+  "y": 2023,
+  "t": "An exploration of marks/injuries related to BDSM sexual experiences",
+  "p": "Sexual Medicine",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10236207",
+  "f": "513 US adults. Bruises were the most common mark: 56.5% had caused one by accident. Serious wounds were rare, around 5%. About half did not want bruises at all.",
+  "l": "Small volunteer sample.",
+  "m": "Marks deserve their own line when negotiating: wanted, hidden, or none.",
+  "lib": [
+   "LIB_IMPACT",
+   "LIB_NEGOTIATION"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R005",
+  "k": "study",
+  "a": "BMJ Case Reports",
+  "y": 2018,
+  "t": "Severe acute kidney injury due to violent sadomasochistic play",
+  "p": "BMJ Case Reports",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6120639",
+  "f": "A 61-year-old man lost kidney function after a very heavy impact session.",
+  "l": "One case.",
+  "m": "Heavy, long impact can harm the kidneys through muscle damage. Dark urine or no urine afterwards is an emergency.",
+  "lib": [
+   "LIB_IMPACT",
+   "LIB_FIRSTAID"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R006",
+  "k": "study",
+  "a": "Forgan-Smith",
+  "y": null,
+  "t": "Significant nerve injury in Shibari bondage: sexual health beyond bacteria and viruses",
+  "p": "ASHM conference (Australia)",
+  "u": "https://airdrive.eventsair.com/eventsairaueprod/production-ashm-public/dccc671339a5466a8e12f8e90831c1aa",
+  "f": "A man had a paralysed right arm after a 20-minute side suspension in 6 mm jute.",
+  "l": "One case.",
+  "m": "Twenty minutes is enough. The rope note should give a time, not only a feeling.",
+  "lib": [
+   "LIB_ROPE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R007",
+  "k": "report",
+  "a": "Institute for Addressing Strangulation, reported by Bangor University",
+  "y": 2025,
+  "t": "Choking during sex is common among young adults, but the risks are poorly understood",
+  "p": "Bangor University",
+  "u": "https://www.bangor.ac.uk/cy/newyddion/2025-11-24-choking-during-sex-is-common-among-young-adults-but-the-risks-are-poorly",
+  "f": "More than a third of people aged 18 to 34 in a UK survey had been choked during consensual sex.",
+  "l": "A news summary of the survey.",
+  "m": "Many users have already done it before opening the app. Speak to them without shock, and clearly.",
+  "lib": [
+   "LIB_BREATH"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R008",
+  "k": "review",
+  "a": "Kero, Lauerma, Wahlsten",
+  "y": 2025,
+  "t": "\"And then I got strangled\": dangerous trends of sexual choking among young people",
+  "p": "Medical commentary, University of Turku",
+  "u": "https://www.utupub.fi/bitstreams/cc483316-433c-4a90-9e66-bec3a96c217f/download",
+  "f": "Doctors describe the effects as unpredictable: loss of consciousness, brain injury or death can come within seconds.",
+  "l": "A commentary, not new data.",
+  "m": "Supports our line: no technique makes neck pressure safe.",
+  "lib": [
+   "LIB_BREATH"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R009",
+  "k": "study",
+  "a": "Conte, Sharman, Douglas",
+  "y": 2025,
+  "t": "Choking/strangulation during sex: understanding and negotiating \"safety\" among 18-35 year old Australians",
+  "p": "Archives of Sexual Behavior",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11836099/",
+  "f": "1,528 people wrote about safety in a survey of 5,054. Many trusted light pressure, consent and a trusted partner. The authors conclude that safe use is hard to achieve.",
+  "l": "Short written answers.",
+  "m": "A safeword does not solve this one. Say why: you may not be able to use it.",
+  "lib": [
+   "LIB_BREATH",
+   "LIB_SIGNALS"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R010",
+  "k": "guide",
+  "a": "StatPearls",
+  "y": 2025,
+  "t": "Strangulation injuries",
+  "p": "NCBI Bookshelf",
+  "u": "https://www.ncbi.nlm.nih.gov/books/NBK459192/",
+  "f": "Medical overview: airway first, then circulation and damage to blood vessels of the neck.",
+  "l": "Written for clinicians.",
+  "m": "Backs our emergency card: get checked even when it looks fine.",
+  "lib": [
+   "LIB_BREATH",
+   "LIB_FIRSTAID"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R011",
+  "k": "study",
+  "a": "Redford",
+  "y": 2023,
+  "t": "Female perceptions of holistic safety in kink-based interactions",
+  "p": "Thesis, Athabasca University (Canada)",
+  "u": "https://dt.athabascau.ca/jspui/bitstream/10791/438/7/CaitlinRedfordThesis.pdf",
+  "f": "Women describe safety as more than the body: feelings, trust and setting count too.",
+  "l": "A small interview study.",
+  "m": "The scene plan should ask what makes you feel safe, not only what could hurt.",
+  "lib": [
+   "LIB_AFTERCARE",
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R012",
+  "k": "study",
+  "a": "Schorstein",
+  "y": 2022,
+  "t": "(After-)caring masculinity? Practices of care in the context of BDSM",
+  "p": "Gender (Germany)",
+  "u": "https://doi.org/10.25595/2941",
+  "f": "Interviews on how men give and take care in aftercare.",
+  "l": "Interviews, in German.",
+  "m": "Tops need care too, and men may not ask. Address them directly.",
+  "lib": [
+   "LIB_AFTERCARE",
+   "LIB_DROP"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R013",
+  "k": "expert",
+  "a": "Ley",
+  "y": 2024,
+  "t": "Is aftercare consent?",
+  "p": "Psychology Today",
+  "u": "https://www.psychologytoday.com/gb/blog/women-who-stray/202407/is-aftercare-consent",
+  "f": "In a community study, people named missing aftercare as one sign that an experience had not been consensual.",
+  "l": "An expert article about other studies.",
+  "m": "Aftercare is part of the agreement. Ask about it before the scene, not after.",
+  "lib": [
+   "LIB_AFTERCARE",
+   "LIB_VIOLATIONS"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R014",
+  "k": "study",
+  "a": "Cascalheira, Thomson, Wignall",
+  "y": 2021,
+  "t": "\"A certain evolution\": a phenomenological study of 24/7 BDSM and negotiating consent",
+  "p": "Psychology & Sexuality",
+  "u": "https://core.ac.uk/download/388542865.pdf",
+  "f": "Earlier surveys suggest 27.5 to 43% of practitioners have tried a full-time dynamic. Interviews show consent there is talked over again and again.",
+  "l": "A small interview study.",
+  "m": "Ongoing dynamics need a date to look again, not one big yes.",
+  "lib": [
+   "LIB_POWER",
+   "LIB_PROTOCOL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R015",
+  "k": "review",
+  "a": "Bancroft, Graham, Janssen, Sanders",
+  "y": 2009,
+  "t": "The dual control model: current status and future directions",
+  "p": "Journal of Sex Research",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/19308839/",
+  "f": "Desire works with an accelerator and a brake. People differ in how easily each one responds, and a normal amount of braking is useful.",
+  "l": "A model with good support, not a law of nature.",
+  "m": "The app asks only about accelerators. It could also ask what helps and what gets in the way.",
+  "lib": [
+   "LIB_FANTASY",
+   "LIB_MOTIVES"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R016",
+  "k": "review",
+  "a": "Velten",
+  "y": 2017,
+  "t": "The relevance of sexual excitation and sexual inhibition for sexual function",
+  "p": "Current Sexual Health Reports",
+  "u": "https://www.ruhr-uni-bochum.de/klipsychologie/klipsy/public/j.velten/2017_Velten_Review_SE_SI_and_sexual.pdf",
+  "f": "Reviews how both systems relate to sexual difficulties.",
+  "l": "Mostly links, not causes.",
+  "m": "A \"not now\" may be the brake, not a lack of interest. Do not read it as a no.",
+  "lib": [
+   "LIB_MOTIVES"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R017",
+  "k": "review",
+  "a": "Janssen, Bancroft",
+  "y": 2023,
+  "t": "The dual control model of sexual response: a scoping review, 2009 to 2022",
+  "p": "Journal of Sex Research",
+  "u": "https://informahealthcare.com/doi/abs/10.1080/00224499.2023.2219247",
+  "f": "Newer studies still find the two systems useful, also for asexuality and risk-taking.",
+  "l": "Uses research questionnaires we do not copy.",
+  "m": "Supports adding plain questions on setting and mood.",
+  "lib": [
+   "LIB_MOTIVES"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R018",
+  "k": "review",
+  "a": "Mallory, Stanton, Handy",
+  "y": 2019,
+  "t": "Couples' sexual communication and dimensions of sexual function: a meta-analysis",
+  "p": "Journal of Sex Research",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6699928/",
+  "f": "48 studies. Couples who talk more about sex tend to report better sexual function, above all for desire and orgasm.",
+  "l": "A link, not proof that talking causes it.",
+  "m": "Talking is the point of the map. \"Show your partner\" matters more than another view.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R019",
+  "k": "review",
+  "a": "Mallory",
+  "y": 2022,
+  "t": "Dimensions of couples' sexual communication, relationship satisfaction and sexual satisfaction: a meta-analysis",
+  "p": "Journal of Family Psychology",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/34968095/",
+  "f": "93 studies, 38,499 people. The quality of the talk was linked more strongly to satisfaction than how often or how much people tell.",
+  "l": "Mostly couples, mostly not about kink.",
+  "m": "Help people talk well: openers, listening, how to hear a no. Not only what to disclose.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R020",
+  "k": "review",
+  "a": "Journal of Sex Research",
+  "y": 2025,
+  "t": "Meta-analyzing people's self-disclosure of sexual information to romantic partners",
+  "p": "Journal of Sex Research",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/39945596/",
+  "f": "30 studies, 9,239 people. Feeling able to speak up goes with telling more.",
+  "l": "Links only.",
+  "m": "Practising the sentence helps. The phrase cards earn their place.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R021",
+  "k": "review",
+  "a": "Violence Against Women",
+  "y": 2024,
+  "t": "Tonic immobility as a defensive trauma response to rape: bridging public health and law",
+  "p": "Violence Against Women",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/37203155/",
+  "f": "A systematic review: the body can freeze under threat, and this is well documented.",
+  "l": "About assault, not about play.",
+  "m": "Silence or stillness is never a yes. A frozen person cannot say a safeword: the other one must ask.",
+  "lib": [
+   "LIB_SIGNALS",
+   "LIB_VIOLATIONS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R022",
+  "k": "review",
+  "a": "Marx, Forsyth, Gallup, Fusé, Lexington",
+  "y": 2008,
+  "t": "Tonic immobility as an evolved predator defense: implications for sexual assault survivors",
+  "p": "Clinical Psychology: Science and Practice",
+  "u": "https://wicourts.gov/courts/resources/docs/stoptonicimmobility.pdf",
+  "f": "Describes freezing as an automatic reaction, not a choice.",
+  "l": "Part of the evidence comes from animals.",
+  "m": "People who froze are not to blame. The debrief text should say it.",
+  "lib": [
+   "LIB_REPAIR",
+   "LIB_VIOLATIONS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R023",
+  "k": "study",
+  "a": "Moyano and colleagues",
+  "y": 2025,
+  "t": "Women's internal and external consent in consensual and nonconsensual experiences",
+  "p": "European Journal of Psychology Applied to Legal Context",
+  "u": "https://scielo.isciii.es/pdf/ejpalc/v17n1/1889-1861-ejpalc-17-1-0049.pdf",
+  "f": "764 women. Feeling safe, willing and ready differed clearly between wanted and unwanted sex.",
+  "l": "Women only, self-report.",
+  "m": "A check-in can ask \"do you still want this?\" and not only \"are you okay?\".",
+  "lib": [
+   "LIB_SIGNALS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R024",
+  "k": "review",
+  "a": "Anyadike-Danes, Reynolds, Armour, Lagdon",
+  "y": 2023,
+  "t": "Defining and measuring sexual consent within the context of university students' unwanted and nonconsensual sexual experiences",
+  "p": "Trauma, Violence, & Abuse",
+  "u": "https://pureadmin.qub.ac.uk/ws/files/545591083/anyadike_danes_et_al_2023_defining_and_measuring_sexual_consent_within_the_context_of_university_students_unwanted_and.pdf",
+  "f": "Studies define consent in different ways, so their numbers are hard to compare.",
+  "l": "Students only.",
+  "m": "Always say what we mean by consent. Never quote one rate as the truth.",
+  "lib": [
+   "LIB_VIOLATIONS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R025",
+  "k": "study",
+  "a": "Benoit, Ronis",
+  "y": 2022,
+  "t": "A qualitative examination of withdrawing sexual consent, sexual compliance, and young women's role as sexual gatekeepers",
+  "p": "International Journal of Sexual Health",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10903583",
+  "f": "40 young adults at Canadian universities. Some women did not know they could take back a yes, or how. Some partners went on anyway.",
+  "l": "40 interviews.",
+  "m": "Teach the way out: words for \"I want to stop now\", also for people who said yes before.",
+  "lib": [
+   "LIB_SIGNALS",
+   "LIB_NEGOTIATION"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R026",
+  "k": "study",
+  "a": "Willis, Smith",
+  "y": 2021,
+  "t": "Sexual consent across diverse behaviors and contexts: gender differences and nonconsensual sexual experiences",
+  "p": "Journal of Interpersonal Violence",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9554284",
+  "f": "658 people in the UK and US. Women reported weaker consent feelings than men for 12 of 20 behaviours, and said less out loud for 7. 31% had lived through at least one against their will.",
+  "l": "Self-report.",
+  "m": "One yes does not cover the next act. Act-by-act answers are the right design.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R027",
+  "k": "study",
+  "a": "Willis",
+  "y": 2020,
+  "t": "Within-person variability of internal and external sexual consent",
+  "p": "Dissertation, University of Arkansas",
+  "u": "https://core.ac.uk/download/344939034.pdf",
+  "f": "A 28-day diary with 113 people: more than half of the variation in consent feelings came from the day and the situation, not from the person.",
+  "l": "One study, mostly not about kink.",
+  "m": "A map is a photo of one day. Before each scene, ask again.",
+  "lib": [
+   "LIB_NEGOTIATION",
+   "LIB_SIGNALS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R028",
+  "k": "study",
+  "a": "Harris and colleagues",
+  "y": 2023,
+  "t": "Sexual consent norms in a sexually diverse sample",
+  "p": "Archives of Sexual Behavior",
+  "u": "https://link.springer.com/article/10.1007/s10508-023-02741-0",
+  "f": "People in the BDSM community rated explicit consent as more usual, and as less of a mood-breaker, than others did.",
+  "l": "116 BDSM participants.",
+  "m": "Good news to share with beginners: asking does not spoil it.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R029",
+  "k": "book",
+  "a": "Cruz",
+  "y": 2016,
+  "t": "The Color of Kink: Black Women, BDSM, and Pornography",
+  "p": "NYU Press",
+  "u": "https://muse.jhu.edu/book/49207",
+  "f": "Shows how race, pain, pleasure and power meet in kink for Black women.",
+  "l": "A cultural study, not a survey.",
+  "m": "Race play and fetishising need an honest article. The app says nothing about race today.",
+  "lib": [
+   "LIB_PSYCH_PLAY",
+   "LIB_COMMUNITY"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R030",
+  "k": "study",
+  "a": "Erickson and colleagues",
+  "y": 2022,
+  "t": "Challenge at the intersection of race and kink: racial discrimination, fetishization, and inclusivity within the BDSM community",
+  "p": "Northern Illinois University",
+  "u": "https://niu.academia.edu/JenniferErickson",
+  "f": "Looks at racism and fetishising that people of colour meet in kink spaces.",
+  "l": "Read from the author page only.",
+  "m": "Event advice should name it: what a welcoming space does, and what to do when it is not.",
+  "lib": [
+   "LIB_COMMUNITY",
+   "LIB_EVENTS_ORG"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R031",
+  "k": "study",
+  "a": "Malone and colleagues",
+  "y": null,
+  "t": "\"It felt sexually liberating\": how Black women's awareness of kink and BDSM informs their sex lives",
+  "p": "University of Kentucky",
+  "u": "https://scholars.uky.edu/en/publications/it-felt-sexually-liberating-an-examination-of-how-black-womens-aw/fingerprints/",
+  "f": "Black women describe what knowing about kink gave them.",
+  "l": "Read from the title and record only.",
+  "m": "Examples in the app should not all sound like the same person.",
+  "lib": [
+   "LIB_COMMUNITY"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R032",
+  "k": "study",
+  "a": "Pearson, Hodgetts",
+  "y": 2024,
+  "t": "\"Comforting, reassuring, and… hot\": engaging in BDSM and kink from the perspective of autistic adults",
+  "p": "Autism in Adulthood",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10902275",
+  "f": "Clear rules, open consent and strong sensation can make kink feel safer and richer for autistic people.",
+  "l": "Six people.",
+  "m": "Say things literally. Offer sensory likes and dislikes as their own question.",
+  "lib": [
+   "LIB_ACCESS"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R033",
+  "k": "study",
+  "a": "Hughes, Hammack",
+  "y": 2019,
+  "t": "Affirmation, compartmentalization, and isolation: narratives of identity sentiment among kinky people",
+  "p": "Psychology & Sexuality",
+  "u": "https://escholarship.org/content/qt6wq8t9bh/qt6wq8t9bh.pdf?t=ps9yz2",
+  "f": "265 people. Finding others and seeing kink as a journey went with feeling good about it.",
+  "l": "Written answers from volunteers.",
+  "m": "Offer \"not alone\" early: community and stories, not only acts.",
+  "lib": [
+   "LIB_STIGMA",
+   "LIB_COMMUNITY"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R034",
+  "k": "expert",
+  "a": "Hughes, interviewed",
+  "y": 2018,
+  "t": "Growing up kinky: how kink identity is formed",
+  "p": "Psychology Today",
+  "u": "https://www.psychologytoday.com/ca/blog/standard-deviations/201805/growing-up-kinky-research-shows-how-kink-identity-is-formed",
+  "f": "Describes a five-stage path from first attraction to belonging.",
+  "l": "An interview about one model.",
+  "m": "People open the app at different stages. \"Just curious\" must be a complete answer.",
+  "lib": [
+   "LIB_NEWCOMER",
+   "LIB_STIGMA"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R035",
+  "k": "study",
+  "a": "\"Can I be a kinky ace?\"",
+  "y": 2020,
+  "t": "How asexual people negotiate their experiences of kinks and fetishes",
+  "p": "University of the West of England",
+  "u": "https://uwe-repository.worktribe.com/index.php/OutputFile/3608203",
+  "f": "Some asexual people enjoy kink for closeness or feeling, without sexual attraction.",
+  "l": "An online survey with open answers.",
+  "m": "Never assume that kink means sex. Let people mark an interest as non-sexual.",
+  "lib": [
+   "LIB_MOTIVES"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R036",
+  "k": "review",
+  "a": "Gewirtz-Meydan and colleagues",
+  "y": 2024,
+  "t": "The complex interplay between BDSM and childhood sexual abuse: a path toward processing and healing?",
+  "p": "Journal of Sex & Marital Therapy",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/38544460/",
+  "f": "For some survivors it may help to rework the past. It can also trigger, or cause shame and distance.",
+  "l": "A theory paper.",
+  "m": "Never promise healing. Never say it is damage. Say both can happen, and who can help.",
+  "lib": [
+   "LIB_TRAUMA_MYTH",
+   "LIB_MENTAL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R037",
+  "k": "study",
+  "a": "Cascalheira and colleagues",
+  "y": 2021,
+  "t": "Curative kink: survivors of early abuse transform trauma through BDSM",
+  "p": "Sexual and Relationship Therapy",
+  "u": "https://informahealthcare.com/doi/full/10.1080/14681994.2021.1937599",
+  "f": "Some survivors describe control, choice and care as helpful, under clear conditions.",
+  "l": "A small interview study.",
+  "m": "The conditions matter: own choice, a trusted partner, a way out, support.",
+  "lib": [
+   "LIB_TRAUMA_MYTH"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R038",
+  "k": "study",
+  "a": "Hammers",
+  "y": 2019,
+  "t": "Reworking trauma through BDSM",
+  "p": "Signs",
+  "u": "https://www.journals.uchicago.edu/doi/10.1086/699370",
+  "f": "A feminist study of women who use scenes to work on past violence.",
+  "l": "Read from the record only.",
+  "m": "Same caution: possible, not a treatment.",
+  "lib": [
+   "LIB_TRAUMA_MYTH"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R039",
+  "k": "study",
+  "a": "Brewer, Thomas, Guadalupe-Diaz",
+  "y": 2024,
+  "t": "\"It's their consent you have to wait for\": intimate partner violence and BDSM among gender and sexual minority youth",
+  "p": "Journal of Interpersonal Violence",
+  "u": "https://krimdok.uni-tuebingen.de/Record/1876266929",
+  "f": "Nine young queer and trans people explain how they tell kink from abuse. Common abuse questionnaires can mix the two up.",
+  "l": "Nine people.",
+  "m": "The abuse check must also speak to queer and trans people.",
+  "lib": [
+   "LIB_ABUSE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R040",
+  "k": "study",
+  "a": "Rogak, Connor",
+  "y": 2018,
+  "t": "Practice of consensual BDSM and relationship satisfaction",
+  "p": "Sexual and Relationship Therapy",
+  "u": "https://experts.umn.edu/en/publications/practice-of-consensual-bdsm-and-relationship-satisfaction/",
+  "f": "People in the BDSM community scored in the non-distressed range on a relationship scale, whatever their role.",
+  "l": "163 volunteers in committed relationships.",
+  "m": "No role is healthier than another. Do not hint at it.",
+  "lib": [
+   "LIB_POWER",
+   "LIB_MENTAL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R041",
+  "k": "study",
+  "a": "Norwegian web survey",
+  "y": 2022,
+  "t": "BDSM: does it hurt or help sexual satisfaction, relationship satisfaction, and relationship closeness?",
+  "p": "Journal of Sex Research",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/34279153/",
+  "f": "4,148 people. More than one in three had at least one BDSM interest or experience. Trying it went with higher sexual satisfaction.",
+  "l": "One country, links only.",
+  "m": "A solid number for \"you are not strange\", from a national survey.",
+  "lib": [
+   "LIB_PREVALENCE",
+   "LIB_POWER"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R042",
+  "k": "study",
+  "a": "Interviews with 27 Swedish practitioners",
+  "y": 2021,
+  "t": "BDSM practitioners' experiences of psychotherapy",
+  "p": "Psychology & Sexuality",
+  "u": "https://informahealthcare.com/doi/abs/10.1080/19419899.2021.1918230",
+  "f": "Bad experiences: judgement, or having to teach the therapist. Good ones: a calm, professional stance.",
+  "l": "27 people.",
+  "m": "Give people questions to ask a therapist before the first session.",
+  "lib": [
+   "LIB_CLINICAL",
+   "LIB_MENTAL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R043",
+  "k": "study",
+  "a": "Berman",
+  "y": 2020,
+  "t": "Are we ready to serve? Couple and family therapists' attitudes toward BDSM",
+  "p": "Thesis, University of Maryland",
+  "u": "https://drum.lib.umd.edu/items/b3991f16-ed9c-44ba-93d3-e1b839150f73",
+  "f": "132 therapists: friendly attitudes, only moderate confidence.",
+  "l": "US students and professionals.",
+  "m": "Friendly is not the same as trained. Say it when we point to help.",
+  "lib": [
+   "LIB_CLINICAL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R044",
+  "k": "study",
+  "a": "Kang",
+  "y": 2022,
+  "t": "Unraveling kinks: barriers to mental health care in the BDSM community",
+  "p": "Poster, APA Division 11 site",
+  "u": "https://apa11.wildapricot.org/resources/Documents/Conventions/2022/Kang_Unraveling%20Kinks.pdf",
+  "f": "43% of those who stayed silent said that providers do not understand BDSM.",
+  "l": "A conference poster.",
+  "m": "Another reason for a short card to hand over.",
+  "lib": [
+   "LIB_CLINICAL",
+   "LIB_STIGMA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R045",
+  "k": "study",
+  "a": "Sexual and Relationship Therapy",
+  "y": 2021,
+  "t": "In their own words: getting it right for kink clients",
+  "p": "Sexual and Relationship Therapy",
+  "u": "https://informahealthcare.com/doi/ref/10.1080/14681994.2021.1965112",
+  "f": "Kink clients say what helpful therapy looks like.",
+  "l": "Read from the record only.",
+  "m": "To read in full with the psychologist.",
+  "lib": [
+   "LIB_CLINICAL"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R046",
+  "k": "review",
+  "a": "Krosnick, Presser",
+  "y": 2010,
+  "t": "Question and questionnaire design",
+  "p": "Handbook of Survey Research",
+  "u": "https://web.stanford.edu/dept/communication/faculty/krosnick/docs/2010/2010%20Handbook%20of%20Survey%20Research.pdf",
+  "f": "Ask about one thing at a time, in plain words. Hard questions and tired people lead to careless answers.",
+  "l": "About surveys, not self-reflection.",
+  "m": "Check every question for two ideas in one. Offer a stop after each short block.",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R047",
+  "k": "review",
+  "a": "Krosnick",
+  "y": 1999,
+  "t": "Survey research",
+  "p": "Annual Review of Psychology",
+  "u": "https://web.stanford.edu/dept/communication/faculty/krosnick/docs/1999/1999%20AnnRevSurvey.pdf",
+  "f": "Explains \"good enough\" answering: people pick the first acceptable option when effort is high.",
+  "l": "About surveys.",
+  "m": "The order of answers matters. A long list that starts with \"Love it\" pulls people up.",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R048",
+  "k": "study",
+  "a": "Couper and colleagues",
+  "y": 2013,
+  "t": "The design of grids in web surveys",
+  "p": "Open access, PMC4172361",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4172361",
+  "f": "Big tables of questions are linked with people leaving and with missing answers.",
+  "l": "General surveys.",
+  "m": "Our long checklist is such a table on a phone. Show one act at a time, or small groups.",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R049",
+  "k": "review",
+  "a": "DeCastellarnau",
+  "y": 2018,
+  "t": "A classification of response scale characteristics that affect data quality",
+  "p": "Quality & Quantity",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5993837",
+  "f": "The number of options and an explicit \"don't know\" are among the choices that change answer quality most.",
+  "l": "General surveys.",
+  "m": "Seven labelled words with \"Not sure\" is a defensible choice. Keep every option labelled.",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R050",
+  "k": "study",
+  "a": "Stern, Dillman, Smyth",
+  "y": 2007,
+  "t": "Visual design, order effects, and respondent characteristics",
+  "p": "Survey Research Methods",
+  "u": "https://ojs.ub.uni-konstanz.de/srm/article/view/600/527",
+  "f": "Small changes in layout change what people answer.",
+  "l": "General surveys.",
+  "m": "Colour and size of an answer button are part of the question. Make \"no\" look as good as \"yes\".",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R051",
+  "k": "study",
+  "a": "Kolbas",
+  "y": 2019,
+  "t": "Sources of error in web surveys",
+  "p": "Thesis, University of Essex",
+  "u": "https://repository.essex.ac.uk/24797/1/Thesis_Sources_of_error_VKolbas_2019.pdf",
+  "f": "When the positive end comes first, more people choose it. On phones, more people drop out.",
+  "l": "UK surveys.",
+  "m": "Try a neutral order, and keep the phone version short.",
+  "lib": [],
+  "read": "abstract"
+ },
+ {
+  "id": "R052",
+  "k": "guide",
+  "a": "Chen, McDonald, Zou and colleagues",
+  "y": 2022,
+  "t": "Trauma-informed computing: towards safer technology experiences for all",
+  "p": "CHI conference",
+  "u": "https://par.nsf.gov/servlets/purl/10347453",
+  "f": "Six principles for technology: safety, trust, peer support, working together, giving control, and seeing the whole person.",
+  "l": "A framework.",
+  "m": "A good checklist for the Council: does each screen give control and no surprise?",
+  "lib": [
+   "LIB_PRIVACY"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R053",
+  "k": "guide",
+  "a": "UK Ministry of Justice",
+  "y": 2023,
+  "t": "How we worked together to develop 'Exit this page'",
+  "p": "MoJ Digital blog",
+  "u": "https://mojdigital.blog.gov.uk/2023/11/01/trauma-informed-design-how-we-worked-together-to-develop-exit-this-page/",
+  "f": "Government teams tested names and forms for a quick-leave button for people living with abuse.",
+  "l": "UK public services.",
+  "m": "Our Hide button is right. Check that its name is clear and that the first tap works.",
+  "lib": [
+   "LIB_PRIVACY",
+   "LIB_ABUSE"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R054",
+  "k": "expert",
+  "a": "Syrokostas",
+  "y": 2024,
+  "t": "A deep dive in the \"Exit this page\" button",
+  "p": "Trauma-Informed Design blog",
+  "u": "https://medium.com/the-trauma-informed-design-blog/a-deep-dive-in-the-exit-this-page-button-39f991553930",
+  "f": "Collects good and bad examples: wording, place, and what stays in the history.",
+  "l": "One designer's review.",
+  "m": "Tell people that hiding does not clear the browser history.",
+  "lib": [
+   "LIB_PRIVACY"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R055",
+  "k": "study",
+  "a": "Freed, Palmer, Minchala, Levy, Ristenpart, Dell",
+  "y": 2018,
+  "t": "\"A stalker's paradise\": how intimate partner abusers exploit technology",
+  "p": "CHI conference",
+  "u": "https://www.classes.cs.uchicago.edu/archive/2020/winter/20370-1/readings/Stalkers.pdf",
+  "f": "Most attacks were simple: a partner who holds the phone and knows the passwords.",
+  "l": "People reached through support services.",
+  "m": "A passphrase only helps if the partner does not know it. Say so.",
+  "lib": [
+   "LIB_PRIVACY",
+   "LIB_ABUSE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R056",
+  "k": "study",
+  "a": "Freed, Havron and colleagues",
+  "y": 2019,
+  "t": "\"Is my phone hacked?\" Clinical computer security with survivors",
+  "p": "CSCW conference",
+  "u": "https://par.nsf.gov/servlets/purl/10192524",
+  "f": "One-to-one help from a trained person found real problems.",
+  "l": "One city.",
+  "m": "Point to people, not only to settings.",
+  "lib": [
+   "LIB_PRIVACY"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R057",
+  "k": "study",
+  "a": "Bellini",
+  "y": 2024,
+  "t": "Abusive partner perspectives on technology abuse",
+  "p": "CSCW conference",
+  "u": "https://par.nsf.gov/servlets/purl/10559717",
+  "f": "Brings together seven projects with 152 abusive partners. Better privacy settings alone do not stop them.",
+  "l": "Research synthesis.",
+  "m": "Our sharing tools must never let one person demand the other's map.",
+  "lib": [
+   "LIB_ABUSE",
+   "LIB_PRIVACY"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R058",
+  "k": "expert",
+  "a": "Hoober",
+  "y": 2020,
+  "t": "Designing for progressive disclosure",
+  "p": "UXmatters",
+  "u": "https://www.uxmatters.com/mt/archives/2020/05/designing-for-progressive-disclosure.php",
+  "f": "How to show the basics first, and the rest when asked. Drawers and accordions beat pop-ups on phones.",
+  "l": "Expert experience.",
+  "m": "Open less at once. One thing per screen, details on tap.",
+  "lib": [],
+  "read": "page"
+ },
+ {
+  "id": "R059",
+  "k": "guide",
+  "a": "Interaction Design Foundation",
+  "y": 2024,
+  "t": "Progressive disclosure",
+  "p": "IxDF",
+  "u": "https://ixdf.org/literature/topics/progressive-disclosure",
+  "f": "Hiding advanced options lowers the load for new people without taking them from experts.",
+  "l": "A general guide.",
+  "m": "Fits both groups: beginners see one path, players open the rest.",
+  "lib": [],
+  "read": "page"
+ },
+ {
+  "id": "R060",
+  "k": "expert",
+  "a": "Babich",
+  "y": 2016,
+  "t": "The golden rules of bottom navigation design",
+  "p": "Smashing Magazine",
+  "u": "https://smashingmagazine.com/2016/11/the-golden-rules-of-mobile-navigation-design",
+  "f": "No more than five main places at the bottom, big enough to tap.",
+  "l": "Expert advice from 2016.",
+  "m": "The bottom bar should hold only places, never tools. We have six moons: one more than advised, so Home moves to the logo.",
+  "lib": [],
+  "read": "page"
+ },
+ {
+  "id": "R061",
+  "k": "law",
+  "a": "Murray",
+  "y": null,
+  "t": "The changing interpretation of consent in Canadian judicial decisions within BDSM sexual assault cases",
+  "p": "Thesis, University of Ottawa",
+  "u": "https://ruor.uottawa.ca/bitstreams/942922e5-2fec-47a0-89ec-45ec45c29400/download",
+  "f": "23 Canadian cases over 20 years. Judges work with several ideas of consent, and do not always agree.",
+  "l": "A criminology thesis.",
+  "m": "Say \"courts have not been consistent\", not \"this is legal\".",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R062",
+  "k": "law",
+  "a": "Fehr",
+  "y": 2019,
+  "t": "Consent and the Constitution",
+  "p": "Manitoba Law Journal",
+  "u": "https://journals.library.ualberta.ca/themanitobalawjournal/index.php/mlj/article/download/1114/1102/1147",
+  "f": "Discusses how far consent counts in criminal law after R v Barton.",
+  "l": "One author's argument.",
+  "m": "For the lawyer's reading list.",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R063",
+  "k": "law",
+  "a": "Manitoba Law Journal",
+  "y": null,
+  "t": "Vitiating consent for sexual assault causing bodily harm: should Jobidon apply to sexual activities?",
+  "p": "Manitoba Law Journal",
+  "u": "https://journals.library.ualberta.ca/themanitobalawjournal/index.php/mlj/article/view/1474",
+  "f": "Explains that courts may not accept consent when bodily harm is caused, and argues for reform.",
+  "l": "An argument for change.",
+  "m": "A signed agreement does not protect anyone. The app must never call a plan a contract.",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R064",
+  "k": "law",
+  "a": "Supreme Court of Canada",
+  "y": 2022,
+  "t": "Case in brief: R. v. Kirkpatrick",
+  "p": "Supreme Court of Canada",
+  "u": "https://www.scc-csc.gc.ca/pdf/cb/2022/39287-eng.pdf",
+  "f": "When someone says yes only with a condom, sex without one is outside what they agreed to.",
+  "l": "Canada.",
+  "m": "Conditions are part of the yes. \"Yes, if…\" deserves its own place in the plan.",
+  "lib": [
+   "LIB_LAW_CA",
+   "LIB_HEALTH"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R065",
+  "k": "law",
+  "a": "Kim, LEAF",
+  "y": 2023,
+  "t": "Consent and condoms: the Supreme Court of Canada's decision in R v Kirkpatrick",
+  "p": "Oxford Human Rights Hub",
+  "u": "https://ohrh.law.ox.ac.uk/consent-and-condoms-the-supreme-court-of-canadas-decision-in-r-v-kirkpatrick/",
+  "f": "A readable explanation of the same decision.",
+  "l": "Commentary by one side's lawyers.",
+  "m": "Link this one for readers.",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R066",
+  "k": "law",
+  "a": "TheCourt.ca",
+  "y": 2014,
+  "t": "Consent and sexual assault causing bodily harm: R v Zhao",
+  "p": "Osgoode Hall Law School",
+  "u": "https://yorku.ca/osgoode/thecourt/?p=15373",
+  "f": "In Ontario, consent fails when bodily harm was both meant and caused.",
+  "l": "One province, 2014.",
+  "m": "Intent matters in law. To confirm with the lawyer.",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R067",
+  "k": "law",
+  "a": "Gotell, Grant",
+  "y": 2021,
+  "t": "Non-consensual condom removal in Canadian law before and after R. v. Hutchinson",
+  "p": "Dalhousie Law Journal",
+  "u": "https://core.ac.uk/download/478968924.pdf",
+  "f": "Shows how the law treated broken conditions before 2022.",
+  "l": "Older than the Kirkpatrick decision.",
+  "m": "Background only.",
+  "lib": [
+   "LIB_LAW_CA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R068",
+  "k": "book",
+  "a": "Vane",
+  "y": 2018,
+  "t": "Better Bondage for Every Body",
+  "p": "Self-published, 206 pages",
+  "u": "https://www.qbd.com.au/better-bondage-for-every-body/evie-vane/9780999827604",
+  "f": "Being tied, for bodies of all sizes, ages and genders.",
+  "l": "Not reviewed by us.",
+  "m": "Rope advice should also speak to the person in the rope.",
+  "lib": [
+   "LIB_ROPE",
+   "LIB_ACCESS"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R069",
+  "k": "book",
+  "a": "Vane",
+  "y": 2017,
+  "t": "The Little Guide to Getting Tied Up",
+  "p": "Self-published",
+  "u": "https://www.barnesandnoble.com/w/the-little-guide-to-getting-tied-up-evie-vane/1127555581",
+  "f": "Tips for people who like to be tied.",
+  "l": "Not reviewed by us.",
+  "m": "The app has no tool for the person being tied. It could.",
+  "lib": [
+   "LIB_ROPE"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R070",
+  "k": "book",
+  "a": "Wiseman",
+  "y": 2000,
+  "t": "Jay Wiseman's Erotic Bondage Handbook",
+  "p": "Greenery Press",
+  "u": "https://soj.org/?p=541",
+  "f": "Known for its long safety part.",
+  "l": "From 2000: compare with newer advice.",
+  "m": "For the educator to check our rope notes against.",
+  "lib": [
+   "LIB_ROPE"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R071",
+  "k": "book",
+  "a": "Morpheous",
+  "y": 2015,
+  "t": "Bondage Basics",
+  "p": "Quiver, 176 pages",
+  "u": "https://bookshop.org/p/books/bondage-basics-naughty-knots-and-risque-restraints-you-need-to-know-lord-morpheous/78d28fcf714e60bc",
+  "f": "A first book by a rope educator, with safety and how to talk about it.",
+  "l": "Not reviewed by us.",
+  "m": "A gentle first title for the book page.",
+  "lib": [
+   "LIB_ROPE"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R072",
+  "k": "book",
+  "a": "Mistress Couple",
+  "y": null,
+  "t": "The Ultimate Guide to Bondage",
+  "p": "Cleis Press",
+  "u": "https://www.abebooks.com/9781627782746/Ultimate-Guide-Bondage-Creating-Intimacy-1627782745/plp",
+  "f": "Bondage as closeness, not only technique.",
+  "l": "Not reviewed by us.",
+  "m": "People tie for connection. Ask why, not only what.",
+  "lib": [
+   "LIB_ROPE",
+   "LIB_MOTIVES"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R073",
+  "k": "book",
+  "a": "Miller, Devon",
+  "y": 1995,
+  "t": "Screw the Roses, Send Me the Thorns",
+  "p": "Mystic Rose Books",
+  "u": "https://soj.org/?p=541",
+  "f": "A classic, humorous first guide.",
+  "l": "Thirty years old.",
+  "m": "Shows that a light tone and serious safety can live together.",
+  "lib": [
+   "LIB_HISTORY"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R074",
+  "k": "book",
+  "a": "Warren",
+  "y": 1994,
+  "t": "The Loving Dominant",
+  "p": "Greenery Press",
+  "u": "https://soj.org/?p=541",
+  "f": "On leading with care.",
+  "l": "Thirty years old.",
+  "m": "Tops are underserved in the app: more on their side.",
+  "lib": [
+   "LIB_POWER"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R075",
+  "k": "book",
+  "a": "Easton, Liszt",
+  "y": null,
+  "t": "When Someone You Love Is Kinky",
+  "p": "Greenery Press",
+  "u": "https://www.autostraddle.com/?p=133350",
+  "f": "For partners and family of kinky people.",
+  "l": "Not reviewed by us.",
+  "m": "The app has nothing for a partner who is not into it. A real gap.",
+  "lib": [
+   "LIB_STIGMA"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R076",
+  "k": "book",
+  "a": "Harrington",
+  "y": null,
+  "t": "Shibari You Can Use",
+  "p": "Mystic Productions",
+  "u": "https://www.autostraddle.com/?p=133350",
+  "f": "Decorative rope and play for beginners.",
+  "l": "Not reviewed by us.",
+  "m": "Rope can be lower risk when it carries no weight. Say it first.",
+  "lib": [
+   "LIB_ROPE"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R077",
+  "k": "book",
+  "a": "Weiss",
+  "y": 2011,
+  "t": "Techniques of Pleasure: BDSM and the Circuits of Sexuality",
+  "p": "Duke University Press",
+  "u": "https://www.dukeupress.edu/techniques-of-pleasure",
+  "f": "Fieldwork in San Francisco. The scene is not cut off from money, race and gender.",
+  "l": "One city.",
+  "m": "Do not sell the community as a perfect safe space.",
+  "lib": [
+   "LIB_COMMUNITY",
+   "LIB_HISTORY"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R078",
+  "k": "book",
+  "a": "Langdridge, Barker (editors)",
+  "y": 2007,
+  "t": "Safe, Sane and Consensual: Contemporary Perspectives on Sadomasochism",
+  "p": "Palgrave Macmillan",
+  "u": "https://link.springer.com/book/9780230517745",
+  "f": "Essays on history, law, medicine and therapy, without treating kink as illness.",
+  "l": "Academic essays.",
+  "m": "A source to check our history and therapy articles against.",
+  "lib": [
+   "LIB_FRAMEWORKS",
+   "LIB_CLINICAL"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R079",
+  "k": "study",
+  "a": "Sorin",
+  "y": 2024,
+  "t": "Epistemologies of consent in U.S. BDSM communities",
+  "p": "Dissertation, UC Santa Barbara",
+  "u": "https://escholarship.org/uc/item/5xc848gn",
+  "f": "Eight years of fieldwork on how communities define consent and learn it.",
+  "l": "US communities. Read from the record.",
+  "m": "Consent culture is taught by people, not by rules. Point to local groups.",
+  "lib": [
+   "LIB_COMMUNITY",
+   "LIB_FRAMEWORKS"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R080",
+  "k": "study",
+  "a": "Paarnio and colleagues",
+  "y": 2022,
+  "t": "The prevalence of BDSM in Finland and the association between BDSM interest and personality traits",
+  "p": "Journal of Sex Research",
+  "u": "https://doi.org/10.1080/00224499.2021.2015745",
+  "f": "Interest in BDSM is common in Finland. The study looks at how it relates to personality.",
+  "l": "Links only.",
+  "m": "Never infer a personality from kinks.",
+  "lib": [
+   "LIB_PREVALENCE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R081",
+  "k": "review",
+  "a": "Brown, Barker, Rahman",
+  "y": 2020,
+  "t": "A systematic scoping review of the prevalence, etiological, psychological, and interpersonal factors associated with BDSM",
+  "p": "Journal of Sex Research",
+  "u": "https://pubmed.ncbi.nlm.nih.gov/31617765/",
+  "f": "60 studies. Later authors cite it for fantasies being common: 40 to 70% of people.",
+  "l": "Studies measure \"BDSM\" in different ways.",
+  "m": "Give ranges, never one magic number.",
+  "lib": [
+   "LIB_PREVALENCE",
+   "LIB_TRAUMA_MYTH"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R082",
+  "k": "guide",
+  "a": "NCSF",
+  "y": 2026,
+  "t": "What professionals need to know about kink",
+  "p": "National Coalition for Sexual Freedom",
+  "u": "https://ncsfreedom.org/wp-content/uploads/2026/07/Kink-Booklet-2026-revision-10-1.pdf",
+  "f": "A booklet for therapists, doctors and lawyers, with research on health and discrimination.",
+  "l": "Written by an advocacy group.",
+  "m": "The best thing to hand to a doctor or therapist today. Link it from Help.",
+  "lib": [
+   "LIB_CLINICAL",
+   "LIB_MENTAL"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R083",
+  "k": "expert",
+  "a": "SSSS BDSM/Kink group",
+  "y": 2026,
+  "t": "The Kink Database",
+  "p": "Society for the Scientific Study of Sexuality",
+  "u": "https://www.sexscience.org/BDSMKinkSIG",
+  "f": "A free, searchable catalogue of kink research, kept by volunteers.",
+  "l": "Includes old and weak work too.",
+  "m": "Our next stop when a claim needs a source. Good for the psychologist.",
+  "lib": [
+   "LIB_PREVALENCE"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R084",
+  "k": "expert",
+  "a": "TASHRA",
+  "y": 2026,
+  "t": "The Alternative Sexualities Health Research Alliance",
+  "p": "Professional directory entry",
+  "u": "https://www.kapprofessionals.org/?p=30501",
+  "f": "Trains clinicians and has set out core skills for working with kinky people.",
+  "l": "US based.",
+  "m": "A partner to contact for a content review.",
+  "lib": [
+   "LIB_CLINICAL"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R085",
+  "k": "expert",
+  "a": "NCSF and partners",
+  "y": 2016,
+  "t": "Sexual Freedom Resolution",
+  "p": "National Coalition for Sexual Freedom",
+  "u": "https://ncsfreedom.org/2016/08/09/sexual-freedom-resolution/",
+  "f": "Asks professionals not to treat consensual kink as illness. AASECT and CARAS are among the signers.",
+  "l": "A position, not a study.",
+  "m": "A list of groups that can point to trained people.",
+  "lib": [
+   "LIB_DIAGNOSIS",
+   "LIB_CLINICAL"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R086",
+  "k": "guide",
+  "a": "CATIE",
+  "y": 2022,
+  "t": "Other activities and the chances of getting or passing STIs",
+  "p": "Safer Sex Guide (Canada)",
+  "u": "https://www.catie.ca/safer-sex-guide/other-activities-and-the-chances-of-gettingpassing-stis",
+  "f": "Do not use a whip that broke the skin on a second person, since it cannot be sterilised. Do not share anything that pierces, cuts or brands.",
+  "l": "General advice.",
+  "m": "A Canadian source for our hygiene notes. Add the whip rule.",
+  "lib": [
+   "LIB_HEALTH",
+   "LIB_IMPACT"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R087",
+  "k": "guide",
+  "a": "CATIE",
+  "y": 2024,
+  "t": "Preventing transmission of hepatitis C during sex",
+  "p": "Hepatitis C: an in-depth guide",
+  "u": "https://catie.ca/hepatitis-c-an-in-depth-guide/safer-sex",
+  "f": "Blood you cannot see can pass hepatitis C. Skin-breaking play, shared toys and a shared pot of lube raise the chance.",
+  "l": "General advice.",
+  "m": "One pot of lube per person. A small rule people miss.",
+  "lib": [
+   "LIB_HEALTH"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R088",
+  "k": "guide",
+  "a": "Public Health Agency of Canada",
+  "y": 2024,
+  "t": "STBBI prevention guide",
+  "p": "Government of Canada",
+  "u": "https://www.canada.ca/en/public-health/services/infectious-diseases/sexual-health-sexually-transmitted-infections/canadian-guidelines/stbbi-prevention-guide.html",
+  "f": "Official prevention advice for health workers, updated in August 2024.",
+  "l": "Written for professionals.",
+  "m": "Check our health article against it each year.",
+  "lib": [
+   "LIB_HEALTH"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R089",
+  "k": "guide",
+  "a": "CATIE",
+  "y": 2024,
+  "t": "Safer party and play",
+  "p": "Poster",
+  "u": "https://catie.ca/sites/default/files/2024-07/CATIE-pub-safer-pnp-poster-en-07102024.pdf",
+  "f": "Harm reduction for people who use drugs and have sex: breaks, a timer, water, food, testing.",
+  "l": "A poster.",
+  "m": "A calm model for how to write about drugs: no shame, clear steps.",
+  "lib": [
+   "LIB_HEALTH",
+   "LIB_EDGE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R090",
+  "k": "study",
+  "a": "Kim, Muise, Impett and colleagues",
+  "y": 2020,
+  "t": "How people reject a partner's sexual advances, and how the partner feels",
+  "p": "Personality and Social Psychology Bulletin",
+  "u": "https://journals.sagepub.com/doi/abs/10.1177/0146167220907469",
+  "f": "Four studies. A no that came with warmth went with more satisfaction. A hostile no went with less.",
+  "l": "Couples, not about kink. We describe the title, see the link.",
+  "m": "Teach a kind no: \"I love you, not this\". It belongs in the phrase cards.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R091",
+  "k": "study",
+  "a": "Kim and colleagues, reported by PsyPost",
+  "y": 2018,
+  "t": "Kindly saying no, compared with having sex reluctantly",
+  "p": "Journal of Social and Personal Relationships",
+  "u": "https://www.psypost.org/the-relationship-implications-of-rejecting-a-partner-for-sex-kindly-versus-having-sex-reluctantly/",
+  "f": "642 adults. People would rather hear a warm no than get a yes given only to keep the peace.",
+  "l": "A news summary.",
+  "m": "A strong line for people who find it hard to say no.",
+  "lib": [
+   "LIB_NEGOTIATION",
+   "LIB_VIOLATIONS"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R092",
+  "k": "study",
+  "a": "Mixed-methods study",
+  "y": 2020,
+  "t": "Strategies for mitigating sexual desire discrepancy in relationships",
+  "p": "Open access, PMC7058563",
+  "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7058563",
+  "f": "Asks what couples do when one wants more than the other, and what helps.",
+  "l": "Not about kink.",
+  "m": "\"One of us wants it more\" is normal. The two-person page should offer something in between.",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R093",
+  "k": "study",
+  "a": "Kunstman",
+  "y": 2025,
+  "t": "\"To know thyself\": motivating factors for dominants",
+  "p": "Thesis, University of Illinois",
+  "u": "https://hdl.handle.net/2142/129166",
+  "f": "Interviews on why dominants do it.",
+  "l": "Online interviews.",
+  "m": "The app explains why people submit better than why they lead. Balance it.",
+  "lib": [
+   "LIB_MOTIVES",
+   "LIB_POWER"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R094",
+  "k": "study",
+  "a": "Fried, Jansen, Chamberlain",
+  "y": 2020,
+  "t": "An examination of empathy and interpersonal dominance in BDSM practitioners",
+  "p": "Study of community members",
+  "u": "https://katalog.lib.cas.cz/KNAV/EdsRecord/edsair,edsair.doi.dedup.....55912f3fc8fbe8d5875e7cce26a1d9a5",
+  "f": "Dominants, switches and submissives did not differ in empathy.",
+  "l": "Volunteers, self-report.",
+  "m": "Dominant does not mean cold. Good for the myths section.",
+  "lib": [
+   "LIB_POWER",
+   "LIB_SWITCH"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R095",
+  "k": "study",
+  "a": "Hébert, Weaver",
+  "y": 2015,
+  "t": "Perks, problems, and the people who play: dominant and submissive BDSM roles",
+  "p": "Canadian Journal of Human Sexuality",
+  "u": "https://muse.jhu.edu/article/578299",
+  "f": "9 dominants and 12 submissives describe the good and hard sides of their role.",
+  "l": "21 people.",
+  "m": "Each role has its own costs. Show both sides in the archetypes.",
+  "lib": [
+   "LIB_POWER",
+   "LIB_SWITCH"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R096",
+  "k": "study",
+  "a": "Turley",
+  "y": 2011,
+  "t": "A phenomenological study of the experience of BDSM",
+  "p": "Thesis, University of Huddersfield",
+  "u": "https://eprints.hud.ac.uk/id/eprint/13206/1/eturleyfinalthesis.pdf",
+  "f": "People describe kink as felt meaning and play, not a list of acts.",
+  "l": "A few people in depth.",
+  "m": "A list of acts misses the feeling. Let people say what they are after.",
+  "lib": [
+   "LIB_MOTIVES",
+   "LIB_HEADSPACE"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R097",
+  "k": "study",
+  "a": "Dissertation on 23 women",
+  "y": null,
+  "t": "How women in the BDSM community navigate feminist and submissive identities",
+  "p": "Dissertation (CARAS supported)",
+  "u": "https://core.ac.uk/download/212915512.pdf",
+  "f": "23 women explain how both can be true.",
+  "l": "23 people.",
+  "m": "Submission is a choice made by a strong person. Say it plainly.",
+  "lib": [
+   "LIB_POWER",
+   "LIB_STIGMA"
+  ],
+  "read": "abstract"
+ },
+ {
+  "id": "R098",
+  "k": "guide",
+  "a": "W3C",
+  "y": 2023,
+  "t": "Web Content Accessibility Guidelines (WCAG) 2.2",
+  "p": "World Wide Web Consortium",
+  "u": "https://www.w3.org/TR/2023/REC-WCAG22-20231005/",
+  "f": "The standard for contrast, target size, focus and motion.",
+  "l": "Meeting it does not make an app easy for everyone.",
+  "m": "Our own test asks for more on button size. Contrast still needs a full check.",
+  "lib": [
+   "LIB_ACCESS"
+  ],
+  "read": "page"
+ },
+ {
+  "id": "R099",
+  "k": "book",
+  "a": "Harris",
+  "y": 2018,
+  "t": "Tongue Tied: Untangling Communication in Sex, Kink, and Relationships",
+  "p": "Cleis Press",
+  "u": "https://www.simonandschuster.com/books/Tongue-Tied/Stella-Harris/9781627782661",
+  "f": "Exercises for saying what you want, from first words to scene talks.",
+  "l": "Not reviewed by us.",
+  "m": "The closest book to what the app does. First on the list for \"how to talk\".",
+  "lib": [
+   "LIB_NEGOTIATION"
+  ],
+  "read": "listing"
+ },
+ {
+  "id": "R100",
+  "k": "book",
+  "a": "Easton, Hardy",
+  "y": 2017,
+  "t": "The Ethical Slut, third edition",
+  "p": "See the author page",
+  "u": "https://books.apple.com/be/author/janet-w-hardy/id423215360",
+  "f": "The best-known guide to open relationships.",
+  "l": "Not reviewed by us.",
+  "m": "Kink and open relationships overlap. One link is enough.",
+  "lib": [
+   "LIB_CNM"
+  ],
+  "read": "listing"
+ }
+]

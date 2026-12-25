@@ -152,7 +152,7 @@ export function radialBackdrop() {
 }
 export function radialCore() {
   return `<g pointer-events="none"><circle r="30" fill="#f5f3ff" opacity="0.35" filter="url(#betaGlow)"/>
-    <circle r="15" fill="#f5f3ff"/><text y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="#c4b5fd">YOU</text></g>`;
+    <circle r="15" fill="#f5f3ff"/><text y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="2" fill="#c4b5fd">YOU</text></g>`;
 }
 
 export const SVG_DEFS = `<defs><filter id="betaGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>

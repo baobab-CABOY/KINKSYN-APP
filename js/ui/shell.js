@@ -39,6 +39,8 @@ export const shellMethods = {
     });
   },
 
+  // The rope logo goes one step up: any page → the six moons → the start page.
+  goUp() { if (this.view === 'beta' && this.betaRoute !== 'home') this.betaGo('home'); else this.goHome(); },
   goHome() {
     if (this.betaDemo) this.betaExitDemo(true); // the start page always leads to your own answers
     this.view = 'landing';

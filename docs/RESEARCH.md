@@ -23,6 +23,9 @@ reviewed it yet. These notes say where a choice comes from, and where it is only
 - Whether "Want to try" really ranks above "Maybe" for most people (used in Tiers and the Show slider).
 - Whether seeing one's tiers helps, or pushes people to rank. Watch the feedback.
 
+## 100 more references (25 December 2026)
+Analysed one by one in `docs/knowledge/REFERENCES.md`: found, limits, what it means for us.
+
 ## What would make it stronger
 1. The specialist review (`docs/` review pages, build plan 2.4). 2. Five to ten people thinking aloud while they answer.
 3. Only then, if ever, a study: that needs an ethics review and separate consent.

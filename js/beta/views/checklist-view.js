@@ -56,7 +56,7 @@ export const betaChecklistView = {
       </details>`;
     }).join('');
     return `
-      ${sectionTitle(`${cl.title} · ${items.length} items`, 'Yes / maybe / no, act by act', cl.disclaimer)}
+      ${sectionTitle(`${answered} of ${items.length} answered`, 'Yes, maybe, no', 'Act by act. Skip anything. A note to yourself, not consent.', cl.disclaimer)}
       <div class="glass-panel rounded-2xl border border-white/10 p-3 space-y-2.5">
         <div class="flex flex-wrap items-center gap-2">
           <label class="flex-1 min-w-[160px]"><span class="sr-only">Search checklist</span>
@@ -67,13 +67,12 @@ export const betaChecklistView = {
               <option value="">All areas</option>${c.domains.map(d => `<option value="${d.id}" ${ui.domain === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
             </select></label>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <details class="page-more" id="betaChecklistMore" ${ui.unansweredOnly || ui.showPrivate || ui.panel ? 'open' : ''}><summary>Options</summary><div class="flex flex-wrap items-center gap-2 pt-1">
           ${mini('Unanswered only', ui.unansweredOnly, "app.betaChecklistSet('unansweredOnly', !app.betaChecklistUi.unansweredOnly)", 'teal')}
           ${mini(ui.showPrivate ? 'Private hard-limit column shown' : 'Show private hard-limit column', ui.showPrivate, "app.betaChecklistSet('showPrivate', !app.betaChecklistUi.showPrivate)", 'rose')}
           ${mini('Copy my list', ui.panel === 'copy', "app.betaChecklistPanel('copy')")}
           ${mini('Print answered items', false, 'app.betaChecklistPrint(true)')}
-          <span class="text-xs font-mono text-zinc-400 ml-auto">${answered}/${items.length} answered</span>
-        </div>
+        </div></details>
         ${ui.panel === 'copy' ? this.renderBetaChecklistCopyPanel() : ''}
         ${ui.showPrivate ? `<p class="text-xs text-rose-200/90">Hard limits are stored with your private boundaries: never shown in the views, the map or images, and left out of exports unless you choose. ${this.vaultPassphrase ? 'Encrypted with your vault passphrase.' : 'Not encrypted — no vault passphrase is set.'}</p>` : ''}
         <p class="text-xs text-zinc-400">▲ needs specific knowledge · ▲▲ higher risk — learn from experienced educators first. Ticking “Yes” is not consent; it is a note to yourself.</p>

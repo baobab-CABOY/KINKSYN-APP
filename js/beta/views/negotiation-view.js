@@ -46,9 +46,9 @@ export const betaNegotiationView = {
       ${this.negoCardsOpen && st.kind !== 'summary' ? this.renderNegoCards() : ''}
       ${this.renderNegoCardFull()}
       ${st.kind === 'summary' ? '' : `<div class="flex flex-wrap gap-2 justify-between items-center">
-        ${this.nego.step > 0 ? button('← Back', 'app.negoStep(-1)') : '<span></span>'}
+        ${this.nego.step > 0 ? button('Back', 'app.negoStep(-1)') : '<span></span>'}
         <span class="text-xs text-zinc-400">Pause any time. Anyone can stop.</span>
-        ${button(this.nego.step === steps.length - 2 ? 'See our zones →' : 'Next →', 'app.negoStep(1)', 'primary')}
+        ${button(this.nego.step === steps.length - 2 ? 'See our zones' : 'Next', 'app.negoStep(1)', 'primary')}
       </div>`}`;
   },
 
@@ -65,7 +65,7 @@ export const betaNegotiationView = {
         <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${esc(info.sub)}</p></button>`;
     };
     return `
-      ${sectionTitle('Together', NEGOTIATION_INTRO.title, NEGOTIATION_INTRO.disclaimer)}
+      ${sectionTitle('', NEGOTIATION_INTRO.title, 'For two people sitting together. Not a contract: anyone can stop at any time.', NEGOTIATION_INTRO.disclaimer)}
       ${card(`<div class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${versionTile('short')}${versionTile('long')}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -84,7 +84,7 @@ export const betaNegotiationView = {
                 Use this device's checklist for ${esc(d.a || 'Person A')} (${ownCount} answers)</label>`
             : '<p class="text-xs text-zinc-400">No checklist on this device yet — you can still negotiate from a starter list.</p>'}
           <details class="rounded-xl border border-white/10 bg-black/30 p-3" ${d.checklistB ? 'open' : ''}>
-            <summary class="cursor-pointer text-xs text-teal-200">${d.checklistB ? `✓ ${esc(d.b || 'Person B')}'s checklist loaded (${Object.keys(d.checklistB).length} answers)` : `Add ${esc(d.b || 'Person B')}'s checklist (their beta JSON export)`}</summary>
+            <summary class="cursor-pointer text-xs text-teal-200">${d.checklistB ? `✓ ${esc(d.b || 'Person B')}'s checklist loaded (${Object.keys(d.checklistB).length} answers)` : `Add ${esc(d.b || 'Person B')}'s checklist (the file they exported)`}</summary>
             <div class="space-y-2 mt-2">
               <p class="text-xs text-zinc-400">Person B exports from their own device (Home → Your data → Export, without private boundaries) and shares the file with you. Only Yes/Maybe/No and roles are read; it stays in this tab and is not saved.</p>
               <input type="file" accept="application/json,.json" onchange="app.negoImportFile(this)" class="text-xs text-zinc-300" />
@@ -116,7 +116,7 @@ export const betaNegotiationView = {
     const ready = n.answers.ready || {};
     const src = (cl, who) => cl ? `${Object.keys(cl).length} checklist answers` : 'no checklist (starter list)';
     return card(`<div class="space-y-4">
-      ${sectionTitle('Before you start', 'Sit together, one screen', 'Read these out loud. Each of you taps “I’m in” when you agree.')}
+      ${sectionTitle('', 'Sit together, one screen', 'Read these out loud. Each of you taps “I’m in” when you agree.')}
       <ul class="text-sm text-zinc-300 space-y-1.5 list-disc pl-5">
         <li>Every answer is for <strong>today</strong>. What you said on a checklist is not a promise.</li>
         <li>A no needs no reason. No persuading, no sulking, no “just a little”.</li>
@@ -227,7 +227,7 @@ export const betaNegotiationView = {
         <div class="text-sm text-zinc-200">${esc(x.text)}</div></div>`).join('')}</div>` : '';
     return `
       ${s.blocked ? card('<p class="text-sm text-rose-200"><strong>Not today.</strong> Someone said “not today” or is impaired. Postpone anything beyond cuddles — this list keeps for another day.</p>', 'border-rose-500/50') : ''}
-      ${sectionTitle('Your zones', `${n.names.a} & ${n.names.b}`, 'A picture of today’s conversation, not a contract. Re-check in the moment.')}
+      ${sectionTitle('', `${n.names.a} & ${n.names.b}`, 'A picture of today’s conversation, not a contract. Re-check in the moment.')}
       ${s.flags.length ? card(`<ul class="space-y-1">${s.flags.map(f => `<li class="text-xs ${f.level === 'danger' ? 'text-rose-200' : f.level === 'grey' ? 'text-amber-200' : 'text-zinc-300'}" data-nego-flag="${f.level}">${f.level === 'danger' ? '⛔' : '⚠'} ${esc(f.text)}</li>`).join('')}</ul>`) : ''}
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3" data-nego-zones>${zoneCard('fun')}${zoneCard('grey')}${zoneCard('danger')}</div>
       ${this.renderNegoCards()}
@@ -242,8 +242,8 @@ export const betaNegotiationView = {
       ${s.agreements.length ? card(`<div class="space-y-2"><h3 class="text-sm font-semibold text-white">What you agreed</h3>
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">${s.agreements.map(a => `<div class="p-2 rounded-xl bg-black/40 border border-white/10"><dt class="text-xs text-zinc-400">${esc(a.title)}</dt><dd class="text-xs text-zinc-200">${esc(a.text)}</dd></div>`).join('')}</dl></div>`) : ''}
       ${card(`<div class="space-y-3">
-        <div class="flex flex-wrap gap-2">${button('← Edit answers', 'app.negoStep(-1)')}${button('Copy as text', 'app.negoCopy()', 'ghost')}${button('New negotiation', 'app.negoExit()', 'ghost')}</div>
-        <div class="flex flex-wrap gap-2" data-nego-next>${button('Plan this scene →', 'app.tkPlanFromNegotiation()', 'primary')}${button('Signals card', "app.tkOpen('TL_SIGNALS')", 'ghost')}${button('Aftercare plan', "app.tkOpen('TL_AFTERCARE')", 'ghost')}</div>
+        <div class="flex flex-wrap gap-2">${button('Back to Edit answers', 'app.negoStep(-1)')}${button('Copy as text', 'app.negoCopy()', 'ghost')}${button('New negotiation', 'app.negoExit()', 'ghost')}</div>
+        <div class="flex flex-wrap gap-2" data-nego-next>${button('Plan this scene', 'app.tkPlanFromNegotiation()', 'primary')}${button('Signals card', "app.tkOpen('TL_SIGNALS')", 'ghost')}${button('Aftercare plan', "app.tkOpen('TL_AFTERCARE')", 'ghost')}</div>
         ${n.demoId ? '<p class="text-xs text-zinc-400">Demo — not saved.</p>' : `<div class="space-y-2 pt-1 border-t border-white/10">
           <label class="flex items-start gap-2 text-xs text-zinc-300 pt-2"><input id="negoSaveConsent" type="checkbox" class="mt-0.5 w-4 h-4 accent-rose-500" />
             We both agree to save this negotiation on this device (stored with private boundaries${this.vaultPassphrase ? ', encrypted' : ', <strong class="text-amber-200">not encrypted</strong>'}; imported checklists are not kept).</label>

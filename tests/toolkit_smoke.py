@@ -138,7 +138,7 @@ def main():
         page.evaluate("app.betaGo('negotiate')")
         page.locator('[data-nego-demo]').first.click()
         if page.locator("[data-nego-next]").count():
-            page.get_by_role("button", name="Plan this scene →").click()
+            page.get_by_role("button", name="Plan this scene").click()
             ok("negotiation summary starts a scene plan", page.evaluate("app.tkUi.tool") == "TL_PLAN" and len(page.evaluate("app.tkUi.draft.items || []")) > 0)
         else:
             ok("negotiation summary starts a scene plan", False)

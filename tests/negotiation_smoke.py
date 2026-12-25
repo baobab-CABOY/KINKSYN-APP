@@ -58,7 +58,7 @@ def main():
         # Partner import (with a private section that must be ignored).
         partner = {"export_type": "kinksyn_beta_self_reflection", "checklist": {"CHK_048": {"interest": "appealing", "roles": []}, "CHK_034": {"interest": "curious", "roles": []}},
                    "private_boundaries": {"notebook": {"y": "NEGO_PRIVATE_MARKER"}}}
-        page.locator("summary", has_text="checklist (their beta JSON export)").click()
+        page.locator("summary", has_text="checklist (the file they exported)").click()
         page.fill("#negoImportText", json.dumps(partner))
         page.get_by_role("button", name="Load pasted JSON").click()
         ok("partner checklist imported", page.evaluate("Object.keys(app.negoDraft.checklistB).length") == 2)
@@ -72,7 +72,7 @@ def main():
         ok("both confirm ground rules", page.evaluate("app.nego.answers.ready") == {"a": "yes", "b": "yes"})
 
         # Walk to the check-in question and answer in both columns.
-        page.get_by_role("button", name="Next →").click()
+        page.get_by_role("button", name="Next").click()
         ok("pair question shows two columns", page.locator('[data-nego-q="checkin"] [data-nego-col]').count() == 2)
         btn(page.locator('[data-nego-col="a"]'), "Grounded and up for it").click()
         btn(page.locator('[data-nego-col="b"]'), "Okay — gentle please").click()
@@ -100,7 +100,7 @@ def main():
         row("CHK_028").get_by_role("group", name="Robin").get_by_role("button", name=re.compile("Yes")).click()
         row("CHK_028").get_by_role("group", name="<b>Kit</b>").get_by_role("button", name=re.compile("^(✓ )?No$")).click()
         ok("safety step appears for a high-risk pick", page.locator('[aria-label=Steps] button', has_text="Safety for riskier items").count() == 1)
-        page.get_by_role("button", name="Next →").click()
+        page.get_by_role("button", name="Next").click()
         ok("safety step lists suspension", page.locator('[data-nego-safety="CHK_043"]').count() == 1)
 
         # Summary

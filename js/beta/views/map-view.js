@@ -10,7 +10,7 @@ import { graphVisible, hubWarmth, WARMTH_STEPS, MAX_WARMTH } from '../intensity.
 import { betaMapActions } from './map-actions.js';
 import { betaBrainView } from './brain-view.js';
 
-export const BETA_VIEW_MODES = [['graph', 'Map'], ['brain', '3D'], ['wheel', 'Wheel'], ['tiers', 'Tiers'], ['radar', 'Radar'], ['tree', 'Tree'], ['grid', 'Grid'], ['list', 'List']];
+export const BETA_VIEW_MODES = [['graph', 'Map'], ['brain', '3D'], ['tiers', 'Tiers'], ['list', 'List'], ['wheel', 'Wheel'], ['radar', 'Radar'], ['tree', 'Tree'], ['grid', 'Grid']];
 
 export const betaMapView = {
   ...betaMapDetailView,
@@ -102,7 +102,7 @@ export const betaMapView = {
     const answered = conceptAnswers + Object.keys(this.beta.checklist || {}).length;
     return `
       <div class="space-y-1">
-        <h2 class="text-xl font-semibold text-white">${m.mode === 'reference' ? 'Every kink, explained' : this.betaDemo ? 'Example map' : 'My map'}</h2>
+        <h2 class="page-title">${m.mode === 'reference' ? 'Every kink, explained' : this.betaDemo ? 'Example map' : 'My map'}</h2>
         ${m.mode === 'reference' ? '' : !answered ? `<div id="betaMapEmpty" class="text-xs text-amber-200/90">Nothing answered yet — <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> or <button type="button" class="underline" onclick="app.betaGo('checklist')">open the checklist</button></div>`
           : !conceptAnswers && ['graph', 'brain', 'wheel', 'tiers', 'grid', 'list'].includes(m.mode) ? `<div id="betaMapHint" class="text-xs text-teal-200/90">Only checklist answers so far. See them in the <button type="button" class="underline" onclick="app.betaMapSetMode('radar')">Radar</button>, or <button type="button" class="underline" onclick="app.betaGo('snapshot')">start the short questionnaire</button> to fill the rest.</div>` : ''}
       </div>
@@ -135,7 +135,7 @@ export const betaMapView = {
     if (mode === 'tiers') return this.renderBetaTiers();
     if (mode === 'reference') return this.renderBetaReference();
     return `${this.renderBetaGraphControls()}<div class="relative"><svg id="betaSvg" role="group" aria-label="Neural node map. Use Tab to move between nodes and Enter to open one, or switch to List view."
-        class="block w-full h-[min(68vh,115vw)] min-h-[340px] lg:h-[78vh] touch-none select-none bg-[#06060a]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
+        class="block w-full h-[min(52vh,105vw)] min-h-[320px] lg:h-[78vh] touch-none select-none bg-[#06060a]">${SVG_DEFS}<g id="betaViewport">${this.renderBetaMapSvg()}</g></svg>
       <div class="absolute bottom-2 right-2 flex gap-1">
         ${['+', '−', 'Fit'].map((t, i) => `<button type="button" aria-label="${['Zoom in', 'Zoom out', 'Fit map'][i]}" onclick="app.betaZoom(${['1.25', '0.8', '0'][i]})"
           class="min-w-[40px] min-h-[44px] px-2 rounded-xl glass-panel border border-white/15 text-sm text-zinc-100">${t}</button>`).join('')}
@@ -144,8 +144,11 @@ export const betaMapView = {
 
   renderBetaMapToolbar() {
     const m = this.betaMap;
+    // Four views up front; the other four stay one tap away (and stay open while one of them is on).
+    const all = this.betaMapMoreViews || BETA_VIEW_MODES.slice(4).some(([v]) => v === m.mode);
     return `<div class="view-tabs" role="group" aria-label="Choose a view">
-      ${BETA_VIEW_MODES.map(([v, label]) => `<button type="button" onclick="app.betaMapSetMode('${v}')" aria-pressed="${m.mode === v}" data-view="${v}" class="view-tab">${label}</button>`).join('')}
+      ${(all ? BETA_VIEW_MODES : BETA_VIEW_MODES.slice(0, 4)).map(([v, label]) => `<button type="button" onclick="app.betaMapSetMode('${v}')" aria-pressed="${m.mode === v}" data-view="${v}" class="view-tab">${label}</button>`).join('')}
+      ${all ? '' : '<button type="button" onclick="app.betaMapMoreViews = true; app.renderBeta()" class="view-tab view-more">More</button>'}
     </div>`;
   },
 
